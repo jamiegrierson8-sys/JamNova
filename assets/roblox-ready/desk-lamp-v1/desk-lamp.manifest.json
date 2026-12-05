@@ -1,0 +1,88 @@
+{
+  "slug": "desk-lamp",
+  "created": "2026-12-05T01:47:57+00:00",
+  "source": "/Users/0mushy/JamNova/assets/generated/blender/desk-lamp/desk-lamp.glb",
+  "blender": "5.3.0",
+  "units": "studs (1 Blender unit = 1 stud; import with Scale Unit = Studs)",
+  "scale_factor_applied": 1.0,
+  "size_studs": {
+    "x": 1.0,
+    "y": 1.5361,
+    "z": 2.2715
+  },
+  "roblox_size_studs": {
+    "X": 1.0,
+    "Y": 2.2715,
+    "Z": 1.5361
+  },
+  "origin": "bottom",
+  "meshes": [
+    {
+      "name": "Lamp_Glow",
+      "triangles": 218,
+      "vertices": 221,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Lamp_Lens",
+      "triangles": 58,
+      "vertices": 102,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Lamp_Metal",
+      "triangles": 188,
+      "vertices": 278,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Lamp_Shell",
+      "triangles": 364,
+      "vertices": 580,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    }
+  ],
+  "triangles_in": 828,
+  "triangles_out": 828,
+  "parts_in": 4,
+  "parts_out": 4,
+  "max_tris_per_mesh": 10000,
+  "textures": [
+    {
+      "name": "desk-set-atlas",
+      "original": [
+        1024,
+        1024
+      ],
+      "final": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "exports": {
+    "fbx": {
+      "path": "/Users/0mushy/JamNova/assets/roblox-ready/desk-lamp/desk-lamp.fbx",
+      "bytes": 161436
+    },
+    "glb": {
+      "path": "/Users/0mushy/JamNova/assets/roblox-ready/desk-lamp/desk-lamp.glb",
+      "bytes": 150864
+    }
+  },
+  "preview": {
+    "path": "",
+    "engine": null
+  },
+  "blend": "/Users/0mushy/JamNova/assets/blender/desk-lamp.blend",
+  "warnings": [],
+  "roblox_ready": true
+}

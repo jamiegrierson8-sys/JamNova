@@ -1,0 +1,260 @@
+{
+  "slug": "gaming-pc",
+  "created": "2026-12-04T21:26:16+00:00",
+  "source": "/Users/0mushy/JamNova/assets/generated/blender/gaming-pc/gaming-pc.glb",
+  "blender": "5.3.0",
+  "units": "studs (1 Blender unit = 1 stud; import with Scale Unit = Studs)",
+  "scale_factor_applied": 1.0,
+  "size_studs": {
+    "x": 3.0,
+    "y": 2.0,
+    "z": 3.0
+  },
+  "roblox_size_studs": {
+    "X": 3.0,
+    "Y": 3.0,
+    "Z": 2.0
+  },
+  "origin": "bottom",
+  "meshes": [
+    {
+      "name": "Case",
+      "triangles": 2944,
+      "vertices": 2723,
+      "materials": [
+        "JamNova_Grey"
+      ]
+    },
+    {
+      "name": "Case_Dark",
+      "triangles": 608,
+      "vertices": 646,
+      "materials": [
+        "JamNova_Grey"
+      ]
+    },
+    {
+      "name": "CPU_Block",
+      "triangles": 312,
+      "vertices": 334,
+      "materials": [
+        "JamNova_Grey"
+      ]
+    },
+    {
+      "name": "Fan_Housings",
+      "triangles": 1080,
+      "vertices": 1080,
+      "materials": [
+        "JamNova_Grey"
+      ]
+    },
+    {
+      "name": "Fan_Rings",
+      "triangles": 1080,
+      "vertices": 1248,
+      "materials": [
+        "JamNova_Grey"
+      ]
+    },
+    {
+      "name": "Fan_Rotor_01",
+      "triangles": 216,
+      "vertices": 300,
+      "materials": [
+        "JamNova_Grey"
+      ]
+    },
+    {
+      "name": "Fan_Rotor_02",
+      "triangles": 216,
+      "vertices": 300,
+      "materials": [
+        "JamNova_Grey"
+      ]
+    },
+    {
+      "name": "Fan_Rotor_03",
+      "triangles": 216,
+      "vertices": 300,
+      "materials": [
+        "JamNova_Grey"
+      ]
+    },
+    {
+      "name": "Fan_Rotor_04",
+      "triangles": 216,
+      "vertices": 300,
+      "materials": [
+        "JamNova_Grey"
+      ]
+    },
+    {
+      "name": "Fan_Rotor_05",
+      "triangles": 216,
+      "vertices": 300,
+      "materials": [
+        "JamNova_Grey"
+      ]
+    },
+    {
+      "name": "Fan_Rotor_06",
+      "triangles": 216,
+      "vertices": 300,
+      "materials": [
+        "JamNova_Grey"
+      ]
+    },
+    {
+      "name": "Fan_Rotor_07",
+      "triangles": 216,
+      "vertices": 300,
+      "materials": [
+        "JamNova_Grey"
+      ]
+    },
+    {
+      "name": "Fan_Rotor_08",
+      "triangles": 216,
+      "vertices": 300,
+      "materials": [
+        "JamNova_Grey"
+      ]
+    },
+    {
+      "name": "Fan_Rotor_09",
+      "triangles": 216,
+      "vertices": 300,
+      "materials": [
+        "JamNova_Grey"
+      ]
+    },
+    {
+      "name": "Feet",
+      "triangles": 384,
+      "vertices": 344,
+      "materials": [
+        "JamNova_Grey"
+      ]
+    },
+    {
+      "name": "Glass",
+      "triangles": 24,
+      "vertices": 48,
+      "materials": [
+        "JamNova_Grey"
+      ]
+    },
+    {
+      "name": "GPU",
+      "triangles": 672,
+      "vertices": 593,
+      "materials": [
+        "JamNova_Grey"
+      ]
+    },
+    {
+      "name": "GPU_Accent",
+      "triangles": 28,
+      "vertices": 48,
+      "materials": [
+        "JamNova_Grey"
+      ]
+    },
+    {
+      "name": "Heatsinks",
+      "triangles": 716,
+      "vertices": 1052,
+      "materials": [
+        "JamNova_Grey"
+      ]
+    },
+    {
+      "name": "Motherboard",
+      "triangles": 124,
+      "vertices": 111,
+      "materials": [
+        "JamNova_Grey"
+      ]
+    },
+    {
+      "name": "Power_Button",
+      "triangles": 56,
+      "vertices": 76,
+      "materials": [
+        "JamNova_Grey"
+      ]
+    },
+    {
+      "name": "PSU_Shroud",
+      "triangles": 124,
+      "vertices": 108,
+      "materials": [
+        "JamNova_Grey"
+      ]
+    },
+    {
+      "name": "RAM",
+      "triangles": 240,
+      "vertices": 288,
+      "materials": [
+        "JamNova_Grey"
+      ]
+    },
+    {
+      "name": "RAM_Strips",
+      "triangles": 48,
+      "vertices": 96,
+      "materials": [
+        "JamNova_Grey"
+      ]
+    },
+    {
+      "name": "Screen",
+      "triangles": 60,
+      "vertices": 72,
+      "materials": [
+        "JamNova_Grey"
+      ]
+    },
+    {
+      "name": "Tubes",
+      "triangles": 544,
+      "vertices": 496,
+      "materials": [
+        "JamNova_Grey"
+      ]
+    },
+    {
+      "name": "Window_Strip",
+      "triangles": 256,
+      "vertices": 288,
+      "materials": [
+        "JamNova_Grey"
+      ]
+    }
+  ],
+  "triangles_in": 11244,
+  "triangles_out": 11244,
+  "parts_in": 27,
+  "parts_out": 27,
+  "max_tris_per_mesh": 10000,
+  "textures": [],
+  "exports": {
+    "fbx": {
+      "path": "/Users/0mushy/JamNova/assets/roblox-ready/gaming-pc/gaming-pc.fbx",
+      "bytes": 453548
+    },
+    "glb": {
+      "path": "/Users/0mushy/JamNova/assets/roblox-ready/gaming-pc/gaming-pc.glb",
+      "bytes": 476812
+    }
+  },
+  "preview": {
+    "path": "",
+    "engine": null
+  },
+  "blend": "/Users/0mushy/JamNova/assets/blender/gaming-pc.blend",
+  "warnings": [],
+  "roblox_ready": true
+}

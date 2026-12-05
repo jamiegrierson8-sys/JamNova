@@ -1,0 +1,96 @@
+{
+  "slug": "headset",
+  "created": "2026-12-05T01:47:56+00:00",
+  "source": "/Users/0mushy/JamNova/assets/generated/blender/headset/headset.glb",
+  "blender": "5.3.0",
+  "units": "studs (1 Blender unit = 1 stud; import with Scale Unit = Studs)",
+  "scale_factor_applied": 1.0,
+  "size_studs": {
+    "x": 1.33,
+    "y": 1.2775,
+    "z": 2.0799
+  },
+  "roblox_size_studs": {
+    "X": 1.33,
+    "Y": 2.0799,
+    "Z": 1.2775
+  },
+  "origin": "bottom",
+  "meshes": [
+    {
+      "name": "Headset_Fabric",
+      "triangles": 288,
+      "vertices": 460,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Headset_Glow",
+      "triangles": 400,
+      "vertices": 400,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Headset_Metal",
+      "triangles": 552,
+      "vertices": 1010,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Headset_Rubber",
+      "triangles": 78,
+      "vertices": 141,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Headset_Shell",
+      "triangles": 424,
+      "vertices": 646,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    }
+  ],
+  "triangles_in": 1742,
+  "triangles_out": 1742,
+  "parts_in": 5,
+  "parts_out": 5,
+  "max_tris_per_mesh": 10000,
+  "textures": [
+    {
+      "name": "desk-set-atlas",
+      "original": [
+        1024,
+        1024
+      ],
+      "final": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "exports": {
+    "fbx": {
+      "path": "/Users/0mushy/JamNova/assets/roblox-ready/headset/headset.fbx",
+      "bytes": 196540
+    },
+    "glb": {
+      "path": "/Users/0mushy/JamNova/assets/roblox-ready/headset/headset.glb",
+      "bytes": 204468
+    }
+  },
+  "preview": {
+    "path": "",
+    "engine": null
+  },
+  "blend": "/Users/0mushy/JamNova/assets/blender/headset.blend",
+  "warnings": [],
+  "roblox_ready": true
+}

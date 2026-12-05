@@ -1,0 +1,96 @@
+{
+  "slug": "wall-shelf",
+  "created": "2026-12-05T01:47:56+00:00",
+  "source": "/Users/0mushy/JamNova/assets/generated/blender/wall-shelf/wall-shelf.glb",
+  "blender": "5.3.0",
+  "units": "studs (1 Blender unit = 1 stud; import with Scale Unit = Studs)",
+  "scale_factor_applied": 1.0,
+  "size_studs": {
+    "x": 5.0,
+    "y": 1.32,
+    "z": 2.6
+  },
+  "roblox_size_studs": {
+    "X": 5.0,
+    "Y": 2.6,
+    "Z": 1.32
+  },
+  "origin": "bottom",
+  "meshes": [
+    {
+      "name": "Shelf_Frame",
+      "triangles": 756,
+      "vertices": 1278,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Shelf_Glow",
+      "triangles": 88,
+      "vertices": 128,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Shelf_Metal",
+      "triangles": 232,
+      "vertices": 404,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Shelf_Wood_Light",
+      "triangles": 92,
+      "vertices": 148,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Shelf_Wood_Mid",
+      "triangles": 92,
+      "vertices": 144,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    }
+  ],
+  "triangles_in": 1260,
+  "triangles_out": 1260,
+  "parts_in": 5,
+  "parts_out": 5,
+  "max_tris_per_mesh": 10000,
+  "textures": [
+    {
+      "name": "desk-set-atlas",
+      "original": [
+        1024,
+        1024
+      ],
+      "final": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "exports": {
+    "fbx": {
+      "path": "/Users/0mushy/JamNova/assets/roblox-ready/wall-shelf/wall-shelf.fbx",
+      "bytes": 176428
+    },
+    "glb": {
+      "path": "/Users/0mushy/JamNova/assets/roblox-ready/wall-shelf/wall-shelf.glb",
+      "bytes": 183932
+    }
+  },
+  "preview": {
+    "path": "",
+    "engine": null
+  },
+  "blend": "/Users/0mushy/JamNova/assets/blender/wall-shelf.blend",
+  "warnings": [],
+  "roblox_ready": true
+}

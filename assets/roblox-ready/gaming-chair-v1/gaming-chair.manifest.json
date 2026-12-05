@@ -1,0 +1,120 @@
+{
+  "slug": "gaming-chair",
+  "created": "2026-12-05T01:47:52+00:00",
+  "source": "/Users/0mushy/JamNova/assets/generated/blender/gaming-chair/gaming-chair.glb",
+  "blender": "5.3.0",
+  "units": "studs (1 Blender unit = 1 stud; import with Scale Unit = Studs)",
+  "scale_factor_applied": 1.0,
+  "size_studs": {
+    "x": 3.34,
+    "y": 2.8954,
+    "z": 5.0655
+  },
+  "roblox_size_studs": {
+    "X": 3.34,
+    "Y": 5.0655,
+    "Z": 2.8954
+  },
+  "origin": "bottom",
+  "meshes": [
+    {
+      "name": "Chair_Accent",
+      "triangles": 1640,
+      "vertices": 2998,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Chair_Fabric",
+      "triangles": 392,
+      "vertices": 684,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Chair_Frame",
+      "triangles": 140,
+      "vertices": 246,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Chair_Glow",
+      "triangles": 44,
+      "vertices": 64,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Chair_Metal",
+      "triangles": 1236,
+      "vertices": 2191,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Chair_Pillows",
+      "triangles": 248,
+      "vertices": 448,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Chair_Rubber",
+      "triangles": 628,
+      "vertices": 1084,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Chair_Shell",
+      "triangles": 372,
+      "vertices": 588,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    }
+  ],
+  "triangles_in": 4700,
+  "triangles_out": 4700,
+  "parts_in": 8,
+  "parts_out": 8,
+  "max_tris_per_mesh": 10000,
+  "textures": [
+    {
+      "name": "desk-set-atlas",
+      "original": [
+        1024,
+        1024
+      ],
+      "final": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "exports": {
+    "fbx": {
+      "path": "/Users/0mushy/JamNova/assets/roblox-ready/gaming-chair/gaming-chair.fbx",
+      "bytes": 348812
+    },
+    "glb": {
+      "path": "/Users/0mushy/JamNova/assets/roblox-ready/gaming-chair/gaming-chair.glb",
+      "bytes": 405920
+    }
+  },
+  "preview": {
+    "path": "",
+    "engine": null
+  },
+  "blend": "/Users/0mushy/JamNova/assets/blender/gaming-chair.blend",
+  "warnings": [],
+  "roblox_ready": true
+}

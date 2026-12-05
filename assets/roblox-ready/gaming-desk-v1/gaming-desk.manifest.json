@@ -1,0 +1,112 @@
+{
+  "slug": "gaming-desk",
+  "created": "2026-12-05T01:47:51+00:00",
+  "source": "/Users/0mushy/JamNova/assets/generated/blender/gaming-desk/gaming-desk.glb",
+  "blender": "5.3.0",
+  "units": "studs (1 Blender unit = 1 stud; import with Scale Unit = Studs)",
+  "scale_factor_applied": 1.0,
+  "size_studs": {
+    "x": 9.0,
+    "y": 4.005,
+    "z": 2.955
+  },
+  "roblox_size_studs": {
+    "X": 9.0,
+    "Y": 2.955,
+    "Z": 4.005
+  },
+  "origin": "bottom",
+  "meshes": [
+    {
+      "name": "Desk_Frame",
+      "triangles": 788,
+      "vertices": 1449,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Desk_Glow",
+      "triangles": 44,
+      "vertices": 64,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Desk_Mat",
+      "triangles": 92,
+      "vertices": 112,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Desk_Metal",
+      "triangles": 2252,
+      "vertices": 3206,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Desk_Wood_Dark",
+      "triangles": 44,
+      "vertices": 64,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Desk_Wood_Light",
+      "triangles": 612,
+      "vertices": 1063,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Desk_Wood_Mid",
+      "triangles": 152,
+      "vertices": 248,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    }
+  ],
+  "triangles_in": 3984,
+  "triangles_out": 3984,
+  "parts_in": 7,
+  "parts_out": 7,
+  "max_tris_per_mesh": 10000,
+  "textures": [
+    {
+      "name": "desk-set-atlas",
+      "original": [
+        1024,
+        1024
+      ],
+      "final": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "exports": {
+    "fbx": {
+      "path": "/Users/0mushy/JamNova/assets/roblox-ready/gaming-desk/gaming-desk.fbx",
+      "bytes": 273836
+    },
+    "glb": {
+      "path": "/Users/0mushy/JamNova/assets/roblox-ready/gaming-desk/gaming-desk.glb",
+      "bytes": 334996
+    }
+  },
+  "preview": {
+    "path": "",
+    "engine": null
+  },
+  "blend": "/Users/0mushy/JamNova/assets/blender/gaming-desk.blend",
+  "warnings": [],
+  "roblox_ready": true
+}

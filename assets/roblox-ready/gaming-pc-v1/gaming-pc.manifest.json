@@ -1,0 +1,124 @@
+{
+  "slug": "gaming-pc",
+  "created": "2026-12-04T20:14:33+00:00",
+  "source": "/Users/0mushy/JamNova/assets/generated/blender/gaming-pc/gaming-pc.glb",
+  "blender": "5.3.0",
+  "units": "studs (1 Blender unit = 1 stud; import with Scale Unit = Studs)",
+  "scale_factor_applied": 1.0,
+  "size_studs": {
+    "x": 3.06,
+    "y": 2.04,
+    "z": 3.0
+  },
+  "roblox_size_studs": {
+    "X": 3.06,
+    "Y": 3.0,
+    "Z": 2.04
+  },
+  "origin": "bottom",
+  "meshes": [
+    {
+      "name": "Case",
+      "triangles": 256,
+      "vertices": 267,
+      "materials": [
+        "Case"
+      ]
+    },
+    {
+      "name": "FanGreen",
+      "triangles": 98,
+      "vertices": 112,
+      "materials": [
+        "FanGreen"
+      ]
+    },
+    {
+      "name": "Glass",
+      "triangles": 4,
+      "vertices": 8,
+      "materials": [
+        "Glass"
+      ]
+    },
+    {
+      "name": "GlowBlue",
+      "triangles": 84,
+      "vertices": 168,
+      "materials": [
+        "GlowBlue"
+      ]
+    },
+    {
+      "name": "GlowGreen",
+      "triangles": 299,
+      "vertices": 310,
+      "materials": [
+        "GlowGreen"
+      ]
+    },
+    {
+      "name": "Internals",
+      "triangles": 32,
+      "vertices": 50,
+      "materials": [
+        "Internals"
+      ]
+    },
+    {
+      "name": "Metal",
+      "triangles": 30,
+      "vertices": 40,
+      "materials": [
+        "Metal"
+      ]
+    },
+    {
+      "name": "Screen",
+      "triangles": 2,
+      "vertices": 4,
+      "materials": [
+        "Screen"
+      ]
+    },
+    {
+      "name": "ScreenUI",
+      "triangles": 18,
+      "vertices": 36,
+      "materials": [
+        "ScreenUI"
+      ]
+    },
+    {
+      "name": "White",
+      "triangles": 22,
+      "vertices": 32,
+      "materials": [
+        "White"
+      ]
+    }
+  ],
+  "triangles_in": 845,
+  "triangles_out": 845,
+  "parts_in": 10,
+  "parts_out": 10,
+  "max_tris_per_mesh": 1500,
+  "textures": [],
+  "exports": {
+    "fbx": {
+      "path": "/Users/0mushy/JamNova/assets/roblox-ready/gaming-pc/gaming-pc.fbx",
+      "bytes": 74108
+    },
+    "glb": {
+      "path": "/Users/0mushy/JamNova/assets/roblox-ready/gaming-pc/gaming-pc.glb",
+      "bytes": 58292
+    }
+  },
+  "preview": {
+    "path": "/Users/0mushy/JamNova/assets/previews/gaming-pc.png",
+    "engine": "BLENDER_EEVEE"
+  },
+  "blend": "/Users/0mushy/JamNova/assets/blender/gaming-pc.blend",
+  "warnings": [],
+  "roblox_ready": true
+}

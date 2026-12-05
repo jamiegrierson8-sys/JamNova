@@ -1,0 +1,96 @@
+{
+  "slug": "speaker",
+  "created": "2026-12-05T01:47:58+00:00",
+  "source": "/Users/0mushy/JamNova/assets/generated/blender/speaker/speaker.glb",
+  "blender": "5.3.0",
+  "units": "studs (1 Blender unit = 1 stud; import with Scale Unit = Studs)",
+  "scale_factor_applied": 1.0,
+  "size_studs": {
+    "x": 1.015,
+    "y": 1.04,
+    "z": 1.52
+  },
+  "roblox_size_studs": {
+    "X": 1.015,
+    "Y": 1.52,
+    "Z": 1.04
+  },
+  "origin": "bottom",
+  "meshes": [
+    {
+      "name": "Speaker_Frame",
+      "triangles": 232,
+      "vertices": 380,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Speaker_Glow",
+      "triangles": 376,
+      "vertices": 376,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Speaker_Metal",
+      "triangles": 736,
+      "vertices": 1040,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Speaker_Rubber",
+      "triangles": 58,
+      "vertices": 101,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Speaker_Shell",
+      "triangles": 188,
+      "vertices": 320,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    }
+  ],
+  "triangles_in": 1590,
+  "triangles_out": 1590,
+  "parts_in": 5,
+  "parts_out": 5,
+  "max_tris_per_mesh": 10000,
+  "textures": [
+    {
+      "name": "desk-set-atlas",
+      "original": [
+        1024,
+        1024
+      ],
+      "final": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "exports": {
+    "fbx": {
+      "path": "/Users/0mushy/JamNova/assets/roblox-ready/speaker/speaker.fbx",
+      "bytes": 185020
+    },
+    "glb": {
+      "path": "/Users/0mushy/JamNova/assets/roblox-ready/speaker/speaker.glb",
+      "bytes": 189476
+    }
+  },
+  "preview": {
+    "path": "",
+    "engine": null
+  },
+  "blend": "/Users/0mushy/JamNova/assets/blender/speaker.blend",
+  "warnings": [],
+  "roblox_ready": true
+}

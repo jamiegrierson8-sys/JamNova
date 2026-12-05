@@ -1,0 +1,120 @@
+{
+  "slug": "keyboard",
+  "created": "2026-12-05T02:10:33+00:00",
+  "source": "/Users/0mushy/JamNova/assets/generated/blender/keyboard/keyboard.glb",
+  "blender": "5.3.0",
+  "units": "studs (1 Blender unit = 1 stud; import with Scale Unit = Studs)",
+  "scale_factor_applied": 1.0,
+  "size_studs": {
+    "x": 2.66,
+    "y": 1.015,
+    "z": 0.3708
+  },
+  "roblox_size_studs": {
+    "X": 2.66,
+    "Y": 0.3708,
+    "Z": 1.015
+  },
+  "origin": "bottom",
+  "meshes": [
+    {
+      "name": "Keyboard_Case",
+      "triangles": 60,
+      "vertices": 112,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Keyboard_Deck",
+      "triangles": 12,
+      "vertices": 24,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Keyboard_Frame",
+      "triangles": 96,
+      "vertices": 162,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Keyboard_Glow",
+      "triangles": 176,
+      "vertices": 200,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Keyboard_Keys_Accent",
+      "triangles": 1140,
+      "vertices": 2128,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Keyboard_Keys_Glow",
+      "triangles": 120,
+      "vertices": 224,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Keyboard_Keys_Light",
+      "triangles": 2760,
+      "vertices": 5152,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Keyboard_Metal",
+      "triangles": 142,
+      "vertices": 261,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    }
+  ],
+  "triangles_in": 4506,
+  "triangles_out": 4506,
+  "parts_in": 8,
+  "parts_out": 8,
+  "max_tris_per_mesh": 10000,
+  "textures": [
+    {
+      "name": "desk-set-atlas",
+      "original": [
+        1024,
+        1024
+      ],
+      "final": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "exports": {
+    "fbx": {
+      "path": "/Users/0mushy/JamNova/assets/roblox-ready/keyboard/keyboard.fbx",
+      "bytes": 263932
+    },
+    "glb": {
+      "path": "/Users/0mushy/JamNova/assets/roblox-ready/keyboard/keyboard.glb",
+      "bytes": 403324
+    }
+  },
+  "preview": {
+    "path": "",
+    "engine": null
+  },
+  "blend": "/Users/0mushy/JamNova/assets/blender/keyboard.blend",
+  "warnings": [],
+  "roblox_ready": true
+}

@@ -7,8 +7,9 @@ problems before the user has to.
 ## Before starting
 
 Read `ART_STYLE.md` and the Rules in `LESSONS_LEARNED.md`. Open `references/INDEX.md` and look
-at the benchmark images closest to the task, and open the two or three nearest reference
-models from `references/MODELS.md` in Blender, in solid and in wireframe. Note which conventions are confirmed and which
+at the approved benchmark (gaming PC v4/v5) and then the primary references with their limits
+(`references/PRIMARY.md`). List the asset's parts and decide each one's treatment
+(`ART_STYLE.md` A15). Note which conventions are confirmed and which
 are assumed, so you know which decisions to flag later.
 
 ## The gate
@@ -19,10 +20,15 @@ are assumed, so you know which decisions to flag later.
    buckets (no face changed direction on the way through prep) and about 0 degrees of
    vertex-normal drift.
    `bin/jamnova measure <slug>` (or `kit.audit` in Blender): compare chamfer size, raw
-   corners, piece tiers and flat cuts with the table in `references/MODELS.md`, and fix what
-   is outside the range or say why it is.
+   corners, piece tiers and flat cuts with the table in `references/MODELS.md`. The figures
+   are guides, not pass marks: explain what is outside the range.
+   `kit.coplanar(objects)` in Blender must report nothing: same-facing faces of different
+   pieces within 0.02 stud z-fight in game (the user caught this on gaming PC v4).
 2. **Capture fixed views in the viewport.** Blender `look`, mode "angles", shading "solid":
-   three-quarter, square on to each main face, from above (gameplay), and the back. This is
+   three-quarter, square on to each main face, from above (gameplay), and the back. First in
+   one grey (viewport colour Single): the form must be stylised before any paint. A painted
+   asset is then judged with viewport lighting Flat and colour Texture; put the viewport back
+   afterwards. This is
    inspection only: the user has said not to render, add cameras or lights, or prepare
    presentations (ART_STYLE C11). `bin/jamnova qa <slug> --reference <image>` (the rendered
    sheet with silhouette and distance tiles) is run only when the user asks for renders.
@@ -34,13 +40,13 @@ are assumed, so you know which decisions to flag later.
    |---|---|---|
    | 1 | Gameplay read | In the gameplay tile the asset is identifiable and has a focal point |
    | 2 | Distance read | In the distance tile the big shapes survive and nothing shimmers |
-   | 3 | Silhouette | Filled black it has a profile of its own, not a bare box or cylinder; no slivers of background inside it |
-   | 4 | Proportion | Chunky, nothing fragile, key features enlarged |
-   | 5 | Edges | Every piece chamfered, back rims and small parts included; the chamfers are wide enough to see from the gameplay view |
+   | 3 | Silhouette | Filled black it is recognisable as the object it is; the overall shape is not warped (no hourglass, no heavy taper); no slivers of background inside it |
+   | 4 | Proportion | Chunky, nothing fragile; the identifying features are enlarged and the best-modelled parts; rims, bases and borders are not thick |
+   | 5 | Edges | Bevels generous but controlled and chosen per part: soft parts rounder and smooth, hard parts crisp-bordered and flat; not one treatment on everything; visible from the gameplay view |
    | 6 | Depth | No flat stickers on open surfaces |
-   | 7 | Value and colour | Shell, cavity and accent separate when you squint; every colour is a palette swatch |
-   | 8 | Detail | Nothing under the minimum size; busy areas have quiet ones beside them; no elements fusing across depths |
-   | 9 | Identity | Beside the reference models (`references/MODELS.md`) and the approved benchmarks it looks like the same hand made it: no plain primitives, joints banded, few large pieces |
+   | 7 | Value and colour | Shell, cavity and accent separate when you squint; dark and neutral colours carry the bulk and saturation is on accents; a texture is cohesive and restrained, with no line on every edge |
+   | 8 | Detail | Every detail can be named by its job or artistic purpose; nothing under the minimum size; busy areas have quiet ones beside them; no elements fusing across depths |
+   | 9 | Identity | Beside the gaming PC benchmark it reads as the next step of the same style: layered, premium, neither uniformly round nor uniformly faceted, no trim repeated for its own sake |
    | 10 | Against the reference | Subject, palette and signature shapes are there; every departure is deliberate and listed |
    | 11 | Every side | Back, top and underside are finished, not forgotten |
 

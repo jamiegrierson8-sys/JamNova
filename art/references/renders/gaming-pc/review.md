@@ -1,99 +1,53 @@
 # gaming-pc — review
 
-Status: awaiting verdict
-Version / date: 4 — 2026-12-04 (v1 superseded by my own review; v2 by the user's refinement
-brief; v3 by the user's request to rebuild it with what the reference models taught, coloured
-and textured: ART_STYLE C16)
-Budget and result: no budget (C16); 14,426 triangles (10,534 if the eight rotors are counted
-once), 3 × 3 × 2 studs (Roblox X/Y/Z), 24 objects, one 1024 px atlas, glass as its own material
-Reference: `../../user/gaming-pc-product-render.webp` (subject); `../../MODELS.md` and
-`../../TEXTURES.md` (style)
-Source: `pipeline/blender/builds/gaming_pc.py` · `assets/blender/gaming-pc-edit.blend` ·
-export `assets/roblox-ready/gaming-pc/` · atlas `assets/textures/gaming-pc/gaming-pc-atlas.png`
-· version 3 kept as `gaming_pc_v3.py`, `gaming-pc-v3-edit.blend`, `assets/roblox-ready/gaming-pc-v3/`
+Status: **version 4 broadly approved in style and quality** (the user, 2026-12-05, ART_STYLE
+C17: "approximately 90% of the way towards the artistic standard I want"). Version 5, which
+applies their five notes, awaits a verdict.
+Version / date: 5 — 2026-12-05
+Result: 14,866 triangles, 24 objects, 2.07 × 2.08 × 1.40 studs (Roblox X/Y/Z): two-thirds of
+v4's size, to sit on the set's desk. Multiply by 1.5 for the old 3 × 3 × 2.
+Source: `pipeline/blender/builds/gaming_pc.py` · scene `assets/blender/desk-set.blend`
+(collection `JamNova_gaming-pc`) · export `assets/roblox-ready/gaming-pc/` · the set's atlas
+`assets/textures/desk-set/desk-set-atlas.png`
+Version 4 kept: `gaming_pc_v4.py`, `assets/blender/gaming-pc-v4-edit.blend`,
+`assets/roblox-ready/gaming-pc-v4/`, `assets/textures/gaming-pc-v4/`. The v4 review is in git
+(commit 831fedb). Capture: `v5-roof-back-far-side-viewport.png`; the user's marked-up
+screenshots of v4 are in `v4-feedback/`.
 
-## What it is trying to do
+## The user's notes on version 4, and what version 5 does
 
-The same PC (3 × 2 × 3, the 45-degree screen corner, fans on the roof, side window) rebuilt
-from shaped forms instead of extruded slabs, and coloured with the reference models' method.
+| Note | Change |
+|---|---|
+| Back "too sporadic and too asymmetrical", "needs more detail" | Rebuilt on the centre line in three zones: exhaust ring with a dished grille and boss between two slotted I/O plates; a five-slot expansion plate; a supply plate with two slots and studs. The far side is centred the same way |
+| Edges under the feet "over-smoothed" | `lathe` and `loft` now mark a hard ring wherever the profile bends; feet, pump, fittings and hubs are crisp; the cap is re-creased after its cuts |
+| Tube "does not bend into the slot properly" | A manifold block with two port nuts; each tube leaves its nut straight, bends once (concentric radii) and rises into a roof fitting |
+| "Z-fighting at the bottom" | The separate dark floor is gone: the control panel is one slotted piece with its recess painted dark, and the light band is cut away behind it. A new check (`kit.coplanar`) then found and cleared seven more near-coplanar layers (lining, floors, screen face, belt, well walls) |
+| Rail "slightly raised so it reads more like a handle" | Both rails are one bent bar on two posts, 0.26 clear of the roof |
 
-## What changed from version 3
+Also changed: built from the set's shared parts (feet, belt, light bars, I/O plates) and atlas;
+the lining is replaced by painting the shell's inner faces dark; objects are now `PC_…`.
 
-- **Forms:** base and cap are lofts that belly out and tuck in; feet, pump, fan hubs, tube
-  fittings and the rear boss are turned profiles; the graphics card has cut corners; heatsink
-  fins taper; fan rotors are one fused piece with chamfered, curved blades.
-- **Edges:** one wide chamfer per piece (0.03–0.08 stud) instead of multi-segment bevels.
-- **Silhouette:** two aluminium carry rails on the roof, a light bar belting the base, flared
-  feet. The roof sits 0.13 lower so the rails fit inside 3 studs.
-- **Joints:** collars on the rails and both ends of the coolant tubes.
-- **Fewer, larger pieces:** 95 (v3: 137); tertiary 29 % (v3: 56 %). Eight fans, three memory
-  sticks, two heatsinks.
-- **Real depth:** vents and ports are slots cut through their panels with a dark floor behind.
-- **Colour:** one atlas of 14 gradient swatches (light top, darker hue-shifted foot, a painted
-  glint under the top edge on metals), each piece mapped into one swatch by height with
-  up-facing faces lighter. RGB parts map round or along a cyan–blue–violet–magenta–pink
-  sweep with a bright core, each fan ring starting at a different point. The screen is a
-  drawn dashboard (gauge, bars, two cards; no text or branding).
+## Weaknesses that remain
 
-## How the parts are split (one colour group per object)
+1. The body is still a straight-walled box; the shaping is in the cap, base and fittings.
+2. 14,866 triangles: 44 % of the set's total and three times the next heaviest asset (the
+   chair, 4,700). Eight chamfered rotors are most of it.
+3. Ten-sided fans and rings read as decagons close up.
+4. At set scale the interior detail (memory, tubes, pump) is under 0.1 stud and will not read
+   from a gameplay camera.
+5. Normals drift 1.4 degrees on `PC_Case_Frames` through prep; cause not found, not visible.
 
-`Case_Shell`, `Case_Caps`, `Case_Frames`, `Case_Dark`, `Metal_Light`, `Metal_Dark`,
-`Components_Dark`, `Motherboard`, `Tubes`, `Screen`, `Glass` (own see-through material),
-`Glow_Window_Strip`, `Glow_Fan_Rings`, `Glow_Base_Band`, `Glow_RAM`, `Glow_Accents`,
-`Fan_Rotor_01`–`08` (animated; one mesh in Blender, origin on each axis).
+## Resting on my interpretation
 
-## Rubric (solid-shaded viewport captures with the texture shown; no renders by instruction)
+The two-thirds scale; the layout of the new back; removing the lining; the object prefix.
 
-| # | Check | Result |
-|---|---|---|
-| 1 | Gameplay read | Pass: rails, three spectrum-ringed fans and the screen from above |
-| 2 | Distance read | Not assessed: no distance tile without a render |
-| 3 | Silhouette | Better, still a box at heart (weakness 1) |
-| 4 | Proportion | Pass: chunky frames, rails, feet |
-| 5 | Edges | Pass on what shows; the audit figure is low for a reason (weakness 2) |
-| 6 | Depth | Pass: slots are cut, panels embedded, nothing stacked flat |
-| 7 | Value and colour | Pass after one correction: the first palette merged shell, caps and frames |
-| 8 | Detail | Pass: few accents, calm panels |
-| 9 | Identity | Closer to the reference models than v3; no approved JamNova benchmark yet |
-| 10 | Against the brief | Shaped forms, bevels, layering, palette, texture method, RGB all in |
-| 11 | Every side | Pass: slotted far side, layered back, feet |
+## Not checked
 
-Audit (`kit.audit`): raw corners 30 % (v3 45 %, references up to 20 %), single 45-degree
-chamfers, tertiary 29 %, smooth 100 %. Export: 14,426 → 14,426 triangles through prep,
-0 mismatched plane buckets, normal drift 0.03 degrees, texture embedded at 1024 px.
+No renders or distance tile (by instruction). Nothing imported into Roblox (by instruction).
 
-## Weaknesses that remain (most serious first)
+## Qualities worth reproducing (from the approval of v4)
 
-1. The body is still a straight-walled box: the windows and frames need flat faces, so the
-   shaping went into the cap, base, rails and components.
-2. Audit figures outside the reference range: raw corners 30 % (mostly edges nobody sees:
-   lining, glass, backs of embedded panels) and chamfer-to-piece 4 % (measured against large
-   flat panels; the chamfers are a third to two-thirds of each part's visible thickness).
-3. Ten-sided fans read as decagons, more so now that their rings are bright.
-4. Only the lower sweep of the coolant tubes shows in the window; the top is above the frame.
-5. The light parts are painted, not emitting. Whether they glow in Roblox depends on settings
-   I have not been able to test.
-6. The power button (0.15 stud) and rail collars (0.22) are below my own minimum piece size.
-7. Triangles rose from 11,244 to 14,426, mostly the chamfered fan blades (eight copies).
-
-## Decisions resting on my interpretation
-
-- The palette: graphite and gunmetal case, slate frames, aluminium trim, indigo board, and a
-  cyan-to-magenta spectrum for every light.
-- Dropping to eight fans, three memory sticks and two heatsinks (v3's brief asked for four
-  sticks; this brief gave freedom over the design).
-- Lowering the roof to make room for the rails; removing the interior rear fan.
-- Object names changed from v3 to follow colour groups.
-- An abstract dashboard on the screen, and no branding anywhere.
-
-## Checks not performed
-
-- No renders, silhouette tile or distance tile (by instruction).
-- Not imported into Roblox Studio: how the importer treats 24 parts and the embedded texture,
-  the glass's transparency, rotor pivots, whether baked normals survive, and how it looks
-  under Roblox lighting are all unseen. `pipeline/roblox/style_parts.luau` was updated for
-  this version and has not been run.
-
-## Qualities worth reproducing
-
-To be filled in after a verdict.
+The user's words: "stylisation, bevelling, layered geometry, texture quality and overall
+proportions", at an 11-minute turnaround. In practice: shaped forms from the kit, one wide
+chamfer per piece, slots and recesses cut in, collars at joints, gradient swatches with value
+steps between neighbours, spectrum lights as the only saturated colour.

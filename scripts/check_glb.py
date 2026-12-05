@@ -88,18 +88,26 @@ def bounds(ps):
     return lo, hi
 
 def normal_drift(final, ref, shift):
-    """Largest angle between a vertex normal in `final` and the nearest one at the same place in `ref`."""
+    """Largest angle between a vertex normal in `final` and the nearest one at the same place in `ref`.
+
+    Positions are matched on a 0.001 grid, looking in the neighbouring cells too: after prep's
+    shift a vertex can round into the next cell, which used to read as drift on small parts.
+    """
     worst, compared, missing = 0.0, 0, 0
+    near = [(i, j, k) for i in (-1, 0, 1) for j in (-1, 0, 1) for k in (-1, 0, 1)]
     for name, p in final.items():
-        table = defaultdict(set)
+        table = defaultdict(list)
         for pos, nor in ref.get(name, {}).get("corners", []):
-            table[tuple(round(x, 3) + 0.0 for x in pos)].add(nor)
+            table[tuple(round(x * 1000) for x in pos)].append((pos, nor))
         for pos, nor in p["corners"]:
-            options = table.get(tuple(round(pos[i] + shift[i], 3) + 0.0 for i in range(3)))
+            at = [pos[i] + shift[i] for i in range(3)]
+            cell = [round(x * 1000) for x in at]
+            options = [o for d in near for o in table.get((cell[0] + d[0], cell[1] + d[1], cell[2] + d[2]), ())
+                       if sum((o[0][i] - at[i]) ** 2 for i in range(3)) < 2.5e-7]          # within 0.0005
             if not options:
                 missing += 1
                 continue
-            best = max(sum(a * b for a, b in zip(nor, o)) for o in options)
+            best = max(sum(a * b for a, b in zip(nor, o[1])) for o in options)
             worst = max(worst, math.degrees(math.acos(max(-1.0, min(1.0, best)))))
             compared += 1
     return worst, compared, missing
@@ -137,8 +145,18 @@ if len(sys.argv) > 2:
     shift = [rlo[i] - lo[i] for i in range(3)]
     A, B = planes(final, shift), planes(ref)
     bad = [(k, round(A.get(k, 0), 4), round(B.get(k, 0), 4)) for k in set(A) | set(B) if abs(A.get(k, 0) - B.get(k, 0)) > 1e-3]
+    # A plane that sits on a rounding boundary lands in the next bucket after prep's shift: the
+    # same area, same part, same facing, 0.01 away. That is not a flipped face, so pair those off.
+    paired = 0
+    for k, a, b in list(bad):
+        twin = next((r for r in bad if r is not None and r[0][:2] == k[:2] and abs(r[0][2] - k[2]) < 0.011 and r[0] != k
+                     and abs((r[1] - r[2]) + (a - b)) < 1e-3), None)
+        if twin and (k, a, b) in bad:
+            bad.remove((k, a, b))
+            bad.remove(twin)
+            paired += 1
     print("shift applied by prep (glTF axes):", [round(-x, 3) for x in shift])
-    print("plane buckets:", len(B), "mismatched:", len(bad))
+    print("plane buckets:", len(B), "mismatched:", len(bad), f"({paired} rounding pairs set aside)" if paired else "")
     for row in sorted(bad)[:12]:
         print("  MISMATCH", row)
     worst, compared, missing = normal_drift(final, ref, shift)

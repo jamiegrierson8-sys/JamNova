@@ -1,5 +1,9 @@
 # Reference models
 
+**Standing since 2026-12-05** (ART_STYLE C22): a construction reference alongside the gaming PC
+benchmark and the primary references (`PRIMARY.md`). Their one wide chamfer and layered pieces
+are the gaming PC's method; take bevel roundness and smoothing part by part, not wholesale.
+
 The user's standard for stylised modelling (2026-12-04): "These assets represent the standard
 of stylised 3D modelling I want you to achieve." Consult them before building any asset.
 

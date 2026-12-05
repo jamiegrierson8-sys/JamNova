@@ -1,0 +1,96 @@
+{
+  "slug": "monitor",
+  "created": "2026-12-05T01:47:54+00:00",
+  "source": "/Users/0mushy/JamNova/assets/generated/blender/monitor/monitor.glb",
+  "blender": "5.3.0",
+  "units": "studs (1 Blender unit = 1 stud; import with Scale Unit = Studs)",
+  "scale_factor_applied": 1.0,
+  "size_studs": {
+    "x": 3.47,
+    "y": 1.2029,
+    "z": 2.63
+  },
+  "roblox_size_studs": {
+    "X": 3.47,
+    "Y": 2.63,
+    "Z": 1.2029
+  },
+  "origin": "bottom",
+  "meshes": [
+    {
+      "name": "Monitor_Bezel",
+      "triangles": 192,
+      "vertices": 320,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Monitor_Glow",
+      "triangles": 332,
+      "vertices": 352,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Monitor_Metal",
+      "triangles": 722,
+      "vertices": 1173,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Monitor_Screen",
+      "triangles": 60,
+      "vertices": 64,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    },
+    {
+      "name": "Monitor_Shell",
+      "triangles": 300,
+      "vertices": 494,
+      "materials": [
+        "JamNova_DeskSet"
+      ]
+    }
+  ],
+  "triangles_in": 1606,
+  "triangles_out": 1606,
+  "parts_in": 5,
+  "parts_out": 5,
+  "max_tris_per_mesh": 10000,
+  "textures": [
+    {
+      "name": "desk-set-atlas",
+      "original": [
+        1024,
+        1024
+      ],
+      "final": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "exports": {
+    "fbx": {
+      "path": "/Users/0mushy/JamNova/assets/roblox-ready/monitor/monitor.fbx",
+      "bytes": 187740
+    },
+    "glb": {
+      "path": "/Users/0mushy/JamNova/assets/roblox-ready/monitor/monitor.glb",
+      "bytes": 195508
+    }
+  },
+  "preview": {
+    "path": "",
+    "engine": null
+  },
+  "blend": "/Users/0mushy/JamNova/assets/blender/monitor.blend",
+  "warnings": [],
+  "roblox_ready": true
+}

@@ -36,6 +36,7 @@ from mathutils import Matrix, Vector
 
 SIDES = 10                    # radial sides of everything round (the user's rule)
 SHARP = math.radians(40)      # edges steeper than this stay sharp; 10-gon sides (36 deg) shade round
+CREASE = math.radians(15)     # a turned or lofted profile that bends more than this gets a hard ring there
 GREY = 0.5                    # sRGB value of the single neutral material
 CHAMFER = 0.12                # chamfer width as a share of the piece's middle dimension
 
@@ -65,7 +66,8 @@ def inset(poly, d):
 
 
 def round_poly(poly, r, segs=3):
-    """Round the corners of a convex polygon (segs chords per 90 degrees)."""
+    """Round the corners of a counter-clockwise polygon (segs chords per 90 degrees). Inward
+    (reflex) corners are rounded too, so a waisted silhouette can be drawn as one outline."""
     out = []
     n = len(poly)
     for i in range(n):
@@ -73,11 +75,14 @@ def round_poly(poly, r, segs=3):
         d1 = (Vector(poly[i - 1]) - p).normalized()
         d2 = (Vector(poly[(i + 1) % n]) - p).normalized()
         theta = d1.angle(d2)
-        turn = math.pi - theta
+        if theta > math.pi - 1e-3:
+            out.append((p.x, p.y))
+            continue
+        turn = (math.pi - theta) * (1.0 if d2.x * d1.y - d2.y * d1.x >= 0 else -1.0)
         c = p + (d1 + d2).normalized() * (r / math.sin(theta / 2))
         start = p + d1 * (r / math.tan(theta / 2))
         a0 = math.atan2(start.y - c.y, start.x - c.x)
-        steps = max(1, round(segs * turn / (math.pi / 2)))
+        steps = max(1, round(segs * abs(turn) / (math.pi / 2)))
         for k in range(steps + 1):
             a = a0 + turn * k / steps
             out.append((c.x + r * math.cos(a), c.y + r * math.sin(a)))
@@ -139,16 +144,19 @@ UP = Frame((0, 0, 0), (0, 0, 1), up=(0, 1, 0))     # p(x, y, z)
 class Piece:
     """Plain vertex and face lists, so a part can be modelled once, then moved, copied and merged."""
 
-    def __init__(self, verts, faces, swatch=None):
+    def __init__(self, verts, faces, swatch=None, sharp=(), soft=False):
         self.verts, self.faces = verts, faces
+        self.soft = soft              # cushions and padding: no edge of this piece is ever marked hard
+        self.sharp = sharp            # vertex-index pairs of edges a builder marked hard (lathe creases)
         # Only used when textures were asked for: (column, row) in a gradient atlas, or a function
         # (position, face normal, face centre) -> (u, v) for strips, rings and screens.
         self.swatch = swatch
 
     @classmethod
-    def of(cls, bm, swatch=None):
+    def of(cls, bm, swatch=None, soft=False):
         bm.verts.index_update()
-        piece = cls([v.co.copy() for v in bm.verts], [[v.index for v in f.verts] for f in bm.faces], swatch)
+        piece = cls([v.co.copy() for v in bm.verts], [[v.index for v in f.verts] for f in bm.faces], swatch,
+                    [] if soft else [(e.verts[0].index, e.verts[1].index) for e in bm.edges if not e.smooth], soft)
         bm.free()
         return piece
 
@@ -157,10 +165,10 @@ class Piece:
         if callable(swatch):                      # keep a painted mapping attached to the part as it moves
             inv, rot, local = matrix.inverted(), matrix.to_3x3().inverted(), swatch
             swatch = lambda co, n, c: local(inv @ co, rot @ n, inv @ c)
-        return Piece([matrix @ v for v in self.verts], self.faces, swatch)
+        return Piece([matrix @ v for v in self.verts], self.faces, swatch, self.sharp, self.soft)
 
     def painted(self, swatch):
-        return Piece(self.verts, self.faces, swatch)
+        return Piece(self.verts, self.faces, swatch, self.sharp, self.soft)
 
 
 def to_bm(pieces):
@@ -169,6 +177,10 @@ def to_bm(pieces):
         vs = [bm.verts.new(v) for v in piece.verts]
         for f in piece.faces:
             bm.faces.new([vs[i] for i in f])
+        for a, b in piece.sharp:
+            edge = bm.edges.get((vs[a], vs[b]))
+            if edge:
+                edge.smooth = False
     return bm
 
 
@@ -187,7 +199,7 @@ def solid(bm):
 
 
 # --------------------------------------------------------------------------- solids
-def loft(fr, sections):
+def loft(fr, sections, soft=False):
     """A closed solid through cross-sections [(outline, depth), ...] with equal point counts.
 
     Two sections make a prism; give them different outlines (see `scaled`) and the box tapers,
@@ -203,6 +215,36 @@ def loft(fr, sections):
         for i in range(n):
             j = (i + 1) % n
             bm.faces.new((a[i], a[j], b[j], b[i]))
+    # A wall that turns between sections gets a hard ring there, all the way round or not at all:
+    # left to the 40-degree rule a belly comes out sharp on one side and soft on the other.
+    for k in range(1, len(rings) - 1) if not soft else ():
+        turns = []
+        for i in range(n):
+            a, b = rings[k][i].co - rings[k - 1][i].co, rings[k + 1][i].co - rings[k][i].co
+            if a.length > 1e-9 and b.length > 1e-9:
+                turns.append(a.angle(b))
+        if turns and sum(turns) / len(turns) > CREASE:
+            for i in range(n):
+                edge = bm.edges.get((rings[k][i], rings[k][(i + 1) % n]))
+                if edge:
+                    edge.smooth = False
+    return solid(bm)
+
+
+def crease(bm, where):
+    """Mark the edges that pass a test as hard (after a boolean, which forgets the marks)."""
+    for e in bm.edges:
+        if where(e):
+            e.smooth = False
+    return bm
+
+
+def trim(bm, fr, d):
+    """Slice a closed solid with the plane at depth d of frame fr, keep what lies behind it and
+    cap the cut: a wedge or a sloped top on any prism."""
+    geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
+    made = bmesh.ops.bisect_plane(bm, geom=geom, dist=1e-6, plane_co=fr.p(0, 0, d), plane_no=fr.n, clear_outer=True)
+    bmesh.ops.holes_fill(bm, edges=[e for e in made["geom_cut"] if isinstance(e, bmesh.types.BMEdge)])
     return solid(bm)
 
 
@@ -225,7 +267,7 @@ def ring(fr, outer, inner, d0, d1):
     return solid(bm)
 
 
-def lathe(fr, cx, cy, profile, sides=SIDES):
+def lathe(fr, cx, cy, profile, sides=SIDES, soft=False):
     """A turned solid: profile is [(radius, depth), ...] along the frame's normal.
 
     A radius of 0 at either end closes it to a point; otherwise it is capped flat. Use it for
@@ -253,6 +295,42 @@ def lathe(fr, cx, cy, profile, sides=SIDES):
     for row in (rows[0], rows[-1]):
         if len(row) > 1:
             bm.faces.new(row)
+    # Hard rings where the profile bends: with only the 40-degree rule a 36-degree flare is smoothed
+    # into its neighbours and the turned shape goes soft.
+    # A flat cap counts as a stretch of profile running to the axis, so its rim is tested too: a
+    # 35-degree flare under a foot used to melt into the cap.
+    points = [(0.0, profile[0][1])] + [tuple(p) for p in profile] + [(0.0, profile[-1][1])]
+    for i in range(len(profile)) if not soft else ():
+        if len(rows[i]) == 1:
+            continue
+        a = Vector((points[i + 1][0] - points[i][0], points[i + 1][1] - points[i][1]))
+        b = Vector((points[i + 2][0] - points[i + 1][0], points[i + 2][1] - points[i + 1][1]))
+        if a.length > 1e-9 and b.length > 1e-9 and a.angle(b) > CREASE:
+            for k in range(sides):
+                edge = bm.edges.get((rows[i][k], rows[i][(k + 1) % sides]))
+                if edge:
+                    edge.smooth = False
+    return solid(bm)
+
+
+def hoop(fr, cx, cy, profile, sides=SIDES, soft=False):
+    """A turned ring: a closed profile [(radius, depth), ...] swept round the frame's normal, with a
+    hole through the middle (driver flanges, rolled surrounds, port flares, tyres). `lathe` is for
+    solids that reach the axis."""
+    bm = bmesh.new()
+    rows = [[bm.verts.new(fr.p(x, y, d)) for x, y in ngon(cx, cy, r, sides)] for r, d in profile]
+    n = len(rows)
+    for k in range(n):
+        a, b = rows[k], rows[(k + 1) % n]
+        for i in range(sides):
+            j = (i + 1) % sides
+            bm.faces.new((a[i], a[j], b[j], b[i]))
+    for k in range(n) if not soft else ():
+        p0, p1, p2 = profile[k - 1], profile[k], profile[(k + 1) % n]
+        a, b = Vector((p1[0] - p0[0], p1[1] - p0[1])), Vector((p2[0] - p1[0], p2[1] - p1[1]))
+        if a.length > 1e-9 and b.length > 1e-9 and a.angle(b) > CREASE:
+            for i in range(sides):
+                bm.edges.get((rows[k][i], rows[k][(i + 1) % sides])).smooth = False
     return solid(bm)
 
 
@@ -289,6 +367,58 @@ def tube(path, r, y):
     return solid(bm)
 
 
+def fillet(points, radius, steps=4):
+    """Round the corners of a 3D polyline: each inner corner becomes an arc of `steps` segments."""
+    pts = [Vector(p) for p in points]
+    out = [pts[0]]
+    for i, (a, b, c) in enumerate(zip(pts, pts[1:], pts[2:])):
+        u1, u2 = (a - b).normalized(), (c - b).normalized()
+        theta = u1.angle(u2)
+        if theta > math.pi - 1e-3:
+            out.append(b)
+            continue
+        # an end stretch can be used up entirely; a stretch between two corners is shared
+        room1 = (0.98 if i == 0 else 0.49) * (a - b).length
+        room2 = (0.98 if i == len(pts) - 3 else 0.49) * (c - b).length
+        d = min(radius / math.tan(theta / 2), room1, room2)
+        r = d * math.tan(theta / 2)
+        centre = b + (u1 + u2).normalized() * (r / math.sin(theta / 2))
+        v1, v2 = b + u1 * d - centre, b + u2 * d - centre
+        phi = v1.angle(v2)
+        for k in range(steps + 1):
+            t = k / steps
+            out.append(centre + (math.sin((1 - t) * phi) * v1 + math.sin(t * phi) * v2) / math.sin(phi))
+    out.append(pts[-1])
+    return out
+
+
+def pipe(points, r, sides=SIDES):
+    """A round bar along any 3D polyline (handles, arms, rails, cables). Round the corners first
+    with `fillet`; the section is carried along without twisting."""
+    pts = [Vector(p) for p in points]
+    tangents = []
+    for i in range(len(pts)):
+        tangents.append((pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized())
+    ref = Vector((0, 1, 0)) if abs(tangents[0].y) < 0.9 else Vector((1, 0, 0))
+    n1 = (ref - ref.dot(tangents[0]) * tangents[0]).normalized()
+    bm = bmesh.new()
+    rings = []
+    for i, (p, t) in enumerate(zip(pts, tangents)):
+        if i:
+            n1 = tangents[i - 1].rotation_difference(t) @ n1
+            n1 = (n1 - n1.dot(t) * t).normalized()
+        n2 = t.cross(n1)
+        rings.append([bm.verts.new(p + r * (math.cos(2 * math.pi * k / sides) * n1 + math.sin(2 * math.pi * k / sides) * n2))
+                      for k in range(sides)])
+    for a, b in zip(rings, rings[1:]):
+        for k in range(sides):
+            j = (k + 1) % sides
+            bm.faces.new((a[k], a[j], b[j], b[k]))
+    bm.faces.new(rings[0])
+    bm.faces.new(rings[-1])
+    return solid(bm)
+
+
 # --------------------------------------------------------------------------- edges
 def at(fr, d, tol=1e-4):
     """Edge test: both ends lie on the plane at depth d of frame fr."""
@@ -313,8 +443,17 @@ def bevel(bm, width, segs=2, where=None):
     edges = [e for e in bm.edges
              if e.is_manifold and e.calc_face_angle(0.0) > SHARP and (where is None or where(e))]
     if edges:
-        bmesh.ops.bevel(bm, geom=edges, offset=width, offset_type="OFFSET", segments=segs,
-                        profile=0.5, affect="EDGES", clamp_overlap=True)
+        made = bmesh.ops.bevel(bm, geom=edges, offset=width, offset_type="OFFSET", segments=segs,
+                               profile=0.5, affect="EDGES", clamp_overlap=True)
+        if segs == 1:
+            # A chamfer is a facet with two defined borders, whatever its angle. Left to the
+            # 40-degree rule, chamfers on tapered or bellied parts (35 degrees) melted into their
+            # neighbours while those on square parts (45) stayed crisp: keycaps came out as blobs.
+            strip = set(made["faces"])
+            for f in strip:
+                for e in f.edges:
+                    if any(g not in strip for g in e.link_faces):
+                        e.smooth = False
         # where a clamped bevel meets a rounded corner it leaves zero-length edges and zero-area
         # faces; prep would delete those and shift the normals around them
         bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=2e-4)
@@ -374,6 +513,10 @@ def _boolean(bm, tool_bm, operation):
     out = bmesh.new()
     out.from_object(target, bpy.context.evaluated_depsgraph_get())
     bmesh.ops.dissolve_limit(out, angle_limit=math.radians(0.5), verts=out.verts[:], edges=out.edges[:])
+    # The dissolve leaves a face that had holes cut in it as one "keyhole" polygon. Bevelling the
+    # rim of such a face can fill the holes back in (it covered two roof fans of the PC), so split
+    # every many-sided face into convex ones first.
+    bmesh.ops.connect_verts_concave(out, faces=[f for f in out.faces if len(f.verts) > 4])
     for ob in (target, tool):
         mesh = ob.data
         bpy.data.objects.remove(ob, do_unlink=True)
@@ -403,6 +546,26 @@ def box_uv(bm, scale=0.25):
 
 
 TOP_LIGHT = 0.3               # how much a face's upward tilt, rather than its height, picks the light end
+PAINTS = []                   # hand-paint specs (dicts); a face's "jn_paint" attribute indexes this list
+
+
+def paint_id(spec):
+    """Index of a hand-paint spec ({"colour": "#hex", "kind": "metal", ...}) in PAINTS; see jamnova_paint.py."""
+    if spec not in PAINTS:
+        PAINTS.append(spec)
+    return PAINTS.index(spec)
+
+
+def warp(bm, fn):
+    """Move every vertex through fn(co) -> co: a bend, a lean, a twist or a pinch on any solid."""
+    for v in bm.verts:
+        v.co = Vector(fn(v.co))
+    return solid(bm)
+
+
+def facet(bm):
+    """Mark every edge hard: the piece shades as flat facets (stone, crystal, hard plastic)."""
+    return crease(bm, lambda e: True)
 
 
 def hex_rgb(colour):
@@ -545,7 +708,23 @@ def to_mesh(name, pieces, uv=False):
     """
     bm = to_bm(pieces)
     bm.normal_update()
-    if uv == "swatch":
+    bm.faces.ensure_lookup_table()
+    soft, start = set(), 0
+    for piece in pieces:
+        if piece.soft:
+            soft.update(e for f in bm.faces[start:start + len(piece.faces)] for e in f.edges)
+        start += len(piece.faces)
+    if uv == "paint":                             # hand-painted later: remember each face's paint spec
+        layer = bm.faces.layers.int.new("jn_paint")
+        bm.faces.ensure_lookup_table()
+        start = 0
+        for piece in pieces:
+            assert isinstance(piece.swatch, dict), f"{name}: every piece needs a paint spec"
+            index = paint_id(piece.swatch)
+            for f in bm.faces[start:start + len(piece.faces)]:
+                f[layer] = index
+            start += len(piece.faces)
+    elif uv == "swatch":
         bm.faces.ensure_lookup_table()
         start = 0
         for piece in pieces:
@@ -564,7 +743,8 @@ def to_mesh(name, pieces, uv=False):
     for f in bm.faces:
         f.smooth = True
     for e in bm.edges:
-        e.smooth = not (e.is_manifold and e.calc_face_angle(0.0) > SHARP)
+        if e.is_manifold and e.calc_face_angle(0.0) > SHARP and e not in soft:
+            e.smooth = False                      # edges a builder already marked hard stay hard
     mesh = bpy.data.meshes.new(name)
     bm.to_mesh(mesh)
     tris = sum(len(f.verts) - 2 for f in bm.faces)
@@ -615,7 +795,7 @@ def build_objects(collection_name, groups, instances=None, uv=False, material=No
     def pieces_of(items):
         return [i if isinstance(i, Piece) else Piece.of(i) for i in items]
 
-    assert not uv or uv == "swatch" or uv is True
+    assert not uv or uv in ("swatch", "paint") or uv is True
 
     for name, items in groups.items():
         own = materials.get(name)
@@ -638,6 +818,113 @@ def build_objects(collection_name, groups, instances=None, uv=False, material=No
     bake_weighted_normals(unique)
     bpy.context.view_layer.update()
     return report
+
+
+def coplanar(objects, gap=0.012, min_area=0.004):
+    """Find z-fighting before the user does: faces of different pieces that face the same way, lie
+    within `gap` of the same plane, really overlap, and are not buried inside a solid.
+    Returns [(object a, object b, where, gap, overlap area)], largest overlap first.
+    """
+    from collections import defaultdict
+    from mathutils.bvhtree import BVHTree
+    faces, verts, polys = [], [], []
+    for ob in objects:
+        if ob.type != "MESH":
+            continue
+        mesh, mw = ob.data, ob.matrix_world
+        rot = mw.to_3x3()
+        island = _islands(mesh)
+        base = len(verts)
+        verts.extend(mw @ v.co for v in mesh.vertices)
+        for poly in mesh.polygons:
+            polys.append([base + i for i in poly.vertices])
+            n = (rot @ poly.normal).normalized()
+            pts = [verts[base + i] for i in poly.vertices]
+            faces.append((ob.name, island[poly.index], n, sum(p.dot(n) for p in pts) / len(pts), pts))
+    if not faces:
+        return []
+    tree = BVHTree.FromPolygons(verts, polys)
+    buckets = defaultdict(list)
+    for f in faces:
+        n = f[2]
+        buckets[(round(n.x * 20), round(n.y * 20), round(n.z * 20), math.floor(f[3] / gap))].append(f)
+
+    def clip(subject, clipper):                      # Sutherland-Hodgman, both convex, counter-clockwise in 2D
+        out = subject
+        for k in range(len(clipper)):
+            a, b = clipper[k], clipper[(k + 1) % len(clipper)]
+            side = lambda p: (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])      # noqa: E731
+            src, out = out, []
+            for m in range(len(src)):
+                p, q = src[m], src[(m + 1) % len(src)]
+                sp, sq = side(p), side(q)
+                if sp >= 0:
+                    out.append(p)
+                if (sp >= 0) != (sq >= 0):
+                    t = sp / (sp - sq)
+                    out.append((p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t))
+            if not out:
+                break
+        return out
+
+    def area(poly):
+        return 0.5 * sum(poly[k][0] * poly[(k + 1) % len(poly)][1] - poly[(k + 1) % len(poly)][0] * poly[k][1]
+                         for k in range(len(poly)))
+
+    found = {}
+    for (nx, ny, nz, k), group in buckets.items():
+        near = group + buckets.get((nx, ny, nz, k + 1), [])
+        for i, a in enumerate(group):
+            for b in near[i + 1:]:
+                if (a[0], a[1]) == (b[0], b[1]) or a[2].dot(b[2]) < 0.999 or abs(a[3] - b[3]) > gap:
+                    continue
+                n = a[2]
+                u = n.orthogonal().normalized()
+                v = n.cross(u)
+                pa, pb = [(p.dot(u), p.dot(v)) for p in a[4]], [(p.dot(u), p.dot(v)) for p in b[4]]
+                if area(pa) < 0:
+                    pa.reverse()
+                if area(pb) < 0:
+                    pb.reverse()
+                over = clip(pa, pb)
+                size = area(over) if len(over) > 2 else 0.0
+                if size < 1e-5:
+                    continue
+                cu, cv = sum(p[0] for p in over) / len(over), sum(p[1] for p in over) / len(over)
+                front = max(a[3], b[3])
+                point = u * cu + v * cv + n * (front + 0.002)
+                # Buried inside a closed solid? Along a ray, every solid the point is outside of is
+                # entered and left (front face, back face); one it is inside is only left.
+                inside, origin = 0, point
+                for _ in range(64):
+                    hit = tree.ray_cast(origin, n, 100.0)
+                    if hit[0] is None:
+                        break
+                    inside += 1 if hit[1].dot(n) > 0 else -1
+                    origin = hit[0] + n * 1e-4
+                if inside > 0:
+                    continue
+                key = (a[0], a[1], b[0], b[1])
+                entry = found.setdefault(key, [a[0], b[0], tuple(round(c, 2) for c in point), round(abs(a[3] - b[3]), 4), 0.0])
+                entry[4] += size
+    out = [tuple(e[:4]) + (round(e[4], 4),) for e in found.values() if e[4] >= min_area]
+    return sorted(out, key=lambda e: -e[4])
+
+
+def _islands(mesh):
+    """Connected-piece id for every polygon of a mesh."""
+    parent = list(range(len(mesh.vertices)))
+
+    def root(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    for e in mesh.edges:
+        a, b = root(e.vertices[0]), root(e.vertices[1])
+        if a != b:
+            parent[a] = b
+    return [root(p.vertices[0]) for p in mesh.polygons]
 
 
 def audit(objects):

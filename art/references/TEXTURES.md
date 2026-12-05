@@ -1,5 +1,10 @@
 # Textures and materials in the reference models
 
+**One of two standing methods** (ART_STYLE A8, C22): the gradient atlas below is what the gaming
+PC's "texture quality" was approved with (C17), and "cohesive, premium-looking textures" is on
+the user's list of what to keep. The other is the restrained painter in `PRIMARY.md`. Which
+suits an asset is an open question (ART_STYLE question 15).
+
 **Texturing is opt-in** (the user, 2026-12-04, ART_STYLE C15). Every model is neutral grey by
 default, with no UVs, textures, atlases or coloured materials. Use this file only when the
 user explicitly asks for textures, colours or materials on an asset. What it teaches about
@@ -70,7 +75,11 @@ saturated colour is kept for accents, or for a whole object that is meant to be 
    joined into fewer objects.
 4. Printed flat surfaces only (screens, signs, maps) get a drawn texture of their own.
 
-Built and used once (gaming PC v4, awaiting a verdict): `kit.write_atlas` paints the atlas
+Used on gaming PC v4 (its "texture quality" approved, ART_STYLE C17) and on the desk set, whose
+ten assets share one atlas and one material (`pipeline/blender/builds/desk_set_common.py`: 24
+swatches, the spectrum strip, two drawn screens). Recess floors can be painted dark inside the
+panel's own piece (`slotted`), which removes a layer that could z-fight. How it was built:
+`kit.write_atlas` paints the atlas
 (gradients with an optional glint band, plus drawn regions), `kit.atlas_material` and
 `kit.flat_material` make the materials, a swatch may be a function for strips, rings and
 screens, and `jamnova prep` carries the embedded texture through. Two additions of mine to the
