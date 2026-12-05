@@ -313,27 +313,6 @@ def lathe(fr, cx, cy, profile, sides=SIDES, soft=False):
     return solid(bm)
 
 
-def hoop(fr, cx, cy, profile, sides=SIDES, soft=False):
-    """A turned ring: a closed profile [(radius, depth), ...] swept round the frame's normal, with a
-    hole through the middle (driver flanges, rolled surrounds, port flares, tyres). `lathe` is for
-    solids that reach the axis."""
-    bm = bmesh.new()
-    rows = [[bm.verts.new(fr.p(x, y, d)) for x, y in ngon(cx, cy, r, sides)] for r, d in profile]
-    n = len(rows)
-    for k in range(n):
-        a, b = rows[k], rows[(k + 1) % n]
-        for i in range(sides):
-            j = (i + 1) % sides
-            bm.faces.new((a[i], a[j], b[j], b[i]))
-    for k in range(n) if not soft else ():
-        p0, p1, p2 = profile[k - 1], profile[k], profile[(k + 1) % n]
-        a, b = Vector((p1[0] - p0[0], p1[1] - p0[1])), Vector((p2[0] - p1[0], p2[1] - p1[1]))
-        if a.length > 1e-9 and b.length > 1e-9 and a.angle(b) > CREASE:
-            for i in range(sides):
-                bm.edges.get((rows[k][i], rows[k][(i + 1) % sides])).smooth = False
-    return solid(bm)
-
-
 def collar(fr, cx, cy, r, d, width, proud):
     """A chamfered band around a round form at depth d: put one wherever two pieces join."""
     c = min(proud, width / 2) * 0.6
@@ -546,26 +525,6 @@ def box_uv(bm, scale=0.25):
 
 
 TOP_LIGHT = 0.3               # how much a face's upward tilt, rather than its height, picks the light end
-PAINTS = []                   # hand-paint specs (dicts); a face's "jn_paint" attribute indexes this list
-
-
-def paint_id(spec):
-    """Index of a hand-paint spec ({"colour": "#hex", "kind": "metal", ...}) in PAINTS; see jamnova_paint.py."""
-    if spec not in PAINTS:
-        PAINTS.append(spec)
-    return PAINTS.index(spec)
-
-
-def warp(bm, fn):
-    """Move every vertex through fn(co) -> co: a bend, a lean, a twist or a pinch on any solid."""
-    for v in bm.verts:
-        v.co = Vector(fn(v.co))
-    return solid(bm)
-
-
-def facet(bm):
-    """Mark every edge hard: the piece shades as flat facets (stone, crystal, hard plastic)."""
-    return crease(bm, lambda e: True)
 
 
 def hex_rgb(colour):
@@ -714,17 +673,7 @@ def to_mesh(name, pieces, uv=False):
         if piece.soft:
             soft.update(e for f in bm.faces[start:start + len(piece.faces)] for e in f.edges)
         start += len(piece.faces)
-    if uv == "paint":                             # hand-painted later: remember each face's paint spec
-        layer = bm.faces.layers.int.new("jn_paint")
-        bm.faces.ensure_lookup_table()
-        start = 0
-        for piece in pieces:
-            assert isinstance(piece.swatch, dict), f"{name}: every piece needs a paint spec"
-            index = paint_id(piece.swatch)
-            for f in bm.faces[start:start + len(piece.faces)]:
-                f[layer] = index
-            start += len(piece.faces)
-    elif uv == "swatch":
+    if uv == "swatch":
         bm.faces.ensure_lookup_table()
         start = 0
         for piece in pieces:
@@ -795,7 +744,7 @@ def build_objects(collection_name, groups, instances=None, uv=False, material=No
     def pieces_of(items):
         return [i if isinstance(i, Piece) else Piece.of(i) for i in items]
 
-    assert not uv or uv in ("swatch", "paint") or uv is True
+    assert not uv or uv == "swatch" or uv is True
 
     for name, items in groups.items():
         own = materials.get(name)

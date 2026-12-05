@@ -1,6 +1,7 @@
 # desk set — review
 
-Status: second pass awaiting verdict · 2026-12-05 · briefs: ART_STYLE C18, C19
+Status: second pass ("Desk V2") is the **baseline** since 2026-12-05: "the strongest version
+artistically" (the user, ART_STYLE C23); to be refined one improvement at a time · briefs: C18, C19
 First pass: "a strong result overall", but "too soft, rounded or over-smoothed" in places
 (the user, C19). Kept as `desk_set_v1.py`, `desk-set-v1.blend`, `assets/roblox-ready/<slug>-v1/`
 (the tower as `gaming-pc-v5/`); capture `v1-family-viewport.png`.

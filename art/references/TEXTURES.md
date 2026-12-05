@@ -1,10 +1,5 @@
 # Textures and materials in the reference models
 
-**One of two standing methods** (ART_STYLE A8, C22): the gradient atlas below is what the gaming
-PC's "texture quality" was approved with (C17), and "cohesive, premium-looking textures" is on
-the user's list of what to keep. The other is the restrained painter in `PRIMARY.md`. Which
-suits an asset is an open question (ART_STYLE question 15).
-
 **Texturing is opt-in** (the user, 2026-12-04, ART_STYLE C15). Every model is neutral grey by
 default, with no UVs, textures, atlases or coloured materials. Use this file only when the
 user explicitly asks for textures, colours or materials on an asset. What it teaches about

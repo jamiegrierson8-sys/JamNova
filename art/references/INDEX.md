@@ -14,24 +14,11 @@ and again at the critique step (`../QA.md`).
 
 Only the user's words move anything into **Approved**.
 
-Layout: `primary/` holds the primary style references; `user/` holds other references the
-user supplied; `models/` holds reference 3D models and
+Layout: `user/` holds references the user supplied; `models/` holds reference 3D models and
 their measured figures; `renders/<slug>/` holds QA sheets, close-ups and `review.md` for each
 JamNova asset.
 
 ## The style standard
-
-### `primary/` — seven images — 2026-12-05
-
-"These attached images represent almost exactly the artistic style I want. Treat them as our
-primary artistic references going forward." (C20) A **style** reference for every asset:
-angular geometry, broad flat chamfers, faceted shading, exaggerated silhouettes, varied
-components, saturated colour, hand-painted texture. "Guidance, not a quality ceiling"; shared
-characteristics, not individual designs. What each image is for, how our work differed and the
-techniques: `PRIMARY.md`. C21 and C22 limit how far to take them: they adjust the gaming PC's
-style and do not replace it.
-
-## Reference models (construction)
 
 ### `models/kaykit/` — 177 models in three KayKit packs — 2026-12-04
 
@@ -42,12 +29,6 @@ the techniques taken from them: `MODELS.md`. Their textures and materials: `TEXT
 (knowledge only; texturing is opt-in). Not taken from them: 8-sided rounds.
 
 ## Approved benchmarks
-
-"The original gaming PC is still a strong artistic benchmark. We should be evolving that style,
-not abandoning it entirely." (C22, after two studies that went too far the other way.) Start
-here: layered geometry, generous controlled bevels, rich detail, cohesive texture, natural
-proportions. Evolve it with better-defined edges, flatter hard surfaces, less smoothing and
-more purposeful detail (`PRIMARY.md`).
 
 ### gaming PC, version 4 — approved 2026-12-05 ("broadly approved in style and quality")
 
@@ -114,26 +95,31 @@ accent inserts on the wings; harness slots; strapped head and lumbar pillows; lo
 accent inlays on the base legs. Not taken: its red (the set's violet is used), the footrest,
 any maker's marks.
 
-## Awaiting verdict
+## Baseline
 
-### style study (speaker) — 2026-12-05 — both versions corrected
+### the desk set, second pass ("Desk V2") — baseline since 2026-12-05
 
-A test bench, not a delivered asset and not a benchmark. Version 1: texture "much closer to what
-I want", geometry cartoonish (C21). Version 2: its varied, heavier highlights and saturated
-palette "a significant regression" (C22), and its faceted cut-corner cabinet is the angular
-extreme. Now: version 2's geometry with the painter back in its first form and a calmer
-palette (`renders/style-study/v2b-painted-viewport.png`), unjudged. What survives from it:
-layered drivers, functional details, `kit.hoop`. `renders/style-study/review.md`.
-
-### the desk set, second pass — 2026-12-05
+"Having reviewed the different iterations, I believe Desk V2 is the strongest version
+artistically. Let's revert to Desk V2 and use that as our baseline for further development."
+"The objective is to refine what already works, not reinvent it." (C23) The version to refine,
+one improvement at a time; not declared finished.
 
 The first pass (`renders/desk-set/v1-family-viewport.png`) was "a strong result overall" but
 "too soft, rounded or over-smoothed" in places (C19); kept as `desk_set_v1.py`,
 `assets/blender/desk-set-v1.blend`, `assets/roblox-ready/<slug>-v1/`.
 
 Second pass: every chamfer a crisp facet across all ten assets; new keyboard, mouse and
-chair. The user's response was C20: "technically good, but... too generically cartoony". Captures `renders/desk-set/v2-*.png`; review `renders/desk-set/review.md`; scene
+chair. Captures `renders/desk-set/v2-*.png`; review `renders/desk-set/review.md`; scene
 `assets/blender/desk-set.blend`; exports `assets/roblox-ready/<slug>/`.
+
+## Set aside (kept in git, tag `archive/style-experiments-2026-12-05`)
+
+### `primary/` — seven style images, and the two speaker style studies — 2026-12-05
+
+The user supplied seven images as "primary artistic references" (C20) and I built two style
+studies and a texture painter towards them. After reviewing the iterations the user returned
+to Desk V2 (C23). The images stay in `primary/` as the user's material; they are not a working
+standard. The studies, the painter and the framework written for them are at the tag.
 
 ## Superseded
 

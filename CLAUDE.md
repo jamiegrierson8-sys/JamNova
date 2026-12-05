@@ -8,20 +8,17 @@ environments in Roblox Studio. This file orients an agent working here; humans s
 
 - `bin/jamnova` — the CLI (`doctor`, `blender`, `studio`, `fetch`, `prep`, `measure`, `qa`, `record`, `list`, `test`, `paths`)
 - `art/` — the artistic standard and its memory: `ART_STYLE.md`, `LESSONS_LEARNED.md`, `QA.md`,
-  `references/` (annotated reference library; `references/INDEX.md` names the approved
-  benchmark, the gaming PC; `references/PRIMARY.md` and `references/primary/` are the user's
-  primary style references and how far to take them; `references/MODELS.md` and
-  `references/models/` are reference 3D models, read-only; `references/TEXTURES.md` is the
-  gradient-atlas method). See the next section;
+  `references/` (annotated reference library; `references/MODELS.md` and `references/models/`
+  are the reference 3D models the user set as the standard, read-only; `references/TEXTURES.md`
+  is what their textures teach, for use only when the user asks for texturing). See the next section;
   this is mandatory reading
 - `.mcp.json` — generated MCP config (run `bin/jamnova mcp-config` after editing `.env`); servers:
   `Roblox_Studio`, `blender`, `meshy`, `tripo`, `fal-ai`
 - `mcp/` — launchers, `smoke_test.py`, and `call.py` (call one stdio MCP tool from the shell)
 - `pipeline/blender/` — modelling kit (`jamnova_kit.py`: use it for every scripted build),
-  hand-paint texturing (`jamnova_paint.py`: only when the user asks for texture), headless prep (`roblox_prep.py`), `measure_models.py`, Blender startup hook, and `builds/`
+  headless prep (`roblox_prep.py`), `measure_models.py`, Blender startup hook, and `builds/`
   (procedural prop scripts; `desk_set_common.py` is the shared palette, atlas and components
-  of the desk set, `desk_set.py` its assets and layout; `style_study.py` is the worked example
-  of the primary references' language)
+  of the desk set, `desk_set.py` its assets and layout)
 - `pipeline/roblox/` — Luau recipes for `execute_luau` (container, fit, style parts, scatter, lighting, audit)
 - `assets/` — `reference/`, `generated/<provider>/`, `textures/`, `blender/`, `roblox-ready/`, `previews/`, `registry.jsonl`
 - `worlds/<slug>/` — one folder per environment: brief, style bible, plan, captures, log
@@ -45,9 +42,8 @@ on an art task. This applies to every modelling, generation, set-dressing and lo
 task, however small.
 
 1. **Before starting:** read `art/ART_STYLE.md`, the Rules in `art/LESSONS_LEARNED.md` and
-   `art/references/INDEX.md` and `art/references/PRIMARY.md`, and look at the approved
-   benchmark and the primary reference images. The style is a hybrid between two extremes
-   (`art/ART_STYLE.md` section 2): decide each part's treatment before building.
+   `art/references/INDEX.md`, and look at the benchmark images nearest the task. Before
+   modelling, open the nearest reference models listed in `art/references/MODELS.md`.
 2. **Before presenting anything as finished:** run the gate in `art/QA.md` — capture the fixed
    views in the viewport, look at them, critique them against the rubric, name at least three
    weaknesses, fix what can be fixed and look again. Do not wait for the user to point out
@@ -69,6 +65,11 @@ previous version.
 
 ## Rules that matter here
 
+- **Desk V2 is the baseline** (the desk set's second pass; `art/ART_STYLE.md` C23). Iterate
+  incrementally: one improvement at a time, evaluated by the user before the next. No sweeping
+  changes to the workflow, the kit or the art direction unless explicitly requested. Refine
+  what works; do not reinvent it. Earlier and later experiments are in git
+  (`archive/style-experiments-2026-12-05`), not in the working tree.
 - The Roblox place attached to Studio is usually a **live, shared project**. Say which place you
   are attached to before editing, build only inside `Workspace.JamNova_<slug>`, end edits with a
   ChangeHistory waypoint, and never save, publish or upload without the user's explicit yes.
