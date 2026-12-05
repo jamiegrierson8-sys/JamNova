@@ -551,6 +551,8 @@ reference's layout (bands, stripes, light strips along the bolsters, head slot, 
 arched armrests). Base, posts and hinge keep the single chamfer. No other asset touched; the
 Desk V2 chair is kept (`gaming-chair-v2/`, `desk-set-v2.blend`, tag `baseline/desk-v2`).
 First build passed `kit.coplanar` and the export check unchanged. → Rule 49.
+*Verdict:* approved as built, 2026-12-05: "Approve chair v3" (ART_STYLE C27). One note, applied
+to the thing named at the strength given, was accepted without a further round.
 
 ### 2026-12-04 — workstation setup (tool lessons worth keeping)
 

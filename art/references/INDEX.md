@@ -39,6 +39,27 @@ the user asks. Files: collection `JamNova_gaming-pc` in `assets/blender/desk-set
 `renders/gaming-pc/v5-roof-back-far-side-viewport.png`; review `renders/gaming-pc/review.md`.
 14,866 triangles, 2.07 × 2.08 × 1.40 studs (two-thirds of version 4's size), the set's atlas.
 
+### gaming chair, third version — approved 2026-12-05 ("Approve chair v3")
+
+"Approve chair v3" (C27), given on the build made for C26: "smoother and cleaner" edges, "much
+closer to the reference" (`user/desk-setups/chair-rgb-grey-white.webp`). The set's approved
+upholstered asset. Files: collection `JamNova_gaming-chair` in `assets/blender/desk-set.blend`,
+`chair()` in `pipeline/blender/builds/desk_set.py`, `assets/roblox-ready/gaming-chair/`;
+captures `renders/desk-set/v3-chair-viewport.png`, `v3-chair-closeup-viewport.png`,
+`v3-scene-viewport.png`; review `renders/desk-set/review.md` (the chair's section). 7,396
+triangles, 3.26 wide × 3.00 deep × 5.27 tall in studs, the set's atlas.
+
+Reproduce: upholstery rims rolled in three steps, with the hidden back rim and every hard part
+(base, posts, hinge) kept on the single crisp chamfer; one flowing outline drawn once and reused
+by every layer; bolsters as single wedges; the reference's own layout followed before adding
+parts it does not have.
+
+What the approval does not say: the weaknesses listed in the review were not asked to be fixed,
+and were not praised either; dropping the violet, the plain mark and the kept Desk V2 base are
+supported on this chair only, not stated as rules (ART_STYLE, "Not confirmed yet"); whether
+other assets should be smoothed the same way is open (question 11). The Desk V2 chair is kept
+as `assets/roblox-ready/gaming-chair-v2/`.
+
 ### gaming PC, version 4 — approved 2026-12-05 ("broadly approved in style and quality")
 
 "Approximately 90% of the way towards the artistic standard I want… particularly the
@@ -136,12 +157,14 @@ chair. Captures `renders/desk-set/v2-*.png`; review `renders/desk-set/review.md`
 `assets/blender/desk-set-v2.blend`; exports `assets/roblox-ready/<slug>/` (the chair's as
 `gaming-chair-v2/`).
 
-### gaming chair, third version, and the asset lineup — awaiting a verdict — 2026-12-05
+The one asset changed since the baseline is the chair: its third version (C26) is approved
+(C27) and listed under "Approved benchmarks" above. Every other asset is as in Desk V2.
 
-The one change since the baseline (C26): the chair rebuilt smoother and after
-`user/desk-setups/chair-rgb-grey-white.webp`; every other asset is as in Desk V2. Captures
-`renders/desk-set/v3-chair-viewport.png`, `v3-chair-closeup-viewport.png`,
-`v3-scene-viewport.png`; the lineup `v3-lineup-viewport.png`, `v3-lineup-right-viewport.png`,
+### the asset lineup — awaiting a verdict — 2026-12-05
+
+The second composition asked for in C26: all ten assets in one row in front of the desk scene,
+as view-only twins (`JamNova_lineup`). The user has not judged it. Captures
+`renders/desk-set/v3-lineup-viewport.png`, `v3-lineup-right-viewport.png`,
 `v3-scene-and-lineup-viewport.png`. Scene with both compositions: `assets/blender/desk-set.blend`.
 
 ## Set aside (kept in git, tag `archive/style-experiments-2026-12-05`)

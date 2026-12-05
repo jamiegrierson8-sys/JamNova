@@ -1,6 +1,7 @@
 # desk set — review
 
-Status: the chair's **third version awaits a verdict** (C26, section at the end); everything else
+Status: the chair's **third version is approved** (2026-12-05, "Approve chair v3", C27; section at
+the end); the asset lineup awaits a verdict; everything else
 is the second pass ("Desk V2"), the **baseline** since 2026-12-05: "the strongest version
 artistically" (the user, ART_STYLE C23); to be refined one improvement at a time · briefs: C18, C19
 First pass: "a strong result overall", but "too soft, rounded or over-smoothed" in places
@@ -72,7 +73,7 @@ red; no footrest; slate centre panels on the chair for value separation; a 65 % 
 
 No renders, silhouette or distance tiles. Nothing imported into Roblox, by instruction.
 
-## Gaming chair, third version — awaiting a verdict (2026-12-05, C26)
+## Gaming chair, third version — approved 2026-12-05 ("Approve chair v3", C27; brief C26)
 
 Brief: "Make the edges smoother and cleaner where appropriate. Push the design much closer to the
 reference image(s), while still fitting the established art style of the set." Reference:
@@ -93,7 +94,7 @@ Checks: `kit.coplanar` nothing; prep 7,396 → 7,396 triangles; 0 mismatched pla
 pairs); normal drift 0.05 degrees. Audit: flat-edge share 0.32 (references up to 0.21): the many
 short chords of the rounded outlines on flat faces.
 
-Weaknesses that remain:
+Weaknesses that remain (as reported when it was approved; the user did not ask for any to be fixed):
 
 1. From the side the back is still a straight slab; the reference's back curves.
 2. From behind (the gameplay camera) the chair is darker than Desk V2's, which had a violet welt
@@ -105,9 +106,14 @@ Weaknesses that remain:
 Resting on my interpretation: no violet on the chair (the reference has none; the light strips carry
 the set's spectrum); white from the atlas's existing white cell; a plain mark where the reference
 has a logo; the Desk V2 base and spine kept; "where appropriate" read as upholstery smooth, hard
-parts crisp.
+parts crisp. The approval supports these on this chair; the user has not stated any as a rule.
 
-## Asset lineup (2026-12-05, C26)
+Qualities worth reproducing: rims rolled in three steps so upholstery shades as one curve while
+hard parts keep the set's single crisp chamfer; one flowing outline reused by every layer; single
+wedge bolsters; the reference's own layout (bands, stripes, light strips, head slot, bucket seat)
+instead of added parts; the set's spectrum carried by the light strips.
+
+## Asset lineup — awaiting a verdict (2026-12-05, C26)
 
 `desk_set.lineup()`: all ten assets on the floor in one row, front towards the viewer, desk first,
 1.5 studs apart, centred 14 studs in front of the desk scene, in the collection `JamNova_lineup`.
