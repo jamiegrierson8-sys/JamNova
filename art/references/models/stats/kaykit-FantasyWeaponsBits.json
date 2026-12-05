@@ -1,0 +1,1245 @@
+{
+ "models": {
+  "arrow_A.fbx": {
+   "dims": [
+    0.154,
+    1.214,
+    0.134
+   ],
+   "tris": 64,
+   "parts": 1,
+   "islands": 1,
+   "tiers": [
+    1,
+    0,
+    0
+   ],
+   "smallest_island": 1.0,
+   "density": 388.6,
+   "edge_mix": {
+    "flat": 0.05,
+    "curve": 0.156,
+    "soft": 0.053,
+    "firm": 0.618,
+    "hard": 0.123
+   },
+   "raw_hard": 0.155,
+   "bevel": {
+    "strips": 12,
+    "width_median": 0.0186,
+    "width_q75": 0.0186,
+    "of_piece_median": 0.146,
+    "of_piece_q75": 0.146,
+    "turn_median": 60.0
+   },
+   "ring_sides": [
+    6,
+    26,
+    20
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "arrow_B.fbx": {
+   "dims": [
+    0.178,
+    1.26,
+    0.148
+   ],
+   "tris": 602,
+   "parts": 1,
+   "islands": 8,
+   "tiers": [
+    1,
+    5,
+    2
+   ],
+   "smallest_island": 0.076,
+   "density": 2537.1,
+   "edge_mix": {
+    "flat": 0.047,
+    "curve": 0.309,
+    "soft": 0.238,
+    "firm": 0.136,
+    "hard": 0.27
+   },
+   "raw_hard": 0.419,
+   "bevel": {
+    "strips": 145,
+    "width_median": 0.0213,
+    "width_q75": 0.0248,
+    "of_piece_median": 0.266,
+    "of_piece_q75": 0.376,
+    "turn_median": 35.2
+   },
+   "ring_sides": [
+    10,
+    11,
+    7
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "axe_A.fbx": {
+   "dims": [
+    0.856,
+    0.25,
+    1.162
+   ],
+   "tris": 1206,
+   "parts": 1,
+   "islands": 8,
+   "tiers": [
+    2,
+    4,
+    2
+   ],
+   "smallest_island": 0.127,
+   "density": 925.0,
+   "edge_mix": {
+    "flat": 0.18,
+    "curve": 0.168,
+    "soft": 0.412,
+    "firm": 0.136,
+    "hard": 0.103
+   },
+   "raw_hard": 0.158,
+   "bevel": {
+    "strips": 412,
+    "width_median": 0.0234,
+    "width_q75": 0.0321,
+    "of_piece_median": 0.175,
+    "of_piece_q75": 0.26,
+    "turn_median": 42.5
+   },
+   "ring_sides": [
+    8,
+    9,
+    7
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "axe_B.fbx": {
+   "dims": [
+    1.153,
+    0.25,
+    1.661
+   ],
+   "tris": 1246,
+   "parts": 1,
+   "islands": 8,
+   "tiers": [
+    2,
+    4,
+    2
+   ],
+   "smallest_island": 0.089,
+   "density": 1300.0,
+   "edge_mix": {
+    "flat": 0.2,
+    "curve": 0.139,
+    "soft": 0.439,
+    "firm": 0.11,
+    "hard": 0.112
+   },
+   "raw_hard": 0.169,
+   "bevel": {
+    "strips": 432,
+    "width_median": 0.0167,
+    "width_q75": 0.0211,
+    "of_piece_median": 0.183,
+    "of_piece_q75": 0.241,
+    "turn_median": 41.8
+   },
+   "ring_sides": [
+    8,
+    7,
+    10
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "axe_C.fbx": {
+   "dims": [
+    0.761,
+    0.204,
+    1.352
+   ],
+   "tris": 890,
+   "parts": 1,
+   "islands": 7,
+   "tiers": [
+    2,
+    3,
+    2
+   ],
+   "smallest_island": 0.115,
+   "density": 822.8,
+   "edge_mix": {
+    "flat": 0.118,
+    "curve": 0.293,
+    "soft": 0.347,
+    "firm": 0.129,
+    "hard": 0.113
+   },
+   "raw_hard": 0.192,
+   "bevel": {
+    "strips": 335,
+    "width_median": 0.0271,
+    "width_q75": 0.0317,
+    "of_piece_median": 0.175,
+    "of_piece_q75": 0.207,
+    "turn_median": 37.5
+   },
+   "ring_sides": [
+    9,
+    8,
+    10
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "bow_A.fbx": {
+   "dims": [
+    1.957,
+    0.396,
+    0.092
+   ],
+   "tris": 492,
+   "parts": 1,
+   "islands": 1,
+   "tiers": [
+    1,
+    0,
+    0
+   ],
+   "smallest_island": 1.0,
+   "density": 4045.9,
+   "edge_mix": {
+    "flat": 0.033,
+    "curve": 0.1,
+    "soft": 0.688,
+    "firm": 0.178,
+    "hard": 0.002
+   },
+   "raw_hard": 0.002,
+   "bevel": {
+    "strips": 246,
+    "width_median": 0.0146,
+    "width_q75": 0.0166,
+    "of_piece_median": 0.072,
+    "of_piece_q75": 0.082,
+    "turn_median": 44.8
+   },
+   "ring_sides": [
+    7,
+    8,
+    9
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "bow_A_withString.fbx": {
+   "dims": [
+    1.957,
+    0.396,
+    0.092
+   ],
+   "tris": 700,
+   "parts": 1,
+   "islands": 2,
+   "tiers": [
+    2,
+    0,
+    0
+   ],
+   "smallest_island": 0.828,
+   "density": 4807.8,
+   "edge_mix": {
+    "flat": 0.039,
+    "curve": 0.064,
+    "soft": 0.782,
+    "firm": 0.114,
+    "hard": 0.001
+   },
+   "raw_hard": 0.001,
+   "bevel": {
+    "strips": 350,
+    "width_median": 0.008,
+    "width_q75": 0.0153,
+    "of_piece_median": 0.088,
+    "of_piece_q75": 0.383,
+    "turn_median": 45.0
+   },
+   "ring_sides": [
+    8,
+    7,
+    9
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "bow_B.fbx": {
+   "dims": [
+    1.914,
+    0.671,
+    0.167
+   ],
+   "tris": 2244,
+   "parts": 1,
+   "islands": 19,
+   "tiers": [
+    1,
+    2,
+    16
+   ],
+   "smallest_island": 0.061,
+   "density": 6627.7,
+   "edge_mix": {
+    "flat": 0.093,
+    "curve": 0.175,
+    "soft": 0.343,
+    "firm": 0.31,
+    "hard": 0.078
+   },
+   "raw_hard": 0.106,
+   "bevel": {
+    "strips": 754,
+    "width_median": 0.0134,
+    "width_q75": 0.0176,
+    "of_piece_median": 0.107,
+    "of_piece_q75": 0.165,
+    "turn_median": 46.7
+   },
+   "ring_sides": [
+    7,
+    10,
+    9
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "bow_B_withString.fbx": {
+   "dims": [
+    1.914,
+    0.671,
+    0.167
+   ],
+   "tris": 2368,
+   "parts": 1,
+   "islands": 18,
+   "tiers": [
+    2,
+    2,
+    14
+   ],
+   "smallest_island": 0.061,
+   "density": 6497.8,
+   "edge_mix": {
+    "flat": 0.097,
+    "curve": 0.161,
+    "soft": 0.316,
+    "firm": 0.285,
+    "hard": 0.14
+   },
+   "raw_hard": 0.189,
+   "bevel": {
+    "strips": 754,
+    "width_median": 0.0134,
+    "width_q75": 0.0176,
+    "of_piece_median": 0.096,
+    "of_piece_q75": 0.165,
+    "turn_median": 46.7
+   },
+   "ring_sides": [
+    7,
+    10,
+    9
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "dagger_A.fbx": {
+   "dims": [
+    0.438,
+    0.15,
+    1.288
+   ],
+   "tris": 374,
+   "parts": 1,
+   "islands": 3,
+   "tiers": [
+    1,
+    2,
+    0
+   ],
+   "smallest_island": 0.319,
+   "density": 1365.4,
+   "edge_mix": {
+    "flat": 0.121,
+    "curve": 0.133,
+    "soft": 0.458,
+    "firm": 0.139,
+    "hard": 0.149
+   },
+   "raw_hard": 0.2,
+   "bevel": {
+    "strips": 134,
+    "width_median": 0.0181,
+    "width_q75": 0.027,
+    "of_piece_median": 0.187,
+    "of_piece_q75": 0.28,
+    "turn_median": 44.0
+   },
+   "ring_sides": [
+    9,
+    8,
+    7
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "dagger_B.fbx": {
+   "dims": [
+    0.597,
+    0.096,
+    1.359
+   ],
+   "tris": 502,
+   "parts": 1,
+   "islands": 2,
+   "tiers": [
+    1,
+    1,
+    0
+   ],
+   "smallest_island": 0.28,
+   "density": 1926.9,
+   "edge_mix": {
+    "flat": 0.043,
+    "curve": 0.196,
+    "soft": 0.594,
+    "firm": 0.167,
+    "hard": 0.0
+   },
+   "raw_hard": 0.0,
+   "bevel": {
+    "strips": 216,
+    "width_median": 0.0233,
+    "width_q75": 0.0261,
+    "of_piece_median": 0.056,
+    "of_piece_q75": 0.108,
+    "turn_median": 45.0
+   },
+   "ring_sides": [
+    7,
+    8,
+    9
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "fistweapon_A.fbx": {
+   "dims": [
+    0.227,
+    0.323,
+    0.086
+   ],
+   "tris": 218,
+   "parts": 1,
+   "islands": 1,
+   "tiers": [
+    1,
+    0,
+    0
+   ],
+   "smallest_island": 1.0,
+   "density": 128.3,
+   "edge_mix": {
+    "flat": 0.101,
+    "curve": 0.223,
+    "soft": 0.431,
+    "firm": 0.149,
+    "hard": 0.097
+   },
+   "raw_hard": 0.144,
+   "bevel": {
+    "strips": 74,
+    "width_median": 0.1014,
+    "width_q75": 0.1133,
+    "of_piece_median": 0.144,
+    "of_piece_q75": 0.162,
+    "turn_median": 40.5
+   },
+   "ring_sides": [
+    8,
+    10,
+    9
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "fistweapon_A_stacked.fbx": {
+   "dims": [
+    0.43,
+    0.351,
+    0.163
+   ],
+   "tris": 436,
+   "parts": 1,
+   "islands": 2,
+   "tiers": [
+    2,
+    0,
+    0
+   ],
+   "smallest_island": 0.74,
+   "density": 227.0,
+   "edge_mix": {
+    "flat": 0.101,
+    "curve": 0.223,
+    "soft": 0.431,
+    "firm": 0.149,
+    "hard": 0.097
+   },
+   "raw_hard": 0.144,
+   "bevel": {
+    "strips": 148,
+    "width_median": 0.0762,
+    "width_q75": 0.0852,
+    "of_piece_median": 0.11,
+    "of_piece_q75": 0.123,
+    "turn_median": 40.5
+   },
+   "ring_sides": [
+    8,
+    10,
+    9
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "fistweapon_B.fbx": {
+   "dims": [
+    0.521,
+    0.355,
+    0.176
+   ],
+   "tris": 220,
+   "parts": 1,
+   "islands": 4,
+   "tiers": [
+    4,
+    0,
+    0
+   ],
+   "smallest_island": 0.683,
+   "density": 152.8,
+   "edge_mix": {
+    "flat": 0.15,
+    "curve": 0.066,
+    "soft": 0.425,
+    "firm": 0.045,
+    "hard": 0.315
+   },
+   "raw_hard": 0.401,
+   "bevel": {
+    "strips": 24,
+    "width_median": 0.0631,
+    "width_q75": 0.064,
+    "of_piece_median": 0.384,
+    "of_piece_q75": 0.389,
+    "turn_median": 45.0
+   },
+   "ring_sides": [
+    8,
+    13,
+    7
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "fistweapon_B_stacked.fbx": {
+   "dims": [
+    0.688,
+    0.519,
+    0.238
+   ],
+   "tris": 440,
+   "parts": 1,
+   "islands": 8,
+   "tiers": [
+    6,
+    2,
+    0
+   ],
+   "smallest_island": 0.415,
+   "density": 266.8,
+   "edge_mix": {
+    "flat": 0.15,
+    "curve": 0.066,
+    "soft": 0.425,
+    "firm": 0.045,
+    "hard": 0.315
+   },
+   "raw_hard": 0.401,
+   "bevel": {
+    "strips": 48,
+    "width_median": 0.0478,
+    "width_q75": 0.0484,
+    "of_piece_median": 0.118,
+    "of_piece_q75": 0.125,
+    "turn_median": 45.0
+   },
+   "ring_sides": [
+    8,
+    13,
+    7
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "halberd.fbx": {
+   "dims": [
+    1.293,
+    0.291,
+    2.747
+   ],
+   "tris": 1496,
+   "parts": 1,
+   "islands": 16,
+   "tiers": [
+    0,
+    5,
+    11
+   ],
+   "smallest_island": 0.046,
+   "density": 3858.5,
+   "edge_mix": {
+    "flat": 0.176,
+    "curve": 0.228,
+    "soft": 0.302,
+    "firm": 0.192,
+    "hard": 0.102
+   },
+   "raw_hard": 0.171,
+   "bevel": {
+    "strips": 408,
+    "width_median": 0.0132,
+    "width_q75": 0.0167,
+    "of_piece_median": 0.204,
+    "of_piece_q75": 0.23,
+    "turn_median": 36.9
+   },
+   "ring_sides": [
+    10,
+    6,
+    7
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "hammer_A.fbx": {
+   "dims": [
+    0.814,
+    0.448,
+    1.139
+   ],
+   "tris": 524,
+   "parts": 1,
+   "islands": 3,
+   "tiers": [
+    2,
+    1,
+    0
+   ],
+   "smallest_island": 0.218,
+   "density": 324.4,
+   "edge_mix": {
+    "flat": 0.046,
+    "curve": 0.152,
+    "soft": 0.585,
+    "firm": 0.21,
+    "hard": 0.007
+   },
+   "raw_hard": 0.008,
+   "bevel": {
+    "strips": 222,
+    "width_median": 0.0421,
+    "width_q75": 0.1036,
+    "of_piece_median": 0.263,
+    "of_piece_q75": 0.273,
+    "turn_median": 45.0
+   },
+   "ring_sides": [
+    7,
+    9,
+    8
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "hammer_B.fbx": {
+   "dims": [
+    0.647,
+    0.68,
+    1.509
+   ],
+   "tris": 712,
+   "parts": 1,
+   "islands": 3,
+   "tiers": [
+    1,
+    2,
+    0
+   ],
+   "smallest_island": 0.164,
+   "density": 1113.7,
+   "edge_mix": {
+    "flat": 0.019,
+    "curve": 0.441,
+    "soft": 0.183,
+    "firm": 0.343,
+    "hard": 0.014
+   },
+   "raw_hard": 0.027,
+   "bevel": {
+    "strips": 146,
+    "width_median": 0.0247,
+    "width_q75": 0.0304,
+    "of_piece_median": 0.264,
+    "of_piece_q75": 0.333,
+    "turn_median": 45.2
+   },
+   "ring_sides": [
+    7,
+    27,
+    9
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "hammer_C.fbx": {
+   "dims": [
+    0.464,
+    0.464,
+    1.39
+   ],
+   "tris": 840,
+   "parts": 1,
+   "islands": 14,
+   "tiers": [
+    1,
+    13,
+    0
+   ],
+   "smallest_island": 0.185,
+   "density": 865.6,
+   "edge_mix": {
+    "flat": 0.138,
+    "curve": 0.209,
+    "soft": 0.287,
+    "firm": 0.079,
+    "hard": 0.288
+   },
+   "raw_hard": 0.44,
+   "bevel": {
+    "strips": 260,
+    "width_median": 0.0328,
+    "width_q75": 0.0444,
+    "of_piece_median": 0.206,
+    "of_piece_q75": 0.3,
+    "turn_median": 36.0
+   },
+   "ring_sides": [
+    10,
+    22,
+    18
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "shield_A.fbx": {
+   "dims": [
+    0.773,
+    0.233,
+    0.98
+   ],
+   "tris": 354,
+   "parts": 1,
+   "islands": 6,
+   "tiers": [
+    1,
+    1,
+    4
+   ],
+   "smallest_island": 0.094,
+   "density": 192.1,
+   "edge_mix": {
+    "flat": 0.317,
+    "curve": 0.094,
+    "soft": 0.523,
+    "firm": 0.063,
+    "hard": 0.003
+   },
+   "raw_hard": 0.005,
+   "bevel": {
+    "strips": 131,
+    "width_median": 0.0295,
+    "width_q75": 0.0397,
+    "of_piece_median": 0.05,
+    "of_piece_q75": 0.156,
+    "turn_median": 45.0
+   },
+   "ring_sides": [
+    8,
+    9,
+    7
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "shield_B.fbx": {
+   "dims": [
+    1.02,
+    0.248,
+    1.323
+   ],
+   "tris": 368,
+   "parts": 1,
+   "islands": 2,
+   "tiers": [
+    1,
+    1,
+    0
+   ],
+   "smallest_island": 0.281,
+   "density": 255.7,
+   "edge_mix": {
+    "flat": 0.196,
+    "curve": 0.254,
+    "soft": 0.237,
+    "firm": 0.26,
+    "hard": 0.053
+   },
+   "raw_hard": 0.097,
+   "bevel": {
+    "strips": 96,
+    "width_median": 0.0492,
+    "width_q75": 0.0555,
+    "of_piece_median": 0.066,
+    "of_piece_q75": 0.073,
+    "turn_median": 52.5
+   },
+   "ring_sides": [
+    6,
+    7,
+    8
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "shield_C.fbx": {
+   "dims": [
+    1.017,
+    0.485,
+    1.331
+   ],
+   "tris": 584,
+   "parts": 1,
+   "islands": 2,
+   "tiers": [
+    1,
+    1,
+    0
+   ],
+   "smallest_island": 0.279,
+   "density": 261.6,
+   "edge_mix": {
+    "flat": 0.125,
+    "curve": 0.219,
+    "soft": 0.304,
+    "firm": 0.167,
+    "hard": 0.185
+   },
+   "raw_hard": 0.281,
+   "bevel": {
+    "strips": 154,
+    "width_median": 0.0471,
+    "width_q75": 0.068,
+    "of_piece_median": 0.062,
+    "of_piece_q75": 0.1,
+    "turn_median": 43.9
+   },
+   "ring_sides": [
+    8,
+    7,
+    9
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "spear_A.fbx": {
+   "dims": [
+    0.278,
+    0.246,
+    3.139
+   ],
+   "tris": 1216,
+   "parts": 1,
+   "islands": 15,
+   "tiers": [
+    0,
+    2,
+    13
+   ],
+   "smallest_island": 0.04,
+   "density": 8098.1,
+   "edge_mix": {
+    "flat": 0.075,
+    "curve": 0.239,
+    "soft": 0.375,
+    "firm": 0.175,
+    "hard": 0.136
+   },
+   "raw_hard": 0.199,
+   "bevel": {
+    "strips": 340,
+    "width_median": 0.0101,
+    "width_q75": 0.0118,
+    "of_piece_median": 0.199,
+    "of_piece_q75": 0.239,
+    "turn_median": 36.1
+   },
+   "ring_sides": [
+    10,
+    7,
+    6
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "staff_A.fbx": {
+   "dims": [
+    0.125,
+    0.111,
+    2.149
+   ],
+   "tris": 500,
+   "parts": 1,
+   "islands": 1,
+   "tiers": [
+    1,
+    0,
+    0
+   ],
+   "smallest_island": 1.0,
+   "density": 3301.4,
+   "edge_mix": {
+    "flat": 0.072,
+    "curve": 0.043,
+    "soft": 0.796,
+    "firm": 0.032,
+    "hard": 0.057
+   },
+   "raw_hard": 0.064,
+   "bevel": {
+    "strips": 224,
+    "width_median": 0.0148,
+    "width_q75": 0.016,
+    "of_piece_median": 0.255,
+    "of_piece_q75": 0.276,
+    "turn_median": 37.4
+   },
+   "ring_sides": [
+    11,
+    9,
+    10
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "staff_B.fbx": {
+   "dims": [
+    0.617,
+    0.274,
+    2.316
+   ],
+   "tris": 664,
+   "parts": 1,
+   "islands": 4,
+   "tiers": [
+    1,
+    1,
+    2
+   ],
+   "smallest_island": 0.122,
+   "density": 2913.1,
+   "edge_mix": {
+    "flat": 0.092,
+    "curve": 0.237,
+    "soft": 0.541,
+    "firm": 0.113,
+    "hard": 0.018
+   },
+   "raw_hard": 0.028,
+   "bevel": {
+    "strips": 224,
+    "width_median": 0.0125,
+    "width_q75": 0.0144,
+    "of_piece_median": 0.111,
+    "of_piece_q75": 0.124,
+    "turn_median": 36.1
+   },
+   "ring_sides": [
+    10,
+    11,
+    8
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "sword_A.fbx": {
+   "dims": [
+    0.608,
+    0.129,
+    1.774
+   ],
+   "tris": 292,
+   "parts": 1,
+   "islands": 4,
+   "tiers": [
+    1,
+    2,
+    1
+   ],
+   "smallest_island": 0.13,
+   "density": 857.0,
+   "edge_mix": {
+    "flat": 0.167,
+    "curve": 0.182,
+    "soft": 0.414,
+    "firm": 0.056,
+    "hard": 0.181
+   },
+   "raw_hard": 0.277,
+   "bevel": {
+    "strips": 103,
+    "width_median": 0.0196,
+    "width_q75": 0.0337,
+    "of_piece_median": 0.255,
+    "of_piece_q75": 0.344,
+    "turn_median": 45.0
+   },
+   "ring_sides": [
+    8,
+    7,
+    10
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "sword_B.fbx": {
+   "dims": [
+    0.611,
+    0.12,
+    1.786
+   ],
+   "tris": 460,
+   "parts": 1,
+   "islands": 3,
+   "tiers": [
+    1,
+    2,
+    0
+   ],
+   "smallest_island": 0.282,
+   "density": 1609.0,
+   "edge_mix": {
+    "flat": 0.064,
+    "curve": 0.149,
+    "soft": 0.376,
+    "firm": 0.329,
+    "hard": 0.082
+   },
+   "raw_hard": 0.104,
+   "bevel": {
+    "strips": 170,
+    "width_median": 0.0184,
+    "width_q75": 0.0209,
+    "of_piece_median": 0.142,
+    "of_piece_q75": 0.163,
+    "turn_median": 45.7
+   },
+   "ring_sides": [
+    7,
+    8,
+    9
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "sword_C.fbx": {
+   "dims": [
+    0.265,
+    0.154,
+    2.129
+   ],
+   "tris": 349,
+   "parts": 1,
+   "islands": 3,
+   "tiers": [
+    1,
+    1,
+    1
+   ],
+   "smallest_island": 0.104,
+   "density": 2448.8,
+   "edge_mix": {
+    "flat": 0.244,
+    "curve": 0.272,
+    "soft": 0.17,
+    "firm": 0.142,
+    "hard": 0.172
+   },
+   "raw_hard": 0.356,
+   "bevel": {
+    "strips": 54,
+    "width_median": 0.013,
+    "width_q75": 0.0147,
+    "of_piece_median": 0.18,
+    "of_piece_q75": 0.188,
+    "turn_median": 53.8
+   },
+   "ring_sides": [
+    25,
+    6,
+    15
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "sword_D.fbx": {
+   "dims": [
+    0.715,
+    0.402,
+    2.038
+   ],
+   "tris": 730,
+   "parts": 1,
+   "islands": 5,
+   "tiers": [
+    1,
+    4,
+    0
+   ],
+   "smallest_island": 0.197,
+   "density": 3079.9,
+   "edge_mix": {
+    "flat": 0.059,
+    "curve": 0.333,
+    "soft": 0.313,
+    "firm": 0.197,
+    "hard": 0.097
+   },
+   "raw_hard": 0.16,
+   "bevel": {
+    "strips": 240,
+    "width_median": 0.0154,
+    "width_q75": 0.0218,
+    "of_piece_median": 0.197,
+    "of_piece_q75": 0.355,
+    "turn_median": 49.8
+   },
+   "ring_sides": [
+    8,
+    17,
+    10
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "sword_E.fbx": {
+   "dims": [
+    0.879,
+    0.237,
+    3.252
+   ],
+   "tris": 616,
+   "parts": 1,
+   "islands": 5,
+   "tiers": [
+    1,
+    3,
+    1
+   ],
+   "smallest_island": 0.122,
+   "density": 3950.9,
+   "edge_mix": {
+    "flat": 0.052,
+    "curve": 0.246,
+    "soft": 0.336,
+    "firm": 0.237,
+    "hard": 0.128
+   },
+   "raw_hard": 0.183,
+   "bevel": {
+    "strips": 262,
+    "width_median": 0.0096,
+    "width_q75": 0.0151,
+    "of_piece_median": 0.176,
+    "of_piece_q75": 0.238,
+    "turn_median": 39.8
+   },
+   "ring_sides": [
+    9,
+    7,
+    8
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  },
+  "wand_A.fbx": {
+   "dims": [
+    0.209,
+    0.213,
+    1.156
+   ],
+   "tris": 442,
+   "parts": 1,
+   "islands": 3,
+   "tiers": [
+    1,
+    2,
+    0
+   ],
+   "smallest_island": 0.22,
+   "density": 1143.9,
+   "edge_mix": {
+    "flat": 0.047,
+    "curve": 0.309,
+    "soft": 0.573,
+    "firm": 0.056,
+    "hard": 0.015
+   },
+   "raw_hard": 0.023,
+   "bevel": {
+    "strips": 175,
+    "width_median": 0.0275,
+    "width_q75": 0.0338,
+    "of_piece_median": 0.205,
+    "of_piece_q75": 0.252,
+    "turn_median": 41.5
+   },
+   "ring_sides": [
+    10,
+    7,
+    8
+   ],
+   "smooth": 1.0,
+   "custom_normals": true
+  }
+ },
+ "failed": {}
+}

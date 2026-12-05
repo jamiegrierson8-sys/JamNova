@@ -1,0 +1,523 @@
+#!/usr/bin/env python3
+"""jamnova - JamNova asset workstation CLI (stdlib only).
+
+  jamnova doctor                      check tools, apps, add-on, MCP config
+  jamnova mcp-config [--print]        (re)generate .mcp.json from .env
+  jamnova blender [file.blend]        start Blender with the MCP bridge + online mode
+  jamnova studio                      open Roblox Studio
+  jamnova fetch URL --provider P --slug S   download a generated model into assets/generated/
+  jamnova prep INPUT --slug S [...]   clean, decimate, scale to studs, export FBX+GLB
+  jamnova measure FILE|DIR|SLUG ...   bevels, detail density and construction, as ratios (art/references/MODELS.md)
+  jamnova record SLUG --asset-id N    note the Roblox asset ID after an upload
+  jamnova list                        show the asset registry
+  jamnova test [--only NAME ...]      run the MCP smoke tests
+  jamnova paths                       print workspace paths as JSON (for agents)
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+HOME = Path(__file__).resolve().parent.parent
+BLENDER_APP = Path("/Applications/Blender.app")
+BLENDER_BIN = BLENDER_APP / "Contents/MacOS/Blender"
+STUDIO_APP = Path("/Applications/RobloxStudio.app")
+STUDIO_MCP = STUDIO_APP / "Contents/MacOS/StudioMCP"
+EXTRA_PATH = ["/opt/homebrew/bin", "/opt/homebrew/sbin", str(Path.home() / ".local/bin"), "/usr/local/bin"]
+PROVIDERS = ("meshy", "tripo", "fal", "roblox", "blender")
+MODEL_EXTS = (".glb", ".gltf", ".fbx", ".obj", ".zip", ".usdz", ".stl", ".blend")
+MAX_DOWNLOAD = 300 * 1024 * 1024
+
+PATHS = {
+    "home": HOME,
+    "generated": HOME / "assets/generated",
+    "reference": HOME / "assets/reference",
+    "textures": HOME / "assets/textures",
+    "blender": HOME / "assets/blender",
+    "roblox_ready": HOME / "assets/roblox-ready",
+    "previews": HOME / "assets/previews",
+    "registry": HOME / "assets/registry.jsonl",
+    "worlds": HOME / "worlds",
+    "art": HOME / "art",
+    "qa": HOME / "assets/previews/qa",
+    "logs": HOME / "logs",
+}
+
+
+def env_with_path() -> dict[str, str]:
+    env = dict(os.environ)
+    env["PATH"] = os.pathsep.join(EXTRA_PATH + [env.get("PATH", "")])
+    return env
+
+
+def read_dotenv() -> dict[str, str]:
+    out: dict[str, str] = {}
+    path = HOME / ".env"
+    if path.exists():
+        for raw in path.read_text().splitlines():
+            line = raw.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, _, v = line.partition("=")
+                out[k.strip()] = v.strip().strip('"').strip("'")
+    return out
+
+
+def slugify(text: str) -> str:
+    slug = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+    if not slug:
+        raise SystemExit("slug must contain letters or digits")
+    return slug
+
+
+def run_capture(cmd: list[str], timeout: int = 20) -> tuple[int, str]:
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, env=env_with_path())
+        return p.returncode, (p.stdout + p.stderr).strip()
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return 127, str(exc)
+
+
+# ----------------------------------------------------------------------------- doctor
+def cmd_doctor(_args) -> int:
+    rows: list[tuple[str, str, str]] = []
+
+    def add(name: str, ok: bool | None, detail: str) -> None:
+        rows.append(("ok" if ok else ("warn" if ok is None else "FAIL"), name, detail))
+
+    machine = os.uname().machine
+    add("architecture", machine == "arm64", machine)
+    for tool, args_, required in (("brew", ["--version"], True), ("git", ["--version"], True),
+                                  ("node", ["--version"], True), ("npx", ["--version"], True),
+                                  ("python3", ["--version"], True), ("uv", ["--version"], True),
+                                  ("mcp-for-blender", ["--help"], True)):
+        path = shutil.which(tool, path=env_with_path()["PATH"])
+        if not path:
+            add(tool, False if required else None, "not found")
+            continue
+        code, out = run_capture([path] + args_)
+        first = out.splitlines()[0] if out else ""
+        add(tool, code == 0, f"{first[:60]}  ({path})")
+
+    if BLENDER_BIN.exists():
+        code, out = run_capture([str(BLENDER_BIN), "--version"], timeout=60)
+        add("Blender", code == 0, out.splitlines()[0] if out else "?")
+        archs = run_capture(["lipo", "-archs", str(BLENDER_BIN)])[1]
+        add("Blender native arm64", "arm64" in archs, archs)
+        addons = list((Path.home() / "Library/Application Support/Blender").glob("*/scripts/addons/blender_mcp.py"))
+        add("Blender MCP add-on file", bool(addons), ", ".join(str(a.parent.parent.parent.name) for a in addons) or "missing")
+    else:
+        add("Blender", False, f"{BLENDER_APP} missing")
+
+    add("Roblox Studio", STUDIO_APP.exists(), str(STUDIO_APP))
+    if STUDIO_MCP.exists():
+        archs = run_capture(["lipo", "-archs", str(STUDIO_MCP)])[1]
+        add("Studio MCP binary", "arm64" in archs, f"{STUDIO_MCP.name} ({archs})")
+    else:
+        add("Studio MCP binary", False, "StudioMCP missing - update Roblox Studio")
+
+    mcp_json = HOME / ".mcp.json"
+    if mcp_json.exists():
+        try:
+            servers = json.loads(mcp_json.read_text()).get("mcpServers", {})
+            want = {"Roblox_Studio", "blender", "meshy", "tripo", "fal-ai"}
+            add(".mcp.json", want <= set(servers), ", ".join(servers))
+        except json.JSONDecodeError as exc:
+            add(".mcp.json", False, f"invalid JSON: {exc}")
+    else:
+        add(".mcp.json", False, "missing - run: bin/jamnova mcp-config")
+
+    env_path = HOME / ".env"
+    if env_path.exists():
+        mode = oct(env_path.stat().st_mode & 0o777)
+        add(".env permissions", (env_path.stat().st_mode & 0o077) == 0, mode)
+        dotenv = read_dotenv()
+        for key in ("MESHY_API_KEY", "TRIPO_API_KEY", "FAL_KEY", "POLYPIZZA_API_KEY"):
+            add(f".env {key}", None if not dotenv.get(key) else True, "set" if dotenv.get(key) else "empty (optional)")
+    else:
+        add(".env", None, "missing (optional) - copy .env.example")
+
+    skill = HOME / ".claude/skills/roblox-environment-artist/SKILL.md"
+    add("environment artist skill", skill.exists(), str(skill.relative_to(HOME)))
+    art_files = ("ART_STYLE.md", "LESSONS_LEARNED.md", "QA.md", "references/INDEX.md")
+    missing = [f"art/{n}" for n in art_files if not (HOME / "art" / n).exists()]
+    add("art standard, lessons, QA gate, references", not missing,
+        "art/" if not missing else "missing: " + ", ".join(missing))
+    claude_md = HOME / "CLAUDE.md"
+    wired = claude_md.exists() and all(n in claude_md.read_text() for n in ("art/ART_STYLE.md", "art/LESSONS_LEARNED.md", "art/QA.md"))
+    add("CLAUDE.md points at the art standard", wired, "CLAUDE.md")
+    wb = HOME / "vendor/world-builder/.claude/skills/build-world/SKILL.md"
+    add("World Builder checkout", wb.exists(), "vendor/world-builder")
+    for key in ("generated", "reference", "textures", "blender", "roblox_ready", "previews"):
+        add(f"dir {PATHS[key].relative_to(HOME)}", PATHS[key].is_dir(), "")
+
+    width = max(len(r[1]) for r in rows)
+    for status, name, detail in rows:
+        print(f"[{status:4}] {name.ljust(width)}  {detail}")
+    failed = [r for r in rows if r[0] == "FAIL"]
+    print(f"\n{len(rows) - len(failed)}/{len(rows)} checks passed" + (f", {len(failed)} FAILED" if failed else ""))
+    return 1 if failed else 0
+
+
+# ----------------------------------------------------------------------------- launchers
+def cmd_mcp_config(args) -> int:
+    cmd = [sys.executable, str(HOME / "scripts/gen_mcp_config.py")]
+    if args.print:
+        cmd.append("--print")
+    if args.desktop:
+        cmd.append("--desktop")
+    return subprocess.call(cmd)
+
+
+def cmd_blender(args) -> int:
+    if not BLENDER_BIN.exists():
+        raise SystemExit(f"{BLENDER_APP} not found (brew install --cask blender)")
+    # Launched through LaunchServices (`open`) so Blender is a normal GUI app that outlives the
+    # shell or agent that started it. API keys are NOT passed on the command line: the startup
+    # script reads them from .env inside Blender's own process.
+    port = read_dotenv().get("BLENDER_PORT") or "9876"
+    PATHS["logs"].mkdir(exist_ok=True)
+    log_path = PATHS["logs"] / "blender.log"
+    blender_args = ["--online-mode", "--python", str(HOME / "pipeline/blender/jamnova_startup.py")]
+    if args.file:
+        blender_args.insert(0, str(Path(args.file).expanduser().resolve()))
+    cmd = ["open", "-n", "-a", str(BLENDER_APP), "--stdout", str(log_path), "--stderr", str(log_path),
+           "--env", f"JAMNOVA_HOME={HOME}", "--env", f"BLENDER_PORT={port}", "--args", *blender_args]
+    code = subprocess.call(cmd)
+    if code == 0:
+        print(f"Blender starting; MCP bridge on localhost:{port}; log: {log_path}")
+    return code
+
+
+def cmd_studio(_args) -> int:
+    if not STUDIO_APP.exists():
+        raise SystemExit(f"{STUDIO_APP} not found")
+    return subprocess.call(["open", "-a", str(STUDIO_APP)])
+
+
+# ----------------------------------------------------------------------------- fetch
+def cmd_fetch(args) -> int:
+    slug = slugify(args.slug)
+    url = urllib.parse.urlparse(args.url)
+    if url.scheme != "https":
+        raise SystemExit("only https:// URLs are accepted")
+    ext = (args.ext or Path(url.path).suffix or "").lower()
+    if ext and not ext.startswith("."):
+        ext = "." + ext
+    if ext not in MODEL_EXTS:
+        raise SystemExit(f"cannot tell the file type from the URL; pass --ext (one of {', '.join(MODEL_EXTS)})")
+    dest_dir = PATHS["generated"] / args.provider / slug
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    dest = dest_dir / f"{slug}{ext}"
+    if dest.exists() and not args.force:
+        raise SystemExit(f"{dest} exists; pass --force to replace it")
+    tmp = dest.with_suffix(dest.suffix + ".part")
+    req = urllib.request.Request(args.url, headers={"User-Agent": "jamnova-fetch/1.0"})
+    total = 0
+    with urllib.request.urlopen(req, timeout=120) as resp, open(tmp, "wb") as fh:
+        while chunk := resp.read(1 << 20):
+            total += len(chunk)
+            if total > MAX_DOWNLOAD:
+                fh.close()
+                tmp.unlink(missing_ok=True)
+                raise SystemExit("download exceeds 300 MB; aborting")
+            fh.write(chunk)
+    tmp.replace(dest)
+    meta = {"slug": slug, "provider": args.provider, "file": str(dest.relative_to(HOME)), "bytes": total,
+            "host": url.netloc, "prompt": args.prompt or "", "task_id": args.task_id or "",
+            "fetched": dt.datetime.now().astimezone().isoformat(timespec="seconds")}
+    (dest_dir / "source.json").write_text(json.dumps(meta, indent=2) + "\n")
+    print(f"saved {dest.relative_to(HOME)} ({total / 1e6:.2f} MB)")
+    return 0
+
+
+# ----------------------------------------------------------------------------- prep
+def cmd_prep(args) -> int:
+    if not BLENDER_BIN.exists():
+        raise SystemExit(f"{BLENDER_APP} not found")
+    src = Path(args.input).expanduser().resolve()
+    if not src.exists():
+        raise SystemExit(f"input not found: {src}")
+    slug = slugify(args.slug or src.stem)
+    dotenv = read_dotenv()
+    max_tris = args.max_tris or int(dotenv.get("JAMNOVA_MAX_TRIS") or 10000)
+    tex_size = args.tex_size or int(dotenv.get("JAMNOVA_TEX_SIZE") or 1024)
+    out_dir = PATHS["roblox_ready"] / slug
+    cmd = [str(BLENDER_BIN), "-b", "--factory-startup", "--python-exit-code", "1",
+           "--python", str(HOME / "pipeline/blender/roblox_prep.py"), "--",
+           "--input", str(src), "--slug", slug, "--out-dir", str(out_dir),
+           "--blend-dir", str(PATHS["blender"]), "--preview-dir", str(PATHS["previews"]),
+           "--max-tris", str(max_tris), "--tex-size", str(tex_size),
+           "--source-units", args.source_units, "--origin", args.origin, "--formats", args.formats]
+    if args.height_studs:
+        cmd += ["--height-studs", str(args.height_studs)]
+    if args.keep_parts:
+        cmd.append("--keep-parts")
+    if args.keep_normals:
+        cmd.append("--keep-normals")
+    if args.no_preview:
+        cmd.append("--no-preview")
+    PATHS["logs"].mkdir(exist_ok=True)
+    log_path = PATHS["logs"] / f"prep-{slug}.log"
+    proc = subprocess.run(cmd, capture_output=True, text=True, env=env_with_path())
+    log_path.write_text(proc.stdout + "\n--- stderr ---\n" + proc.stderr)
+    for line in proc.stdout.splitlines():
+        if line.startswith("[roblox_prep]"):
+            print(line)
+    manifest_path = out_dir / f"{slug}.manifest.json"
+    if proc.returncode != 0 or not manifest_path.exists():
+        tail = "\n".join((proc.stdout + proc.stderr).splitlines()[-15:])
+        print(f"prep FAILED (exit {proc.returncode}); full log: {log_path}\n{tail}", file=sys.stderr)
+        return 1
+    manifest = json.loads(manifest_path.read_text())
+    entry = {"slug": slug, "created": manifest["created"], "provider": args.provider or "",
+             "source": os.path.relpath(src, HOME) if str(src).startswith(str(HOME)) else str(src),
+             "triangles": manifest["triangles_out"], "size_studs": manifest["roblox_size_studs"],
+             "exports": {k: os.path.relpath(v["path"], HOME) for k, v in manifest["exports"].items()},
+             "manifest": os.path.relpath(manifest_path, HOME), "roblox_ready": manifest["roblox_ready"],
+             "roblox_asset_id": None}
+    with open(PATHS["registry"], "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(entry) + "\n")
+    s = manifest["roblox_size_studs"]
+    print(f"\n{slug}: {manifest['triangles_in']} -> {manifest['triangles_out']} tris, "
+          f"{s['X']} x {s['Y']} x {s['Z']} studs (Roblox X/Y/Z)")
+    for kind, rel in entry["exports"].items():
+        print(f"  {kind}: {rel}")
+    if manifest["preview"]["path"]:
+        print(f"  preview: {os.path.relpath(manifest['preview']['path'], HOME)}")
+    for warning in manifest["warnings"]:
+        print(f"  warning: {warning}")
+    return 0 if manifest["roblox_ready"] else 2
+
+
+# ----------------------------------------------------------------------------- qa
+def cmd_qa(args) -> int:
+    """Render the QA contact sheet for an asset (see art/QA.md)."""
+    if not BLENDER_BIN.exists():
+        raise SystemExit(f"{BLENDER_APP} not found")
+    target = Path(args.asset).expanduser()
+    if target.suffix.lower() in MODEL_EXTS and target.exists():
+        src, slug = target.resolve(), slugify(target.stem)
+    else:
+        slug = slugify(args.asset)
+        src = PATHS["roblox_ready"] / slug / f"{slug}.glb"
+        if not src.exists():
+            raise SystemExit(f"no prepped asset at {src}; run `jamnova prep` first or pass a model file")
+    stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
+    out = Path(args.out).expanduser().resolve() if args.out else PATHS["qa"] / slug / f"{slug}-{stamp}.png"
+    cmd = [str(BLENDER_BIN), "-b", "--factory-startup", "--python-exit-code", "1",
+           "--python", str(HOME / "pipeline/blender/qa_render.py"), "--",
+           "--input", str(src), "--out", str(out), "--tile", str(args.tile)]
+    if args.reference:
+        ref = Path(args.reference).expanduser().resolve()
+        if not ref.exists():
+            raise SystemExit(f"reference not found: {ref}")
+        cmd += ["--reference", str(ref)]
+    PATHS["logs"].mkdir(exist_ok=True)
+    log_path = PATHS["logs"] / f"qa-{slug}.log"
+    proc = subprocess.run(cmd, capture_output=True, text=True, env=env_with_path())
+    log_path.write_text(proc.stdout + "\n--- stderr ---\n" + proc.stderr)
+    if proc.returncode != 0 or not out.exists():
+        tail = "\n".join((proc.stdout + proc.stderr).splitlines()[-15:])
+        print(f"qa FAILED (exit {proc.returncode}); full log: {log_path}\n{tail}", file=sys.stderr)
+        return 1
+    meta = json.loads(Path(str(out) + ".json").read_text())
+    rel = os.path.relpath(out, HOME) if str(out).startswith(str(HOME)) else str(out)
+    print(f"{slug}: {meta['triangles']} tris in {len(meta['parts'])} part(s)")
+    print(f"  sheet:  {rel}")
+    print("  layout: " + " | ".join(meta["layout"][0]) + "  /  " + " | ".join(meta["layout"][1]))
+    if args.max_tris and meta["triangles"] > args.max_tris:
+        print(f"  OVER BUDGET: {meta['triangles']} > {args.max_tris} triangles")
+        return 2
+    print("  next: look at the sheet and work through art/QA.md before calling the asset done")
+    return 0
+
+
+def cmd_measure(args) -> int:
+    """Measure models (references or our own exports) with pipeline/blender/measure_models.py."""
+    if not BLENDER_BIN.exists():
+        raise SystemExit(f"{BLENDER_APP} not found")
+    exts = (".fbx", ".glb", ".gltf", ".obj")
+    files = []
+    for item in args.targets:
+        path = Path(item).expanduser()
+        if path.is_dir():
+            files += sorted(f for f in path.iterdir() if f.suffix.lower() in exts)
+        elif path.exists() and path.suffix.lower() in exts:
+            files.append(path)
+        else:
+            slug = slugify(item)
+            src = PATHS["roblox_ready"] / slug / f"{slug}.glb"
+            if not src.exists():
+                raise SystemExit(f"nothing to measure at {item}")
+            files.append(src)
+    if not files:
+        raise SystemExit("no model files found")
+    PATHS["logs"].mkdir(exist_ok=True)
+    out = Path(args.out).expanduser().resolve() if args.out else PATHS["logs"] / "measure.json"
+    cmd = [str(BLENDER_BIN), "-b", "--factory-startup", "--python-exit-code", "1",
+           "--python", str(HOME / "pipeline/blender/measure_models.py"), "--", "--out", str(out),
+           *[str(f.resolve()) for f in files]]
+    proc = subprocess.run(cmd, capture_output=True, text=True, env=env_with_path())
+    if proc.returncode != 0 or not out.exists():
+        tail = "\n".join((proc.stdout + proc.stderr).splitlines()[-15:])
+        print(f"measure FAILED (exit {proc.returncode})\n{tail}", file=sys.stderr)
+        return 1
+    data = json.loads(out.read_text())
+    models = data["models"]
+
+    def med(values):
+        values = sorted(values)
+        return values[len(values) // 2] if values else 0
+
+    head = f"{'model':34s} {'tris':>6s} {'isl':>4s} {'P/S/T':>9s} {'dens':>6s} {'raw90':>6s} {'bevel/L':>8s} {'/piece':>6s} {'turn':>5s} {'sides':>9s} {'smooth':>6s}"
+    rows = []
+    for name, m in models.items():
+        b = m["bevel"]
+        rows.append(f"{name[:34]:34s} {m['tris']:6d} {m['islands']:4d} {'/'.join(map(str, m['tiers'])):>9s} "
+                    f"{m['density']:6.0f} {m['raw_hard']:6.2f} {b['width_median']:8.3f} {b['of_piece_median']:6.2f} {b['turn_median']:5.0f} "
+                    f"{','.join(map(str, m['ring_sides'])):>9s} {m['smooth']:6.2f}")
+    if len(rows) <= args.rows:
+        print(head)
+        print("\n".join(rows))
+    if len(models) > 1:
+        with_bevel = [m for m in models.values() if m["bevel"]["strips"]]
+        print(f"{len(models)} models: median tris {med([m['tris'] for m in models.values()])}, "
+              f"islands {med([m['islands'] for m in models.values()])}, "
+              f"density {med([m['density'] for m in models.values()]):.0f}, "
+              f"raw 90-degree share {med([m['raw_hard'] for m in models.values()]):.2f}, "
+              f"bevel/L {med([m['bevel']['width_median'] for m in with_bevel]):.3f}, "
+              f"bevel/piece {med([m['bevel']['of_piece_median'] for m in with_bevel]):.2f} "
+              f"(turn {med([m['bevel']['turn_median'] for m in with_bevel]):.0f} deg), "
+              f"smooth {med([m['smooth'] for m in models.values()]):.2f}")
+    for name, why in data["failed"].items():
+        print(f"  FAILED {name}: {why}")
+    print(f"  full figures: {os.path.relpath(out, HOME) if str(out).startswith(str(HOME)) else out}")
+    return 0
+
+
+def cmd_list(_args) -> int:
+    if not PATHS["registry"].exists():
+        print("registry is empty")
+        return 0
+    latest: dict[str, dict] = {}
+    for line in PATHS["registry"].read_text().splitlines():
+        if line.strip():
+            entry = json.loads(line)
+            latest[entry["slug"]] = entry
+    print(f"{'slug':28} {'tris':>7} {'size (studs)':22} {'ready':6} asset id")
+    for slug, e in sorted(latest.items()):
+        s = e["size_studs"]
+        size = f"{s['X']:.1f} x {s['Y']:.1f} x {s['Z']:.1f}"
+        print(f"{slug:28} {e['triangles']:>7} {size:22} {str(e['roblox_ready']):6} {e.get('roblox_asset_id') or '-'}")
+    return 0
+
+
+def cmd_record(args) -> int:
+    """Attach a Roblox asset ID to the newest registry entry for a slug."""
+    slug = slugify(args.slug)
+    if not args.asset_id.isdigit():
+        raise SystemExit("--asset-id must be the numeric Roblox asset ID")
+    latest = None
+    if PATHS["registry"].exists():
+        for line in PATHS["registry"].read_text().splitlines():
+            if line.strip():
+                entry = json.loads(line)
+                if entry["slug"] == slug:
+                    latest = entry
+    if latest is None:
+        raise SystemExit(f"no registry entry for {slug}; run 'jamnova prep' first")
+    latest = dict(latest, roblox_asset_id=args.asset_id,
+                  recorded=dt.datetime.now().astimezone().isoformat(timespec="seconds"))
+    with open(PATHS["registry"], "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(latest) + "\n")
+    print(f"{slug}: rbxassetid://{args.asset_id}")
+    return 0
+
+
+def cmd_test(args) -> int:
+    uv = shutil.which("uv", path=env_with_path()["PATH"])
+    if not uv:
+        raise SystemExit("uv not found (brew install uv)")
+    cmd = [uv, "run", "--quiet", str(HOME / "mcp/smoke_test.py")]
+    if args.only:
+        cmd += ["--only", *args.only]
+    return subprocess.call(cmd, env=env_with_path())
+
+
+def cmd_paths(_args) -> int:
+    print(json.dumps({k: str(v) for k, v in PATHS.items()}, indent=2))
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(prog="jamnova", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="command", required=True)
+    sub.add_parser("doctor").set_defaults(fn=cmd_doctor)
+    p = sub.add_parser("mcp-config")
+    p.add_argument("--print", action="store_true")
+    p.add_argument("--desktop", action="store_true")
+    p.set_defaults(fn=cmd_mcp_config)
+    p = sub.add_parser("blender")
+    p.add_argument("file", nargs="?")
+    p.set_defaults(fn=cmd_blender)
+    sub.add_parser("studio").set_defaults(fn=cmd_studio)
+    p = sub.add_parser("fetch")
+    p.add_argument("url")
+    p.add_argument("--provider", required=True, choices=PROVIDERS)
+    p.add_argument("--slug", required=True)
+    p.add_argument("--ext")
+    p.add_argument("--prompt")
+    p.add_argument("--task-id")
+    p.add_argument("--force", action="store_true")
+    p.set_defaults(fn=cmd_fetch)
+    p = sub.add_parser("prep")
+    p.add_argument("input")
+    p.add_argument("--slug")
+    p.add_argument("--provider", choices=PROVIDERS)
+    p.add_argument("--max-tris", type=int)
+    p.add_argument("--tex-size", type=int)
+    p.add_argument("--height-studs", type=float, help="scale uniformly so the asset is this tall")
+    p.add_argument("--source-units", choices=["metres", "studs"], default="metres")
+    p.add_argument("--origin", choices=["bottom", "center", "keep"], default="bottom")
+    p.add_argument("--keep-parts", action="store_true")
+    p.add_argument("--keep-normals", action="store_true",
+                   help="trust source face directions (hand-built meshes)")
+    p.add_argument("--formats", default="fbx,glb")
+    p.add_argument("--no-preview", action="store_true")
+    p.set_defaults(fn=cmd_prep)
+    p = sub.add_parser("qa", help="multi-angle QA sheet for a prepped asset (slug) or a model file")
+    p.add_argument("asset")
+    p.add_argument("--reference", help="image to place beside the renders")
+    p.add_argument("--tile", type=int, default=512)
+    p.add_argument("--max-tris", type=int, help="fail if the asset is over this budget")
+    p.add_argument("--out")
+    p.set_defaults(fn=cmd_qa)
+    p = sub.add_parser("measure", help="measure bevels, detail and construction of model files, folders or prepped slugs")
+    p.add_argument("targets", nargs="+")
+    p.add_argument("--out", help="where to write the full figures (JSON)")
+    p.add_argument("--rows", type=int, default=40, help="print per-model rows when there are at most this many")
+    p.set_defaults(fn=cmd_measure)
+    sub.add_parser("list").set_defaults(fn=cmd_list)
+    p = sub.add_parser("record")
+    p.add_argument("slug")
+    p.add_argument("--asset-id", required=True)
+    p.set_defaults(fn=cmd_record)
+    p = sub.add_parser("test")
+    p.add_argument("--only", nargs="+")
+    p.set_defaults(fn=cmd_test)
+    sub.add_parser("paths").set_defaults(fn=cmd_paths)
+    args = ap.parse_args()
+    return args.fn(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

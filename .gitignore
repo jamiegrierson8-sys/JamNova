@@ -1,0 +1,30 @@
+# Secrets and machine-generated config
+.env
+.mcp.json
+backups/
+
+# Third-party checkouts (re-cloned by scripts/bootstrap.sh at a pinned commit)
+vendor/
+
+# Binary assets: keep the folder layout, not the contents
+assets/generated/**
+assets/reference/**
+assets/textures/**
+assets/blender/**
+assets/roblox-ready/**
+assets/previews/**
+worlds/**
+input/**
+!**/.gitkeep
+!worlds/README.md
+
+# Tool output
+docs/test-results/
+meshy_output/
+__pycache__/
+*.pyc
+*.blend1
+.DS_Store
+
+# Logs
+logs/

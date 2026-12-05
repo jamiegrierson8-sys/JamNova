@@ -1,0 +1,85 @@
+{
+ "models": {
+  "gaming-pc.glb": {
+   "dims": [
+    3.0,
+    2.0,
+    3.0
+   ],
+   "tris": 11244,
+   "parts": 27,
+   "islands": 137,
+   "tiers": [
+    21,
+    39,
+    77
+   ],
+   "smallest_island": 0.038,
+   "density": 495.8,
+   "edge_mix": {
+    "flat": 0.315,
+    "curve": 0.239,
+    "soft": 0.233,
+    "firm": 0.01,
+    "hard": 0.203
+   },
+   "raw_hard": 0.454,
+   "bevel": {
+    "strips": 2796,
+    "width_median": 0.009,
+    "width_q75": 0.0175,
+    "of_piece_median": 0.037,
+    "of_piece_q75": 0.053,
+    "turn_median": 33.7
+   },
+   "ring_sides": [
+    16,
+    8,
+    12
+   ],
+   "smooth": 0.78,
+   "custom_normals": true
+  },
+  "gaming-pc-v2/gaming-pc.glb": {
+   "dims": [
+    3.0,
+    2.0,
+    3.0
+   ],
+   "tris": 1146,
+   "parts": 10,
+   "islands": 135,
+   "tiers": [
+    17,
+    30,
+    88
+   ],
+   "smallest_island": 0.046,
+   "density": 103.5,
+   "edge_mix": {
+    "flat": 0.348,
+    "curve": 0.033,
+    "soft": 0.193,
+    "firm": 0.053,
+    "hard": 0.373
+   },
+   "raw_hard": 0.603,
+   "bevel": {
+    "strips": 149,
+    "width_median": 0.0539,
+    "width_q75": 0.0786,
+    "of_piece_median": 0.118,
+    "of_piece_q75": 0.195,
+    "turn_median": 45.0
+   },
+   "ring_sides": [
+    8,
+    7,
+    11
+   ],
+   "smooth": 0.23,
+   "custom_normals": true
+  }
+ },
+ "failed": {}
+}

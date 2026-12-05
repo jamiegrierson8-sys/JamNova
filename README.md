@@ -1,0 +1,63 @@
+# JamNova workstation
+
+An AI-assisted Roblox game-development workspace: five MCP integrations, a central asset
+library, a generate → clean → export → import pipeline, and an environment-artist skill.
+
+| Integration | What it is | How it connects |
+|---|---|---|
+| **Roblox Studio** | Roblox's official MCP server, built into Studio | local binary inside `RobloxStudio.app` |
+| **Blender** | `mcp-for-blender` 2.5.0 (ahujasid) + its add-on | local server ↔ add-on socket on `localhost:9876` |
+| **Meshy** | Meshy's official MCP server | hosted, browser sign-in (or local with an API key) |
+| **Tripo** | Tripo Studio's official MCP server | hosted, browser sign-in |
+| **World Builder** | Top3d-ai/world-builder skill pack + fal.ai MCP | vendored checkout + hosted fal server |
+
+## Daily use
+
+```bash
+bin/jamnova blender        # start Blender with the MCP bridge
+bin/jamnova studio         # open Roblox Studio (open a place; MCP server enabled in Assistant)
+bin/jamnova test           # confirm all five integrations
+```
+
+Then open this folder in Claude Code and ask for what you want, for example
+*"Build a small sun-bleached fishing dock next to the spawn"* or
+*"Generate a chunky treasure chest, 4 studs tall, and bring it into Studio"*.
+The `roblox-environment-artist` skill takes it from there.
+
+Without an agent, the pipeline is three commands:
+
+```bash
+bin/jamnova fetch "<download url>" --provider meshy --slug treasure-chest
+bin/jamnova prep assets/generated/meshy/treasure-chest/treasure-chest.glb --slug treasure-chest --height-studs 4
+bin/jamnova list
+```
+
+## Where things live
+
+```
+assets/reference/            reference and concept images
+assets/generated/<provider>/ raw AI output, untouched (meshy, tripo, fal, roblox, blender)
+assets/textures/             texture sets and palettes
+assets/blender/              Blender projects (one working .blend per prepped asset)
+assets/roblox-ready/<slug>/  final .glb + .fbx + manifest — the Studio upload folder
+assets/previews/             a preview render per asset; QA sheets under qa/<slug>/
+assets/registry.jsonl        every prepped asset, its size, triangle count and Roblox asset ID
+worlds/<slug>/               per-environment brief, style bible, plan, captures, log
+art/                         the artistic standard: ART_STYLE.md, LESSONS_LEARNED.md, QA.md,
+                             and references/ (annotated reference images and asset renders)
+pipeline/                    Blender prep script and Luau recipes for Studio
+mcp/                         launchers, smoke test, shell tool-caller
+.claude/skills/              the environment-artist skill
+vendor/world-builder/        third-party checkout (reference only)
+backups/                     copies of every config this setup touched
+```
+
+## Documentation
+
+- [docs/SETUP.md](docs/SETUP.md) — what was installed and why, and how to reproduce it on another Mac
+- [docs/WORKFLOW.md](docs/WORKFLOW.md) — the asset pipeline and environment workflow in detail
+- [docs/TEST-REPORT.md](docs/TEST-REPORT.md) — what has been tested, with results, and what is still pending
+- [art/ART_STYLE.md](art/ART_STYLE.md) — the visual standard: what you have confirmed, what the agent is still assuming
+- [art/LESSONS_LEARNED.md](art/LESSONS_LEARNED.md) — mistakes, fixes and the modelling rules that came out of them
+- [art/QA.md](art/QA.md) — the check every asset goes through before it is shown to you
+- [art/references/INDEX.md](art/references/INDEX.md) — the annotated reference library
