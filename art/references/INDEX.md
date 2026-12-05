@@ -30,6 +30,15 @@ the techniques taken from them: `MODELS.md`. Their textures and materials: `TEXT
 
 ## Approved benchmarks
 
+### gaming PC, version 5 — approved 2026-12-05 ("perfect")
+
+"To me the PC in V5 was / is perfect. The PC that is currently on the desk in the workspace is
+perfect." (C24) The first benchmark to compare any new work with, and not to be changed unless
+the user asks. Files: collection `JamNova_gaming-pc` in `assets/blender/desk-set.blend`,
+`pipeline/blender/builds/gaming_pc.py`, `assets/roblox-ready/gaming-pc/`; capture
+`renders/gaming-pc/v5-roof-back-far-side-viewport.png`; review `renders/gaming-pc/review.md`.
+14,866 triangles, 2.07 × 2.08 × 1.40 studs (two-thirds of version 4's size), the set's atlas.
+
 ### gaming PC, version 4 — approved 2026-12-05 ("broadly approved in style and quality")
 
 "Approximately 90% of the way towards the artistic standard I want… particularly the
@@ -102,7 +111,8 @@ any maker's marks.
 "Having reviewed the different iterations, I believe Desk V2 is the strongest version
 artistically. Let's revert to Desk V2 and use that as our baseline for further development."
 "The objective is to refine what already works, not reinvent it." (C23) The version to refine,
-one improvement at a time; not declared finished.
+one improvement at a time; not declared finished. Its texturing, with the PC's, is liked as it
+is: "I am a big fan of the texturing style used in desk v2 and pc v5." (C25)
 
 The first pass (`renders/desk-set/v1-family-viewport.png`) was "a strong result overall" but
 "too soft, rounded or over-smoothed" in places (C19); kept as `desk_set_v1.py`,

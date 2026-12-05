@@ -40,6 +40,8 @@ user's words move it.
 | C21 | 2026-12-05 | Of the first style study: "sophisticated, recognisable objects with selectively exaggerated features, not ordinary objects made cartoonish by excessive tapering, thick borders and decorative attachments". | **Set aside by C23**, same tag |
 | C22 | 2026-12-05 | Of the second style study: its texturing "a significant regression"; "Avoid both extremes"; "Do not apply artistic techniques uniformly across every component"; "The original gaming PC is still a strong artistic benchmark. We should be evolving that style, not abandoning it entirely." | **Set aside by C23**, same tag |
 | C23 | 2026-12-05 | "Having reviewed the different iterations, I believe Desk V2 is the strongest version artistically. Let's revert to Desk V2 and use that as our baseline for further development." "Please restore the associated modelling methodology, artistic direction and workflow, rather than simply restoring the model itself. Preserve the existing versions in Git so that we can revisit them if necessary." "From this point onwards, I want us to iterate incrementally. Avoid making sweeping changes to the established workflow or artistic direction unless explicitly requested." "The objective is to refine what already works, not reinvent it." "For now, restore Desk V2 and its associated workflow without introducing any further artistic changes. We will evaluate improvements individually from there." | All work, and how I work. Desk V2 is the desk set's second pass. Everything below this table is as it stood when Desk V2 was built; it changes only one evaluated improvement at a time |
+| C24 | 2026-12-05 | "To me the PC in V5 was / is perfect. The PC that is currently on the desk in the workspace is perfect." | The gaming PC as it stands in the Desk V2 scene (version 5, `gaming_pc.py`). Approved without reservation: the benchmark for the set, and not to be changed unless the user asks |
+| C25 | 2026-12-05 | "I am a big fan of the texturing style used in desk v2 and pc v5." | How to texture when an asset is textured: the shared gradient atlas and palette of Desk V2 and PC v5 (`references/TEXTURES.md`, `desk_set_common.py`). It does not say when to texture (C15, open question 9) |
 
 **Not confirmed yet** (do not behave as if it were):
 
@@ -51,8 +53,8 @@ user's words move it.
 - How I turned C19 into rules is mine: every chamfer a hard-bordered facet, profile bends over
   15 degrees creased, soft shading only for parts meant to be soft.
 - The palette (now in `pipeline/blender/builds/desk_set_common.py`) was my choice under
-  "creative freedom"; v4's use of it was approved as "texture quality", the wood, violet and
-  fabric swatches added for the set were not.
+  "creative freedom". Its use on Desk V2 and PC v5 is now liked as a whole (C25: "a big fan of
+  the texturing style"); no single swatch has been singled out either way.
 - The set's sizes (desk 9 × 4 × 2.95, the tower at two-thirds of its old size) are mine.
 - The style standard is the reference models (C12, `references/MODELS.md`). The one image
   supplied so far is a *subject* reference (see `references/INDEX.md`).
@@ -266,3 +268,7 @@ Answer any of these in passing and it moves to section 1.
   reference index and the kit were restored to their state when Desk V2 was built; C20–C22 and
   the style studies are set aside and kept in git (`archive/style-experiments-2026-12-05`).
   No artistic change was made in the restoration. From here: one improvement at a time.
+- 2026-12-05 — C24 recorded: gaming PC version 5, as on the desk in the Desk V2 scene, is
+  "perfect". It is the approved benchmark and is left untouched.
+- 2026-12-05 — C25 recorded: the texturing style of Desk V2 and PC v5 is the one to use when
+  an asset is textured. No change to the method.

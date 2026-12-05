@@ -70,6 +70,9 @@ saturated colour is kept for accents, or for a whole object that is meant to be 
    joined into fewer objects.
 4. Printed flat surfaces only (screens, signs, maps) get a drawn texture of their own.
 
+**Approved in style** (the user, 2026-12-05, ART_STYLE C25): "I am a big fan of the texturing
+style used in desk v2 and pc v5." Keep to this method and this atlas when texturing.
+
 Used on gaming PC v4 (its "texture quality" approved, ART_STYLE C17) and on the desk set, whose
 ten assets share one atlas and one material (`pipeline/blender/builds/desk_set_common.py`: 24
 swatches, the spectrum strip, two drawn screens). Recess floors can be painted dark inside the

@@ -554,8 +554,6 @@ Nothing below has been observed; treat it as a risk until it has.
 - `pipeline/roblox/style_parts.luau` (now for version 4) has never been compiled or run in
   Studio.
 
-- Whether the single wide chamfer and the gradient-atlas colouring (first used on gaming PC
-  v4) are what the user wants: no verdict yet.
 
 - The desk set in Roblox: ten textured GLBs sharing one atlas (each import would embed its own
   copy), object names now prefixed per asset (`PC_…`, `Desk_…`), which

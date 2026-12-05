@@ -1,8 +1,9 @@
 # gaming-pc — review
 
-Status: **version 4 broadly approved in style and quality** (the user, 2026-12-05, ART_STYLE
-C17: "approximately 90% of the way towards the artistic standard I want"). Version 5, which
-applies their five notes, awaits a verdict.
+Status: **version 5 approved, "perfect"** (the user, 2026-12-05, ART_STYLE C24: "To me the PC in
+V5 was / is perfect. The PC that is currently on the desk in the workspace is perfect."). Do
+not change it unless asked. Version 4 was "broadly approved in style and quality" before it
+(C17: "approximately 90% of the way towards the artistic standard I want").
 Version / date: 5 — 2026-12-05
 Result: 14,866 triangles, 24 objects, 2.07 × 2.08 × 1.40 studs (Roblox X/Y/Z): two-thirds of
 v4's size, to sit on the set's desk. Multiply by 1.5 for the old 3 × 3 × 2.
