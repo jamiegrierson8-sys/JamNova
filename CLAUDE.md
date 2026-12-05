@@ -18,7 +18,8 @@ environments in Roblox Studio. This file orients an agent working here; humans s
 - `pipeline/blender/` — modelling kit (`jamnova_kit.py`: use it for every scripted build),
   headless prep (`roblox_prep.py`), `measure_models.py`, Blender startup hook, and `builds/`
   (procedural prop scripts; `desk_set_common.py` is the shared palette, atlas and components
-  of the desk set, `desk_set.py` its assets and layout)
+  of the desk set, `desk_set.py` its assets, the desk scene's
+  layout and the asset lineup)
 - `pipeline/roblox/` — Luau recipes for `execute_luau` (container, fit, style parts, scatter, lighting, audit)
 - `assets/` — `reference/`, `generated/<provider>/`, `textures/`, `blender/`, `roblox-ready/`, `previews/`, `registry.jsonl`
 - `worlds/<slug>/` — one folder per environment: brief, style bible, plan, captures, log

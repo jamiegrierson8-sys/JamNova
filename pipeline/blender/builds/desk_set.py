@@ -9,6 +9,7 @@ Run in the live Blender (started with `bin/jamnova blender`):
     sys.path.insert(0, "<JamNova>/pipeline/blender/builds")
     import desk_set; importlib.reload(desk_set)
     desk_set.build_all()          # every asset at the origin in its own collection, then laid out
+    desk_set.lineup()             # the same assets again, each on its own, in a row in front of the scene
     desk_set.export_all()         # raw GLBs for `jamnova prep`
 
 Units are studs beside a 5-stud character. Every asset is built at the origin, front towards -Y,
@@ -98,131 +99,164 @@ def mirror(poly):
     return [(-x, y) for x, y in reversed(poly)]
 
 
+def corners(points, segs=3):
+    """An outline from (x, y, radius) corners: `round_poly` with a radius for each corner, so a long
+    flowing curve and a tight end can share one outline. A radius of 0 keeps the corner."""
+    out, n = [], len(points)
+    for i in range(n):
+        p, r = Vector(points[i][:2]), points[i][2]
+        d1 = (Vector(points[i - 1][:2]) - p).normalized()
+        d2 = (Vector(points[(i + 1) % n][:2]) - p).normalized()
+        theta = d1.angle(d2)
+        if r <= 0 or theta > math.pi - 1e-3:
+            out.append((p.x, p.y))
+            continue
+        turn = (math.pi - theta) * (1.0 if d2.x * d1.y - d2.y * d1.x >= 0 else -1.0)
+        c = p + (d1 + d2).normalized() * (r / math.sin(theta / 2))
+        start = p + d1 * (r / math.tan(theta / 2))
+        a0 = math.atan2(start.y - c.y, start.x - c.x)
+        steps = max(1, round(segs * abs(turn) / (math.pi / 2)))
+        out.extend((c.x + r * math.cos(a0 + turn * k / steps), c.y + r * math.sin(a0 + turn * k / steps)) for k in range(steps + 1))
+    return out
+
+
+def wedge(fr, outline, d0, low, high):
+    """A prism whose front face tilts: it passes through the (height, depth) pairs `low` and `high`."""
+    (y0, da), (y1, db) = low, high
+    k = (db - da) / (y1 - y0)
+    bm = prism(fr, outline, d0, max(da, db) + abs(k) * 4.0)
+    return kit.trim(bm, Frame(fr.p(0, y0, da), fr.n - fr.u * k, up=fr.u), 0.0)
+
+
+def above(fr, d):
+    """Edge test: both ends lie in front of depth d of frame fr."""
+    return lambda e: all((v.co - fr.o).dot(fr.n) > d for v in e.verts)
+
+
 def chair():
-    """About 3.3 x 3.0 x 5.3. A racing seat: winged, waisted backrest with pronounced bolsters, quilted
-    centre panels, strapped pillows, loop armrests, a five-star base. Upholstery is firm and faceted."""
+    """About 3.3 x 3.0 x 5.3. A racing seat after the user's reference (chair-rgb-grey-white): one flowing
+    winged back with the head built in, deep side bolsters with a light strip along their inner edge,
+    white chevrons and stripes, a head slot, a bucket seat, arched armrests, a five-star base.
+    Upholstery rims are rolled over in three steps, so they shade as one curve; the hard parts (base,
+    posts, hinge) keep the set's single chamfer."""
     a = Asset("gaming-chair", "Chair")
     add = a.add
+    roll = kit.bevel
+    both = (lambda q: q, mirror)
 
-    # ---- star base: one sloping leg with an accent inlay and one caster, five places
+    # ---- star base: one sloping leg and one caster with a pale hub, five places
     leg = Piece.of(chamfer(loft(R, [(rrect(0, 0.56, 0.52, 0.36, 0.07, segs=1), 0.10), (rrect(0, 0.37, 0.38, 0.24, 0.06, segs=1), 1.46)]),
                            width=0.06), CAPS)
-    inlay = Piece.of(chamfer(loft(R, [(rect(0, 0.663, 0.24, 0.08), 0.52), (rect(0, 0.549, 0.17, 0.08), 1.14)]), width=0.02), ACCENT)
     wheel = Piece.of(lathe(F, 1.28, 0.20, [(0.13, -0.17), (0.20, -0.12), (0.20, 0.12), (0.13, 0.17)]), RUBBER)
-    hubcap = [Piece.of(stud(fr, x, 0.20, 0.08, 0.165), ACCENT) for fr, x in ((F, 1.28), (B, -1.28))]
+    hubcap = [Piece.of(stud(fr, x, 0.20, 0.10, 0.165), WHITE) for fr, x in ((F, 1.28), (B, -1.28))]
     for k in range(5):
         m = turned(90 + 72 * k)
         add("Shell", None, leg.placed(m))
         add("Rubber", None, wheel.placed(m))
-        add("Accent", None, inlay.placed(m), *[cap.placed(m) for cap in hubcap])
+        add("Trim", None, *[cap.placed(m) for cap in hubcap])
     add("Shell", CAPS, lathe(UP, 0, 0, [(0.34, 0.30), (0.46, 0.40), (0.46, 0.70), (0.34, 0.80), (0.34, 0.86)]))
     add("Metal", ALU, lathe(UP, 0, 0, [(0.22, 0.80), (0.22, 1.26), (0.34, 1.38), (0.34, 1.50)]))
     add("Shell", CAPS, collar(UP, 0, 0, 0.22, 1.02, 0.18, 0.06))
 
-    # ---- seat: pan, an accent welt, a firm cushion, two centre panels and two raised bolsters
+    # ---- seat: pan, a cushion with a rolled rim, a bolster down each side that rises towards the back,
+    #      a light strip inside each bolster and a white outline on the centre
     add("Shell", CAPS, chamfer(prism(UP, rrect(0, 0.05, 1.6, 1.6, 0.12, segs=1), 1.42, 1.64), width=0.07))
-    plan = round_poly([(-1.16, -1.22), (1.16, -1.22), (1.06, 0.98), (-1.06, 0.98)], 0.14, segs=2)
+    plan = round_poly([(-1.14, -1.22), (1.14, -1.22), (1.06, 0.98), (-1.06, 0.98)], 0.26, segs=4)
     c0 = (0, -0.12)
     add("Shell", CAPS, chamfer(loft(UP, [(scaled(plan, 0.80, about=c0), 1.50), (scaled(plan, 0.96, about=c0), 1.66),
                                          (scaled(plan, 0.96, about=c0), 1.73)]), width=0.04, where=at(UP, 1.50)))
-    add("Accent", ACCENT, chamfer(prism(UP, plan, 1.70, 1.81), width=0.03))
-    add("Fabric", FABRIC, chamfer(prism(UP, scaled(plan, 0.985, about=c0), 1.78, 2.06), width=0.09, where=at(UP, 2.06)))
-    for y0, y1 in ((-1.04, -0.10), (-0.03, 0.52)):
-        add("Panels", FRAMES, chamfer(prism(UP, round_poly([(-0.56, y0), (0.56, y0), (0.56, y1), (-0.56, y1)], 0.06, segs=1), 1.98, 2.13),
-                                        width=0.05, where=at(UP, 2.13)))
-    add("Accent", ACCENT, chamfer(prism(UP, round_poly([(-0.40, -0.98), (0.40, -0.98), (0.0, -0.34)], 0.05, segs=1), 2.10, 2.17),
-                                  width=0.03, where=at(UP, 2.17)))
-    side = round_poly([(0.63, -1.20), (1.15, -1.20), (1.07, 0.64), (0.63, 0.64)], 0.10, segs=1)
-    for poly in (side, mirror(side)):
-        add("Fabric", FABRIC, chamfer(prism(UP, poly, 2.00, 2.31), width=0.10, where=at(UP, 2.31)))
+    cushion = prism(UP, plan, 1.70, 2.08)
+    roll(cushion, 0.16, 3, at(UP, 2.08))
+    roll(cushion, 0.04, 3, at(UP, 1.70))
+    add("Fabric", FABRIC, cushion)
+    side = corners([(0.68, -1.25, 0.16), (1.18, -1.25, 0.20), (1.10, 0.72, 0.13), (0.68, 0.72, 0.13)], 4)
+    for flip in both:
+        bolster = wedge(UP, flip(side), 1.66, (-1.20, 2.14), (0.70, 2.42))
+        roll(bolster, 0.12, 3, above(UP, 1.9))
+        roll(bolster, 0.04, 3, at(UP, 1.66))
+        add("Fabric", FABRIC, bolster)
+    lit = corners([(0.54, -0.55, 0.06), (0.71, -0.55, 0.06), (0.71, 0.62, 0.0), (0.54, 0.62, 0.0)], 2)
+    seat_glow = along((0, 1, 0), 0.62, -0.55, 0.52, 1.0, facing=(0, 0, 1))
+    for flip in both:
+        add("Glow", None, Piece.of(chamfer(prism(UP, flip(lit), 1.95, 2.15), width=0.03, where=at(UP, 2.15)), seat_glow))
+    add("Trim", WHITE, chamfer(ring(UP, rrect(0, -0.30, 0.78, 1.24, 0.12), rrect(0, -0.30, 0.50, 0.96, 0.05), 2.05, 2.12),
+                                width=0.02, where=at(UP, 2.12)))
 
-    # ---- backrest, leaning back. Heights are drawn on a 3.52 back and scaled to KY of that.
-    KY = 0.93
-    sy = lambda pts: [(x, y * KY) for x, y in pts]                                      # noqa: E731
+    # ---- backrest, leaning back: p(x, height along the back, depth forwards)
     lean = math.radians(11)
     up, out = (0, math.sin(lean), math.cos(lean)), (0, -math.cos(lean), math.sin(lean))
-    BK = Frame((0, 0.80, 2.02), out, up=up)                         # p(x, height along the back, depth forwards)
+    BK = Frame((0, 0.80, 2.02), out, up=up)
     BB = Frame((0, 0.80, 2.02), tuple(-v for v in out), up=up)      # the same plane seen from behind
-    half = [(0.70, 0.00), (1.02, 0.30), (1.14, 0.80), (0.94, 1.30), (0.96, 1.62), (1.30, 2.00), (1.36, 2.50), (1.12, 2.88),
-            (0.74, 3.02), (0.70, 3.30), (0.50, 3.52)]                # hip wing, waist, shoulder wing, neck, head
-    shape = round_poly(sy(half + [(-x, y) for x, y in reversed(half)]), 0.09, segs=2)
-    mid = (0, 1.76 * KY)
-    shell = loft(BK, [(scaled(shape, 0.84, 0.92, about=mid), -0.30), (scaled(shape, 0.97, about=mid), -0.16),
-                      (scaled(shape, 0.97, about=mid), 0.04)])
-    add("Shell", CAPS, chamfer(shell, width=0.05, where=at(BK, -0.30)))
-    add("Accent", ACCENT, chamfer(prism(BK, shape, 0.02, 0.13), width=0.03))             # the welt that outlines the back
+    half = [(0.74, 0.00), (0.98, 0.26), (1.00, 0.80), (0.90, 1.30), (0.98, 1.72), (1.24, 2.10), (1.26, 2.46), (1.02, 2.80),
+            (0.74, 2.96), (0.72, 3.16), (0.56, 3.32)]                # hip, waist, shoulder wing, neck, head
+    shape = corners([(x, y, 0.20) for x, y in half] + [(-x, y, 0.20) for x, y in reversed(half)], 5)
+    mid = (0, 1.66)
+    shell = prism(BK, shape, -0.30, 0.06)
+    roll(shell, 0.14, 3, at(BK, -0.30))
+    roll(shell, 0.04, 3, at(BK, 0.06))
+    add("Shell", CAPS, shell)
+    bed = prism(BK, scaled(shape, 0.95, about=mid), 0.04, 0.30)       # the centre panel and the head, one surface
+    roll(bed, 0.10, 3, at(BK, 0.30))
+    add("Fabric", FABRIC, bed)
 
-    # side bolsters: one outline from hip wing to shoulder wing, with an accent panel on each wing
-    inner = [(0.60, 2.96), (0.66, 2.50), (0.62, 2.00), (0.52, 1.62), (0.50, 1.30), (0.56, 0.80), (0.46, 0.04)]
-    bolster = round_poly(sy([(0.67, 0.04), (0.99, 0.32), (1.105, 0.80), (0.905, 1.30), (0.925, 1.61), (1.265, 2.02), (1.325, 2.50),
-                             (1.09, 2.855)] + inner), 0.05, segs=1)
-    shoulder = round_poly(sy([(0.80, 2.12), (1.17, 2.14), (1.21, 2.48), (1.03, 2.74), (0.78, 2.80)]), 0.05, segs=1)
-    hip = round_poly(sy([(0.72, 0.42), (0.92, 0.47), (0.975, 0.80), (0.83, 1.15), (0.68, 1.10)]), 0.05, segs=1)
-    wings = ((round_poly(sy([(0.72, 2.06), (1.235, 2.07), (1.285, 2.49), (1.07, 2.80), (0.70, 2.87)]), 0.05, segs=1), shoulder, 0.56),
-             (round_poly(sy([(0.69, 0.34), (0.94, 0.38), (1.03, 0.80), (0.85, 1.22), (0.64, 1.20)]), 0.05, segs=1), hip, 0.53))
-    for flip in (lambda q: q, mirror):
-        add("Fabric", FABRIC, chamfer(prism(BK, flip(bolster), 0.08, 0.40), width=0.09, where=at(BK, 0.40)))
-        for block, panel, d in wings:                               # the wings stand forward of the waist
-            add("Fabric", FABRIC, chamfer(prism(BK, flip(block), 0.30, d), width=0.08, where=at(BK, d)))
-            add("Accent", ACCENT, chamfer(prism(BK, flip(scaled(panel, 0.86)), d - 0.04, d + 0.055), width=0.035, where=at(BK, d + 0.055)))
+    # side bolsters from hip to shoulder, standing further forward at the shoulder
+    inner = [(0.78, 2.80), (0.75, 2.50), (0.72, 2.08), (0.62, 1.64), (0.58, 1.20), (0.60, 0.60), (0.68, 0.06)]   # top to bottom
+    outer = scaled(half[:8], 0.985, about=mid)                       # hip to shoulder, just inside the shell's rim
+    wing = corners([(*outer[0], 0.0)] + [(x, y, 0.19) for x, y in outer[1:-1]] + [(*outer[-1], 0.12), (*inner[0], 0.12)]
+                   + [(x, y, 0.15) for x, y in inner[1:-1]] + [(*inner[-1], 0.0)], 4)
+    for flip in both:
+        bolster = wedge(BK, flip(wing), 0.03, (0.30, 0.47), (2.40, 0.58))
+        roll(bolster, 0.10, 3, above(BK, 0.2))
+        add("Fabric", FABRIC, bolster)
 
-    # the channel between them: a dark backing, four quilted panels, two straps
-    back = [(0.64, 2.96), (0.70, 2.50), (0.66, 2.00), (0.56, 1.62), (0.54, 1.30), (0.60, 0.80), (0.50, 0.04)]
-    add("Fabric", FABRIC, prism(BK, sy([(-x, y) for x, y in back] + list(reversed(back))), 0.08, 0.17))
-
-    def channel(y):                                                 # half-width of the open channel at height y
-        pts = list(reversed(inner))
+    def edge(y):                                                    # where the bolster's inner edge is at height y
+        pts = inner[::-1]
         for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
             if y0 <= y <= y1:
                 return x0 + (x1 - x0) * (y - y0) / (y1 - y0)
-        return pts[-1][0]
+        return pts[-1][0] if y > pts[-1][1] else pts[0][0]
 
-    for y0 in (1.04, 1.41, 1.78, 2.15):
-        y1 = y0 + 0.32
-        w0, w1 = channel(y0) - 0.035, channel(y1) - 0.035
-        add("Panels", FRAMES, chamfer(prism(BK, round_poly(sy([(-w0, y0), (w0, y0), (w1, y1), (-w1, y1)]), 0.05, segs=1), 0.10, 0.27),
-                                        width=0.05, where=at(BK, 0.27)))
-    for x in (-0.34, 0.34):
-        add("Rubber", RUBBER, chamfer(prism(BK, sy(rect(x, 1.78, 0.13, 1.80)), 0.25, 0.305), width=0.02, where=at(BK, 0.305)))
+    # a light strip in the valley along each bolster, cyan at the shoulder running to violet at the seat
+    hs = (0.06, 0.60, 1.20, 1.64, 2.08, 2.50, 2.70)
+    strip = corners([(edge(hs[0]) - 0.14, hs[0], 0.0)] + [(edge(y) + 0.03, y, 0.0) for y in hs]
+                    + [(edge(hs[-1]) - 0.14, hs[-1], 0.05)] + [(edge(y) - 0.14, y, 0.15) for y in reversed(hs[1:-1])], 3)
+    back_glow = along(BK.u, BK.p(0, hs[-1]).dot(BK.u), BK.p(0, hs[0]).dot(BK.u), 0.0, 0.52, facing=BK.n)
+    for flip in both:
+        add("Glow", None, Piece.of(chamfer(prism(BK, flip(strip), 0.20, 0.385), width=0.03, where=at(BK, 0.385)), back_glow))
 
-    # head: a cushion, two accent-framed harness slots, a pillow with accent wings
-    head = sy([(-0.63, 2.60), (0.63, 2.60), (0.63, 2.93), (0.71, 2.99), (0.67, 3.29), (0.48, 3.49), (-0.48, 3.49), (-0.67, 3.29),
-               (-0.71, 2.99), (-0.63, 2.93)])
-    add("Fabric", FABRIC, chamfer(prism(BK, head, 0.08, 0.34), width=0.07, where=at(BK, 0.34)))
-    slot = sy([(0.13, 2.57), (0.50, 2.57), (0.56, 2.90), (0.27, 2.90)])
-    for flip in (lambda q: q, mirror):
-        add("Accent", None, slotted(BK, round_poly(flip(slot), 0.04, segs=1), 0.30, 0.43, [kit.inset(flip(slot), 0.075)], 0.03,
-                                    cell=ACCENT, depth=0.055))
-    pillow = sy([(-0.54, 3.06), (0.54, 3.06), (0.61, 3.26), (0.50, 3.45), (-0.50, 3.45), (-0.61, 3.26)])
-    add("Panels", FRAMES, chamfer(prism(BK, round_poly(pillow, 0.05, segs=1), 0.28, 0.54), width=0.08, where=at(BK, 0.54)))
-    wing = sy([(0.30, 3.13), (0.48, 3.13), (0.53, 3.26), (0.45, 3.38), (0.30, 3.38)])
-    for flip in (lambda q: q, mirror):
-        add("Accent", ACCENT, chamfer(prism(BK, round_poly(flip(wing), 0.03, segs=1), 0.50, 0.58), width=0.03, where=at(BK, 0.58)))
+    # white on the centre panel: two bands across the upper back, a stripe each side of the lumbar
+    def vee(y, t, w, flat=0.14, rise=0.14):                         # a band that is lower in the middle
+        return [(-w, y + rise), (-flat, y), (flat, y), (w, y + rise), (w, y + rise + t), (flat, y + t), (-flat, y + t), (-w, y + rise + t)]
 
-    # lumbar pillow with a chevron
-    add("Panels", FRAMES, chamfer(prism(BK, sy(cutrect(0, 0.64, 1.24, 0.62, 0.12)), 0.20, 0.56), width=0.09, where=at(BK, 0.56)))
-    add("Accent", ACCENT, chamfer(prism(BK, round_poly(sy([(0.0, 0.44), (0.34, 0.84), (-0.34, 0.84)]), 0.04, segs=1), 0.52, 0.60),
-                                  width=0.03, where=at(BK, 0.60)))
+    for y, w in ((1.84, 0.44), (2.10, 0.47)):
+        add("Trim", WHITE, plate(BK, vee(y, 0.16, w), 0.27, 0.345, 0.02))
+    stripe = [(0.13, 0.34), (0.33, 0.34), (0.40, 1.85), (0.19, 1.73)]
+    for flip in both:
+        add("Trim", WHITE, plate(BK, flip(stripe), 0.27, 0.345, 0.02))
+
+    # head: a slot in a moulded surround, and a plain mark where the reference has a brand logo
+    bezel = corners([(-0.30, 2.50, 0.05), (0.30, 2.50, 0.05), (0.44, 2.66, 0.05), (0.40, 2.82, 0.05), (-0.40, 2.82, 0.05),
+                     (-0.44, 2.66, 0.05)], 2)
+    hole = [(-0.20, 2.57), (0.20, 2.57), (0.31, 2.67), (0.29, 2.75), (-0.29, 2.75), (-0.31, 2.67)]
+    add("Shell", None, slotted(BK, bezel, 0.26, 0.40, [hole], 0.035, cell=CAPS, depth=0.07))
+    add("Trim", WHITE, plate(BK, vee(2.875, 0.13, 0.24, flat=0.08, rise=0.08), 0.27, 0.345, 0.02))
 
     # ---- the back of the shell, which is what the gameplay camera sees: a slate spine with a grab
-    #      slot and a light bar down it
+    #      slot and a light bar down it (as on Desk V2)
     add("Frame", None, slotted(BB, rrect(0, 1.70, 0.84, 2.50, 0.20), 0.24, 0.38, [rrect(0, 2.62, 0.50, 0.19, 0.08, segs=1)], 0.045, depth=0.05))
     add("Glow", None, light_bar(BB, 0, 1.42, 0.15, 1.60, 0.34, 0.435, vertical=True))
 
-    # ---- hinge wings and recline bosses each side
+    # ---- each side: a hinge cover with a recline boss, and an armrest (bracket, leaning post, arched pad)
     for fr, s in ((R, 1), (L, -1)):
-        add("Shell", CAPS, chamfer(prism(fr, rrect(s * 0.84, 2.10, 0.58, 1.10, 0.16, segs=1), 1.00, 1.20), width=0.06, where=at(fr, 1.20)))
-        add("Metal", ALU, lathe(fr, s * 0.84, 1.98, [(0.25, 1.16), (0.25, 1.30), (0.19, 1.36), (0.0, 1.36)]))
-
-    # ---- armrests: a bracket off the seat pan, a loop, a firm pad with an accent inlay
-    loop = ring(R, rrect(-0.22, 2.22, 1.30, 0.98, 0.30), rrect(-0.22, 2.22, 0.86, 0.54, 0.12), 1.27, 1.49)
-    loop = Piece.of(chamfer(loop, width=0.05), CAPS)
-    for sx in (-1, 1):
-        x = sx * 1.38
-        add("Shell", None, loop.placed(Matrix.Translation((x - 1.38, 0, 0))))
-        add("Metal", STEEL, chamfer(prism(UP, rrect(sx * 1.14, -0.20, 0.42, 0.70, 0.06, segs=1), 1.56, 1.81), width=0.05))
-        add("Rubber", RUBBER, chamfer(prism(UP, rrect(x, -0.24, 0.50, 1.40, 0.12, segs=1), 2.67, 2.87), width=0.06))
-        add("Accent", ACCENT, chamfer(prism(UP, rrect(x, -0.24, 0.26, 1.10, 0.06, segs=1), 2.84, 2.905), width=0.025, where=at(UP, 2.905)))
+        add("Shell", CAPS, chamfer(prism(fr, rrect(s * 0.84, 2.06, 0.58, 1.02, 0.20), 1.04, 1.25), width=0.06, where=at(fr, 1.25)))
+        add("Metal", STEEL, lathe(fr, s * 0.84, 1.98, [(0.20, 1.21), (0.20, 1.33), (0.15, 1.38), (0.0, 1.38)]))
+        add("Shell", CAPS, chamfer(prism(UP, rrect(s * 1.22, 0.26, 0.60, 0.40, 0.06, segs=1), 1.50, 1.72), width=0.05))
+        post = [(0.10, 1.56, 0.06), (0.42, 1.56, 0.06), (0.36, 2.10, 0.25), (0.02, 2.70, 0.0), (-0.34, 2.70, 0.0), (-0.08, 2.06, 0.25)]
+        add("Shell", CAPS, chamfer(prism(fr, corners([(s * y, z, r) for y, z, r in post], 3), 1.26, 1.54), width=0.06))
+        pad = [(-1.02, 2.58, 0.10), (-0.45, 2.67, 0.6), (0.44, 2.67, 0.10), (0.44, 2.89, 0.10), (-0.45, 2.91, 0.6), (-1.02, 2.80, 0.10)]
+        rest = prism(fr, corners([(s * y, z, r) for y, z, r in pad], 3), 1.15, 1.63)
+        roll(rest, 0.09, 3, lambda e, fr=fr: at(fr, 1.15)(e) or at(fr, 1.63)(e))
+        add("Rubber", RUBBER, rest)
     return a
 
 
@@ -540,8 +574,11 @@ def build(slug):
     make, scale = MAKERS[slug]
     if slug == "speaker":
         drop_copies()
+    drop_lineup(slug)
     report = make().build(scale)
     place(slug, *LAYOUT[slug])
+    if "JamNova_lineup" in bpy.data.collections:
+        lineup()
     return sum(report.values())
 
 
@@ -564,9 +601,54 @@ def layout():
     bpy.context.view_layer.update()
 
 
+# --------------------------------------------------------------------------- the asset lineup
+LINEUP = ("gaming-desk", "gaming-chair", "gaming-pc", "monitor", "wall-shelf", "speaker", "desk-lamp", "headset", "keyboard", "mouse")
+LINEUP_AT = (0.0, -14.0)                      # centre of the row: it runs along X, in front of the desk scene
+LINEUP_GAP = 1.5                              # clear floor between neighbours
+
+
+def drop_lineup(slug=None):
+    """Remove the row's copies (all of them, or one asset's: they would keep its old meshes alive through a rebuild)."""
+    col = bpy.data.collections.get("JamNova_lineup")
+    for ob in list(col.objects) if col else ():
+        if slug is None or ob.get("jn_slug") == slug:
+            bpy.data.objects.remove(ob, do_unlink=True)
+
+
+def lineup():
+    """A second composition beside the desk scene: every asset on its own, in one row on the floor, front
+    towards -Y, the desk first. View only: the same meshes again in `JamNova_lineup`, never exported.
+    The desk scene is not touched; hide either collection in the outliner to look at the other alone."""
+    col = bpy.data.collections.get("JamNova_lineup")
+    if col is None:
+        col = bpy.data.collections.new("JamNova_lineup")
+        bpy.context.scene.collection.children.link(col)
+    drop_lineup()
+    row, x = [], 0.0
+    for slug in LINEUP:
+        if f"JamNova_{slug}" not in bpy.data.collections:
+            continue
+        pts = [common._home(ob) @ Vector(c) for ob in objects(slug) for c in ob.bound_box]
+        lo = [min(p[i] for p in pts) for i in range(3)]
+        hi = [max(p[i] for p in pts) for i in range(3)]
+        row.append((slug, x - lo[0], -(lo[1] + hi[1]) / 2, -lo[2]))
+        x += hi[0] - lo[0] + LINEUP_GAP
+    shift = LINEUP_AT[0] - (x - LINEUP_GAP) / 2
+    for slug, dx, dy, dz in row:
+        m = Matrix.Translation((dx + shift, dy + LINEUP_AT[1], dz))
+        for ob in objects(slug):
+            twin = bpy.data.objects.new(ob.name + "_Row", ob.data)
+            twin["jn_slug"] = slug
+            twin.matrix_world = m @ common._home(ob)
+            col.objects.link(twin)
+    bpy.context.view_layer.update()
+    return [slug for slug, *_ in row]
+
+
 def build_all():
     totals = {slug: build(slug) for slug in MAKERS}
     layout()
+    lineup()
     return totals
 
 

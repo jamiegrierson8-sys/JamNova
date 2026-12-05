@@ -104,6 +104,19 @@ accent inserts on the wings; harness slots; strapped head and lumbar pillows; lo
 accent inlays on the base legs. Not taken: its red (the set's violet is used), the footrest,
 any maker's marks.
 
+### `user/desk-setups/chair-rgb-grey-white.webp` — racing gaming chair with light strips — 2026-12-05
+
+Supplied for the chair's third version (C26): "Push the design much closer to the reference
+image(s), while still fitting the established art style of the set." "A cleaner, more faithful
+result."
+
+What to take: smooth charcoal upholstery; one winged back with the head built in; deep side
+bolsters with a light strip along their inner edge, running on into the seat; two white bands
+across the upper back and a white stripe each side of the lumbar; a slot under the head; a
+bucket seat with a white outline; arched armrest pads on leaning posts; a plain five-star base
+with pale hubs. Not taken: the maker's logo (a plain mark stands in), the carbon pattern on the
+bolster sides, the room.
+
 ## Baseline
 
 ### the desk set, second pass ("Desk V2") — baseline since 2026-12-05
@@ -120,7 +133,16 @@ The first pass (`renders/desk-set/v1-family-viewport.png`) was "a strong result 
 
 Second pass: every chamfer a crisp facet across all ten assets; new keyboard, mouse and
 chair. Captures `renders/desk-set/v2-*.png`; review `renders/desk-set/review.md`; scene
-`assets/blender/desk-set.blend`; exports `assets/roblox-ready/<slug>/`.
+`assets/blender/desk-set-v2.blend`; exports `assets/roblox-ready/<slug>/` (the chair's as
+`gaming-chair-v2/`).
+
+### gaming chair, third version, and the asset lineup — awaiting a verdict — 2026-12-05
+
+The one change since the baseline (C26): the chair rebuilt smoother and after
+`user/desk-setups/chair-rgb-grey-white.webp`; every other asset is as in Desk V2. Captures
+`renders/desk-set/v3-chair-viewport.png`, `v3-chair-closeup-viewport.png`,
+`v3-scene-viewport.png`; the lineup `v3-lineup-viewport.png`, `v3-lineup-right-viewport.png`,
+`v3-scene-and-lineup-viewport.png`. Scene with both compositions: `assets/blender/desk-set.blend`.
 
 ## Set aside (kept in git, tag `archive/style-experiments-2026-12-05`)
 

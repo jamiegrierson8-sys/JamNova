@@ -82,8 +82,10 @@ numbered rule. Rules are instructions, not history: keep them short and checkabl
     set. (L-040)
 48. Build every asset the way round it is used and check it in the layout: the first mouse had
     its buttons towards the chair. (L-041)
-49. Upholstery is layers, not a pillow: shell, a welt in the accent colour, bolsters, wing
-    blocks standing forward, panels with seams, accent inserts. (L-042)
+49. Upholstery is layers, not a pillow: shell, bolsters standing forward, a centre panel, stripes
+    or inserts. On the chair its rims are rolled in three steps and its outline is one flowing
+    curve, not facets and steps (ART_STYLE C26); the hard parts stay crisp. Follow a reference's
+    layout before adding parts it does not have. (L-042, L-045)
 
 **Process and files**
 
@@ -221,6 +223,15 @@ numbered rule. Rules are instructions, not history: keep them short and checkabl
   keyboard's sloped case with cut corners, keys built on the same tilted frame.
 - **T29 — One silhouette, drawn once.** `round_poly` now rounds inward corners, so a waisted,
   winged outline is a single list of points that every layer of the chair's back reuses.
+- **T30 — Rolled rims.** A three-segment bevel turns 30 degrees a step, under the 40-degree limit,
+  so a rim shades as one curve without marking the piece soft, and its hidden back rim stays
+  crisp. Keep the outline's corner radii at or above the roll's width or the bevel clamps.
+  (`kit.bevel(bm, width, 3, where)`, the chair)
+- **T31 — A radius per corner.** `corners([(x, y, r), ...])` in `desk_set.py`: long flowing curves
+  and tight ends in one outline; `wedge` tilts a prism's front face (a bolster that rises).
+- **T32 — A lineup of twins.** `desk_set.lineup()` puts every asset in a row as objects sharing
+  the scene's meshes (`JamNova_lineup`): nothing is duplicated or exported, and the scene's own
+  objects do not move. Drop an asset's twins before rebuilding it or they keep the old mesh.
 - **T26 — Measure overlap, don't look for it.** `kit.coplanar` clips same-facing faces against
   each other and skips buried ones. It found a covered roof fan that the viewport hid.
 
@@ -525,6 +536,21 @@ rule to every part, changed things that had just been praised, and rebuilt when 
 record.
 *Fix:* everything restored to the Desk V2 state; the experiments are kept in git
 (`archive/style-experiments-2026-12-05`), not in the working tree. → Rule 50.
+
+### 2026-12-05 — gaming chair, third version, and the asset lineup
+
+**L-045 — What the user had to ask for on the chair.**
+*What:* "smoother and cleaner" edges, "much closer to the reference", no forms over-sharpened or
+over-bevelled until they look "awkward or inconsistent" (ART_STYLE C26).
+*Why:* in the second pass I applied "crisper" (C19) to the upholstery too: every cushion rim a
+hard-bordered facet, the outline a stepped polygon, wing blocks and inserts stacked on top. On a
+seat that reads as awkward, not crisp. I had also followed the first chair reference loosely and
+kept pillows, straps and inserts of my own.
+*Fix:* one flowing outline, rims rolled in three steps, bolsters as single wedges, the new
+reference's layout (bands, stripes, light strips along the bolsters, head slot, bucket seat,
+arched armrests). Base, posts and hinge keep the single chamfer. No other asset touched; the
+Desk V2 chair is kept (`gaming-chair-v2/`, `desk-set-v2.blend`, tag `baseline/desk-v2`).
+First build passed `kit.coplanar` and the export check unchanged. → Rule 49.
 
 ### 2026-12-04 — workstation setup (tool lessons worth keeping)
 

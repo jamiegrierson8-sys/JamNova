@@ -42,6 +42,7 @@ user's words move it.
 | C23 | 2026-12-05 | "Having reviewed the different iterations, I believe Desk V2 is the strongest version artistically. Let's revert to Desk V2 and use that as our baseline for further development." "Please restore the associated modelling methodology, artistic direction and workflow, rather than simply restoring the model itself. Preserve the existing versions in Git so that we can revisit them if necessary." "From this point onwards, I want us to iterate incrementally. Avoid making sweeping changes to the established workflow or artistic direction unless explicitly requested." "The objective is to refine what already works, not reinvent it." "For now, restore Desk V2 and its associated workflow without introducing any further artistic changes. We will evaluate improvements individually from there." | All work, and how I work. Desk V2 is the desk set's second pass. Everything below this table is as it stood when Desk V2 was built; it changes only one evaluated improvement at a time |
 | C24 | 2026-12-05 | "To me the PC in V5 was / is perfect. The PC that is currently on the desk in the workspace is perfect." | The gaming PC as it stands in the Desk V2 scene (version 5, `gaming_pc.py`). Approved without reservation: the benchmark for the set, and not to be changed unless the user asks |
 | C25 | 2026-12-05 | "I am a big fan of the texturing style used in desk v2 and pc v5." | How to texture when an asset is textured: the shared gradient atlas and palette of Desk V2 and PC v5 (`references/TEXTURES.md`, `desk_set_common.py`). It does not say when to texture (C15, open question 9) |
+| C26 | 2026-12-05 | The gaming chair, with a new reference (`references/user/desk-setups/chair-rgb-grey-white.webp`): "Make the edges smoother and cleaner where appropriate. Push the design much closer to the reference image(s), while still fitting the established art style of the set. Be especially careful not to over-sharpen or over-bevel forms in a way that makes the chair look awkward or inconsistent. I want a cleaner, more faithful result." The presentation: "keep the existing desk scene" and add "a second presentation/composition where the scene assets are stripped out and shown individually", "separately in a row", the desk included: "a neat showcase / breakdown presentation, not a cluttered scene". How to work: "Focus on one change at a time. Do not overhaul the artistic direction. Do not degrade assets that are already working well." | The chair (its third version) and how the set is shown. Whether "smoother, not over-bevelled" is taste for all upholstery or for every asset is open (question 11); no other asset was changed |
 
 **Not confirmed yet** (do not behave as if it were):
 
@@ -50,6 +51,9 @@ user's words move it.
   pass was "a strong result overall" (C19): encouragement with a correction, not an approval.
   Its second pass, Desk V2 (crisper edges, new keyboard, mouse and chair), is "the strongest
   version artistically" and the baseline (C23): the version to refine, not a finished one.
+- The chair's third version (C26: rolled rims, the grey, white and light-strip layout of the new
+  reference, no violet) has not been judged. Dropping the violet accent, the plain mark in place
+  of the reference's logo and keeping the Desk V2 base and spine are my choices.
 - How I turned C19 into rules is mine: every chamfer a hard-bordered facet, profile bends over
   15 degrees creased, soft shading only for parts meant to be soft.
 - The palette (now in `pipeline/blender/builds/desk_set_common.py`) was my choice under
@@ -165,7 +169,8 @@ on parts too small to show it, no detail the window never shows.)
 **A12 — Shading (C7, C9, C19).** Crisp by default, soft by decision: a chamfer is a facet,
 a profile that bends more than 15 degrees gets a hard ring, and a lofted body gets hard
 character lines along its shoulders (`lines` in `desk_set.py`). `soft=True` is only for parts
-meant to feel soft, and even upholstery is built firm and faceted. Every face smooth-shaded (the references are 100 % smooth; PC v3
+meant to feel soft, and even upholstery is built firm and faceted (the chair's rims are rolled
+instead since C26; whether that goes further is open question 11). Every face smooth-shaded (the references are 100 % smooth; PC v3
 was 78 %), with edges over 40° kept sharp and face-weighted
 normals baked in, so flat faces stay flat and the bevels carry the curve. Every cylinder has
 exactly 10 radial sides (36° per side, so it shades round under the 40° limit).
@@ -244,6 +249,9 @@ Answer any of these in passing and it moves to section 1.
    this set; C15 still says grey unless asked. I keep asking per assignment until told.
 10. **Set scale.** The tower was shrunk to two-thirds to sit on a 9-stud desk beside a 5-stud
     character. Right, or should the desk grow instead?
+11. **Smoother where?** C26 asked for smoother, cleaner edges on the chair and warned against
+    over-sharpening and over-bevelling. I applied it to the chair's upholstery only and left every
+    hard part and every other asset crisp (C19). Should other soft or hand-held parts follow?
 
 ## 8. Change log
 
@@ -272,3 +280,6 @@ Answer any of these in passing and it moves to section 1.
   "perfect". It is the approved benchmark and is left untouched.
 - 2026-12-05 — C25 recorded: the texturing style of Desk V2 and PC v5 is the one to use when
   an asset is textured. No change to the method.
+- 2026-12-05 — C26 recorded: the chair rebuilt as its third version (smoother upholstery, the new
+  reference's layout) and an asset lineup added beside the desk scene. A12 notes the chair's
+  rolled rims; open question 11 added. No other asset, kit default or rule changed.
