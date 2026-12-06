@@ -560,6 +560,21 @@ reports a mean per object (T49). zsh expands `--include=*.md` before grep sees i
 *When consolidating next time:* move superseded guidance out of the way instead of annotating
 it, keep rule numbers stable, and prove the code change changed no approved asset.
 
+### 2026-12-06 — the tiers' verdict, recorded a session late (ART_STYLE C34; no asset built)
+
+**L-058 — What the user had to repeat: "already gave the verdict on the nine PC tiers last night".**
+*What:* the "too bubbly, rounded and toy-like" note (C29) came straight after the nine tiers
+were presented. I recorded it as general direction, wrote that which assets it covered "is not
+stated", and left the tiers as "awaiting a verdict" through five more commits and the final
+report. The next session repeated the stale status to the user, who had to give the verdict
+again and say that the tiers are to be rebuilt.
+*Why:* I never asked the one question the note left open, and a status nobody had touched
+looked like a status that was still true.
+*Fix:* C34 and the records corrected. From now on: a critique that follows a presentation is
+first of all a verdict on what was just presented, so update that asset's status in the same
+turn; if its reach beyond that asset is unclear, ask once then, not later. Before reporting
+any "awaiting a verdict", check it against what the user said after the asset was shown.
+
 ## Not yet verified
 
 Nothing below has been observed; treat it as a risk until it has.

@@ -325,7 +325,7 @@ First build passed `kit.coplanar` and the export check unchanged. → Rule 49.
 *Verdict:* approved as built, 2026-12-05: "Approve chair v3" (ART_STYLE C27). One note, applied
 to the thing named at the strength given, was accepted without a further round.
 
-### 2026-12-06 — nine PC tier towers (ART_STYLE C28; awaiting a verdict)
+### 2026-12-06 — nine PC tier towers (ART_STYLE C28; judged by C29, confirmed by C34: to be rebuilt in the new style)
 
 **L-046 — A window cut through a corner, found only at the end.**
 *What:* PC07 lost a triangle in prep and its normals drifted 70 degrees. The side-window cutter

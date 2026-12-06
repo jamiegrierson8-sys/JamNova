@@ -237,14 +237,7 @@ as view-only twins (`JamNova_lineup`). The user has not judged it. Captures
 
 ## Awaiting verdict
 
-### the PC tiers — nine progression towers — awaiting a verdict — 2026-12-06
-
-Built for C28: nine towers from an outdated beige office box (`pc-tier-01`) to a gold-crowned
-showpiece (`pc-tier-09`), in V5's method and at V5's scale, textured on request from their own
-atlas. The user has not judged them: compare against them, but they prove nothing. Captures
-`renders/pc-tiers/v1-*.png`; review `renders/pc-tiers/review.md` (concepts, figures, weaknesses,
-assumptions); source `pipeline/blender/builds/pc_tiers.py`; scene `assets/blender/pc-tiers.blend`;
-exports `assets/roblox-ready/pc-tier-0N/`.
+Nothing at present. (The asset lineup, under "Baseline" above, is still unjudged.)
 
 ## Set aside (kept in git, tag `archive/style-experiments-2026-12-05`)
 
@@ -256,6 +249,23 @@ to Desk V2 (C23). The images stay in `primary/` as the user's material; they are
 standard. The studies, the painter and the framework written for them are at the tag.
 
 ## Superseded
+
+### the PC tiers — nine progression towers, first build — judged 2026-12-06: technically sound, too bubbly and toy-like; **to be rebuilt in the new style**
+
+Built for C28: nine towers from an outdated beige office box (`pc-tier-01`) to a gold-crowned
+showpiece (`pc-tier-09`), in V5's method (the moulded-toy approach) and at V5's scale, textured
+on request from their own atlas. The user's verdict, given when they were presented: "I'm happy
+with the technical quality of the assets you're producing, but I'm not entirely satisfied with
+the artistic style… slightly too bubbly, rounded and toy-like" (C29). I recorded that as general
+direction and left these as "awaiting a verdict"; the user corrected the record on the same
+date: "already gave the verdict on the nine PC tiers last night as we changed the style to make
+the new one", and "yes, they need to be updated to the new style" (C34). The rebuild has not
+been started. Use these as the example of the inflated failure across a family, and for what
+the verdict did not fault (the ladder of concepts, one scale, a silhouette each); the standard
+for the rebuild is the benchmark `gaming-pc-hs-v3` and `BENCHMARK.md`. Kept as built. Captures
+`renders/pc-tiers/v1-*.png`; review `renders/pc-tiers/review.md` (concepts, figures, weaknesses,
+assumptions); source `pipeline/blender/builds/pc_tiers.py`; scene `assets/blender/pc-tiers.blend`;
+exports `assets/roblox-ready/pc-tier-0N/`.
 
 ### gaming PC, hard-surface test (`gaming-pc-hs`) — judged 2026-12-06: right direction, overcorrected
 
