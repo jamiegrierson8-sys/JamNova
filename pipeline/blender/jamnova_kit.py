@@ -6,22 +6,35 @@ Use from a build script or the Blender MCP:
     sys.path.insert(0, "<JamNova>/pipeline/blender")
     import jamnova_kit as kit; importlib.reload(kit)
 
-What it encodes (measured on the reference models, see art/references/MODELS.md):
+The kit is a toolbox for every modelling approach (faceted low-poly world, classic part-built,
+dark hard-surface, moulded toy: `.claude/skills/roblox-environment-artist/references/roblox-styles.md`).
+It does not choose a look. What it encodes, from the approved benchmark and the progression that
+led to it (`art/references/BENCHMARK.md`):
 
-- Shapes are designed, not extruded. Prefer `lathe` (a turned profile with a flare, collar or
-  lip) to a plain cylinder and `loft` (tapered, bulged or skewed sections) to a plain box.
-- Every piece gets ONE wide 45-degree chamfer on all its hard edges, sized from the piece
-  itself (`chamfer`, default 12 % of the piece's middle dimension, references 5-19 %), then
-  smooth shading with weighted normals. That reads as rounded for half the triangles of a
-  multi-segment bevel. Keep two or three segments (`bevel`, `slab`) for hero silhouette rims.
-- Pieces are whole closed solids pushed into each other; a `collar` hides each joint.
-- Few pieces, top-heavy: 1-3 primary, 4-15 secondary, tertiary only in small clusters
-  (`stud`). Run `audit` before export and compare with TARGETS.
-- House rules: neutral grey, exactly 10 sides on anything round, objects split by intended
-  Roblox colour / transparency / animation.
-- Texturing is opt-in. Nothing here makes UVs, textures or coloured materials unless the user
-  asked for them on this asset: then `build_objects(..., uv="swatch")` with a swatch on each
-  Piece, or `uv=True` for plain box UVs (art/references/TEXTURES.md).
+- **Structure is angular, function is round.** What holds or encloses is planes (`prism`, `ring`,
+  `loft`, `trim`); what turns, flows, is gripped or pressed is properly round (`lathe`, `pipe`,
+  `rotor`), with sides chosen for its size (`sides`) and smooth shading.
+- **Edges say how a part is made.** `edge(bm, made, size)`: "cut" leaves the corner raw,
+  "machined" and "folded" give a narrow flat chamfer, "feature" the one designed chamfer on a
+  main mass, "moulded" the wide per-piece chamfer of the moulded-toy approach. A plain box is a
+  legitimate shape; a bevel is a decision.
+- **Parts are seated and fastened.** `seat` (a pocket and the plate that sits in it, with a real
+  seam), `sunk` (slots in a one-piece plate), `shadow_gap`, `bar_handle` (a bar on bolted tabs).
+- **Value separates parts.** When an asset is coloured: `tone` maps a piece into a narrow
+  stretch of a gradient swatch (a value step, one fall of light over the asset), `flat` gives a
+  single value; `values` reports how light each object is and which neighbours merge.
+- **Figures are readings, not pass marks.** `audit(objects, approach=...)` compares with the
+  ranges for the chosen approach and asks a question when a figure is outside them.
+- Whole closed solids pushed into each other; objects split by intended Roblox colour,
+  transparency and animation; `coplanar` finds z-fighting before export.
+- Neutral grey by default. Texturing is opt-in: nothing here makes UVs, textures or coloured
+  materials unless the user asked for them on this asset; then `build_objects(..., uv="swatch")`
+  with a swatch on each Piece (art/references/TEXTURES.md).
+
+Legacy defaults, kept so the approved moulded-toy assets (the desk set, PC V5, the tiers)
+rebuild exactly: `SIDES` = 10 on round forms, `chamfer()` with no width (12 % of the piece on
+every hard edge), `block`, `collar`, `stud`, `TARGETS`. They describe that one approach
+(art/references/MODELS.md). New work passes `sides=`, uses `edge`, and names its approach.
 
 Everything here is closed solids facing outwards (Roblox culls back faces). Units are studs.
 Run the self-test with:  blender -b --factory-startup --python jamnova_kit.py -- --selftest
@@ -34,19 +47,45 @@ import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
-SIDES = 10                    # radial sides of everything round (the user's rule)
+SIDES = 10                    # legacy default (the moulded-toy assets); new work chooses with `sides()`
 SHARP = math.radians(40)      # edges steeper than this stay sharp; 10-gon sides (36 deg) shade round
 CREASE = math.radians(15)     # a turned or lofted profile that bends more than this gets a hard ring there
 GREY = 0.5                    # sRGB value of the single neutral material
-CHAMFER = 0.12                # chamfer width as a share of the piece's middle dimension
+CHAMFER = 0.12                # moulded toy: chamfer width as a share of the piece's middle dimension
 
-# What the reference models measure (quartiles over 177 KayKit models); `audit` compares against these.
+# Edge treatment by how a part is made, as a share of the ASSET's longest dimension (`edge`).
+# Starting values read off the approved hard-surface benchmark; change them per asset.
+EDGES = {"cut": 0.0, "machined": 0.006, "folded": 0.012, "feature": 0.024}
+
+# The moulded-toy ranges (quartiles over 177 KayKit models, art/references/MODELS.md).
 TARGETS = {
     "raw_hard": (0.0, 0.20, "share of feature edges left as raw 90-degree corners"),
     "bevel_of_piece": (0.08, 0.20, "chamfer width / middle dimension of the piece it is on"),
     "tertiary_share": (0.0, 0.40, "share of pieces smaller than 0.15 of the longest dimension"),
     "flat_edges": (0.0, 0.21, "share of edge length that only subdivides a flat face"),
     "smooth": (0.95, 1.0, "share of faces smooth-shaded"),
+}
+
+# Where each approach sits, for `audit(objects, approach=...)`. Readings, not pass marks: a figure
+# outside its range earns a question, not a fix. Sources: art/references/ROBLOX_GAMES.md for the
+# faceted and part-built ranges; three gaming PCs for hard-surface (inflated 0.28, stripped 0.84,
+# the approved benchmark 0.48).
+_RAW = "share of feature edges left as raw 90-degree corners"
+_BEV = "chamfer width / middle dimension of the piece it is on"
+RANGES = {
+    "moulded-toy": TARGETS,
+    "hard-surface": {
+        "raw_hard": (0.35, 0.75, _RAW, "what are all the bevels for? (inflated)", "does it look finished? (stripped)"),
+        "bevel_of_piece": (0.0, 0.08, _BEV, "", "wide chamfers read as moulded"),
+    },
+    "part-built": {
+        "raw_hard": (0.65, 1.0, _RAW, "a part-built thing is mostly raw corners", ""),
+        "bevel_of_piece": (0.0, 0.05, _BEV, "", "wide chamfers read as moulded"),
+    },
+    "faceted": {
+        "raw_hard": (0.65, 1.0, _RAW, "built and mineral things are mostly raw corners", ""),
+        "bevel_of_piece": (0.0, 0.05, _BEV, "", "wide chamfers read as moulded"),
+    },
 }
 
 
@@ -100,6 +139,53 @@ def rrect(cx, cy, w, h, r, segs=3):
 def ngon(cx, cy, r, sides=SIDES):
     return [(cx + r * math.cos(2 * math.pi * k / sides), cy + r * math.sin(2 * math.pi * k / sides))
             for k in range(sides)]
+
+
+def sides(radius, role="part"):
+    """A starting number of sides for a round form of this radius (built size, studs).
+
+    Chosen from size and purpose, not fixed: "hero" is a ring or opening that is lit, carries
+    the identity or is seen close; "part" is anything else that turns, flows or is pressed
+    (hubs, pumps, tubes, buttons); "fastener" is a bolt or screw head, which really is a hexagon.
+    Enough sides that the form reads as a circle at its size: a circle that shows its polygon
+    is worse than either a square or a true round. Adjust for viewing distance.
+    """
+    if role == "fastener":
+        return 6
+    if role == "hero":
+        return 24 if radius >= 0.15 else 16
+    return 16 if radius >= 0.08 else 12 if radius >= 0.03 else 8
+
+
+def cutrect(cx, cy, w, h, c):
+    """A rectangle with its corners cut at 45 degrees: a planar motif for plates, windows and panels."""
+    x0, x1, y0, y1 = cx - w / 2, cx + w / 2, cy - h / 2, cy + h / 2
+    return [(x0 + c, y0), (x1 - c, y0), (x1, y0 + c), (x1, y1 - c), (x1 - c, y1), (x0 + c, y1), (x0, y1 - c), (x0, y0 + c)]
+
+
+def cut_ngon(half, c, n, cx=0.0, cy=0.0):
+    """A square of half-side `half` with its corners cut by c, drawn with n points in the order of
+    `ngon`: the outer outline of a `ring` whose inner outline is a circle (a square frame round a
+    round opening). With n = 24, c = half * (1 - tan 30 degrees) keeps every side straight."""
+    out = []
+    for k in range(n):
+        a = 2 * math.pi * k / n
+        ca, sa = abs(math.cos(a)), abs(math.sin(a))
+        r = min(half / max(ca, sa), (2 * half - c) / (ca + sa))
+        out.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    return out
+
+
+def slanted(cx, cy, length, height):
+    """A slot whose ends are cut at 45 degrees (louvres, vents)."""
+    h = height / 2
+    return [(cx - length / 2 - h, cy - h), (cx + length / 2 - h, cy - h), (cx + length / 2 + h, cy + h), (cx - length / 2 + h, cy + h)]
+
+
+def spoke(cx, cy, angle, r0, r1, w):
+    """A flat bar from r0 to r1 out of a centre (guards, struts, wheel spokes)."""
+    c, s = math.cos(angle), math.sin(angle)
+    return [(cx + r * c - o * s, cy + r * s + o * c) for r, o in ((r0, -w / 2), (r1, -w / 2), (r1, w / 2), (r0, w / 2))]
 
 
 def scaled(outline, sx, sy=None, about=None, shift=(0.0, 0.0)):
@@ -161,6 +247,10 @@ class Piece:
         return piece
 
     def placed(self, matrix):
+        """The piece moved by a matrix. A painted mapping moves with it; note that the normal it is
+        then handed is not unit length when the matrix scales (a 2/3 scale hands over 1.5 n).
+        The kit's own mappings (`tone`, `flat`) normalise it; do the same in yours before
+        comparing it with anything."""
         swatch = self.swatch
         if callable(swatch):                      # keep a painted mapping attached to the part as it moves
             inv, rot, local = matrix.inverted(), matrix.to_3x3().inverted(), swatch
@@ -203,7 +293,8 @@ def loft(fr, sections, soft=False):
     """A closed solid through cross-sections [(outline, depth), ...] with equal point counts.
 
     Two sections make a prism; give them different outlines (see `scaled`) and the box tapers,
-    bulges or leans, which is what stops it reading as a primitive.
+    steps or leans. Do that for a reason (a wedge, a batter, a prow): a plain prism is a
+    legitimate shape, and bulging the main masses is what made the first PC read as inflated.
     """
     bm = bmesh.new()
     rings = [[bm.verts.new(fr.p(x, y, d)) for x, y in outline] for outline, d in sections]
@@ -271,8 +362,9 @@ def lathe(fr, cx, cy, profile, sides=SIDES, soft=False):
     """A turned solid: profile is [(radius, depth), ...] along the frame's normal.
 
     A radius of 0 at either end closes it to a point; otherwise it is capped flat. Use it for
-    anything round instead of a plain cylinder, and give the profile a reason to exist: a
-    flare, a waist, a collar, a lip, a recessed face (wheels, knobs, pots, chimneys, feet).
+    what turns, flows or is pressed (wheels, knobs, pumps, fittings, feet, buttons, screws). A
+    plain cylinder is two profile points; add a lip, a step or a recessed face where the real
+    part has one. Pass `sides=` (see `sides`): the default of 10 is the moulded-toy assets'.
     """
     bm = bmesh.new()
     rows = []
@@ -314,7 +406,8 @@ def lathe(fr, cx, cy, profile, sides=SIDES, soft=False):
 
 
 def collar(fr, cx, cy, r, d, width, proud):
-    """A chamfered band around a round form at depth d: put one wherever two pieces join."""
+    """A chamfered band around a round form at depth d (a fitting, a hoop, a nut). A real part, not
+    a cover for every joint: banding every joint is part of what reads as toy-like."""
     c = min(proud, width / 2) * 0.6
     return lathe(fr, cx, cy, [(r - 0.02, d - width / 2), (r + proud - c, d - width / 2), (r + proud, d - width / 2 + c),
                               (r + proud, d + width / 2 - c), (r + proud - c, d + width / 2), (r - 0.02, d + width / 2)])
@@ -327,7 +420,7 @@ def stud(fr, cx, cy, r, d, height=None):
 
 
 def tube(path, r, y):
-    """A 10-sided tube swept along a path of (point, tangent) pairs in the X-Z plane at depth y."""
+    """A tube of SIDES sides swept along a path of (point, tangent) pairs in the X-Z plane at depth y."""
     bm = bmesh.new()
     rings = []
     for point, tangent in path:
@@ -441,11 +534,13 @@ def bevel(bm, width, segs=2, where=None):
 
 
 def chamfer(bm, share=CHAMFER, width=None, where=None):
-    """One wide 45-degree chamfer on every hard edge of a piece, sized from the piece itself.
+    """A flat 45-degree chamfer: a facet with two hard borders.
 
-    `share` is the chamfer width as a share of the piece's middle dimension (references: median
-    0.11, upper quartile 0.19); it is capped so a thin plate keeps a flat edge. With smooth
-    shading and weighted normals this is what makes a part look moulded rather than cut.
+    With `width` and usually `where`, the chosen edges of this piece get a chamfer of that width:
+    the normal use (see `edge` for a width chosen by how the part is made). With neither, EVERY
+    hard edge gets one wide chamfer of `share` of the piece's middle dimension: the moulded-toy
+    treatment (KayKit median 0.11), which makes a part look moulded rather than cut and, applied
+    to a whole asset, bubbly. Use that form only in that approach.
     """
     extent = sorted(max(v.co[i] for v in bm.verts) - min(v.co[i] for v in bm.verts) for i in range(3))
     if width is None:
@@ -454,9 +549,25 @@ def chamfer(bm, share=CHAMFER, width=None, where=None):
 
 
 def block(fr, outline, d0, d1, share=CHAMFER, taper=1.0):
-    """The default box: a prism (optionally tapered towards the front) with every hard edge chamfered."""
+    """The moulded-toy box: a prism (optionally tapered towards the front) with every hard edge
+    chamfered. In the other approaches use `prism` and then `edge` on the edges that earn it."""
     sections = [(outline, d0), (scaled(outline, taper) if taper != 1.0 else outline, d1)]
     return chamfer(loft(fr, sections), share)
+
+
+def edge(bm, made, size, where=None):
+    """Edge treatment chosen by how the part is made; `size` is the asset's longest dimension.
+
+    "cut" (sawn, part-built, masonry): raw, nothing happens. "machined" (plates, trims, bars)
+    and "folded" (sheet-metal corners): a narrow flat chamfer that catches a line of light.
+    "feature": the one wider designed chamfer on a main mass, such as round a lid. "moulded"
+    (plastic, padding): the wide per-piece chamfer of the moulded-toy approach. Pass `where`
+    unless the whole piece really is made that way. Widths come from EDGES and are a start.
+    """
+    if made == "moulded":
+        return chamfer(bm, where=where)
+    width = EDGES[made] * size
+    return bevel(bm, width, 1, where) if width else bm
 
 
 def slab(fr, outline, d0, d1, front=0.0, back=0.0, segs=2):
@@ -511,6 +622,98 @@ def cut(bm, cutter):
 def fuse(bm, other):
     """Boolean union: makes one connected piece out of solids that overlap (a rotor: hub plus blades)."""
     return _boolean(bm, other, "UNION")
+
+
+# --------------------------------------------------------------------------- parts that sit in, not on
+def plate(fr, outline, d0, d1, width):
+    """A plate standing a little out of a surface: a prism with its front rim chamfered."""
+    return bevel(prism(fr, outline, d0, d1), width, 1, at(fr, d1)) if width else prism(fr, outline, d0, d1)
+
+
+def seat(fr, outline, face, depth=0.04, proud=0.015, gap=0.02, width=0.012):
+    """A pocket and the plate that sits in it: returns (cutter, plate).
+
+    Cut the host with the cutter (in the same boolean as its other openings; cutters must not
+    touch) and add the plate as its own piece: it stands `proud` of the host's `face`, with a
+    real seam of `gap` all round, so it reads as fitted rather than stuck on. `outline` must be
+    convex. Paint or shade the pocket's floor dark where the asset is coloured.
+    """
+    return prism(fr, inset(outline, -gap), face - depth, face + 1.0), plate(fr, outline, face - depth + 0.005, face + proud, width)
+
+
+def sunk(fr, outline, d0, d1, slots, width=0.012, paint=None, dark=None, depth=0.035):
+    """A plate with slots sunk into its face (vents, ports, grilles), as ONE piece.
+
+    The slot rims take the same small chamfer as the plate's front rim. There is no separate
+    floor to z-fight: when the asset is coloured, pass `paint` and `dark`, both mappings
+    (position, normal, face centre) -> (u, v), and floors and walls of the slots take `dark`.
+    The plate must be thicker than the slots are deep, plus 0.03 of clearance to whatever it
+    lies on. Slots must not touch each other; leave more than two chamfer widths between them.
+    """
+    cutter = to_bm([Piece.of(prism(fr, s, d1 - depth, d1 + 0.1)) for s in slots])
+    bm = bevel(cut(prism(fr, outline, d0, d1), cutter), width, 1, at(fr, d1))
+    if paint is None:
+        return Piece.of(bm)
+    boxes = [(min(q[0] for q in s) - 1e-3, max(q[0] for q in s) + 1e-3, min(q[1] for q in s) - 1e-3, max(q[1] for q in s) + 1e-3)
+             for s in slots]
+
+    def uv(co, n, c):
+        rel = c - fr.o
+        x, y, d = rel.dot(fr.r), rel.dot(fr.u), rel.dot(fr.n)
+        if d < d1 - width * 0.75 and any(x0 < x < x1 and y0 < y < y1 for x0, x1, y0, y1 in boxes):
+            return dark(co, n, c)
+        return paint(co, n, c)
+    return Piece.of(bm, uv)
+
+
+def shadow_gap(fr, outline, d0, d1, back=0.035, wall=0.14):
+    """A recessed band between a body and its lid or base: build it dark and stop the body short
+    of the lid by d1 - d0. The lid then reads as a lid without overhanging."""
+    return ring(fr, inset(outline, back), inset(outline, back + wall), d0, d1)
+
+
+def bar_handle(fr, x0, x1, y, height, thick, tab, d0, d1):
+    """A flat bar bent as a bolted handle is: a tab at each end lying on the surface at height y, a
+    45-degree leg, the grip. Drawn in the frame's x-y plane, extruded from d0 to d1. Put a
+    mount under each tab (`seat`) and a bolt through it: an attachment shows how it is fixed."""
+    w = thick * math.sqrt(2)
+    a0, a1 = x0 + tab, x1 - tab
+    outline = [(x0, y), (a0 + w - thick, y), (a0 + w + height - 2 * thick, y + height - thick),
+               (a1 - w - height + 2 * thick, y + height - thick), (a1 - w + thick, y), (x1, y),
+               (x1, y + thick), (a1, y + thick), (a1 - height + thick, y + height), (a0 + height - thick, y + height),
+               (a0, y + thick), (x0, y + thick)]
+    return prism(fr, outline, d0, d1)
+
+
+def rotor(blades=7, r0=0.08, r1=0.25, sweep=0.75, z=0.066, thick=0.02, pitch=0.024,
+          chords=((0.0, 0.026), (0.3, 0.042), (0.65, 0.056), (1.0, 0.050)), hub=None, hub_sides=16):
+    """A fan, propeller or turbine wheel along +Z as ONE piece: swept, pitched blades fused to a
+    turned hub. `chords` is [(position along the blade 0-1, half chord)]; the sweep grows with
+    the square of the position. About half the disc should be blade: more reads as a blob, less
+    as a spider. Give blades, hub and housing three different values when it is coloured."""
+    bm = bmesh.new()
+    for blade in range(blades):
+        base = 2 * math.pi * blade / blades
+        rows = []
+        for t, half in chords:
+            r = r0 + (r1 - r0) * t
+            mid = base - sweep * t * t
+            row = []
+            for side in (1, -1):
+                a = mid + side * half / r
+                for up in (1, -1):
+                    row.append(bm.verts.new((r * math.cos(a), r * math.sin(a), z + side * pitch + up * thick / 2)))
+            rows.append(row)
+        for a, c in zip(rows, rows[1:]):
+            bm.faces.new((a[0], a[2], c[2], c[0]))
+            bm.faces.new((a[1], c[1], c[3], a[3]))
+            bm.faces.new((a[0], c[0], c[1], a[1]))
+            bm.faces.new((a[2], a[3], c[3], c[2]))
+        bm.faces.new((rows[0][0], rows[0][1], rows[0][3], rows[0][2]))
+        bm.faces.new((rows[-1][0], rows[-1][2], rows[-1][3], rows[-1][1]))
+    if hub is None:
+        hub = [(r0 * 1.19, z - 0.036), (r0 * 1.19, z + 0.034), (r0, z + 0.052), (0.0, z + 0.052)]
+    return fuse(lathe(UP, 0, 0, hub, sides=hub_sides), solid(bm))
 
 
 # --------------------------------------------------------------------------- scene
@@ -641,6 +844,84 @@ def swatch_uv(bm, cell, faces=None, grid=(8, 4), margin=0.07, axis=2, top_light=
             t = t * (1 - top_light) + top_light * (0.5 + 0.5 * f.normal[axis])
             loop[layer].uv = ((cell[0] + 0.5) / cols, (cell[1] + margin + t * (1 - 2 * margin)) / rows)
     return bm
+
+
+def cell_uv(cell, t, grid=(8, 4), margin=0.07):
+    """The point a share t (0 dark end, 1 light end) up a cell of a gradient atlas."""
+    t = min(max(t, 0.0), 1.0)
+    return ((cell[0] + 0.5) / grid[0], (cell[1] + margin + (1 - 2 * margin) * t) / grid[1])
+
+
+def tone(cell, lo, hi, a=0.45, b=0.85, top=0.10, axis=2, grid=(8, 4)):
+    """Opt-in mapping: a NARROW stretch (a to b) of a gradient swatch between two heights.
+
+    A plane then keeps one value and neighbouring parts differ by a step, which separates
+    them better than a full gradient inside each. Give `lo` and `hi` as the whole asset's
+    extent and every piece mapped this way shares one fall of light. `top` lifts faces that
+    look up. Gradient strength runs against size: a narrow stretch on a large panel, a wide
+    one (0 to 1) on small turned metal.
+    """
+    def uv(co, n, c):
+        h = min(max((co[axis] - lo) / ((hi - lo) or 1.0), 0.0), 1.0)
+        return cell_uv(cell, a + (b - a) * h + top * n.normalized()[axis], grid)
+    return uv
+
+
+def flat(cell, t, top=0.0, axis=2, grid=(8, 4)):
+    """Opt-in mapping: one value of a swatch for the whole piece (`top` lifts faces that look up)."""
+    return lambda co, n, c: cell_uv(cell, t + top * n.normalized()[axis], grid)
+
+
+def values(objects, close=0.035, share=0.03):
+    """How light each object is, as flat colour: {name: (value 0-1, share of area)}, and the
+    pairs of sizeable opaque objects whose values are within `close` of each other.
+
+    Run it on the first look at any coloured asset. Neighbouring parts must differ in value,
+    not only in hue (a moving part, its centre and its housing take three values), and four
+    assets in a row were first built with their main parts merged into one dark mass. Pairs
+    that do not touch, or are meant to match, can be ignored: this is a reading.
+    The value is a mean per object: an object that holds pieces of different values, or
+    dark inner faces, reads blurred. Use it to find merged masses, then judge by eye.
+    Returns (table, near).
+    """
+    import numpy as np
+    cache, table = {}, {}
+
+    def luma(rgb):
+        return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]
+
+    for ob in objects:
+        if ob.type != "MESH" or not ob.data.polygons:
+            continue
+        mesh = ob.data
+        mat = mesh.materials[0] if mesh.materials else None
+        tree = mat.node_tree if mat else None
+        bsdf = next((n for n in tree.nodes if n.type == "BSDF_PRINCIPLED"), None) if tree else None
+        tex = next((n for n in tree.nodes if n.type == "TEX_IMAGE" and n.image), None) if tree else None
+        alpha = bsdf.inputs["Alpha"].default_value if bsdf else 1.0
+        areas = np.array([p.area for p in mesh.polygons]) * abs(ob.matrix_world.to_3x3().determinant()) ** (2 / 3)
+        if tex and mesh.uv_layers:
+            image = tex.image
+            if image.name not in cache:
+                w, h = image.size
+                cache[image.name] = np.array(image.pixels[:], np.float32).reshape(h, w, -1)
+            px = cache[image.name]
+            h, w = px.shape[:2]
+            uvs = mesh.uv_layers[0].data
+            lum = np.empty(len(mesh.polygons))
+            for p in mesh.polygons:
+                u = sum(uvs[i].uv.x for i in p.loop_indices) / p.loop_total
+                v = sum(uvs[i].uv.y for i in p.loop_indices) / p.loop_total
+                lum[p.index] = luma(px[min(int(v * h), h - 1) % h, min(int(u * w), w - 1) % w])
+            value = float((lum * areas).sum() / areas.sum())
+        else:
+            colour = bsdf.inputs["Base Color"].default_value if bsdf else (GREY ** 2.2,) * 3
+            value = luma([c ** (1 / 2.2) for c in colour[:3]])
+        table[ob.name] = (round(value, 3), float(areas.sum()), alpha < 1.0 or "glow" in ob.name.lower() or "screen" in ob.name.lower())
+    total = sum(a for _, a, _ in table.values()) or 1.0
+    solid_ = sorted((v, n) for n, (v, a, special) in table.items() if not special and a / total >= share)
+    near = [(a[1], b[1], round(b[0] - a[0], 3)) for a, b in zip(solid_, solid_[1:]) if b[0] - a[0] < close]
+    return {n: (v, round(a / total, 3)) for n, (v, a, _) in table.items()}, near
 
 
 def grey_material():
@@ -876,11 +1157,15 @@ def _islands(mesh):
     return [root(p.vertices[0]) for p in mesh.polygons]
 
 
-def audit(objects):
-    """Measure objects the way the references were measured and flag what falls outside TARGETS.
+def audit(objects, approach="moulded-toy"):
+    """Measure objects the way the references were measured and compare with the ranges for the
+    approach the asset is built in (RANGES: "moulded-toy", "hard-surface", "part-built", "faceted").
 
-    Returns (figures, [warnings]). Run it on the collection before export; the same figures
-    come from `bin/jamnova measure <slug>` after it.
+    Returns (figures, [notes]). The figures find faults; they do not prove quality, and a figure
+    outside its range is a question to answer, not a number to chase (hidden bevels to lower
+    a raw-corner share, or stripping to raise it, both made assets worse). The default approach
+    is the moulded-toy one, for the modules of the assets approved in it: pass yours.
+    Run it on the collection before export; the same figures come from `bin/jamnova measure`.
     """
     here = os.path.dirname(os.path.abspath(__file__))
     if here not in sys.path:
@@ -895,8 +1180,14 @@ def audit(objects):
         "smooth": m["smooth"],
         "tris": m["tris"], "pieces": m["islands"], "tiers": m["tiers"], "strip_turn": m["bevel"]["turn_median"],
     }
-    warnings = [f"{key} = {figures[key]} (references {lo}-{hi}): {what}"
-                for key, (lo, hi, what) in TARGETS.items() if not lo <= figures[key] <= hi]
+    warnings = []
+    for key, spec in RANGES[approach].items():
+        lo, hi, what = spec[:3]
+        if lo <= figures[key] <= hi:
+            continue
+        ask = (spec[3] if figures[key] < lo else spec[4]) if len(spec) > 3 else ""
+        label = "references" if approach == "moulded-toy" else f"{approach} sits at"
+        warnings.append(f"{key} = {figures[key]} ({label} {lo}-{hi}): {what}" + (f". Ask: {ask}" if ask else ""))
     return figures, warnings
 
 
@@ -921,9 +1212,29 @@ def _selftest():
     check("ring", chamfer(ring(UP, ngon(4, 0, 0.4), ngon(4, 0, 0.3), 0.0, 0.15)))
     check("slab", slab(UP, rrect(4, 2, 1, 0.6, 0.1), 0, 0.3, front=0.06, back=0.03))
     check("cut", cut(prism(UP, rect(6, 0, 1, 1), 0, 0.3), prism(UP, ngon(6, 0, 0.25), 0.1, 0.5)))
+    # the helpers added with the hard-surface benchmark
+    check("edge, machined", edge(prism(UP, rect(8, 0, 1, 1), 0, 0.3), "machined", 3.0, at(UP, 0.3)))
+    assert len(edge(prism(UP, rect(8, 0, 1, 1), 0, 0.3), "cut", 3.0).faces) == 6, "a cut edge stays raw"
+    check("ring: square frame, round opening", ring(UP, cut_ngon(0.37, 0.37 * (1 - math.tan(math.radians(30))), 24), ngon(0, 0, 0.31, 24), 0, 0.12))
+    cutter, seated = seat(UP, cutrect(8, 2, 0.6, 0.4, 0.05), 0.3)
+    check("seat: host", cut(prism(UP, rect(8, 2, 1, 1), 0, 0.3), cutter))
+    check("seat: plate", seated)
+    check("sunk", to_bm([sunk(UP, rect(10, 0, 0.6, 0.8), 0.0, 0.08, [slanted(10, y, 0.2, 0.08) for y in (-0.2, 0.0, 0.2)])]))
+    check("shadow gap", shadow_gap(UP, rect(10, 2, 1, 1), 0.3, 0.34))
+    check("bar handle", bar_handle(Frame((0, 0, 0), (0, -1, 0)), 0.0, 1.5, 0.0, 0.21, 0.07, 0.13, -0.06, 0.06))
+    check("rotor", rotor())
+    check("spoke", prism(UP, spoke(12, 0, 0.6, 0.05, 0.3, 0.05), 0, 0.03))
+    assert (sides(0.21, "hero"), sides(0.065), sides(0.04), sides(0.02), sides(0.03, "fastener")) == (24, 12, 12, 8, 6)
+    scaled_n = Vector((0, 0, 1.5))                # what a piece placed at 2/3 scale hands over
+    assert tone((0, 3), 0, 3)(Vector((0, 0, 3)), scaled_n, None) == tone((0, 3), 0, 3)(Vector((0, 0, 3)), Vector((0, 0, 1)), None)
+    assert abs(tone((2, 1), 0.0, 2.0, 0.3, 0.5, top=0.0)(Vector((0, 0, 1)), Vector((1, 0, 0)), None)[1] - cell_uv((2, 1), 0.4)[1]) < 1e-9
     report = build_objects("_jn_selftest", {"Body": made[:6], "Trim": made[6:]})
     col = bpy.data.collections["_jn_selftest"]
     figures, warnings = audit(col.objects)
+    for approach in RANGES:
+        audit(col.objects, approach)
+    table, near = values(col.objects)
+    assert all(abs(v - GREY) < 0.01 for v, _ in table.values()) and len(near) == 1, (table, near)
     assert all(o.data.has_custom_normals for o in col.objects)
     assert not any(o.data.uv_layers for o in col.objects), "UVs must be opt-in"
     low = Piece.of(block(UP, rect(0, 0, 1, 1), 0.0, 1.0), swatch=(6, 2))
