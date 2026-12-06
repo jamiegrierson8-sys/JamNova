@@ -60,6 +60,22 @@ Why it is the balance and how the four versions led to it: `BENCHMARK.md`. Refer
 `pipeline/blender/builds/gaming_pc_hs_v3.py` (not to be edited); scene
 `assets/blender/gaming-pc-hs.blend`; exports `assets/roblox-ready/gaming-pc-hs-v3/`.
 
+### the PC tiers, second build (`pc-tier-01-v2` … `pc-tier-09-v2`) — approved 2026-12-06 ("I approve of all 10.")
+
+Nine progression towers built for C35 ("remake the 9 PCs, considering extremely closely the PC
+that I called perfect last night"), shown in a row with the benchmark as the tenth. The user:
+"I approve of all 10." (C36: the nine towers, and the benchmark again.) The same nine concepts
+and progression as the first build (C28), in the benchmark's approach: one shared sharp chassis
+(`Tower` in the script), a darker lid over a shadow gap, every plate seated in a pocket, vents
+sunk into one-piece plates, the benchmark's own fan, back and interior, value steps from the
+first build's atlas. **Use for:** how the benchmark's grammar carries across a family, light
+colours and plain office forms included; the ladder from a beige box to the showpiece. They are
+approved assets, to be left as they are; **the benchmark is still `gaming-pc-hs-v3`**, and
+the approval was of these ten assets, not of a rule (the seven weaknesses I listed in the
+review were neither asked about nor asked to be fixed). Captures `renders/pc-tiers-v2/v2-*.png`;
+review `renders/pc-tiers-v2/review.md`; source `pipeline/blender/builds/pc_tiers_v2.py`; scene
+`assets/blender/pc-tiers-v2.blend`; exports `assets/roblox-ready/pc-tier-0N-v2/`.
+
 ### gaming PC, hard-surface revision (`gaming-pc-hs-v2`) — approved 2026-12-06 ("our new artistic benchmark"); refined into the benchmark above
 
 "This is easily the strongest version so far. You've achieved a very good balance between visual
@@ -259,8 +275,8 @@ with the technical quality of the assets you're producing, but I'm not entirely 
 the artistic style… slightly too bubbly, rounded and toy-like" (C29). I recorded that as general
 direction and left these as "awaiting a verdict"; the user corrected the record on the same
 date: "already gave the verdict on the nine PC tiers last night as we changed the style to make
-the new one", and "yes, they need to be updated to the new style" (C34). The rebuild has not
-been started. Use these as the example of the inflated failure across a family, and for what
+the new one", and "yes, they need to be updated to the new style" (C34). The rebuild is the
+second build, approved 2026-12-06 (under "Approved benchmarks"). Use these as the example of the inflated failure across a family, and for what
 the verdict did not fault (the ladder of concepts, one scale, a silhouette each); the standard
 for the rebuild is the benchmark `gaming-pc-hs-v3` and `BENCHMARK.md`. Kept as built. Captures
 `renders/pc-tiers/v1-*.png`; review `renders/pc-tiers/review.md` (concepts, figures, weaknesses,

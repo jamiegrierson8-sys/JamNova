@@ -28,7 +28,8 @@ environments in Roblox Studio. This file orients an agent working here; humans s
   in a scene of its own), Blender startup hook, and `builds/`
   (procedural prop scripts; `desk_set_common.py` is the shared palette, atlas and components
   of the desk set, `desk_set.py` its assets, the desk scene's
-  layout and the asset lineup; `pc_tiers.py` is the nine progression towers, with their own atlas;
+  layout and the asset lineup; `pc_tiers.py` is the nine progression towers' first build (superseded, kept), with their own atlas;
+  `pc_tiers_v2.py` is their approved second build (C36), on one chassis that follows the benchmark;
   `gaming_pc_hs.py` is the hard-surface test PC, flat colours, `gaming_pc_hs_v2.py` its
   polished revision and `gaming_pc_hs_v3.py` the approved benchmark, which must not be edited;
   all stand beside V5 in `assets/blender/gaming-pc-hs.blend`)
@@ -98,8 +99,8 @@ previous version.
 - **Converge, do not swing.** One improvement at a time, evaluated by the user before the next;
   apply a note to the thing named, at the strength given, in a new version beside the old one.
   No sweeping changes to the workflow, the kit's defaults or the art direction unless
-  explicitly requested. Approved assets (the benchmark, PC V5, chair v3, and the desk set as
-  the earlier baseline, C23) are not changed unless the user asks. Earlier experiments are in
+  explicitly requested. Approved assets (the benchmark, the nine PC tiers' second build `pc-tier-0N-v2` (C36),
+  PC V5, chair v3, and the desk set as the earlier baseline, C23) are not changed unless the user asks. Earlier experiments are in
   git (tags `archive/style-experiments-2026-12-05`, `baseline/desk-v2`), not in the working tree.
 - The Roblox place attached to Studio is usually a **live, shared project**. Say which place you
   are attached to before editing, build only inside `Workspace.JamNova_<slug>`, end edits with a

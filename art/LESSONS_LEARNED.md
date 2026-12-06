@@ -575,6 +575,35 @@ first of all a verdict on what was just presented, so update that asset's status
 turn; if its reach beyond that asset is unclear, ask once then, not later. Before reporting
 any "awaiting a verdict", check it against what the user said after the asset was shown.
 
+**L-059 — Rebuilding the nine tiers on the benchmark: what worked, what my first look caught.**
+*What worked:* one chassis class for the whole family (`Tower` in `pc_tiers_v2.py`), importing
+the approved PC's script read-only and calling its own fan, seated plates and mappings, so nine
+assets share the approved grammar by construction instead of by nine separate imitations. All
+nine built first time and the audit raised no note on any of them.
+*Caught at my gate, all by looking through the openings:* a hollow shell with an open front
+showed its exhaust fan between the front fans (tier 6: needed a bulkhead); an interior part
+visible through the side window also showed, as a loose block, through the front window (the
+supply cover on 7 and 8); a fan bay sized to the fans left the rest of the face empty (tier 6).
+A dark seam slab set 0.01 inside the solid it backs lay within the coplanar gap of that solid's
+underside (tiers 1 and 2).
+*Also:* a fresh Blender session opens with the default cube, camera and light, and with solid
+shading set to material colour, so the first capture showed a grey tower inside a cube.
+*From now on:* for a family, write the shared grammar once and feed it parameters. After the
+first build of anything hollow or glazed, look in through every opening and ask what is seen
+behind it. Before the first capture in a new session, clear the default objects and set solid
+shading's colour to texture.
+
+**L-060 — The nine tiers approved first time: "I approve of all 10."**
+*What:* the second build went from the request to approval with no correction (C36). The first
+build of the same nine concepts had been rejected on style (C29).
+*Why it worked:* the concepts did not change; the grammar did. The approved PC was read line by
+line before anything was designed, its parts were called rather than imitated, and the user was
+shown the row with the approved PC standing at the end of it, so the comparison they had asked
+for was on the page.
+*From now on:* when a family is to follow an approved asset, reuse its code and put the approved
+asset in the presentation beside the new work. Approved assets are left alone: the weaknesses
+listed in their review stay notes unless the user asks for them.
+
 ## Not yet verified
 
 Nothing below has been observed; treat it as a risk until it has.

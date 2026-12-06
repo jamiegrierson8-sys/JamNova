@@ -51,6 +51,8 @@ user's words move it.
 | C32 | 2026-12-06 | Of the hard-surface revision (`gaming-pc-hs-v2`): "This is easily the strongest version so far. You've achieved a very good balance between visual quality, stylisation and Roblox suitability. I want to retain this as our new artistic benchmark, with a few minor refinements": "Top handles: Improve their mounting points slightly so they feel more naturally integrated into the chassis." "Fans: Introduce slightly more contrast between the blades, central hubs and surrounding housing to improve readability." "Internal components: Improve the separation between the GPU, motherboard and surrounding components through subtle colour and value variation." "Rear panel: Refine the arrangement of ports, ventilation and fasteners so the layout feels slightly more purposeful and representative of actual PC hardware." "Base: Give the feet or underside slightly more definition so the chassis doesn't appear to sit directly on the floor." "Surface treatment: Introduce a very subtle amount of additional tonal variation where it would improve depth and material distinction." "These are minor finishing touches. Do not substantially change the silhouette, proportions, bevel treatment or overall artistic direction." "I'm particularly happy with the balance between angular structural components and rounded functional components. This is a principle I want you to carry forward into other asset types." "Once completed, document the successful artistic decisions from this iteration process within your skill. Focus on transferable artistic principles rather than rules specific to PCs." "Preserve the current version for comparison." | The revision is the **new artistic benchmark** (approved, with six finishing touches asked for). General taste, all asset types: **angular structural components, rounded functional components**. The refinements are built as `gaming-pc-hs-v3`; the revision is kept as it is. V5 and chair v3 stay approved and unchanged; whether they are to be redone in the new benchmark's approach has not been said (open question 14) |
 | C33 | 2026-12-06 | Of the refined benchmark (`gaming-pc-hs-v3`): "This is perfect. I'm extremely happy with the final result, and I consider this asset officially approved." Then, to consolidate: "Review the entire progression from the original bubbly PC, through the reference-informed angular version, to the final approved model. Identify why each iteration succeeded or failed, and incorporate the resulting lessons into your artistic framework. In particular, preserve your understanding of: Selective bevels and controlled edge treatment. Appropriate use of cylindrical, curved and angular geometry. Geometry that follows function and material. Visual hierarchy, proportions and silhouettes. Material separation, colour variation and shading. Meaningful geometric complexity rather than unnecessary detail. Balancing visual sophistication with Roblox suitability. Choosing appropriate artistic approaches for different asset types." "Update anything that conflicts with what we have learned. Remove or supersede outdated assumptions, particularly those responsible for the excessively bubbly aesthetic or the subsequent overcorrection towards excessive simplicity." "Where appropriate, improve reusable modelling utilities so that future assets benefit programmatically from these lessons." "Avoid creating rigid universal rules from decisions that were specific to this PC. The objective is transferable artistic judgement." "Preserve this final approved PC as a reference asset and document why it represents the desired balance of quality and stylisation. Retain the previous versions as historical comparisons where useful." "This is our new approved baseline. Future modelling tasks should benefit from everything we have learned today without requiring me to repeat the same artistic feedback." "Do not make any further changes to the approved PC itself." | `gaming-pc-hs-v3` is **approved without reservation and is the benchmark** (`references/BENCHMARK.md`); it is not to be changed. The framework as consolidated on this date (section 3, the skill, the kit) is the **approved baseline**, in place of Desk V2 (C23), whose assets stay approved as they are. The eight headings are what the framework must keep; its wording under them is mine |
 | C34 | 2026-12-06 | Of the nine PC tiers, which the records still showed as awaiting a verdict: "already gave the verdict on the nine PC tiers last night as we changed the style to make the new one". Asked whether they are to be rebuilt: "yes, they need to be updated to the new style." | The nine tier towers (C28). **Judged**: C29 was their verdict (technically sound, too bubbly and toy-like), and the change of style that led to the benchmark (C30–C33) came out of it. **They are to be rebuilt in the new style**: the approved baseline and the benchmark `gaming-pc-hs-v3` (C33). The versions built on 2026-12-06 are superseded and kept as built. Nothing was said about PC V5, the chair or the desk set (question 14), or about what the rebuild keeps of the first nine (question 18) |
+| C35 | 2026-12-06 | "I want you to remake the 9 PCs, considering extremely closely the PC that I called perfect last night." | The brief for the tiers' rebuild (C34): all nine, modelled closely on the approved benchmark `gaming-pc-hs-v3` (C33). Built as `pc-tier-01-v2` … `pc-tier-09-v2` (`pipeline/blender/builds/pc_tiers_v2.py`, `references/renders/pc-tiers-v2/review.md`), beside the first build. **Approved by C36.** It says how closely to follow the benchmark; it does not say which of the first build's concepts to keep (question 18). |
+| C36 | 2026-12-06 | Of the tiers' second build, shown as a row of the nine towers with the benchmark at the end: "I approve of all 10." | `pc-tier-01-v2` … `pc-tier-09-v2` are **approved** assets, and the benchmark `gaming-pc-hs-v3` (C33) is approved again. Leave them as they are; new versions go beside them. "10" is read as the nine towers plus the benchmark in the row (my reading; no other tenth asset was shown). It approves these assets. It does not make their concepts, palette or the weaknesses I listed into rules, and the benchmark remains `gaming-pc-hs-v3`. The first build (`pc-tier-01` … `09`) stays superseded and kept. |
 
 **Not confirmed yet** (do not behave as if it were):
 
@@ -71,6 +73,10 @@ user's words move it.
   own atlas (beige, greys, off-white, black, red, blue, green, gold;
   `pipeline/blender/builds/pc_tiers.py`) are my choices and were neither praised nor faulted:
   what the rebuild keeps of them is open (question 18).
+- The tiers' second build (`pc-tier-0N-v2`) is approved as nine assets (C36). The approval did not
+  single out their concepts, silhouette ideas, names or the reused atlas, so those stay my
+  choices if they come up for other assets; and nothing was said about the seven weaknesses in
+  their review.
 - The Roblox game references (C29) are confirmed as references, and the study was called
   "Excellent analysis" with distinct approaches welcomed (C30). The detail of my reading is still
   mine: the approaches' names, the figures, the list of shared principles, the diagnosis of why
@@ -394,8 +400,10 @@ Answer any of these in passing and it moves to section 1.
     style; C28's brief (the three bands, a distinct silhouette each, one scale, all textured)
     was not withdrawn. My working assumption until told otherwise: the same nine concepts and
     progression, in the dark hard-surface approach finished component by component as the
-    benchmark is, textured, each as a new version beside the old one, shown one at a time.
-    Whether the concepts themselves should change has not been said.
+    benchmark is, textured, each as a new version beside the old one. C35 asked for "the 9
+    PCs", so all nine were built and are shown together (not one at a time, as first assumed).
+    **Settled for the tiers by C36**: the second build, which kept the nine concepts, is
+    approved ("I approve of all 10.").
 
 ## 8. Change log
 
@@ -478,3 +486,13 @@ Answer any of these in passing and it moves to section 1.
   a new build: C28 and C29's scopes, "Not confirmed yet", open questions 12, 14 and 17 amended;
   question 18 added; the tiers moved from "Awaiting verdict" to "Superseded" in
   `references/INDEX.md`. No asset, script, kit default or rule changed.
+- 2026-12-06 — C35 recorded: the brief for the tiers' rebuild. Nine towers built as
+  `pc-tier-0N-v2` on one shared chassis that follows the benchmark and reuses its fan, plates,
+  back and interior (`pipeline/blender/builds/pc_tiers_v2.py`); the first build, the benchmark,
+  the kit and both atlases untouched. "Not confirmed yet" and question 18 amended; the build
+  added to "Awaiting verdict" in `references/INDEX.md`. No kit default or rule changed.
+- 2026-12-06 — C36 recorded: "I approve of all 10." The tiers' second build is approved (the
+  nine towers; the tenth in the row was the benchmark). C35's scope, "Not confirmed yet" and
+  question 18 amended; the build moved from "Awaiting verdict" to "Approved benchmarks" in
+  `references/INDEX.md`; its review's status updated. No asset, script, kit default or rule
+  changed.
