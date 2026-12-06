@@ -17,8 +17,12 @@ The bible is one page that every later decision is checked against. Write it to
 
 ## 1. Pillars
 
-Three short phrases that settle arguments, e.g. *chunky and toy-like · sun-bleached coastal ·
+Three short phrases that settle arguments, e.g. *faceted and hand-made · sun-bleached coastal ·
 readable from 60 studs*. If a choice serves none of them, it does not belong.
+
+The first pillar names the **modelling approach** from `roblox-styles.md` (faceted low-poly
+world, classic part-built, dark hard-surface, or moulded toy on request). Sections 3 and 5
+below are then filled in from that approach's recipe, not invented afresh.
 
 ## 2. Palette
 
@@ -40,15 +44,25 @@ Record swatches as a table: name, hex, where it is used. Luau wants `Color3.from
 
 - **Primary shapes**: round and soft reads friendly; square reads stable or man-made; triangular
   and leaning reads fast or dangerous. Pick a dominant and a supporting one.
-- **Chunkiness**: state a minimum feature size (commonly 0.4 studs). Thinner detail shimmers at
+- **Minimum feature size**: state one (commonly 0.4 studs for a world seen from afar). Thinner detail shimmers at
   distance, collides badly and looks realistic in a way that breaks stylisation.
-- **Bevel rule**: one edge softness for the whole world (e.g. "every hard edge has a visible
-  0.2-stud bevel" or "all edges sharp and faceted"). Mixed bevel sizes are the most common
-  reason kitbashed scenes look inconsistent.
-- **Proportion exaggeration**: stylised props are usually 1.2–1.5× real proportions with
-  simplified silhouettes — fat tree trunks, oversized door handles — because the camera sits
-  well behind the character.
-- **Faceted or smooth**: decide whether low-poly faces show (flat shading) or not, and hold it.
+- **Edge rule**: state it per material, not once for the world: which things are planar with
+  raw corners (in the user's references: everything built or mineral), which are rounded and
+  smooth (foliage, cloth, rope, characters), and the few places a flat chamfer is allowed
+  (the outline of a hero mass; a designed plane). The same wide bevel on every edge reads as
+  moulded plastic. Widths may differ where the parts are made differently (a narrow chamfer on
+  folded metal, a small one on a machined plate): say which and why (`roblox-styles.md`,
+  section 2.2).
+- **Structure and function**: structural parts angular, working parts (wheels, hinges, pipes,
+  knobs, lamps, fasteners) truly round. Say which parts of this world's assets are which.
+- **Proportion exaggeration**: name the one or two features per asset type that get enlarged
+  (a cannon's barrel and wheels, a barrel's hoops) and leave the rest ordinary. Exaggerating
+  everything reads as a toy. The dark hard-surface approach uses real proportions.
+- **Faceted or smooth**: flat shading for built things, smooth for grown things and for round
+  working parts, and hold it.
+- **Construction grammar**: how wood, metal, stone, cloth and foliage are each built (boards
+  with gaps, plain thick bands, large facets, sag and patchwork, blobs), so that material
+  reads from form before colour.
 
 ## 4. Scale chart (studs)
 
@@ -74,7 +88,9 @@ Put the tiers you will use (hero / mid / filler) and each one's typical size in 
 
 Choose one of these approaches and write it down:
 
-- **Flat colour** — no textures; colour and shape do the work. Cheapest, most consistent, and
+- **Flat colour** — no textures; colour and shape do the work. This is what all three of the
+  user's Roblox references do (about nine parts in ten carry no texture; print, brick courses
+  and clothing are the exceptions). Cheapest, most consistent, and
   the easiest way to make assets from different sources match. Parts: `Material = SmoothPlastic`
   (or a single MaterialVariant) and palette colours.
 - **Hand-painted** — soft gradients and painted edge highlights in the colour map, little or no
@@ -106,10 +122,10 @@ the bible and store it there. Template:
 > `<art style>, <shape rule>, <surface rule>, <palette words>, single object centred on a plain
 > background, neutral flat lighting, no baked shadows, no ground plane, game-ready low-poly`
 
-Example for a chunky coastal town:
+Example for a faceted coastal town:
 
-> `stylised low-poly game prop, chunky exaggerated proportions with thick bevels, flat
-> hand-painted colours, sun-bleached pastel palette, single object centred on a plain
+> `stylised low-poly game prop, faceted flat planes with crisp hard edges, one exaggerated
+> feature, flat unshaded colours, sun-bleached pastel palette, single object centred on a plain
 > background, neutral flat lighting, no baked shadows, no ground plane, game-ready`
 
 Then add the subject: `…, a weathered wooden fishing crate with rope handles`.

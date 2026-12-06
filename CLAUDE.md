@@ -7,19 +7,31 @@ environments in Roblox Studio. This file orients an agent working here; humans s
 ## Layout
 
 - `bin/jamnova` — the CLI (`doctor`, `blender`, `studio`, `fetch`, `prep`, `measure`, `qa`, `record`, `list`, `test`, `paths`)
-- `art/` — the artistic standard and its memory: `ART_STYLE.md`, `LESSONS_LEARNED.md`, `QA.md`,
-  `references/` (annotated reference library; `references/MODELS.md` and `references/models/`
-  are the reference 3D models the user set as the standard, read-only; `references/TEXTURES.md`
+- `art/` — the artistic standard and its memory: `ART_STYLE.md`, `LESSONS_LEARNED.md` (rules and
+  the recent log; older entries in `lessons-archive.md`), `QA.md`,
+  `references/` (annotated reference library; `references/BENCHMARK.md` and
+  `references/benchmark/` are the approved benchmark asset, why it is the standard and the three
+  versions that led to it, as read-only models; `references/ROBLOX_GAMES.md` and
+  `references/user/roblox-games/` are the study and captures of the three Roblox games the user
+  set as the broad standard on 2026-12-06; `references/MODELS.md` and `references/models/`
+  are the KayKit reference models, read-only, now the standard for the moulded-toy approach
+  only; `references/TEXTURES.md`
   is what their textures teach, for use only when the user asks for texturing). See the next section;
   this is mandatory reading
 - `.mcp.json` — generated MCP config (run `bin/jamnova mcp-config` after editing `.env`); servers:
   `Roblox_Studio`, `blender`, `meshy`, `tripo`, `fal-ai`
 - `mcp/` — launchers, `smoke_test.py`, and `call.py` (call one stdio MCP tool from the shell)
-- `pipeline/blender/` — modelling kit (`jamnova_kit.py`: use it for every scripted build),
-  headless prep (`roblox_prep.py`), `measure_models.py`, Blender startup hook, and `builds/`
+- `pipeline/blender/` — modelling kit (`jamnova_kit.py`: use it for every scripted build; a
+  toolbox for every approach, with helpers for edges by manufacture, seated parts, value steps
+  and an audit per approach: the skill's `roblox-styles.md` section 9),
+  headless prep (`roblox_prep.py`), `measure_models.py`, `ref_view.py` (look at reference geometry
+  in a scene of its own), Blender startup hook, and `builds/`
   (procedural prop scripts; `desk_set_common.py` is the shared palette, atlas and components
   of the desk set, `desk_set.py` its assets, the desk scene's
-  layout and the asset lineup)
+  layout and the asset lineup; `pc_tiers.py` is the nine progression towers, with their own atlas;
+  `gaming_pc_hs.py` is the hard-surface test PC, flat colours, `gaming_pc_hs_v2.py` its
+  polished revision and `gaming_pc_hs_v3.py` the approved benchmark, which must not be edited;
+  all stand beside V5 in `assets/blender/gaming-pc-hs.blend`)
 - `pipeline/roblox/` — Luau recipes for `execute_luau` (container, fit, style parts, scatter, lighting, audit)
 - `assets/` — `reference/`, `generated/<provider>/`, `textures/`, `blender/`, `roblox-ready/`, `previews/`, `registry.jsonl`
 - `worlds/<slug>/` — one folder per environment: brief, style bible, plan, captures, log
@@ -43,8 +55,11 @@ on an art task. This applies to every modelling, generation, set-dressing and lo
 task, however small.
 
 1. **Before starting:** read `art/ART_STYLE.md`, the Rules in `art/LESSONS_LEARNED.md` and
-   `art/references/INDEX.md`, and look at the benchmark images nearest the task. Before
-   modelling, open the nearest reference models listed in `art/references/MODELS.md`.
+   `art/references/INDEX.md`, and look at the benchmark (`art/references/BENCHMARK.md`) and the
+   benchmark images nearest the task. Before modelling, choose the approach
+   (`.claude/skills/roblox-environment-artist/references/roblox-styles.md`) and look at the
+   nearest captures in `art/references/user/roblox-games/`; in the moulded-toy approach also
+   open the nearest reference models listed in `art/references/MODELS.md`.
 2. **Before presenting anything as finished:** run the gate in `art/QA.md` — capture the fixed
    views in the viewport, look at them, critique them against the rubric, name at least three
    weaknesses, fix what can be fixed and look again. Do not wait for the user to point out
@@ -66,11 +81,26 @@ previous version.
 
 ## Rules that matter here
 
-- **Desk V2 is the baseline** (the desk set's second pass; `art/ART_STYLE.md` C23). Iterate
-  incrementally: one improvement at a time, evaluated by the user before the next. No sweeping
-  changes to the workflow, the kit or the art direction unless explicitly requested. Refine
-  what works; do not reinvent it. Earlier and later experiments are in git
-  (`archive/style-experiments-2026-12-05`), not in the working tree.
+- **The approved baseline** (`art/ART_STYLE.md` C33, section 3a; the skill's `roblox-styles.md`;
+  `art/references/BENCHMARK.md`). The gaming PC `gaming-pc-hs-v3` is "perfect… officially
+  approved" and is the benchmark; the framework consolidated from the four versions that led to
+  it is "our new approved baseline". Do not change the approved PC, its script or its exports.
+- **No single house look, and judgement per component** (C29–C33, A15–A19). Choose a modelling
+  approach per assignment from the asset type and say which; big forms of built things stay
+  planar. Inside the approach decide each component from what it is and does: "angular
+  structural components and rounded functional components" (C32, the user's principle for every
+  asset type); edges by how the part is made; bevels, round forms, smooth shading and gradients
+  are "perfectly acceptable artistic tools" whose "indiscriminate application" was the fault
+  (C31). Steer between the two failures the user has named: inflated ("too bubbly, rounded and
+  toy-like", V5) and stripped ("overcorrected", the first hard-surface test). Carry the
+  benchmark's questions to other asset types, not its numbers: "avoid creating rigid universal
+  rules from decisions that were specific to this PC".
+- **Converge, do not swing.** One improvement at a time, evaluated by the user before the next;
+  apply a note to the thing named, at the strength given, in a new version beside the old one.
+  No sweeping changes to the workflow, the kit's defaults or the art direction unless
+  explicitly requested. Approved assets (the benchmark, PC V5, chair v3, and the desk set as
+  the earlier baseline, C23) are not changed unless the user asks. Earlier experiments are in
+  git (tags `archive/style-experiments-2026-12-05`, `baseline/desk-v2`), not in the working tree.
 - The Roblox place attached to Studio is usually a **live, shared project**. Say which place you
   are attached to before editing, build only inside `Workspace.JamNova_<slug>`, end edits with a
   ChangeHistory waypoint, and never save, publish or upload without the user's explicit yes.
@@ -90,6 +120,8 @@ previous version.
 - `bin/jamnova doctor` — environment and config
 - `bin/jamnova qa <slug> [--reference image]` — rendered multi-angle QA sheet; only when the user asks for renders
 - `python3 scripts/check_glb.py <final.glb> <raw.glb>` — parts, triangles, size, whether any face flipped, and vertex-normal drift
-- `bin/jamnova measure <slug or files>` — how a model is built (chamfer size, raw corners, piece tiers), to compare with `art/references/MODELS.md`
+- `bin/jamnova measure <slug or files>` — how a model is built (chamfer size, raw corners, piece tiers), to compare with `art/references/ROBLOX_GAMES.md`, the benchmark (`art/references/benchmark/`) and, for the moulded-toy approach, `MODELS.md`
+- `/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python pipeline/blender/jamnova_kit.py -- --selftest` — the kit's self-test; run it after any change to the kit, and prove approved assets still rebuild identically (`art/LESSONS_LEARNED.md` T48)
+- `scripts/roblox_obj_scan.py`, `roblox_obj_extract.py`, `roblox_obj_specimens.py` — index a Roblox Studio `.obj` export, pull out an area, or lay one of every asset on a grid (run the scan with Blender's Python, which has numpy)
 - `bin/jamnova test` — live MCP smoke test of all five integrations
 - `python3 scripts/check_luau.py` — compile-check Luau recipes in Studio without running them

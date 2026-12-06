@@ -25,7 +25,7 @@ user's words move it.
 | C6 | 2026-12-04 | The style: "Premium stylised Roblox environmental art. Chunky proportions, generous bevels, layered geometry and strong silhouettes. Create detail through meaningful shapes rather than numerous tiny components." | All work |
 | C7 | 2026-12-04 | "Increase bevel sizes significantly across the case and individual components. The edges should feel noticeably rounded and stylised." Features sit *in* the form, not on it: "Replace the protruding roof cylinders with recessed cooling fans"; a "recessed screen with a rounded frame"; "a continuous inset strip" instead of "disconnected decorative rectangles". | Said of the PC; I read it as general taste |
 | C8 | 2026-12-04 | "Everything must be neutral grey. No colours, textures, emission or transparency materials. I will handle these in Roblox Studio." | Stated as a technical requirement of the PC pass; kept as the default for every asset until told otherwise |
-| C9 | 2026-12-04 | "All cylinders must have exactly 10 radial sides." | As C8 |
+| C9 | 2026-12-04 | "All cylinders must have exactly 10 radial sides." | **Withdrawn by C30** (2026-12-06): sides are now chosen from the form's size, purpose, silhouette and viewing distance. Assets built under it (the desk set, PC V5, the tiers) keep their 10 |
 | C10 | 2026-12-04 | "Join relevant static geometry according to intended Roblox colour and material. Keep independently coloured, transparent or animated components separate." "Reuse and duplicate geometry wherever possible." "Model one good fan and duplicate it." "Ignore the overall triangle budget for now, but avoid wasteful geometry." | As C8; the budget waiver is "for now" |
 | C11 | 2026-12-04 | "Do not render, create cameras, configure lighting or prepare presentations." "Work efficiently. Use simple modelling techniques." "Prioritise fast turnaround and meaningful artistic improvements. Do not undertake additional work beyond the requested changes." | How I work |
 | C12 | 2026-12-04 | Of the reference models in `references/models/` (three KayKit packs): "These assets represent the standard of stylised 3D modelling I want you to achieve." To learn from them: "bevel widths relative to component dimensions", "exaggerated proportions and rounded shapes", "layering of primary, secondary and tertiary shapes", "interesting silhouettes", "how artists prevent models from looking like collections of basic primitives", "how geometric detail is distributed without creating visual clutter". "Consult relevant reference models when creating new assets." | All work. Their textures are to be learned from too (C14) but applied only on request (C15); side counts stay the user's rule (C13) |
@@ -44,6 +44,12 @@ user's words move it.
 | C25 | 2026-12-05 | "I am a big fan of the texturing style used in desk v2 and pc v5." | How to texture when an asset is textured: the shared gradient atlas and palette of Desk V2 and PC v5 (`references/TEXTURES.md`, `desk_set_common.py`). It does not say when to texture (C15, open question 9) |
 | C26 | 2026-12-05 | The gaming chair, with a new reference (`references/user/desk-setups/chair-rgb-grey-white.webp`): "Make the edges smoother and cleaner where appropriate. Push the design much closer to the reference image(s), while still fitting the established art style of the set. Be especially careful not to over-sharpen or over-bevel forms in a way that makes the chair look awkward or inconsistent. I want a cleaner, more faithful result." The presentation: "keep the existing desk scene" and add "a second presentation/composition where the scene assets are stripped out and shown individually", "separately in a row", the desk included: "a neat showcase / breakdown presentation, not a cluttered scene". How to work: "Focus on one change at a time. Do not overhaul the artistic direction. Do not degrade assets that are already working well." | The chair (its third version) and how the set is shown. Whether "smoother, not over-bevelled" is taste for all upholstery or for every asset is open (question 11); no other asset was changed |
 | C27 | 2026-12-05 | "Approve chair v3" | The gaming chair's third version (C26), as it stands in the desk scene: approved. A verdict on that chair. Nothing was said about the asset lineup, or about where "smoother" applies beyond the chair (question 11) |
+| C28 | 2026-12-06 | The PC tiers: "create nine additional PC models, each progressively more sophisticated, modern and visually impressive than the last", "a coherent progression system for a Roblox game. Players should immediately recognise that each successive PC is an upgrade over the previous one." "PCs 1–3 — Low-end: Older, inexpensive-looking computers. Use white, beige and grey colour palettes, boxier silhouettes, older ventilation designs and simple front panels… relatively simple geometry." "PCs 4–6 — Mid-range: … black cases, red or blue accents, improved ventilation, angular detailing… Begin introducing gaming-oriented aesthetics." "PCs 7–9 — High-end: … transparent side panels, visible internal components, illuminated RAM, graphics cards, cooling systems, RGB fans… The final PC should feel genuinely prestigious." "Adhere to the final artistic and technical decisions we established for PC V5. Use that model as the primary benchmark for modelling quality, proportions, geometric complexity, texturing and overall stylisation. Do not introduce a new artistic direction." "Preserve the previous texturing methodology, avoiding exaggerated painted highlights, excessive saturation and unnecessary edge outlining." "Increase geometric complexity deliberately rather than simply adding decorative noise." "Ensure each PC has a distinctive silhouette and visual identity. They should not merely be recolours." "Keep all nine models consistent in scale." Nine reference images "as inspiration… Do not attempt to reproduce them photorealistically; reinterpret them through our established artistic style." "Save each PC separately with clear, consistent naming, and preserve the original PC V5 without modification." "Make sure all of them are textured." | The nine tier towers (`pc_tiers.py`, `references/renders/pc-tiers/review.md`). The texturing request is explicit for these nine (C15 still stands elsewhere). What to avoid in texturing ("exaggerated painted highlights, excessive saturation and unnecessary edge outlining") and "complexity… rather than… decorative noise" read as general taste, in line with C25 and C6 |
+| C29 | 2026-12-06 | "I'm happy with the technical quality of the assets you're producing, but I'm not entirely satisfied with the artistic style. The models are well constructed, sufficiently detailed and visually coherent. However, they feel slightly too bubbly, rounded and toy-like compared to the artistic direction I want to achieve." Three exports of earlier Roblox games supplied: "the building and modelling styles vary considerably between the references. This is intentional. I want you to learn from a diverse range of high-quality Roblox assets, rather than becoming overly specialised in one particular aesthetic." "Identify both the universal principles shared across the references and the artistic decisions specific to each style. Do not attempt to average all the styles into a single aesthetic. Instead, develop an understanding of multiple artistic approaches and when each is appropriate." "Use your findings to expand and refine your environmental artist skill. Where previous artistic assumptions conflict with the supplied references, give greater weight to the references." "I want to retain your current level of technical quality whilst significantly improving your artistic judgement, versatility and understanding of Roblox-specific modelling." "Do not generate any new assets until you have completed your analysis and presented your findings to me." | All work. Taste: less bubbly, rounded and toy-like. The references (`references/ROBLOX_GAMES.md`) outweigh my assumptions (A15–A17 below); they do not by themselves overturn earlier confirmed rows, and the conflicts are listed in open questions 13–15. Which assets "the assets you're producing" covers is not stated: no existing asset was changed |
+| C30 | 2026-12-06 | Of the reference study: "Excellent analysis. I'm particularly happy that you've identified distinct artistic approaches rather than attempting to merge all the references into one style." "You have my approval to proceed with the new gaming PC as a test." "However, be careful not to overcorrect. I don't necessarily want to achieve the extreme geometric simplicity of some of the reference assets. The objective is to improve artistic judgement, not indiscriminately reduce complexity." "Retain your ability to produce sophisticated, detailed assets whilst being much more selective about where that complexity is applied." "You may also remove the fixed 10-sided cylinder rule. Determine the appropriate number of sides based on the object's size, purpose, silhouette and expected viewing distance." "Keep V5 untouched so we can directly compare the two approaches." "You should treat this as an evolution of your artistic capabilities, rather than a replacement of everything you have previously learned." | All work. Distinct approaches, not a merged style: confirmed. Complexity is to be placed selectively, not cut: the references' triangle counts are not targets. **C9 is withdrawn**: side counts are chosen per form. The test is one asset, a new gaming PC beside V5 (`references/renders/gaming-pc-hs/`); V5 stays as it is |
+| C31 | 2026-12-06 | Of the hard-surface test PC: "a step in the right direction. It feels considerably more appropriate for Roblox than the previous bubbly version, but I also think we've overcorrected somewhat and sacrificed too much visual quality in the process." "Produce a significantly more polished iteration of this asset, using the new version as your starting point." "Do not be afraid to use more sophisticated geometry where appropriate. Cylinders, rounded components, bevels, smooth shading and gradients are all perfectly acceptable artistic tools. The previous issue was their indiscriminate application, not their existence." Examples: "PC fans should appear circular and have recognisable, well-defined blades." "Pipes, cables, buttons and screws should use appropriate cylindrical geometry." "Manufactured components can have subtle bevels and chamfers to communicate their construction." "Window frames should feel properly integrated into the chassis." "Large surfaces should have enough structural detail and value variation to avoid looking unfinished." "Internal components should feel deliberately modelled rather than excessively simplified." Also: "improve the overall visual depth, material separation, detailing and perceived quality". "You have freedom to make meaningful geometric changes. Do not restrict yourself to minor adjustments or assume that minimising triangle counts is always desirable." "The original version had several qualities worth preserving. Learn from both versions and exercise artistic judgement about which techniques are appropriate for each component." "The target is a high-quality, polished, stylised Roblox asset that feels intentionally designed, without the excessive roundness and inflated appearance of the original." Then: "compare all three versions and identify which artistic decisions are worth incorporating into your wider environmental artist skill. Avoid creating overly rigid rules from individual observations. We want to develop your artistic judgement and versatility, not simply replace one set of restrictions with another." | All work. The verdict is on the test PC (`gaming-pc-hs`): right direction, overcorrected. General: roundness, bevels, smooth shading and gradients are tools to be applied per component, not banned and not applied everywhere; triangle count is not a goal in itself; rules drawn from one asset are to stay loose. The revision is `gaming-pc-hs-v2`; the test and V5 are kept as they are |
+| C32 | 2026-12-06 | Of the hard-surface revision (`gaming-pc-hs-v2`): "This is easily the strongest version so far. You've achieved a very good balance between visual quality, stylisation and Roblox suitability. I want to retain this as our new artistic benchmark, with a few minor refinements": "Top handles: Improve their mounting points slightly so they feel more naturally integrated into the chassis." "Fans: Introduce slightly more contrast between the blades, central hubs and surrounding housing to improve readability." "Internal components: Improve the separation between the GPU, motherboard and surrounding components through subtle colour and value variation." "Rear panel: Refine the arrangement of ports, ventilation and fasteners so the layout feels slightly more purposeful and representative of actual PC hardware." "Base: Give the feet or underside slightly more definition so the chassis doesn't appear to sit directly on the floor." "Surface treatment: Introduce a very subtle amount of additional tonal variation where it would improve depth and material distinction." "These are minor finishing touches. Do not substantially change the silhouette, proportions, bevel treatment or overall artistic direction." "I'm particularly happy with the balance between angular structural components and rounded functional components. This is a principle I want you to carry forward into other asset types." "Once completed, document the successful artistic decisions from this iteration process within your skill. Focus on transferable artistic principles rather than rules specific to PCs." "Preserve the current version for comparison." | The revision is the **new artistic benchmark** (approved, with six finishing touches asked for). General taste, all asset types: **angular structural components, rounded functional components**. The refinements are built as `gaming-pc-hs-v3`; the revision is kept as it is. V5 and chair v3 stay approved and unchanged; whether they are to be redone in the new benchmark's approach has not been said (open question 14) |
+| C33 | 2026-12-06 | Of the refined benchmark (`gaming-pc-hs-v3`): "This is perfect. I'm extremely happy with the final result, and I consider this asset officially approved." Then, to consolidate: "Review the entire progression from the original bubbly PC, through the reference-informed angular version, to the final approved model. Identify why each iteration succeeded or failed, and incorporate the resulting lessons into your artistic framework. In particular, preserve your understanding of: Selective bevels and controlled edge treatment. Appropriate use of cylindrical, curved and angular geometry. Geometry that follows function and material. Visual hierarchy, proportions and silhouettes. Material separation, colour variation and shading. Meaningful geometric complexity rather than unnecessary detail. Balancing visual sophistication with Roblox suitability. Choosing appropriate artistic approaches for different asset types." "Update anything that conflicts with what we have learned. Remove or supersede outdated assumptions, particularly those responsible for the excessively bubbly aesthetic or the subsequent overcorrection towards excessive simplicity." "Where appropriate, improve reusable modelling utilities so that future assets benefit programmatically from these lessons." "Avoid creating rigid universal rules from decisions that were specific to this PC. The objective is transferable artistic judgement." "Preserve this final approved PC as a reference asset and document why it represents the desired balance of quality and stylisation. Retain the previous versions as historical comparisons where useful." "This is our new approved baseline. Future modelling tasks should benefit from everything we have learned today without requiring me to repeat the same artistic feedback." "Do not make any further changes to the approved PC itself." | `gaming-pc-hs-v3` is **approved without reservation and is the benchmark** (`references/BENCHMARK.md`); it is not to be changed. The framework as consolidated on this date (section 3, the skill, the kit) is the **approved baseline**, in place of Desk V2 (C23), whose assets stay approved as they are. The eight headings are what the framework must keep; its wording under them is mine |
 
 **Not confirmed yet** (do not behave as if it were):
 
@@ -58,6 +64,25 @@ user's words move it.
   base and spine kept, upholstery smooth and hard parts crisp. The user has not stated any of
   them as a rule, so they stay my choices elsewhere.
 - The asset lineup (C26) has not been judged.
+- The nine PC tiers (C28) have not been judged. Their concepts, names, sizes, the light
+  progression, gold for the top tier and the ten swatches added in their own atlas (beige, greys,
+  off-white, black, red, blue, green, gold; `pipeline/blender/builds/pc_tiers.py`) are my choices.
+- The Roblox game references (C29) are confirmed as references, and the study was called
+  "Excellent analysis" with distinct approaches welcomed (C30). The detail of my reading is still
+  mine: the approaches' names, the figures, the list of shared principles, the diagnosis of why
+  my assets look toy-like, and A15–A17. One asset has been built with them (the test PC, below).
+- The hard-surface line has its verdicts: the test "right direction, overcorrected" (C31), the
+  revision "our new artistic benchmark" (C32), the refined version "perfect… officially
+  approved" (C33). That approves the asset and supports the choices it rests on, on this asset:
+  how narrow the chamfers are, the steel trims, the desk set's atlas in narrow stretches, the
+  light scheme, the side counts, the triangle count, tabs and seated mounts, the back's layout.
+  The user has stated one of them as a principle for other assets (angular structure, rounded
+  function, C32) and named eight headings the framework must keep (C33). The wording of the
+  framework under those headings (A15–A19, `roblox-styles.md`, `references/BENCHMARK.md`) is
+  my reading of four versions of one manufactured object, and has not been tried on any other
+  asset type.
+- Whether C29's "too bubbly, rounded and toy-like" is meant to reopen PC V5 ("perfect", C24),
+  the approved chair (C27) or the liked texturing (C25) is not said. They stand as approved.
 - How I turned C19 into rules is mine: every chamfer a hard-bordered facet, profile bends over
   15 degrees creased, soft shading only for parts meant to be soft.
 - The palette (now in `pipeline/blender/builds/desk_set_common.py`) was my choice under
@@ -75,15 +100,17 @@ user's words move it.
 
 This is the distinction C3 asks for. The left column is what a model looks like when polygons
 were merely removed from a realistic object; the right is what it looks like when it was
-designed. The table is my understanding (assumed) until the user's verdicts sharpen it.
+designed. The table is my understanding (assumed), sharpened by the verdicts up to C33: the
+first version of the right-hand column read "exaggerated and chunky" and "chamfered" as goals
+in themselves, and that is where the bubbly look came from.
 
 | | Generic low-poly | Professionally stylised |
 |---|---|---|
 | Starting point | The real object, simplified | A shape idea: one silhouette decision that makes it recognisable |
-| Proportions | Real-world | Exaggerated and chunky: thick frames, oversized key features, nothing fragile |
-| Edges | Razor 90° everywhere | Chamfered where the silhouette turns, so edges catch light |
+| Proportions | Real-world | Believable weight overall, with the one or two identifying features enlarged; nothing fragile, nothing inflated |
+| Edges | Razor 90° everywhere, or one bevel on everything | Treated by how each part is made: raw where cut or built, a narrow chamfer where folded or machined, soft only where the thing is soft |
 | Detail | Even everywhere, often too fine for the camera | Three tiers: one big read, a few medium forms, a handful of accents; busy areas next to quiet ones |
-| How detail is made | Coloured polygons lying on a surface | Depth: insets, raised plates, overlaps |
+| How detail is made | Coloured polygons lying on a surface | Depth and construction: parts seated in pockets, seams, slots, fasteners; round where the part turns or flows |
 | Camera | Looks right from the modelling viewport | Designed for where the player's camera actually is |
 | Colour | Pure black, pure white, unplanned saturation | A small named palette with clear value steps; saturation saved for the focal point |
 | Consistency | Each asset its own style | Recognisably the same hand as its neighbours |
@@ -92,33 +119,87 @@ designed. The table is my understanding (assumed) until the user's verdicts shar
 
 Numbers are starting points for a mid-size prop (2–6 studs). Scale them with the asset.
 
+This section was consolidated on 2026-12-06 (C33). **3a is the framework for all new work.**
+**3b is the moulded-toy approach**, which was the whole of this section until C29: its
+conventions (chamfer everything, no plain boxes, everything chunky, smooth shading throughout)
+are what produced the look the user called "slightly too bubbly, rounded and toy-like". They
+are kept, unchanged, because the desk set, PC V5, the chair and the tiers were built by them
+and must stay rebuildable, and because the approach is still available on request. They do
+not apply to anything else. How the framework was arrived at, and the asset that shows it:
+`references/BENCHMARK.md`.
+
 Since C8 and C15, assets are delivered in one neutral grey material with no UVs, and the user
 colours them in Studio. A8, A9, the palette in section 5 and `references/TEXTURES.md` apply
 only when the user explicitly asks for colour, texture or materials on an asset; what always
 matters at build time is which pieces must be *separate objects* (A10).
 
+### 3a. The framework (all new work)
+
+The user's eight headings (C33) and where each is answered: choosing an approach for the asset
+type (A15); geometry that follows function and material (A16, A19); selective bevels and edge
+treatment, and round, curved or angular geometry (A18, A19, A17 for side counts); hierarchy,
+proportion and silhouette (A1, A16, A17, A13); meaningful complexity (A17, A4, A5); material
+separation, colour and shading (A18, A19, A8, A9, A10); sophistication balanced against Roblox
+suitability (A17, A11, A14, section 4).
+
+**A15 — Choose the approach first (C29; my reading of the references).** There is no single
+house look. Each assignment is built in one of four approaches, chosen from what the game
+needs and stated when presenting: *faceted low-poly world* (outdoor worlds, props seen from
+afar), *classic part-built* (stations and rooms the player stands in, the native Roblox look),
+*dark hard-surface* (stages, modern interiors, electronics and machines), or *moulded toy*
+(section 3b; only on request or to match an asset approved in it). The recipe
+for each is in `.claude/skills/roblox-environment-artist/references/roblox-styles.md`.
+
+**A16 — What holds in every approach (C29; measured from the references).** Form follows the
+material: built and mineral things are flat planes with hard edges, grown and soft things are
+rounded and smooth. A raw corner is where to start and a bevel is a decision with a stated job
+(the outline of a main mass, a designed plane, how the part is made: A18); it is one flat
+facet. The raw-corner share is a reading, not a pass mark (references 0.7–0.99; the inflated
+PC 0.28, the stripped one 0.84, the approved one 0.48). A plain box is a legitimate shape:
+taper, lean, step or break an outline for a reason, never bulge it by default. One value per
+face is where colour starts (A18 says where it goes from there). Detail is a few separate chunky pieces with a real gap and a
+small value step. Exaggerate the one or two identifying features and leave the rest plain.
+Hand-made subjects get designed irregularity. Two or three colours per asset.
+
+**A18 — The tool for each component (C31; my reading of four versions of one PC).** "Cylinders,
+rounded components, bevels, smooth shading and gradients are all perfectly acceptable artistic
+tools. The previous issue was their indiscriminate application, not their existence." So A16's
+defaults (raw corners, flat values, plain boxes) describe where to start, not where to stop. The
+approach settles the big forms; inside it each component is asked what it is: how it is made
+(edge width), whether it turns or flows (round, with enough sides, smooth), where it meets its
+neighbour (a seam, a trim, a gap), how large its plane is (one structural move; gradient
+strength against size), how it is fixed on (construction makes it recognisable). Two failures
+to steer between: inflated (V5) and stripped (the test). These are leanings from one
+manufactured object, to be held loosely: "avoid creating overly rigid rules from individual
+observations". Detail in `roblox-styles.md` section 2.
+
+**A19 — What the benchmark teaches beyond its subject (C32; the first sentence is the user's
+principle, the rest my reading).** Structural components are angular, functional components are
+round: what holds or encloses is planar, what turns, flows, is gripped or pressed is properly
+round. Beyond that, from what was approved and what still had to be asked for: attachments are
+seated and visibly fastened; a moving part, its centre and its housing take three values;
+layouts follow how the real thing is put together; a built thing has a stance (feet, a gap, a
+shadow line); tonal variation is small and reads as depth; finish is judged at mounts, joints,
+feet, fasteners and backs. Detail in `roblox-styles.md` section 2 and `references/BENCHMARK.md`.
+
+**A17 — Complexity placed, not spread (C29, C30).** "Be careful not to overcorrect": the aim
+is not the references' "extreme geometric simplicity" but being "much more selective about where
+that complexity is applied" (C30). So: decide which one to three features carry the asset (on
+a gaming PC: the fans, the lit interior, the vent and port fields) and build those with real
+sophistication; keep everything else as plain as it can be, and let large faces stay empty.
+The references' counts (median 450 triangles; filler 50–250, props 400–1,500, heroes
+1,500–5,000) are where they sit, not a target or a cap: use them to ask what any excess is
+for. A hero prop of mine may well carry several thousand triangles if they are in the
+features that identify it. C19's "do not be overly conservative with geometry on important
+props" stands. **Side counts** (C30): chosen per form from its size, purpose, silhouette and
+viewing distance. My working scale: 6 for bolt heads and hex fittings, 8 for thin tubes,
+small buttons and hubs, 12 for mid drums and secondary openings, 16 for a main ring or opening
+that is lit or carries the identity, more only for a large canopy or a hero drum seen close.
+
 **A1 — Design for the gameplay camera first.** Players look down from above and behind a
 5-stud character. The surface they see most is usually the top. The feature that identifies the
 asset must be visible from an elevated three-quarter view, not only from the front.
 *Evidence: gaming PC v1 had a plain roof and read as a dark box from above (L-002).*
-
-**A2 — Silhouette and form (C12; the techniques are my reading of the references).** Filled
-black, the asset must still be identifiable and must not be a plain box or cylinder. No piece
-is an untouched primitive: boxes taper, bulge or lean (`kit.loft`), round forms are turned
-profiles with a flare, waist, collar or lip (`kit.lathe`). Lids, rims and bases overhang what
-they sit on, and every joint between two pieces is covered by a band, strap or stepped lip
-(`kit.collar`). Not by added clutter.
-
-**A3 — Bevels (direction confirmed by C7, C12, C13; numbers measured from the references).**
-Every hard edge of every piece is chamfered, back rims and small parts included: at most 20 %
-of feature edges stay raw (references 5–20 %; PC v3 had 45 %). The default is one 45-degree
-chamfer about 12 % of the piece's middle dimension (references 5–19 %), smooth-shaded with
-weighted normals, and since C19 kept as a flat facet with both borders hard whatever its angle
-(`kit.chamfer`; before, chamfers on tapered parts melted). Small parts get proportionally fatter
-chamfers than large ones. Plan corners of main bodies stay rounded (about 12 % of the shortest
-main dimension). A two- or three-segment bevel is kept for the main silhouette rims of a hero
-shape. *Assumed: that one wide chamfer meets "noticeably rounded" (C7). PC v3 used
-multi-segment rims of 0.11–0.14 and still awaits a verdict; see open question 7.*
 
 **A4 — Minimum feature size.** Nothing smaller than 3 % of the longest dimension in its
 smallest visible dimension (about 0.1 stud on a 3-stud prop). Anything smaller turns to noise
@@ -128,21 +209,6 @@ or shimmer at play distance: remove it or merge it into a bigger shape.
 **A5 — Depth over decals.** Anything on the outside that the camera can see edge-on has real
 geometry: a raised chamfered plate, a recess, a puck. Flat coloured layers stacked a hair apart
 are allowed only behind glass and for the picture on a screen. (L-004)
-
-**A6 — Proportion.** Frames, posts and slabs at least 6 % of the asset's size; rims, handles,
-straps and legs about twice as thick as the real thing (as in the references); the two or
-three features that carry identity enlarged until they are obvious; no part thinner than the
-minimum feature size.
-
-**A7 — Detail (C12, C13; figures measured from the references).** One to three primary masses,
-four to fifteen secondary forms, and tertiary accents (rivets, bolts, buttons) for at most
-about 40 % of the pieces, placed in clusters of two to five at joints, rims and ends. Large
-faces stay calm. No separate piece shorter than about 0.08 of the asset's longest dimension.
-Spend triangles on shape, in order: silhouette and chamfers, then big forms, then accents
-(L-008); none on cuts that leave a face flat. *Assumed: "high geometric detail" (C13) means
-richly shaped forms (profiles, steps, collars, layered secondary pieces), not a high count of
-small parts, because the same brief asks for detail "without creating visual clutter" and the
-reference models have few pieces. See open question 8.*
 
 **A8 — Colour and value.** A prop uses at most ten flat colours, each a named swatch from the
 palette in section 5. No pure black or pure white: the darkest shell colour is a charcoal whose
@@ -165,19 +231,10 @@ duplicates share one mesh. Which pieces "will share a colour" is my judgement ea
 how the asset was split when handing it over.
 
 **A11 — Budgets.** Close-view interaction props (keyboard, mouse) get the geometry their
-definition needs; quality first, optimise later (C19). Otherwise: hero prop up to 10,000 triangles, mid prop 1,500–3,000, filler 150–800.
+definition needs; quality first, optimise later (C19). Otherwise, as a first guess: hero prop up to 10,000 triangles, mid prop 1,500–3,000, filler 150–800; the approved benchmark, a hero seen close, is 15,744. The count is neither a goal nor a fault (C31): ask what each thousand buys (A17).
 When the user gives a figure for an asset, that figure wins. (C2 gave 1,500 for the PC; C10
 then lifted it "for now": v3 is 11,244. Even without a budget, no hidden bevels, no rounding
 on parts too small to show it, no detail the window never shows.)
-
-**A12 — Shading (C7, C9, C19).** Crisp by default, soft by decision: a chamfer is a facet,
-a profile that bends more than 15 degrees gets a hard ring, and a lofted body gets hard
-character lines along its shoulders (`lines` in `desk_set.py`). `soft=True` is only for parts
-meant to feel soft, and even upholstery is built firm and faceted (the chair's rims are rolled
-instead since C26, approved on the chair by C27; whether that goes further is open question 11). Every face smooth-shaded (the references are 100 % smooth; PC v3
-was 78 %), with edges over 40° kept sharp and face-weighted
-normals baked in, so flat faces stay flat and the bevels carry the curve. Every cylinder has
-exactly 10 radial sides (36° per side, so it shades round under the 40° limit).
 
 **A13 — Faithfulness.** A reference fixes the subject, palette and signature shapes. It does
 not fix proportions or where features sit: move or enlarge them when readability needs it, and
@@ -190,6 +247,54 @@ profile bends (the kit does it); soft shading is for cushions. A tube or cable l
 fitting straight, through a nut or collar on the same axis, and only then bends. No two faces of
 different pieces lie in one plane or within 0.02 stud of each other facing the same way
 (`kit.coplanar` finds them). A handle has daylight under it.
+
+### 3b. The moulded-toy approach (historical; only on request or to match an asset approved in it)
+
+Drawn from the KayKit reference models (C12, `references/MODELS.md`). Read with the caveat
+above: applied to every asset, these are the source of the bubbly look.
+
+**A2 — Silhouette and form (C12; the techniques are my reading of the references).** Filled
+black, the asset must still be identifiable and must not be a plain box or cylinder. No piece
+is an untouched primitive: boxes taper, bulge or lean (`kit.loft`), round forms are turned
+profiles with a flare, waist, collar or lip (`kit.lathe`). Lids, rims and bases overhang what
+they sit on, and every joint between two pieces is covered by a band, strap or stepped lip
+(`kit.collar`). Not by added clutter.
+
+**A3 — Bevels (direction confirmed by C7, C12, C13; numbers measured from the references).**
+Every hard edge of every piece is chamfered, back rims and small parts included: at most 20 %
+of feature edges stay raw (references 5–20 %; PC v3 had 45 %). The default is one 45-degree
+chamfer about 12 % of the piece's middle dimension (references 5–19 %), smooth-shaded with
+weighted normals, and since C19 kept as a flat facet with both borders hard whatever its angle
+(`kit.chamfer`; before, chamfers on tapered parts melted). Small parts get proportionally fatter
+chamfers than large ones. Plan corners of main bodies stay rounded (about 12 % of the shortest
+main dimension). A two- or three-segment bevel is kept for the main silhouette rims of a hero
+shape. *Assumed: that one wide chamfer meets "noticeably rounded" (C7). PC v3 used
+multi-segment rims of 0.11–0.14 and still awaits a verdict; see open question 7.*
+
+**A6 — Proportion.** Frames, posts and slabs at least 6 % of the asset's size; rims, handles,
+straps and legs about twice as thick as the real thing (as in the references); the two or
+three features that carry identity enlarged until they are obvious; no part thinner than the
+minimum feature size.
+
+**A7 — Detail (C12, C13; figures measured from the references).** One to three primary masses,
+four to fifteen secondary forms, and tertiary accents (rivets, bolts, buttons) for at most
+about 40 % of the pieces, placed in clusters of two to five at joints, rims and ends. Large
+faces stay calm. No separate piece shorter than about 0.08 of the asset's longest dimension.
+Spend triangles on shape, in order: silhouette and chamfers, then big forms, then accents
+(L-008); none on cuts that leave a face flat. *Assumed: "high geometric detail" (C13) means
+richly shaped forms (profiles, steps, collars, layered secondary pieces), not a high count of
+small parts, because the same brief asks for detail "without creating visual clutter" and the
+reference models have few pieces. See open question 8.*
+
+**A12 — Shading (C7, C19; C9 withdrawn).** Crisp by default, soft by decision: a chamfer is a facet,
+a profile that bends more than 15 degrees gets a hard ring, and a lofted body gets hard
+character lines along its shoulders (`lines` in `desk_set.py`). `soft=True` is only for parts
+meant to feel soft, and even upholstery is built firm and faceted (the chair's rims are rolled
+instead since C26, approved on the chair by C27; whether that goes further is open question 11). Every face smooth-shaded (the references are 100 % smooth; PC v3
+was 78 %), with edges over 40° kept sharp and face-weighted
+normals baked in, so flat faces stay flat and the bevels carry the curve. Every cylinder had
+exactly 10 radial sides (36° per side, so it shades round under the 40° limit) until C30
+withdrew the rule; side counts now follow A17.
 
 ## 4. Roblox specifics (assumed, engine behaviour unverified)
 
@@ -257,6 +362,28 @@ Answer any of these in passing and it moves to section 1.
     over-sharpening and over-bevelling. I applied it to the chair's upholstery only and left every
     hard part and every other asset crisp (C19). Should other soft or hand-held parts follow?
     The chair built that way is approved (C27); the question for other assets is still open.
+12. **Tier sizes.** I read "consistent in scale" (C28) as one scale (V5's) with heights free to
+    grow with the tier: 1.77 to 2.63 studs, the last a quarter taller than V5. Or should all nine
+    fit one envelope?
+13. ~~Side counts.~~ Answered 2026-12-06: the fixed 10 is removed; choose per form (C30).
+14. **Does C29 reach the approved assets?** PC V5 is "perfect" (C24), chair v3 approved (C27),
+    the Desk V2 texturing liked (C25); all three are in the moulded-toy approach that C29
+    describes. Are they to be left as they are, or re-done in another approach?
+15. **Which approach for the rest of the desk family?** Answered for the gaming PC: dark
+    hard-surface, finished component by component, approved (C32, C33). For the furniture and
+    the other desk assets nothing has been said; my recommendation is the same judgement
+    (planar structure, round function, seated parts) in whichever approach the scene uses.
+17. **How far does the benchmark reach?** `gaming-pc-hs-v3` is the approved benchmark and the
+    framework consolidated from it is "our new approved baseline" (C33). I take it as the
+    standard for manufactured and built assets, its named principle (angular structure,
+    rounded function) for all asset types, and the rest as judgement to be tested on the next
+    subject. Whether the desk set, PC V5 and the tiers are to be redone to it is not said
+    (question 14).
+16. **Colour on the test PCs.** Grey is the default and colour is opt-in (C15). The test had
+    flat part colours; C31 judged it without objecting to them, named gradients as an
+    acceptable tool and asked for "material separation" and "value variation", so the revision
+    uses the desk set's atlas. Whether new assets outside this line are coloured by default is
+    still open (question 9).
 
 ## 8. Change log
 
@@ -291,3 +418,46 @@ Answer any of these in passing and it moves to section 1.
 - 2026-12-05 — C27 recorded: the chair's third version is approved ("Approve chair v3"). The
   choices it rested on are noted as supported on this chair, not as rules; the lineup is still
   unjudged and open question 11 stays open. No asset, kit default or rule changed.
+- 2026-12-06 — C28 recorded: nine PC tier towers built to V5's method, textured on explicit
+  request, awaiting a verdict. No rule, kit default or existing asset changed; V5 untouched. The
+  tiers have their own atlas (the desk set's layout, ten new swatches in cells a tower never
+  used). Open question 12 added.
+- 2026-12-06 — C29 recorded: the assets are "slightly too bubbly, rounded and toy-like"; three
+  Roblox games supplied as a broad standard that outweighs my assumptions. Study in
+  `references/ROBLOX_GAMES.md`. A15–A17 added and given precedence over A2, A3, A6, A7, A11 and
+  A12, which are kept as the moulded-toy approach. No asset, kit default or confirmed row
+  changed; conflicts with C9, C24, C25 flagged as open questions 13–15. No asset generated.
+- 2026-12-06 — C30 recorded: the study approved ("Excellent analysis"), distinct approaches
+  confirmed, a test gaming PC approved, "be careful not to overcorrect", the fixed 10-sided rule
+  (C9) withdrawn, "an evolution… rather than a replacement". A17 rewritten: complexity is placed
+  selectively, reference counts are not targets, side counts are chosen per form. Open
+  question 13 closed, 16 added. V5 untouched.
+- 2026-12-06 — The test PC built (`gaming-pc-hs`, dark hard-surface, flat colours, 5,026
+  triangles), awaiting a verdict beside V5. No rule changed by it; V5, the kit and the desk-set
+  module untouched.
+- 2026-12-06 — C31 recorded: the test PC is "a step in the right direction" but "overcorrected…
+  sacrificed too much visual quality". Round forms, bevels, smooth shading and gradients are
+  tools for chosen components. A polished revision is to be built from the test and the three
+  versions compared; rules from single observations are to stay loose.
+- 2026-12-06 — The revision built (`gaming-pc-hs-v2`, 14,890 triangles, the desk set's atlas),
+  awaiting a verdict; the three versions compared. A18 added (the tool for each component) as
+  my reading, to be held loosely; A16 stays as the starting point. V5, the test, the kit and
+  the desk-set module untouched.
+- 2026-12-06 — C32 recorded: the revision is "easily the strongest version so far" and "our new
+  artistic benchmark"; six minor refinements asked for, without changing silhouette,
+  proportions, bevel treatment or direction; "angular structural components and rounded
+  functional components" is a principle to carry to other asset types. The revision is kept;
+  the refinements are a new version (`gaming-pc-hs-v3`).
+- 2026-12-06 — The refined version built (`gaming-pc-hs-v3`, 15,744 triangles), awaiting a
+  verdict. A19 added (what the benchmark teaches beyond its subject); open question 17 added.
+  The revision, the test, V5, the kit and the desk-set module untouched.
+- 2026-12-06 — C33 recorded: `gaming-pc-hs-v3` is "perfect… officially approved", the benchmark,
+  and not to be changed; the framework is "our new approved baseline". Consolidation, at the
+  user's request: section 3 reordered so the framework for new work (3a: A15–A19, A1, A4, A5,
+  A8–A11, A13, A14) comes first and the moulded-toy conventions (3b: A2, A3, A6, A7, A12) stand
+  apart as one approach; A16's "at least half its edges raw" replaced by a reading; the table
+  in section 2 corrected ("exaggerated and chunky", "chamfered" as goals were the source of the
+  bubbly look); A11 no longer reads as a cap. No confirmed row was altered. The benchmark and
+  the progression are in `references/BENCHMARK.md`; the kit gained helpers for the framework
+  (`edge`, `sides`, `seat`, `sunk`, `tone`, `values`, `audit(approach=)`); the lessons log
+  before the Roblox reference study moved to `lessons-archive.md`.

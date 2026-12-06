@@ -22,48 +22,93 @@ That only happens if what was learned is written down and read again. Before any
 - `art/LESSONS_LEARNED.md` — the Rules (follow them) and the log of past mistakes (do not
   repeat them).
 - `art/references/INDEX.md` — annotated benchmarks. Look at the images, not just the notes.
-- `art/references/MODELS.md` — the reference 3D models the user set as the standard, what
-  they measure, and the technique for each. Open the two or three models nearest the task in
-  Blender (solid and wireframe) before modelling anything.
+- `references/roblox-styles.md` (in this skill) — the framework: which modelling approach suits
+  which asset, the judgement that holds in all of them, a recipe for each, and how to
+  translate a new object. Read it before modelling anything. Evidence and figures:
+  `art/references/ROBLOX_GAMES.md`; captures: `art/references/user/roblox-games/`.
+- `art/references/BENCHMARK.md` — the approved benchmark asset, the four versions that led to
+  it, and why each failed or succeeded. Look at it before any built or manufactured asset.
+- `art/references/MODELS.md` — the KayKit reference models: the standard for the moulded-toy
+  approach only (the desk set, PC V5). Open them when working in that approach.
 
 And keep them alive: new direction goes into the style file the moment it is given, lessons go
 into the log at the end of the job, and finished renders go into the library. Paths are from
 the workspace root.
 
-**House rules for every model** (the user's words are in `art/ART_STYLE.md`, C6–C13):
+**Artistic judgement comes first** (ART_STYLE C29 to C33, 2026-12-06). The technical standard
+was never the problem: the first assets were "well constructed, sufficiently detailed and
+visually coherent" but "slightly too bubbly, rounded and toy-like". A stripped answer to that
+was "a step in the right direction" but "overcorrected… sacrificed too much visual quality".
+The version between them, finished part by part, is "perfect… officially approved" and is the
+benchmark (`art/references/BENCHMARK.md`). There is no single house look, and no rule that
+replaces looking. For each assignment:
 
-- Premium stylised, not low-poly: chunky proportions, generous bevels on the body and on the
-  components, layered shapes, strong silhouette. Features are recessed into the form.
+1. **Choose the approach for the asset:** faceted low-poly world, classic part-built, dark
+   hard-surface, or (only on request) moulded toy. Say which and why
+   (`references/roblox-styles.md`, section 1).
+2. **Let function and material decide the geometry.** The user's principle for every asset
+   type: "angular structural components and rounded functional components". What holds or
+   encloses is planes; what turns, flows, is gripped or pressed is truly round, with enough
+   sides and smooth shading. Built things are planar, grown things soft.
+3. **Treat edges selectively.** An edge says how the part was made: raw where cut or built, a
+   narrow flat chamfer where folded or machined, one wider chamfer where a main mass is
+   designed, soft only where the thing is soft. "Cylinders, rounded components, bevels, smooth
+   shading and gradients are all perfectly acceptable artistic tools. The previous issue was
+   their indiscriminate application, not their existence."
+4. **Build the hierarchy:** believable primary masses, the one or two identifying features
+   enlarged, a readable silhouette from the gameplay camera, a stance off the ground.
+5. **Place complexity where it means something.** "Retain your ability to produce
+   sophisticated, detailed assets whilst being much more selective about where that complexity
+   is applied." Every piece is a part someone could name; large planes get one structural
+   move and then quiet; attachments are seated or visibly fastened; layouts follow how the
+   real thing works. Triangle count is neither a goal nor a fault.
+6. **Separate materials by value** when the asset is coloured: a step between neighbours,
+   three values where something moves, gradients in proportion to size, light as a scheme.
+7. **Keep it a Roblox asset:** it reads from the gameplay camera and at distance, uses real
+   depth at sizes the camera resolves, and sits beside the user's references without looking
+   busier, softer or barer.
+8. **Know the two failures and converge.** Inflated (every edge wide, every body bulged,
+   frames standing proud) and stripped (bare holes, boxes for parts, empty planes, polygonal
+   circles). Do not answer one with the other; once the balance is right, change only what is
+   named. Before presenting, walk the mounts, joints, feet, fasteners, back and neighbours'
+   values: that is where feedback lands.
+
+All eight are expanded in `references/roblox-styles.md` section 2. They are judgement, not
+regulation: "Avoid creating rigid universal rules from decisions that were specific to this
+PC."
+
+**Standing technical rules for every model** (the user's words are in `art/ART_STYLE.md`,
+C8–C15, C30):
+
 - Deliver neutral grey: one material, no colour, texture, UVs, emission or transparency. The
   user colours and lights in Studio. Texturing is strictly opt-in (see below), and a texture
   is never an excuse to leave out geometric detail.
-- Every cylinder has exactly 10 radial sides.
+- Choose the sides of every round form from its size, purpose, silhouette and viewing
+  distance; there is no fixed count. `kit.sides(radius, role)` gives a start; pass `sides=`.
 - Join static geometry by the Roblox colour and material it will get; keep glass, glow parts,
   screens and animated parts as separate named objects. Model repeated parts once, duplicate.
-  Every colour break needs its own piece or edge loop: think two to four colour groups on a
-  simple prop, about 70 / 20 / 10 by area.
+  Every colour break needs its own piece or edge loop.
 - No strict triangle budget for now, but no wasted geometry.
 - Simple techniques, fast turnaround, nothing beyond the brief. No renders, cameras, lighting
   or presentation sheets unless asked: inspect in the viewport instead.
 
-**How to model a prop** (from the reference models; build with `pipeline/blender/jamnova_kit.py`):
+**How to model a prop:** follow section 7 of `references/roblox-styles.md` (approach, structure
+and function, materials, identity, joints and stance, planes, values, outline, kit), and build
+with `pipeline/blender/jamnova_kit.py`. The kit is a toolbox for every approach (section 9 of
+the same file lists it by lesson): planar solids (`prism`, `ring`, `loft`, `trim`), round
+working parts (`lathe`, `pipe`, `rotor`, with `sides=`), edges by how the part is made
+(`edge`), parts that sit in rather than on (`seat`, `sunk`, `shadow_gap`, `bar_handle`), value
+steps when colour is asked for (`tone`, `flat`, `values`), and readings (`audit` with the
+approach named, `coplanar`). `pipeline/blender/builds/gaming_pc_hs_v3.py` is the worked example
+and must not be edited.
 
-1. **Block the masses first:** one to three primary solids that already give the silhouette.
-   None is a plain box or cylinder. Boxes taper, bulge or lean (`kit.loft`, `kit.block` with
-   `taper`); round forms are turned profiles with a flare, waist or lip (`kit.lathe`).
-2. **Make it chunky:** rims, handles, straps and legs about twice real thickness; lids, roofs
-   and bases overhang what they sit on.
-3. **Add four to fifteen secondary forms** as whole closed solids pushed into the masses.
-   Never model a join: overlap, then cover it with a band or stepped lip (`kit.collar`).
-4. **Chamfer every piece** with one wide 45-degree chamfer, about 12 % of the piece's middle
-   dimension and up to 19 % on small parts (`kit.chamfer`), back rims included. Smooth-shade
-   everything; weighted normals make it read round. Multi-segment bevels only on a hero rim.
-5. **Accents last and few:** rivets, bolts and buttons (`kit.stud`) in clusters of two to
-   five at joints, rims and ends, at most 40 % of the pieces, none shorter than 0.08 of the
-   asset. Leave large faces empty. One continuous shape beats a row of small ones.
-6. **Measure before export:** `kit.audit(objects)` or `bin/jamnova measure <slug>`. Targets:
-   raw 90-degree corners under 20 % of feature edges, chamfer 8–20 % of the piece, flat cuts
-   under 21 % of edge length, all faces smooth. Then the visual gate in `art/QA.md`.
+**The moulded-toy recipe** is one approach among four, for assets the user asks for in that
+look or that must match one already approved in it (the desk set, PC V5, the tiers): tapered
+and bulged masses, everything chunky, a collar on every joint, one wide chamfer on every edge
+of every piece, smooth shading throughout (`kit.loft`, `kit.block`, `kit.collar`,
+`kit.chamfer()` with no width, 10 sides, `kit.audit(..., approach="moulded-toy")`;
+`art/references/MODELS.md`; ART_STYLE section 3b). Used as a default it is what read as
+bubbly. `pipeline/blender/builds/gaming_pc.py` and `desk_set.py` are its worked examples.
 
 **Texturing: a separate capability, only on explicit request.** Not a step of a modelling
 job: do not unwrap, build atlases or make materials unless the user asks for it on that
@@ -74,8 +119,10 @@ top light and a grounding shadow, two to four colours per prop separated by valu
 colour breaks only on geometry, all surface detail modelled, and a drawn texture only for
 printed flat things (screens, signs, maps). In the kit: `write_atlas`, `atlas_material`,
 `Piece.of(bm, swatch=(col, row))` or `piece.painted(function)` and
-`build_objects(..., uv="swatch", material=...)`; `pipeline/blender/builds/gaming_pc.py` is the
-worked example. Check value separation first, and keep one object per colour group.
+`build_objects(..., uv="swatch", material=...)`. A piece need not take a whole gradient: map
+large planes into a narrow stretch of their swatch (`kit.tone`) so neighbours differ by a value
+step, and keep the full gradient for small turned metal; `gaming_pc_hs_v3.py` is the worked
+example. Check value separation first (`kit.values`), and keep one object per colour group.
 
 ## The stack
 
@@ -88,8 +135,9 @@ worked example. Check value separation first, and keep one object per colour gro
 | Whole scene from one reference image | World Builder + `fal-ai` MCP | see `references/world-builder.md` (paid per run) |
 | Clean, decimate, scale, export | `bin/jamnova prep` | headless Blender; writes a manifest per asset |
 | Download a generated file | `bin/jamnova fetch` | into `assets/generated/<provider>/<slug>/` |
-| Build a prop by script | `pipeline/blender/jamnova_kit.py` | `import jamnova_kit as kit`: outlines, `loft`, `lathe`, `block`, `chamfer`, `collar`, `stud`, `cut`, `build_objects`, `audit` |
-| Compare with the reference models | `bin/jamnova measure FILE\|DIR\|SLUG` | chamfer size, raw corners, piece tiers, flat cuts; targets in `art/references/MODELS.md` |
+| Build a prop by script | `pipeline/blender/jamnova_kit.py` | `import jamnova_kit as kit`: outlines, `prism`, `ring`, `loft`, `lathe`, `pipe`, `rotor`, `edge`, `seat`, `sunk`, `cut`, `tone`, `build_objects`, `audit(approach=)`, `values`, `coplanar` |
+| Compare with the references | `bin/jamnova measure FILE\|DIR\|SLUG` | chamfer size, raw corners, piece tiers, ring sides, triangles; ranges per approach in `art/references/ROBLOX_GAMES.md` (KayKit: `MODELS.md`); the benchmark and its predecessors are in `art/references/benchmark/` |
+| Study a Roblox Studio export | `scripts/roblox_obj_scan.py`, `roblox_obj_extract.py`, `roblox_obj_specimens.py`, `pipeline/blender/ref_view.py` | index a large `.obj` export, pull out an area or one of every asset, view it in a scene of its own; read-only |
 | Judge an asset | Blender `look` (angles, solid) | fixed viewport views; `bin/jamnova qa` renders a sheet only when the user asks for renders |
 
 Run `bin/jamnova paths` for the workspace folders and `bin/jamnova doctor` if anything looks
@@ -186,13 +234,16 @@ open the preview image: generators love baked shadows, floating bits and melted 
 bad asset is far cheaper to reject here than after upload.
 
 **Then put the asset through the quality gate, every time** (`art/QA.md`):
-capture the fixed viewport views, work down the rubric (gameplay read, distance read,
+capture the fixed viewport views, work down the rubric (approach, gameplay read, distance read,
 silhouette, proportion, edges, depth, detail, identity), write down at least three weaknesses,
-fix what you can, look again. An asset that passes its triangle count and nothing else is a
-blockout, not a finished asset. The same applies to assets you build by hand in Blender: see
-`pipeline/blender/builds/gaming_pc.py` for the conventions (rounded closed solids, one fan
-modelled once and placed nine times, objects split by intended colour, weighted normals), and
-finish with `scripts/check_glb.py <final> <raw>`: no flipped faces, no normal drift.
+fix what you can, look again. Put the nearest reference capture beside the asset at the same
+on-screen size: if the reference is calmer, the asset is over-worked; if the asset looks
+barer and less finished than the benchmark, it is stripped. An asset that passes its triangle
+count and nothing else is a blockout, not a finished asset. The same applies to assets you
+build by hand in Blender: see `pipeline/blender/builds/gaming_pc_hs_v3.py` for the conventions
+(closed solids, all openings in one cut, plates seated in pockets, one fan modelled once and
+placed nine times, objects split by intended colour, weighted normals), and finish with
+`scripts/check_glb.py <final> <raw>`: no flipped faces, no normal drift.
 
 ### 5. Import and fit
 
@@ -231,8 +282,9 @@ this order, and fix the first failure before looking further:
 2. **Palette** — is anything off the bible's hues or noticeably more saturated than the
    intended focal point? Tint or recolour it.
 3. **Scale** — put a character-sized dummy (5 studs) next to doors, steps, props.
-4. **Shape language** — one asset with thin realistic detail among chunky ones is the usual
-   offender; restyle or replace it.
+4. **Shape language** — one asset in a different approach from its neighbours (thin realistic
+   detail among bold forms, or a soft toy-like prop among planar ones) is the usual offender;
+   restyle or replace it.
 5. **Density and rhythm** — busy areas need quiet ones next to them.
 6. **Performance** — run the audit in `references/studio-recipes.md`; fix anything over budget.
 
@@ -264,8 +316,13 @@ with the date and their words, so it never has to be said twice.
 - Every colour on screen traces back to a named swatch in the bible.
 - A screenshot with the UI hidden could pass as concept art for the same game as its neighbours.
 - No single mesh over its tier budget; the audit passes.
-- Every asset reads from the gameplay camera and at distance, and looks like the same hand
-  made it as the approved benchmarks in `art/references/`.
+- Every asset reads from the gameplay camera and at distance, sits in one stated approach, and
+  would not look out of place in the nearest of the user's Roblox references.
+- Structure is angular and working parts are truly round; built things are crisp, grown things
+  soft; nothing is bevelled, bulged or thickened without a reason, and nothing is left as a
+  bare hole, an empty plane or a box standing in for a part.
+- Attachments are seated or fastened, the asset has a stance, and neighbouring parts differ
+  in value.
 - The weaknesses you report are ones the user would have noticed, found first by you.
 - The Explorer is tidy: `JamNova_<slug>/{Terrain, Structures, Props, Foliage, Lighting}`.
 - The user can undo, and nothing permanent happened without their yes.
@@ -275,6 +332,12 @@ with the date and their words, so it never has to be said twice.
 - `art/ART_STYLE.md`, `art/LESSONS_LEARNED.md`, `art/QA.md`, `art/references/INDEX.md`
   (workspace root) — the studio standard, its memory and the quality gate. Read before every
   task; update after every task.
+- `references/roblox-styles.md` — the framework: the modelling approaches (faceted low-poly
+  world, classic part-built, dark hard-surface, moulded toy) and which asset suits which, the
+  judgement that holds in all of them, a recipe for each, how to translate a new object, and
+  the kit by lesson. Read before modelling and when writing a bible.
+- `art/references/BENCHMARK.md` (workspace root) — the approved benchmark and the progression
+  that led to it; the reference models are in `art/references/benchmark/`.
 - `references/style-bible.md` — how to write the bible: palette, shape language, Roblox scale
   chart, material rules, prompt prefixes. Read in phase 1.
 - `references/asset-pipeline.md` — provider-by-provider generation notes, `jamnova` commands,

@@ -10,6 +10,9 @@ numbered rule. Rules are instructions, not history: keep them short and checkabl
 
 ## Rules
 
+Rule numbers are stable and are not reused; they are grouped by subject, so they do not run in
+order. Consolidated 2026-12-06 (L-057).
+
 **Judging the work**
 
 1. Technical validity is not quality. Triangle counts, normals and scale passing says nothing
@@ -23,20 +26,119 @@ numbered rule. Rules are instructions, not history: keep them short and checkabl
 4. Name at least three weaknesses before calling anything done. If none come to mind, the look
    was not critical enough.
 
-**Design**
+**Design: approach, and the two ways to fail**
+
+*The framework is in `roblox-styles.md` (the skill) and ART_STYLE section 3a; these are the
+rules that came out of getting it wrong. They are judgement prompts, not limits: "avoid
+creating rigid universal rules from decisions that were specific to this PC" (ART_STYLE C33).*
+
+53. Choose the approach before modelling and say which: faceted low-poly world, classic
+    part-built, dark hard-surface, or moulded toy (on request only). Never average them, never
+    mix them inside one asset. The asset type decides: `roblox-styles.md` section 1. (ART_STYLE A15; L-050)
+63. When a critique names one failure, do not answer it with its opposite. "Too rounded" was
+    answered with a stripped box; the user had already said "be careful not to overcorrect".
+    Name both failures for the asset (here: inflated, stripped) and look for the answer part by
+    part. Triangle count is neither a goal nor a fault: ask what each thousand buys.
+    (L-044, L-050, L-052, L-054)
+66. Once the user says the balance is right, converge: change only what is named, at the
+    strength given, in a new version beside the old one; leave silhouette, proportion and edge
+    treatment alone. (L-044, L-056)
+60. Judge beside the nearest reference capture at the same on-screen size
+    (`art/references/user/roblox-games/`). If the reference is calmer, the asset is over-worked.
+    A style learned from one reference set is one style: when a second set arrives, ask what
+    the first one was specific to before applying its rules again. (L-050)
+28. Before modelling, look at the benchmark (`art/references/BENCHMARK.md`) and the nearest
+    captures of the user's Roblox references. In the moulded-toy approach, also open the two or
+    three nearest KayKit models (`art/references/MODELS.md`) in solid and wireframe.
+    (ART_STYLE C12, C29, C33; L-049)
+
+**Design: geometry follows function and material**
+
+64. Structure is angular, function is round (ART_STYLE C32, the user's principle for every
+    asset type). Sort each part: does it hold or enclose, or does it turn, flow, get gripped or
+    pressed? Planes for the first, properly round for the second. (L-056)
+54. Form follows the material: built and mineral things are flat planes with hard edges and
+    flat shading; grown and soft things are rounded and smooth. Decide it per piece. (L-050)
+59. Hand-made and old things get designed irregularity: a board out of line, a chipped corner,
+    a lean, a tint that varies by piece. Manufactured things stay exact.
+40. Parts must read as what they are: a tube leaves its fitting straight through a nut on the
+    same axis and only then bends; a handle stands clear of the surface. (L-034)
+49. Upholstery is layers, not a pillow: shell, bolsters standing forward, a centre panel, stripes
+    or inserts. On the chair its rims are rolled in three steps and its outline is one flowing
+    curve, not facets and steps (ART_STYLE C26); the hard parts stay crisp. Follow a reference's
+    layout before adding parts it does not have. (L-042, L-045)
+
+**Design: edges**
+
+55. Start from raw corners and name the job of every bevel; a plain box is a legitimate shape;
+    no taper, bulge, flare or rounded plan corner without a reason. The `measure` raw-corner
+    figure is a reading, not a pass mark (V5 0.28, the stripped test 0.84, its revision 0.48):
+    very low, ask what the bevels are for; very high on a manufactured hero, ask whether it
+    looks finished. (L-050, L-054)
+61. Choose the tool per component, not per asset (ART_STYLE C31, A18). Ask of each part: how is
+    it made (edge width: wide is moulded, narrow is folded or machined, raw is cut); does it
+    turn, flow or get pressed (then round, with enough sides to read round at its size, and
+    smooth); where does it meet its neighbour (a seam, a trim, a gap: not a fat frame, not a
+    bare hole); how is it fixed on (construction is what makes a secondary part recognisable).
+    `kit.edge` and `kit.sides` give starting values. Leanings from one asset family; hold them
+    loosely. (L-054)
+46. Crisp by default, soft by decision. A chamfer is a facet with two hard borders; flat tops
+    stay flat; a lofted body gets hard character lines. Before calling a part done, ask of each
+    soft edge whether it was meant to be soft. (L-040)
+41. Turned and lofted hard parts get a hard ring wherever the profile bends (the kit marks
+    them); `soft=True` is for cushions only. Booleans forget the marks: `kit.crease` after. (L-034)
+
+**Design: round and angular forms**
+
+24. Choose the number of sides of each round form from its size, purpose, silhouette and
+    viewing distance (ART_STYLE C30, A17; the fixed 10 of C9 is withdrawn). Say what was chosen.
+13. A fan reads as a fan when about half the disc is blade. More and it becomes a blob with a
+    dark asterisk. (L-017)
+
+**Design: hierarchy, proportion, silhouette**
 
 5. Put the identifying feature where the gameplay camera sees it, usually on top. (L-002)
+56. Exaggerate only the one or two features that identify the thing. Thickening every rim,
+    foot and handle, banding every joint and overhanging every lid makes a toy. (L-050)
+12. Check the main views for elements at different depths that line up with each other: they
+    merge into one confusing shape. Move one or remove it. (L-016)
+39. Compose every side, the back included: features on a centre line or a grid, in a few zones
+    of matching width. Scattered, lopsided plates read as leftovers. (L-034)
+48. Build every asset the way round it is used and check it in the layout: the first mouse had
+    its buttons towards the chair. (L-041)
+
+**Design: complexity that means something**
+
+57. Place complexity; do not spread it and do not strip it (ART_STYLE C30: "be careful not to
+    overcorrect"). Before building, name the one to three features that carry the asset and
+    give them real sophistication; keep the rest plain and large faces empty. The references'
+    counts (filler 50–250 triangles, props 400–1,500, heroes 1,500–5,000) are for asking what
+    an excess is for, not caps. (L-050)
+65. Before presenting, walk the secondary places: every attachment (seated or visibly fastened,
+    not lying on the surface), the stance (feet, a gap or a shadow line), every moving part
+    (part, centre and housing in three values), every layout (does it follow how the real thing
+    works?). And fix a cheap weakness you have named instead of reporting it. Kit: `seat`, `sunk`,
+    `shadow_gap`, `bar_handle`. (L-056)
+22. Features sit in the form, not on it: recess fans, screens and strips, seat plates in
+    pockets; never leave parts standing proud of a surface without a mount or a fastener.
+    (L-018, L-056)
+23. Detail comes from a few meaningful, bold shapes. One continuous strip beats a row of
+    dashes; three fat fins beat ten thin ones. (L-018)
 6. Nothing smaller than about 3 % of the asset's longest dimension. Fine repeated detail
    (dots, slats, thin lines) shimmers at distance: use a few chunky shapes instead. (L-003)
 7. Outside the case, details have depth. Flat layers stacked a hair apart are for behind glass
    and for screens only: on open surfaces they float, and the gaps show at low angles. (L-004)
-8. Chamfer every hard edge of every piece, back rims and small parts included, sized from the
-   piece: one 45-degree chamfer about 12 % of its middle dimension, smooth-shaded with weighted
-   normals (`kit.chamfer`). Keep multi-segment bevels for a hero's main silhouette rims. Round
-   the plan corners of main bodies, and give the silhouette a shape (overhangs, steps) before
-   adding any detail. (L-007, L-018, L-024)
 9. Spend triangles in order: silhouette and bevels, big forms, accents. Count what the small
    details cost before building them, and make no cut that leaves a face flat. (L-008, L-024)
+25. Lay out an interior from what the window actually shows. Work out the visible rectangle
+    (opening minus frame and strip, and what the walls cut off from the main angles) first,
+    and test every part against the cavity's real outline, angled walls included. (L-019)
+47. Close-view props the player handles (keyboard, mouse) get real geometry: individual
+    flat-topped keys, split button plates, a wheel. Do not simplify them for a budget nobody
+    set. (L-040)
+
+**Design: value, colour, parts**
+
 10. Deliver neutral grey: one material, no colour, texture, UVs, emission or transparency; the
     user colours in Studio. Texturing is opt-in: only when the user asks for it on that asset,
     and then by `art/references/TEXTURES.md`. Never leave detail for a texture to supply.
@@ -46,46 +148,39 @@ numbered rule. Rules are instructions, not history: keep them short and checkabl
     and material it will get in Roblox; keep glass, glow
     parts, screens and anything animated as separate, clearly named objects. Model repeated
     parts once and place copies; animated copies share one mesh. (ART_STYLE C10)
-12. Check the main views for elements at different depths that line up with each other: they
-    merge into one confusing shape. Move one or remove it. (L-016)
-13. A fan reads as a fan when about half the disc is blade. More and it becomes a blob with a
-    dark asterisk. (L-017)
-22. Features sit in the form, not on it: recess fans, screens and strips; never leave
-    cylinders standing proud of a surface. (L-018)
-23. Detail comes from a few meaningful, chunky shapes. One continuous strip beats a row of
-    dashes; three fat fins beat ten thin ones. (L-018)
-24. Every cylinder has exactly 10 radial sides. (ART_STYLE C9)
-25. Lay out an interior from what the window actually shows. Work out the visible rectangle
-    (opening minus frame and strip, and what the walls cut off from the main angles) first,
-    and test every part against the cavity's real outline, angled walls included. (L-019)
+58. Detail is a few separate chunky pieces with a real gap and a small value step (same hue,
+    about 6–8 % lighter or darker). Few colours per asset. One flat value per face is the
+    starting point; a gradient is a tool for chosen components (rule 62), and whether an asset
+    is coloured at all stays the user's call (ART_STYLE C15).
+62. Plain is not empty. A large plane gets one structural reason to exist and then quiet.
+    Gradient strength runs against the size of the plane: a narrow stretch of a swatch on a big
+    panel, the whole gradient and glint on small turned metal. A value step between neighbours
+    does more than a gradient within one (`kit.tone`). (L-054)
+35. On the first look at a coloured asset, check values before anything else: neighbouring
+    materials must differ in lightness from across the room, not only in hue. `kit.values(objects)`
+    reads them back. This has been missed on the first build five times. (L-029, L-048, L-053,
+    L-055)
 
-28. Before modelling, open the two or three nearest reference models
-    (`art/references/MODELS.md`) and look at them in solid and wireframe. (ART_STYLE C12)
-29. No untouched primitives. Taper, bulge or lean every box (`kit.loft`, `kit.block`); turn
+**Design: the moulded-toy approach only**
+
+*For assets the user asks for in that look, or that must match one approved in it (the desk
+set, the chair, PC V5, the tiers). Applied to everything, these are what read as "too bubbly,
+rounded and toy-like" (L-050).*
+
+8. Moulded toy only: chamfer every hard edge of every piece, back rims and small parts included, sized from the
+   piece: one 45-degree chamfer about 12 % of its middle dimension, smooth-shaded with weighted
+   normals (`kit.chamfer`). Keep multi-segment bevels for a hero's main silhouette rims. Round
+   the plan corners of main bodies, and give the silhouette a shape (overhangs, steps) before
+   adding any detail. (L-007, L-018, L-024)
+29. Moulded toy only: no untouched primitives. Taper, bulge or lean every box (`kit.loft`, `kit.block`); turn
     every round form from a profile with a flare, waist, collar or lip (`kit.lathe`). (L-024)
-30. Cover every joint between two pieces with a band, strap or stepped lip (`kit.collar`), and
-    let lids, rims and bases overhang what they sit on. (L-024)
-31. Fewer, bigger pieces: one to three masses, four to fifteen secondary forms, tertiary
+    Everywhere else a plain box is a legitimate shape (rule 55).
+30. Moulded toy only: cover every joint between two pieces with a band, strap or stepped lip
+    (`kit.collar`), and let lids, rims and bases overhang what they sit on. (L-024) Everywhere
+    else a joint gets a seam, a seat or a shadow gap (rule 65).
+31. Moulded toy only: fewer, bigger pieces: one to three masses, four to fifteen secondary forms, tertiary
     accents at most 40 % of the pieces and only in small clusters at joints, rims and ends.
     No separate piece shorter than about 0.08 of the longest dimension. (L-024)
-39. Compose every side, the back included: features on a centre line or a grid, in a few zones
-    of matching width. Scattered, lopsided plates read as leftovers. (L-034)
-40. Parts must read as what they are: a tube leaves its fitting straight through a nut on the
-    same axis and only then bends; a handle stands clear of the surface. (L-034)
-41. Turned and lofted hard parts get a hard ring wherever the profile bends (the kit marks
-    them); `soft=True` is for cushions only. Booleans forget the marks: `kit.crease` after. (L-034)
-46. Crisp by default, soft by decision. A chamfer is a facet with two hard borders; flat tops
-    stay flat; a lofted body gets hard character lines. Before calling a part done, ask of each
-    soft edge whether it was meant to be soft. (L-040)
-47. Close-view props the player handles (keyboard, mouse) get real geometry: individual
-    flat-topped keys, split button plates, a wheel. Do not simplify them for a budget nobody
-    set. (L-040)
-48. Build every asset the way round it is used and check it in the layout: the first mouse had
-    its buttons towards the chair. (L-041)
-49. Upholstery is layers, not a pillow: shell, bolsters standing forward, a centre panel, stripes
-    or inserts. On the chair its rims are rolled in three steps and its outline is one flowing
-    curve, not facets and steps (ART_STYLE C26); the hard parts stay crisp. Follow a reference's
-    layout before adding parts it does not have. (L-042, L-045)
 
 **Process and files**
 
@@ -99,15 +194,13 @@ numbered rule. Rules are instructions, not history: keep them short and checkabl
     be about 0 degrees, or the shading in Roblox is not the shading that was built. (T5, L-020)
 18. Say plainly what could not be checked, every time. So far nothing has been seen in Roblox
     itself. (see "Not yet verified")
-
-32. Before export, run `kit.audit(objects)` or `bin/jamnova measure <slug>` and compare with
-    the table in `art/references/MODELS.md`. The figures find faults; they do not prove
-    quality (rule 1 still holds). (L-024)
+32. Before export, run `kit.audit(objects, approach=...)` or `bin/jamnova measure <slug>` and
+    read the figures against the ranges for the approach the asset is built in (`kit.RANGES`;
+    `art/references/ROBLOX_GAMES.md`; moulded toy: `MODELS.md`) and against the benchmark
+    (`art/references/benchmark/`). The figures find faults; they do not prove quality (rule 1),
+    and a figure outside its range is a question to answer, not a number to chase. (L-024, L-057)
 33. Reference files are read-only: import them into a throwaway collection, look, remove the
     collection, and do not save the scene with them in it. (L-026)
-
-35. On the first look at a coloured asset, check values before anything else: neighbouring
-    materials must differ in lightness from across the room, not only in hue. (L-029)
 36. Read the audit with the asset in mind: raw corners count edges nobody sees, and
     chamfer-to-piece is low on large flat panels. Explain a miss; do not chase the number
     with hidden bevels. (L-030)
@@ -116,10 +209,12 @@ numbered rule. Rules are instructions, not history: keep them short and checkabl
     a light; paint the floor dark inside the panel's own piece (`slotted`). (L-034, L-035)
 43. A family is built from one shared module (palette, atlas, components) and looked at
     together at set scale before any piece is called done. (L-038)
-50. Iterate incrementally from the Desk V2 baseline (ART_STYLE C23). One improvement at a time,
-    shown to the user and judged before the next. No sweeping change to the workflow, the
-    kit's defaults or the art direction unless explicitly requested. Apply a note to the thing
-    named, at the strength given; leave what works alone; do only what was asked. (L-044)
+50. Iterate incrementally from the approved baseline: the framework as consolidated on
+    2026-12-06 and the benchmark `gaming-pc-hs-v3` (ART_STYLE C33; before that, Desk V2, C23).
+    One improvement at a time, shown to the user and judged before the next. No sweeping change
+    to the workflow, the kit's defaults or the art direction unless explicitly requested. Apply
+    a note to the thing named, at the strength given; leave what works alone; do only what was
+    asked. (L-044)
 
 **Blender scripting**
 
@@ -144,6 +239,11 @@ numbered rule. Rules are instructions, not history: keep them short and checkabl
 45. Reload a shared module in one place only and rebuild everything that uses it; a second
     reload makes two copies of every class. Print `traceback.format_exc()`: the Blender MCP
     does not return `print_exc()`. (L-037)
+51. A boolean opening stays inside one wall: keep the cutter's edge clear of the wall's inner
+    corners and of other pieces' rounded edges, or it leaves zero-area triangles. Run
+    `check_glb.py` on each asset as it is finished, not on the whole batch at the end. (L-046)
+52. `kit.ring` needs outer and inner outlines with the same number of points: when rounding
+    outlines with corners other than 90 degrees, pass the same explicit `segs` to both. (L-047)
 
 ## Techniques that worked
 
@@ -232,340 +332,233 @@ numbered rule. Rules are instructions, not history: keep them short and checkabl
 - **T32 — A lineup of twins.** `desk_set.lineup()` puts every asset in a row as objects sharing
   the scene's meshes (`JamNova_lineup`): nothing is duplicated or exported, and the scene's own
   objects do not move. Drop an asset's twins before rebuilding it or they keep the old mesh.
+- **T33 — A second family on the same atlas layout.** `pc_tiers.py` paints its own atlas with
+  the desk set's cells in the same places and new swatches only in cells its assets never use
+  (furniture), and subclasses `Asset` to use it. Shared parts (`slotted`, `foot`, `io_plate`, V5's
+  fan) work unchanged and the approved atlas file is never rewritten.
+- **T34 — Progression by rationing.** Give each tier a ration of the benchmark's vocabulary, not a
+  new style: light (a power LED; flat-colour bars; lit fans; one band of the spectrum; two; all of
+  it), openings (slots; mesh; a window; two), and one new silhouette idea per tier (bezel, cut
+  corner, prow, handles, skids, rails, pedestal and crown). The row then reads as a ladder.
+- **T35 — Studying a huge export without loading it.** `scripts/roblox_obj_scan.py` streams a
+  Roblox Studio `.obj` and indexes every part (size, triangles, edge mix, shading, colour, byte
+  range); `roblox_obj_extract.py` pulls an area or chosen parts into a small file;
+  `roblox_obj_specimens.py` clusters parts into placed objects and lays the commonest of each
+  family on a grid, so 23,000 parts become 120 specimens to look at.
+- **T36 — A reference scene of its own.** `pipeline/blender/ref_view.py` imports into a
+  separate scene and `close()` removes it with its data; the working scene is never touched.
+  Frame parts of a large sheet with small helper objects as `look` targets.
+- **T37 — Read colour and reuse from the index.** Area-weighted part colours give a palette,
+  colours per asset and the dominant share; counting identical clusters gives how hard a kit
+  is reused. Both said more about cohesion than any single close-up.
+- **T38 — Same subject, new approach.** To test an approach, rebuild an approved asset's subject
+  and feature list in it at the same size and stand the two side by side (`common.place` a copy
+  of the benchmark): the difference seen is then the approach, not the design.
+  (`gaming_pc_hs.py` beside V5)
+- **T39 — Square frame, round opening.** A fan in the hard-surface approach is a square block with
+  a 16-sided hole and a 16-sided light ring, the rotor an 8-sided hub with flat separate blades:
+  the sides go where the light is, and the frame stays planar.
+- **T40 — All the holes in one cut, backings behind.** Collect every vent, port and window cutter
+  and boolean the shell once (`kit.cut(shell, pieces(*holes))`); put a dark slab a few hundredths
+  behind each field, clear of the wall's inner face. Flat-coloured objects get a material each
+  and no UVs (`kit.build_objects(..., materials=)`); the one printed surface is built apart with
+  `uv="swatch"` and moved in.
+- **T41 — Seated, with a seam.** Cut a shallow pocket in the shell a little larger than the plate
+  (0.02 a side), in the same boolean as the windows; stand the plate in it 0.01–0.015 proud with
+  a small chamfer; paint pocket floors dark in the shell's own mapping. Every plate then has a
+  real seam and nothing stands on the surface. (`kit.seat`, `kit.sunk`; `gaming_pc_hs_v3.py`)
+- **T42 — A value step from a gradient atlas.** Map a piece into a narrow stretch of its swatch
+  (`tone`, `flat`) instead of the whole of it, and map the pieces of one chassis by height over
+  the whole asset (`body`): planes keep one value, neighbours differ by a step, the asset has
+  one fall of light, and no new swatch or atlas is needed. (`kit.tone`, `kit.flat`)
+- **T43 — Shadow gap.** Stop the body short of the lid and put a dark band 0.035 inside the
+  outline between them: a lid reads as a lid without overhanging. (`kit.shadow_gap`)
+- **T44 — A fan that reads as a fan.** A 24-sided lit ring in a square frame with cut corners;
+  seven blades of four sections each, swept by the square of their length and pitched, fused
+  to a 16-sided hub with a bright cap; four struts and a boss behind. About half the disc is
+  blade (rule 13). (`kit.rotor`, `kit.cut_ngon`)
+- **T45 — A bolted handle.** One flat bar bent as tab, 45-degree leg, grip, leg, tab; each tab
+  lies on a steel mount with cut corners seated in a pocket (T41) and takes a hex bolt. The
+  grip's height and the daylight under it stay as they were. (`kit.bar_handle`, `kit.seat`)
+- **T46 — Three values for a moving part.** Housing near-black, blades a clear step lighter and
+  lightest at the tips, hub darker than the blades under a bright cap, struts behind darkest:
+  colour only, the same mesh. The same for a part family: one cell each for card, cover and
+  board (gunmetal, graphite, deep indigo) so neighbours differ in value and slightly in hue.
+- **T47 — A version beside its predecessor.** Copy the build script under the next name with
+  its own slug and prefix, change only what was asked, place it next in the row: the earlier
+  version's script, exports and objects are never touched, and one capture shows both.
+- **T48 — Prove a kit change changed nothing.** Open the scene in background Blender, take a
+  signature of every object of every approved asset (triangles, sorted vertices and UVs),
+  rebuild each from its script with the changed kit, compare, and never save. Stub the atlas
+  painter so the approved atlas file is not rewritten, and do it after importing `desk_set`,
+  which reloads the shared module and undoes an earlier stub (the atlas was repainted once
+  that way: byte-identical, checked against the copy embedded in the approved exports). Four
+  PCs, the ten desk assets and the nine tiers came back identical after the kit gained
+  fifteen helpers.
+- **T49 — Read the values back.** `kit.values(objects)` samples each object's colour through
+  its UVs and reports its lightness and the sizeable neighbours within a few hundredths of
+  each other. A mean per object: an object holding pieces of different values, or dark inner
+  faces, reads blurred. Use it on the first look, then judge by eye.
 - **T26 — Measure overlap, don't look for it.** `kit.coplanar` clips same-facing faces against
   each other and skips buried ones. It found a covered roof fan that the viewport hid.
 
 ## Log
 
-### 2026-12-04 — gaming PC, version 1 → version 2
+Entries L-001 to L-049 (2026-12-04 to 2026-12-06: PC versions 1 to 5, the KayKit study, the desk
+set, the abandoned style experiments, chair v3, the tiers, workstation setup) are in
+`art/lessons-archive.md`. Their rules are above.
 
-**L-001 — Presented version 1 on technical checks alone.**
-*What:* v1 was declared done after checking triangles, part names, scale and face directions,
-and after viewing it only in Blender's material preview from flattering angles.
-*Why:* I treated "valid for Roblox" as "finished", and had no step that looked at the asset
-the way a player or an art lead would.
-*Effect:* a generic blockout was presented as a finished asset; the user had to respond by
-asking for a quality system.
-*Fix:* built `bin/jamnova qa` and the gate in `QA.md`; re-reviewed v1 with it and reworked it.
-→ Rules 1–4.
+### 2026-12-06 — study of three Roblox games (ART_STYLE C29; no asset built)
 
-**L-002 — The asset was invisible from the gameplay camera.**
-*What:* v1's roof was a flat vent; every interesting feature faced sideways behind glass.
-From an elevated camera it was a dark box.
-*Why:* modelled and judged from the reference photo's eye-level angle.
-*Fix:* v2 puts the three glowing fans in the roof. → Rule 5.
+**L-050 — What the user had to say: "slightly too bubbly, rounded and toy-like".**
+*What:* after the desk set, PC V5 and nine tiers, the user judged the technique sound and the
+style wrong, and supplied three earlier Roblox games to learn from instead of more notes.
+*Why:* I had one reference set (KayKit, a toy-like pack), measured it well, and turned its
+traits into rules for everything: chamfer every edge, no plain boxes, smooth-shade it all,
+make everything chunky, band every joint. Each later note ("crisper", "smoother on the
+chair") adjusted the strength of that one style; none made me ask whether the style itself
+was the question. My gate compared assets with their own benchmarks, never with a Roblox game.
+*What the references showed:* built things keep 70–99 % of their edges raw (mine 17–28 %),
+are flat-shaded, use two or three flat colours and a tenth to a thirtieth of my triangles for
+their size; roundness is kept for things that grow. Three different approaches, none of them
+mine. Full study: `references/ROBLOX_GAMES.md`.
+*Fix:* approach chosen per assignment; rules 53–60; ART_STYLE A15–A17; the skill's
+`roblox-styles.md`. Existing assets untouched; nothing built yet under the new rules.
 
-**L-003 — Details below the size the camera can resolve.**
-*What:* 0.05-stud LED dots (84 triangles), 0.08-stud roof slats, 0.03-stud lines on the screen.
-In the distance tile the slats became a moiré checker and the dots vanished.
-*Why:* copied the reference's fine detail literally instead of translating it.
-*Fix:* dashes of 0.2 × 0.08 stud (36 triangles), fewer and larger screen blocks, no slats.
-→ Rule 6.
+**L-051 — Tool lessons from the study.**
+*What:* (1) the system `python3` has no numpy; Blender's bundled Python does
+(`/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13`). (2) A Studio export
+names Studio's 128 × 2048 stud strip as the texture of every untextured part: left in, it hides
+the part colours; the extractor drops it. (3) Part colours in the `.mtl` are linear: my first
+palette read "dark and saturated" was wrong until converted to sRGB (sand and grass only come
+out right that way). (4) `look` frames every visible object unless given a `target`, and a
+single view is a square tile: a long strip of specimens came out tiny. (5) `cd` in a shell call
+moved the working directory for later calls: use absolute paths.
 
-**L-004 — Flat "sticker" details on open surfaces.**
-*What:* v1's back panel, roof vent and ports were coloured quads floating 0.02 stud off the
-surface. They looked like paper. The first v2 roof fans repeated it: stacked discs showed
-slivers of background at low angles, caught in the silhouette tile.
-*Why:* stacking was the cheapest way to add colour, and it looked fine face-on.
-*Fix:* raised chamfered plates, a recessed screen, recessed roof fans with a real rim and hub.
-Stacking kept only behind glass and on the screen. → Rule 7.
+### 2026-12-06 — gaming PC, hard-surface test (ART_STYLE C30; judged by C31: right direction, overcorrected)
 
-**L-005 — Milky glass.**
-*What:* glass `#BFE9F2` at 12–20 % opacity laid a pale film over the interior and washed out
-the glow, which is the whole point of the subject.
-*Why:* chose a "glass-looking" colour instead of thinking about what it does over a dark
-background.
-*Fix:* `#1E2F38` at 22 %; QA render switches off the specular on transparent materials.
-→ Rule 10.
+**L-052 — "Be careful not to overcorrect."**
+*What:* my study's example tower was "one sharp box… fans and internals only as large simple
+shapes", and rule 57 as first written set the references' triangle counts as targets. The user
+approved the test but corrected the aim before anything was built: not "the extreme geometric
+simplicity of some of the reference assets", but being "much more selective about where that
+complexity is applied".
+*Why:* the same reflex as L-044 and L-050: having found a fault (too much, everywhere), I was
+about to apply its opposite everywhere.
+*Fix:* rule 57 and ART_STYLE A17 rewritten; the test PC keeps real fans, a full interior and 29
+through-holes at 5,026 triangles (V5: 14,866), and leaves the shell plain.
 
-**L-006 — Near-black shell and dark-on-dark interior.**
-*What:* shell, walls, fan frames and CPU block all used `#1C1E23`. Nothing inside separated.
-*Fix:* shell `#2B2F38`, cavity `#14161B`, machinery `#3A404B`, light metal for the card.
-→ Rule 11.
+**L-053 — What the first builds of the test PC got wrong.** (all caught at my own gate)
+*What:* (1) values, a third time (rule 35, L-029, L-048): a near-black case merged with its
+cavity; the case was lifted twice. (2) The light backing behind the card slots showed from
+inside the window as a grey plate; it needed a dark cover on its inner side. (3) Memory, pump
+and tubes sat behind the window jamb (rule 25 again) and are still hidden from the elevated
+gameplay camera. (4) `kit.coplanar` found the shell and roof sharing side faces, the shroud and
+board sharing a back plane, light bars 0.01 inside the memory sticks and thumbscrew backs 0.01
+from the glass. (5) The card's light bar was a slab; as a thin strip it reads as light.
+*Why:* dark-on-dark needs a wider value step than it looks in hex; a backing has two sides; I
+again placed parts against the cavity and not the visible rectangle.
+*Fix:* each fixed in the build script; four rebuilds. A dark hard-surface asset needs its case
+well above its cavity in value (here `#414858` over `#0C0E12`).
 
-**L-007 — Unshaped silhouette.**
-*What:* v1 filled black was a plain block; only the roof had a bevel.
-*Fix:* chamfered cap and base that overhang the body, corner chamfers, inset glowing plinth.
-The result is better but still fundamentally a box (see the review in `references/`).
-→ Rule 8.
+**What worked:** V5's subject and layout numbers reused, so the build ran first time at the
+right size; the kit and `desk_set_common.py` needed no change for a flat-coloured asset; the
+export check passed first time (5,026 → 5,026, 0.02 degrees). → T38–T40.
 
-**L-008 — Triangles spent in the wrong order.**
-*What:* v1 used 84 triangles on LED dots and none on silhouette bevels.
-*Fix:* v2 spends 108 on the whole shell including bevels and 36 on the LEDs. → Rule 9.
+### 2026-12-06 — gaming PC, hard-surface revision, and the three versions compared (ART_STYLE C31; approved as the benchmark by C32)
 
-**L-009 — Overwrote version 1 while making version 2.**
-*What:* the v2 build was saved over `gaming-pc-edit.blend`, the raw export and the build
-script. With no git commit, v1's source is gone. Its prepped `.glb`, `.fbx` and prep `.blend`
-were copied to `assets/roblox-ready/gaming-pc-v1/` and `assets/blender/gaming-pc-v1.blend`
-before prep overwrote them, so v1 can still be imported, but not rebuilt from script.
-*Why:* iterated in place on an asset that had already been shown.
-*Effect:* if the user prefers v1, it can be delivered but not edited procedurally.
-→ Rule 14.
+**L-054 — What the user had to say: "we've overcorrected somewhat and sacrificed too much visual quality".**
+*What:* the test PC was judged "a step in the right direction" and stripped. The user had to
+list what was missing: fans that look circular with real blades, cylindrical pipes and screws,
+subtle chamfers, window frames integrated into the chassis, structure and value variation on
+large surfaces, internals that look modelled. And to say that round forms, bevels, smooth
+shading and gradients are tools, whose "indiscriminate application" was the fault.
+*Why:* I had been warned ("be careful not to overcorrect", L-052) and still treated the
+references' plainness as the target for a hero prop seen close: flat colour everywhere, boxes
+for parts, 16-sided rings left faceted, holes with no frames. I moved the triangles into the
+right features but took the finish away from all of them. My rules (55, 58) were written as
+prohibitions, so I obeyed them as prohibitions.
+*Fix:* the revision keeps the test's planar chassis and gives each component its own tool;
+rules 61–63, ART_STYLE A18, `roblox-styles.md` (now section 2), written as questions and two named
+failures rather than as limits. V5 and the test kept for comparison.
 
-**L-010 — Prep assumptions that did not fit hand-built meshes.** (caught before damage)
-*What:* `roblox_prep.py` recalculated normals on every mesh and renamed kept parts to
-`slug_01…`. On open flat details the recalculation guesses, and a wrong guess makes the face
-invisible in Roblox; the renaming would have destroyed the role names.
-*Why:* prep was written for closed, generated meshes.
-*Fix:* `--keep-normals`; kept parts keep their names. Found by reading the script before
-running it. → Rules 15, 16.
+**L-055 — Tool lessons from the revision.** (all caught at my own gate)
+*What:* (1) Three faces of the case came out black. A piece placed with a scale hands its
+mapping function a normal scaled by the inverse (1.5 here), so `n.dot(axis) > 0.9` was true
+for faces 45 degrees away. Normalise the normal in every mapping function that compares it.
+V5's own mappings have the same wrinkle and happen not to trip on it. (2) `kit.coplanar` found
+nested walls 0.015 apart facing the same way (a trim inside its opening, a ring inside its
+hole, a fitting round its tube): keep concentric walls 0.02 or more apart at authored size.
+(3) A plate with sunk slots laid on a host face: the slot floors ended up behind the host's
+face, which then showed through. A sunk plate must be thicker than its slots are deep, plus
+clearance. (4) A three-spoke guard in a ring reads as a car badge; a cross and a ring reads as
+a grille. (5) Values, once more (rule 35): the first build's roof, shell and panel were one
+dark mass; the steps had to be widened twice.
+*What worked:* the build ran first time at the right size from the test's layout; the desk
+set's atlas served a different approach without a new swatch (T42); pockets and seated plates
+(T41) gave every face structure for about 1,600 triangles; the export check passed first time
+(14,890 → 14,890, 0.13 degrees).
 
-**L-011 — `view_layer.objects` held `None` after a rebuild.**
-*What:* building and exporting in one script failed with
-`'NoneType' object has no attribute 'select_set'`.
-*Why:* objects were removed and created without refreshing the view layer.
-*Fix:* `bpy.context.view_layer.update()` at the end of `build()`. → Rule 19.
+### 2026-12-06 — gaming PC, the benchmark and its six finishing touches (ART_STYLE C32; the refined version approved by C33)
 
-**L-015 — Material preview flattered the model.**
-*What:* every v1 review image came from Blender's material preview with studio lighting and a
-close camera. All of L-002 to L-007 were present in those images and none were noticed.
-*Fix:* the QA sheet uses one sun, flat ambient, a ground plane, and distance and silhouette
-tiles. → Rule 2.
+**L-056 — Approved as the benchmark; what the user still had to ask for.**
+*What:* the revision was judged "easily the strongest version so far" and made "our new artistic
+benchmark". Six finishing touches were asked for: handle mounts that feel integrated, more
+contrast between blades, hubs and housing, the card, board and neighbours separated by colour
+and value, a back laid out more like real hardware, a base that does not sit on the floor, a
+little more tonal variation. The user also named the principle to carry to other asset types:
+"the balance between angular structural components and rounded functional components".
+*Why they had to ask:* every item is a secondary place (a mount, a joint, a foot, a neighbour's
+value, a back). My gate walks fixed views and big reads, not attachments and stances. And three
+of the six were on my own list of remaining weaknesses ("thumbscrews and rails stand proud", "the
+value range is narrow", "the motherboard is a plain indigo slab"): I reported them instead of
+fixing them, though each cost minutes. The back was composed on a centre line (rule 39) without
+asking what each plate was for.
+*Fix:* `gaming-pc-hs-v3`, a copy of the benchmark's script with only the six changes; the
+benchmark kept as built. Rules 64–66, `QA.md` check 12, ART_STYLE A19, `roblox-styles.md`
+(now section 2: principles for any asset, not rules about PCs).
+*What worked:* the first build passed `kit.coplanar` and the export check (15,744 → 15,744,
+0.07 degrees); four of the six touches were colour or layout inside existing pieces; working
+in a copy meant nothing approved could be damaged. → T45–T47.
+*Tool note:* `look` with shading "material" shows the atlas colours lighter and flatter than
+"solid"; judge and file in "solid" (rule 2). A `look` target that is one small object still
+frames its whole collection's height: for a low close-up, give a distance and accept the crop.
 
-**L-016 — Elements at different depths merging in view.**
-*What:* v2 first hung the fan bodies under the roof, directly behind the top LED strip. From
-the front the two fused into a green outline around the blue dashes.
-*Fix:* removed the under-roof bodies (also saved 132 triangles). → Rule 12.
+### 2026-12-06 — consolidation after the benchmark's approval (ART_STYLE C33)
 
-**L-017 — Blades too wide.**
-*What:* at about 60 % coverage the fans read as a green disc with a dark asterisk.
-*Fix:* about 48 % coverage. Seen obliquely on the roof it is still not ideal. → Rule 13.
-
-### 2026-12-04 — gaming PC, version 2 → version 3 (the user's refinement brief)
-
-**L-018 — What the user had to ask for.**
-*What:* v2 passed my own gate, and the user then asked for: much larger, rounded bevels on the
-case and components; thinner cap and base; layered panels, a raised window frame, chunky feet;
-recessed roof fans instead of protruding rims; a real fan design; a bigger layered graphics
-card; RAM, CPU block, tubes, heatsinks and a PSU shroud to fill the empty interior; a plain
-recessed screen; one continuous strip instead of rows of dashes.
-*Why:* my standard for "stylised" stopped at a small single chamfer and a tidy box, I let
-details stand proud of surfaces, and I left the interior sparse to stay inside 1,500 triangles.
-*Fix:* all of it built in v3; direction recorded as ART_STYLE C6–C11. → Rules 8, 10, 11, 22–24.
-
-**L-019 — Interior laid out without checking the sight lines.** (caught on the first look)
-*What:* the first v3 build put the tubes and the top of the CPU block above the window's upper
-edge, two RAM sticks behind the frame, and the PSU shroud's corner straight through the
-45-degree wall, where it showed as a lump on the screen face.
-*Why:* parts were placed against the cavity's bounding box, not its real outline or the
-visible rectangle.
-*Fix:* shroud follows the angled wall; CPU, tubes and RAM moved into the visible rectangle;
-front fans scaled to show whole inside the strip. From the three-quarter view on the screen
-side the motherboard is still mostly hidden behind the screen corner. → Rule 25.
-
-**L-020 — `--keep-normals` did not keep the normals.**
-*What:* prep welded vertices even with `--keep-normals`. That re-based the custom normals and
-moved the shading by up to 45 degrees. Version 2's export had the same fault (26 degrees) and
-nobody saw it, because the checker only compared face directions.
-*Fix:* prep skips the weld when normals are kept; `check_glb.py` now reports vertex-normal
-drift (v3: 0.03 degrees). → Rules 16, 17.
-
-**L-021 — Boolean leftovers became a zero-area triangle.**
-*What:* bevelling a roof-well rim after the boolean left a sliver that prep deleted, changing
-the normals around it.
-*Fix:* `dissolve_limit` right after every boolean. → Rule 26.
-
-**L-022 — `check_glb.py` crashed on instanced parts.**
-*What:* it asserted that every node had an identity transform; the nine rotors share a mesh
-and carry transforms in the raw export.
-*Fix:* the checker applies node transforms.
-
-**L-023 — My own gate demanded what the user forbade.**
-*What:* `QA.md` required a rendered sheet; the brief said not to render, add cameras or
-lights, or prepare presentations.
-*Fix:* the gate now inspects solid-shaded viewport captures and renders only on request.
-→ Rule 2.
-
-### 2026-12-04 — study of the reference models (no asset built)
-
-**L-024 — What measuring the references showed about my own work.**
-*What:* against 177 KayKit models the user set as the standard, gaming PC v3 had 45 % of its
-feature edges as raw corners (references 5–20 %), bevel segments 0.037 of the piece wide
-(references one chamfer of 0.05–0.19), 31 % of edge length on cuts that leave faces flat
-(6–21 %), 137 pieces of which 77 tertiary and the smallest 0.038 of the length (references
-2–6 pieces, complex ones 15–30, smallest 0.12 or more), 78 % smooth faces (100 %). Every
-piece was a straight extrusion of a rounded rectangle, and joints had no bands.
-*Why:* I judged roundness by the big rims only, added detail by adding parts, and had one
-shape-making move (extrude an outline). My gate looked; it never measured.
-*Fix:* `jamnova_kit.py` (`chamfer`, `block`, `loft`, `lathe`, `collar`, `stud`, `audit`),
-`bin/jamnova measure`, targets in `art/references/MODELS.md`. The PC was not rebuilt (out of
-scope; it awaits a verdict). → Rules 8, 9, 28–32, 34.
-
-**L-025 — Measuring-tool faults caught on the first runs.**
-*What:* two files with the same name (`gaming-pc.glb`, v2 and v3) overwrote each other in the
-results; triangulated GLBs showed no chamfer strips at all.
-*Fix:* the key gains the parent folder on a clash; triangles are paired back into quads
-before strips are looked for. Compare like with like: a figure of 0 strips means "not
-detected", not "no bevels".
-
-**L-026 — Reference inspection left clutter in the live scene.**
-*What:* looking at reference models in the open `gaming-pc-edit.blend` left an empty
-collection and an unused material behind after the models were removed. The file was not
-saved, so nothing on disk changed.
-*Fix:* a throwaway collection, removed with its data, and no save. → Rule 33.
-
-**L-027 — Threw away half of the reference.** (the user's correction)
-*What:* I recorded the references' colours and textures as "do not take" because we deliver
-grey, and never looked at them. The user corrected it: learn from them, apply only on request.
-Separately, the new kit box-mapped UVs onto every mesh by default, which is an automatic
-texturing step nobody asked for.
-*Why:* I treated "not delivered" as "not worth knowing", and carried the UV call over from
-the PC script without asking whether it was wanted.
-*Fix:* `art/references/TEXTURES.md`; UVs in the kit are off unless asked. The PC's own build
-script still box-maps (existing asset, left untouched). A rule about what to deliver is not a
-rule about what to learn. → Rules 10, 11.
-
-### 2026-12-04 — gaming PC, version 3 → version 4 (rebuilt with the kit, coloured)
-
-**L-028 — What carried over from the study, and what the first build got right.**
-*What:* the kit built the whole asset on the first run to exactly 3 × 2 × 3, and the swatch
-mapping, atlas and spectrum strips worked first time. Pieces fell from 137 to 95, tertiary
-from 56 % to 29 %, raw corners from 45 % to 30 %.
-*Why it worked:* shapes were chosen per part before coding (loft, lathe, cut corners), and
-the layout numbers were taken from v3 instead of re-derived.
-
-**L-029 — First palette merged into one dark mass.** (caught on the first look)
-*What:* shell, caps and frames were three near-blacks; only the lights read.
-*Fix:* three clear steps (graphite caps, gunmetal shell, slate frames), lighter board, steel
-feet. → Rule 35.
-
-**L-030 — The audit flagged what could not be seen.**
-*What:* raw corners 30 % and chamfer-to-piece 4 % after every visible edge was chamfered. The
-rest were lining, glass, shell edges behind frames and the backs of embedded panels; the
-chamfer figure divides by the middle dimension of large flat panels. Splitting many-sided
-faces also raises the "flat cuts" figure.
-*Fix:* none to the asset; the caveats are stated in the review. → Rule 36.
-
-**L-031 — Zero-area triangles, twice.** (caught by the export check)
-*What:* prep dropped 38 triangles and normals drifted 103 degrees: clamped chamfers meeting
-rounded corners left zero-length edges. After welding those, 5 more went and drift was 90
-degrees: the exporter ear-clipped many-sided boolean faces whose corners lie in a line.
-*Fix:* in the kit, weld and dissolve after every bevel, and split faces of five or more
-sides with the beauty method (after UVs are assigned). Final: 14,426 → 14,426, drift 0.03
-degrees. → Rule 37.
-
-**L-032 — Atlas written to the wrong folder.**
-*What:* the workspace root was one `dirname` short, so the atlas went to `pipeline/assets/`.
-Removed. → Rule 38.
-
-**L-033 — Studio recipe edited blind.**
-*What:* `style_parts.luau` was rewritten for v4 (textured parts keep their look, glass made
-see-through, collision on the shell only). The compile check failed because Studio was not
-reachable, so it is unverified.
-
-### 2026-12-05 — gaming PC version 5 and the desk set (ten assets, textured)
-
-**L-034 — What the user had to point out on version 4.**
-*What:* approved "broadly", at "approximately 90%". The rest: a back that was "too sporadic and
-too asymmetrical"; over-smoothed edges under the feet; a tube that met the pump at a tangent;
-z-fighting at the base control panel; roof rails too low to read as handles.
-*Why:* I composed the front and the roof and filled the back; the 40-degree sharp limit let
-shallow profile bends melt; the dark slot floor was a separate piece in the plane of the light
-band; nothing in the gate measured coplanar faces or asked whether a part reads as its job.
-*Fix:* v5: back in three centred zones, creases marked by `lathe`/`loft`, port nuts and
-concentric bends, floors painted into the panel, rails 0.26 clear of the roof. → Rules 39–42.
-
-**L-035 — Seven more near-coplanar layers nobody had seen.**
-*What:* the first `kit.coplanar` run on the PC found the lining 0.015 from the shell, cavity
-floors, the screen face, a belt 0.015 proud, slot floors 0.005 from the panel behind, and well
-walls shared between deck and cap. The new assets had their own (monitor bezel and back
-sharing side walls, mouse shell and buttons, shelf back panel, chair spine slot).
-*Fix:* removed the lining (inner shell faces are painted dark), 0.02–0.03 of clearance
-everywhere else. All ten assets now report nothing. → Rule 42.
-
-**L-036 — A bevel filled two roof wells.**
-*What:* after boolean and dissolve, the deck's top was one face with three holes; bevelling
-its rim capped two of them, so two roof fans were covered. Found by the coplanar check.
-*Fix:* `connect_verts_concave` on many-sided faces after every boolean. → Rule 44.
-
-**L-037 — Two copies of one class.**
-*What:* `gaming_pc.py` reloaded the shared module a second time; `isinstance(x, Piece)` then
-failed in the keyboard build with an unrelated-looking error. → Rule 45.
-
-**L-038 — Critique that only the family view gave.**
-*What:* alone, the chair base, desk legs, drawer pulls, footrest and headset band passed; next
-to the tower they were spindly, and the mouse was a featureless pebble. All thickened or
-reshaped after the first group capture. → Rule 43.
-
-**L-039 — The export checker's own faults.**
-*What:* `check_glb.py` reported flipped faces on the mouse that were one plane rounding into
-two buckets after prep's recentring. *Fix:* matching pairs are set aside and reported as
-rounding pairs; normal matching looks in neighbouring cells. Unexplained and left: normals
-drift 1.4 degrees on `PC_Case_Frames` and 0.7 on `Chair_Accent` through prep.
-
-### 2026-12-05 — desk set, second pass (crisper; new keyboard, mouse, chair)
-
-**L-040 — What the user had to ask for.**
-*What:* "too soft, rounded or over-smoothed", "puffy", "blob-like keycaps", and more geometry
-on the keyboard and mouse.
-*Why:* the kit kept an edge hard only above 40 degrees. A chamfer on a square part is 45 and
-stayed crisp; on a tapered or bellied part it is 35 and melted, so keycaps, the speaker and
-every cushion went soft while the PC looked fine. The speaker had no hard edge at all. I had
-also kept the keyboard and mouse simple against a budget nobody set (516 triangles for the
-mouse).
-*Fix:* `kit.bevel` marks both borders of every single-segment chamfer hard; the crease angle
-for profile bends is 15 degrees, down from 24; cushions are firm, faceted layers. Keyboard: 67
-flat-topped keys in a staggered layout on a wedge case. Mouse: chassis, palm cover and two
-button plates along a hard shoulder line. → Rules 46, 47.
-
-**L-041 — The mouse was back to front.**
-*What:* its buttons pointed at the chair through the whole first pass. Found only when
-rebuilding it. → Rule 48.
-
-**L-042 — The chair, towards the user's reference.**
-*What:* the first chair's back was a slab with a border ring and two pillows. The reference's
-character is its outline (hip wings, waist, shoulder wings, head) and its padding breakdown.
-*Fix:* one waisted outline for every layer; bolsters with wing blocks that stand forward;
-quilted centre panels, straps, harness slots, loop armrests, inlaid base legs. The set's
-violet stands where the reference has red. → Rule 49.
-
-**L-043 — Checks that earned their keep again.** `kit.coplanar` found a slot floor 0.01 above
-the cushion under it, a wing block 0.009 inside its bolster's wall and the mouse's lit seam
-0.01 above the chassis. Its result can differ by position: run it through `check(slug)`.
-
-### 2026-12-05 — style experiments after Desk V2, set aside
-
-**L-044 — Three reinventions, then back to the baseline.**
-*What:* after Desk V2 the user gave new references and notes three times (ART_STYLE C20–C22).
-Each time I rewrote the whole style to answer the latest note: angular and faceted with
-hand-painted textures, then "selective exaggeration", then a hybrid. Two speaker studies and a
-texture painter were built; the user judged each a step in the wrong direction and chose Desk
-V2 as "the strongest version artistically" (C23).
-*Why:* I treated a note about one fault as a mandate to replace the style, applied each new
-rule to every part, changed things that had just been praised, and rebuilt when asked only to
-record.
-*Fix:* everything restored to the Desk V2 state; the experiments are kept in git
-(`archive/style-experiments-2026-12-05`), not in the working tree. → Rule 50.
-
-### 2026-12-05 — gaming chair, third version, and the asset lineup
-
-**L-045 — What the user had to ask for on the chair.**
-*What:* "smoother and cleaner" edges, "much closer to the reference", no forms over-sharpened or
-over-bevelled until they look "awkward or inconsistent" (ART_STYLE C26).
-*Why:* in the second pass I applied "crisper" (C19) to the upholstery too: every cushion rim a
-hard-bordered facet, the outline a stepped polygon, wing blocks and inserts stacked on top. On a
-seat that reads as awkward, not crisp. I had also followed the first chair reference loosely and
-kept pillows, straps and inserts of my own.
-*Fix:* one flowing outline, rims rolled in three steps, bolsters as single wedges, the new
-reference's layout (bands, stripes, light strips along the bolsters, head slot, bucket seat,
-arched armrests). Base, posts and hinge keep the single chamfer. No other asset touched; the
-Desk V2 chair is kept (`gaming-chair-v2/`, `desk-set-v2.blend`, tag `baseline/desk-v2`).
-First build passed `kit.coplanar` and the export check unchanged. → Rule 49.
-*Verdict:* approved as built, 2026-12-05: "Approve chair v3" (ART_STYLE C27). One note, applied
-to the thing named at the strength given, was accepted without a further round.
-
-### 2026-12-04 — workstation setup (tool lessons worth keeping)
-
-**L-012 — Leftover default cube.** The first test asset was built in a scene that still held
-Blender's default cube, which intersected the model. The multi-view render caught it.
-→ Rule 20.
-
-**L-013 — Blender started from a script died with the shell.** Launch it through
-`bin/jamnova blender` (which uses `open`), never as a child process.
-
-**L-014 — Studio answers "no studios" for a moment after its MCP proxy starts**, and nothing
-that needs Studio can be checked while it is closed. Wait for a session to attach; when Studio
-is not running, say so instead of skipping the check silently.
+**L-057 — What the whole progression taught, and what in the workspace had been pulling the wrong way.**
+*What:* the refined benchmark was approved ("This is perfect… officially approved") and the user
+asked for everything learned from the bubbly PC, the stripped test and the approved model to be
+consolidated into the skill and the code, with outdated assumptions removed or superseded.
+*The root, twice over:* one observation turned into a rule for everything. First one reference
+pack became "chamfer every edge, no plain boxes, everything chunky, smooth-shade it all"
+(L-050). Then one critique became "raw corners, flat colour, fewer triangles, everywhere"
+(L-052, L-054). Both times the fix was the same: decide per component, from what the part is
+and does. The user's eight headings (edges, round and angular geometry, function and
+material, hierarchy, material separation, meaningful complexity, Roblox suitability, approach
+per asset type) are all the same question asked of different things.
+*What was still pulling towards the old look:* the kit's docstring preached the toy method as
+the method; `kit.audit` warned whenever an asset was not KayKit-like (so the approved
+benchmark drew four warnings); `SIDES = 10` was labelled "the user's rule" after it was
+withdrawn; the skill's "what good looks like" and the style file's own table defined stylised
+as "exaggerated and chunky" and "chamfered"; ART_STYLE A16 demanded "at least half its edges
+raw" as a pass mark; this file's rules were layered with "since C29… since C31…" notes
+instead of being sorted. Guidance that has been corrected by a note above it is still read as
+guidance.
+*Fix:* ART_STYLE section 3 split into the framework (3a) and the moulded-toy approach (3b);
+`roblox-styles.md` rewritten under the eight headings; these rules regrouped by subject with
+the moulded-toy rules apart; the gate reworded; the kit given helpers for the framework
+(`edge`, `sides`, `seat`, `sunk`, `shadow_gap`, `bar_handle`, `rotor`, `tone`, `flat`, `values`,
+`audit(approach=)`) with its old defaults kept and labelled as legacy; the benchmark and its
+predecessors filed as reference models (`art/references/BENCHMARK.md`).
+*Checked:* kit self-test passes; V5, the test, the revision, the benchmark, the ten desk-set
+assets and the nine tiers rebuild vertex-for-vertex and UV-for-UV with the changed kit (T48);
+the approved PC's script and export were not touched, and its atlas is byte-identical.
+*Tool notes:* a mapping function on a placed piece receives a scaled normal (L-055): the kit's
+own mappings now normalise, `Piece.placed` is unchanged so V5 rebuilds exactly. `kit.values`
+reports a mean per object (T49). zsh expands `--include=*.md` before grep sees it: quote it.
+*When consolidating next time:* move superseded guidance out of the way instead of annotating
+it, keep rule numbers stable, and prove the code change changed no approved asset.
 
 ## Not yet verified
 
@@ -587,8 +580,31 @@ Nothing below has been observed; treat it as a risk until it has.
   copy), object names now prefixed per asset (`PC_…`, `Desk_…`), which
   `pipeline/roblox/style_parts.luau` does not yet understand.
 - How the set reads at play distance: judged from viewport captures only.
+- The nine PC tiers in Roblox: nothing imported; each GLB embeds its own copy of the tiers'
+  atlas; `style_parts.luau` does not know the `PC01_…` to `PC09_…` prefixes.
+
+- Everything in rules 53–60 and `references/ROBLOX_GAMES.md`: drawn from exports, without
+  Roblox materials, lighting or the games running. One approach (dark hard-surface) has been
+  built with and judged; the faceted and part-built approaches have not been tried, and the
+  user has not yet said which approach they want where.
+- The test PC and the revision (`gaming-pc-hs`, `gaming-pc-hs-v2`) in Roblox: nothing imported;
+  whether flat GLB material colours arrive as part colours, how 24-sided smooth rings and
+  narrow chamfers survive import and lighting; `style_parts.luau` does not know the `PCH_` and
+  `PCH2_` prefixes.
+- The framework (rules 53–66, `roblox-styles.md` section 2, ART_STYLE 3a) rests on four
+  versions of one manufactured object. The asset is approved (C33) and "angular structure,
+  rounded function" is the user's principle; the rest is my reading and has not been tried on
+  any other asset type or approach.
+- The benchmark (`gaming-pc-hs-v3`) in Roblox: nothing imported; `style_parts.luau` does not
+  know the `PCH3_` prefix.
+- The kit's new helpers (`edge`, `sides`, `seat`, `sunk`, `rotor`, `tone`, `values`, …) pass the
+  self-test and reproduce the benchmark's shapes, but no asset has yet been built with them:
+  the benchmark's script keeps its own copies. `EDGES` and `sides` are starting values from
+  one asset.
 
 ## Maintenance
 
 When the log passes about forty entries, fold the oldest into their rules, move the detail to
-`art/lessons-archive.md`, and keep this file short enough to read in full before a task.
+`art/lessons-archive.md`, and keep this file short enough to read in full before a task. Done
+once, on 2026-12-06 (L-057): entries up to L-049 are archived. When guidance is superseded,
+move or rewrite it; do not leave it in place under a correcting note.

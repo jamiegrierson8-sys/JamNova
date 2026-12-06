@@ -20,21 +20,69 @@ JamNova asset.
 
 ## The style standard
 
+### `user/roblox-games/` — three Roblox games (Studio exports) — 2026-12-06
+
+Supplied by the user as a broad **style** standard after judging the JamNova assets
+"slightly too bubbly, rounded and toy-like" (ART_STYLE C29): "learn from a diverse range of
+high-quality Roblox assets", "Do not attempt to average all the styles into a single
+aesthetic", and where they conflict with my earlier assumptions "give greater weight to the
+references". An island adventure world (2.86 M triangles), a room of six desk setups, and a
+dark awards hall and stage. The exports stay in the user's `~/Documents` (too large for git,
+read-only); `user/roblox-games/*.jpg` are 35 viewport captures of them (specimen sheets,
+props in solid and wireframe, islands, interiors). The study, the figures and what each
+approach is for: `ROBLOX_GAMES.md`; the working playbook: the skill's `roblox-styles.md`.
+Look at the captures nearest the task before modelling. The reading of them is mine.
+
 ### `models/kaykit/` — 177 models in three KayKit packs — 2026-12-04
 
 Supplied by the user as a **style** reference: "These assets represent the standard of
-stylised 3D modelling I want you to achieve." This is the benchmark for form, proportion,
-bevels, layering and construction on every asset. How to consult them, what they measure and
+stylised 3D modelling I want you to achieve." Since C29 I treat this as the benchmark for one
+approach, the moulded toy (the desk set, PC V5), not for every asset: the Roblox references
+above come first. It was the benchmark for form, proportion,
+bevels, layering and construction on every asset until then. How to consult them, what they measure and
 the techniques taken from them: `MODELS.md`. Their textures and materials: `TEXTURES.md`
 (knowledge only; texturing is opt-in). Not taken from them: 8-sided rounds.
 
 ## Approved benchmarks
 
+### gaming PC, hard-surface, refined (`gaming-pc-hs-v3`) — approved 2026-12-06 — **the benchmark**
+
+"This is perfect. I'm extremely happy with the final result, and I consider this asset
+officially approved." "This is our new approved baseline." "Do not make any further changes to
+the approved PC itself." (ART_STYLE C33.) The revision below with the six finishing touches the
+user asked for: handles on bolted tabs and seated mounts, fans in three values, card, board and
+cover each in a value of their own, a back laid out as the hardware is, defined feet, a slightly
+longer fall of tone; 15,744 triangles, 2.05 × 1.41 × 2.11 studs. **Look at it before any
+manufactured or built asset; carry its questions, not its numbers, to every other asset type.**
+Why it is the balance and how the four versions led to it: `BENCHMARK.md`. Reference model
+(tracked, read-only) `benchmark/gaming-pc-hs-v3.glb`, its three predecessors in
+`benchmark/history/`; captures and review `renders/gaming-pc-hs-v3/`; source
+`pipeline/blender/builds/gaming_pc_hs_v3.py` (not to be edited); scene
+`assets/blender/gaming-pc-hs.blend`; exports `assets/roblox-ready/gaming-pc-hs-v3/`.
+
+### gaming PC, hard-surface revision (`gaming-pc-hs-v2`) — approved 2026-12-06 ("our new artistic benchmark"); refined into the benchmark above
+
+"This is easily the strongest version so far. You've achieved a very good balance between visual
+quality, stylisation and Roblox suitability. I want to retain this as our new artistic benchmark,
+with a few minor refinements." "I'm particularly happy with the balance between angular
+structural components and rounded functional components. This is a principle I want you to carry
+forward into other asset types." (ART_STYLE C32.) Dark hard-surface approach, finished component
+by component: a sharp planar chassis, round lit fans with swept blades, seated panels and slim
+trims, narrow chamfers, shadow gaps, a modelled interior, the desk set's gradient atlas in narrow
+stretches; 14,890 triangles. What it teaches beyond PCs: `roblox-styles.md` section 2. The six
+refinements asked for are `gaming-pc-hs-v3`, approved and now the benchmark; this version is
+kept as it is, as the step before it. Captures
+`renders/gaming-pc-hs-v2/v2-*.png` (the three versions side by side); review and three-way
+comparison `renders/gaming-pc-hs-v2/review.md`; source `pipeline/blender/builds/gaming_pc_hs_v2.py`;
+scene `assets/blender/gaming-pc-hs.blend`; exports `assets/roblox-ready/gaming-pc-hs-v2/`.
+
 ### gaming PC, version 5 — approved 2026-12-05 ("perfect")
 
 "To me the PC in V5 was / is perfect. The PC that is currently on the desk in the workspace is
-perfect." (C24) The first benchmark to compare any new work with, and not to be changed unless
-the user asks. Files: collection `JamNova_gaming-pc` in `assets/blender/desk-set.blend`,
+perfect." (C24) Approved, and not to be changed unless the user asks. It is the benchmark for the
+moulded-toy approach only: the work in that approach was later judged "slightly too bubbly,
+rounded and toy-like" as a direction (C29), and new work is compared with `gaming-pc-hs-v3`
+above. A copy of its export is `benchmark/history/1-gaming-pc-v5-moulded-toy.glb`. Files: collection `JamNova_gaming-pc` in `assets/blender/desk-set.blend`,
 `pipeline/blender/builds/gaming_pc.py`, `assets/roblox-ready/gaming-pc/`; capture
 `renders/gaming-pc/v5-roof-back-far-side-viewport.png`; review `renders/gaming-pc/review.md`.
 14,866 triangles, 2.07 × 2.08 × 1.40 studs (two-thirds of version 4's size), the set's atlas.
@@ -138,9 +186,29 @@ bucket seat with a white outline; arched armrest pads on leaning posts; a plain 
 with pale hubs. Not taken: the maker's logo (a plain mark stands in), the carbon pattern on the
 bolster sides, the room.
 
+### `user/pc-tiers/` — nine PC case images — 2026-12-06
+
+Supplied with C28 "as inspiration for case designs, component arrangements, silhouettes and visual
+progression. Do not attempt to reproduce them photorealistically; reinterpret them through our
+established artistic style." **Subject** references, numbered in the order supplied (not one per tier): `ref-01` beige office tower,
+`ref-02` black mesh tower, `ref-03` black hex-front tower, `ref-04` white cube with a striped
+front, `ref-05` black tower with a green emblem, `ref-06` silver grille with handles, `ref-07`
+white glass with blue fans, `ref-08` black angular with purple fans, `ref-09` skull showpiece.
+
+What to take: the ladder itself (pale and boxy, then black with one accent, then glass and light);
+moulded bezels and drive bays for the old machines; mesh, honeycomb and slanted vents, cut corners
+and handles for the middle; windows, fan walls, lit memory and cooling loops for the top. What I
+did not take: any maker's emblem (a plain diamond stands in), the skull (a crowned, gold-trimmed
+case stands in), photographic detail and real proportions.
+
 ## Baseline
 
-### the desk set, second pass ("Desk V2") — baseline since 2026-12-05
+The approved baseline for new work is the framework as consolidated on 2026-12-06 with the
+benchmark `gaming-pc-hs-v3` ("This is our new approved baseline", C33): ART_STYLE section 3a,
+the skill's `roblox-styles.md`, `BENCHMARK.md`. The desk set below was the baseline before it
+and remains the version of the desk family to refine; its assets stay as they are.
+
+### the desk set, second pass ("Desk V2") — the baseline from 2026-12-05 to 2026-12-06 (git tag `baseline/desk-v2`)
 
 "Having reviewed the different iterations, I believe Desk V2 is the strongest version
 artistically. Let's revert to Desk V2 and use that as our baseline for further development."
@@ -167,6 +235,17 @@ as view-only twins (`JamNova_lineup`). The user has not judged it. Captures
 `renders/desk-set/v3-lineup-viewport.png`, `v3-lineup-right-viewport.png`,
 `v3-scene-and-lineup-viewport.png`. Scene with both compositions: `assets/blender/desk-set.blend`.
 
+## Awaiting verdict
+
+### the PC tiers — nine progression towers — awaiting a verdict — 2026-12-06
+
+Built for C28: nine towers from an outdated beige office box (`pc-tier-01`) to a gold-crowned
+showpiece (`pc-tier-09`), in V5's method and at V5's scale, textured on request from their own
+atlas. The user has not judged them: compare against them, but they prove nothing. Captures
+`renders/pc-tiers/v1-*.png`; review `renders/pc-tiers/review.md` (concepts, figures, weaknesses,
+assumptions); source `pipeline/blender/builds/pc_tiers.py`; scene `assets/blender/pc-tiers.blend`;
+exports `assets/roblox-ready/pc-tier-0N/`.
+
 ## Set aside (kept in git, tag `archive/style-experiments-2026-12-05`)
 
 ### `primary/` — seven style images, and the two speaker style studies — 2026-12-05
@@ -177,6 +256,16 @@ to Desk V2 (C23). The images stay in `primary/` as the user's material; they are
 standard. The studies, the painter and the framework written for them are at the tag.
 
 ## Superseded
+
+### gaming PC, hard-surface test (`gaming-pc-hs`) — judged 2026-12-06: right direction, overcorrected
+
+The first test of the reference study (C30): V5's subject in the dark hard-surface approach, sharp
+and flat-coloured, 5,026 triangles. The user: "a step in the right direction… considerably more
+appropriate for Roblox than the previous bubbly version, but… we've overcorrected somewhat and
+sacrificed too much visual quality" (C31). Use it as the example of the stripped failure, and for
+what it got right (planar big forms, the cut corner, calm planes). Captures
+`renders/gaming-pc-hs/v1-*.png`; review `renders/gaming-pc-hs/review.md`; source
+`pipeline/blender/builds/gaming_pc_hs.py`; exports `assets/roblox-ready/gaming-pc-hs/`. Kept as built.
 
 ### gaming PC, version 3 — 2026-12-04
 

@@ -21,7 +21,7 @@ bin/jamnova test           # confirm all five integrations
 
 Then open this folder in Claude Code and ask for what you want, for example
 *"Build a small sun-bleached fishing dock next to the spawn"* or
-*"Generate a chunky treasure chest, 4 studs tall, and bring it into Studio"*.
+*"Generate a treasure chest, 4 studs tall, and bring it into Studio"*.
 The `roblox-environment-artist` skill takes it from there.
 
 Without an agent, the pipeline is three commands:

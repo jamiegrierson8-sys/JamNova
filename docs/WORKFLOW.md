@@ -44,13 +44,20 @@ the signed URL). Raw downloads are never edited.
 8. exports `.glb` and `.fbx` with embedded textures, saves a `.blend`, renders a preview
 9. writes `<slug>.manifest.json` and appends to `assets/registry.jsonl`
 
-**Build by script.** Hand-built props use `pipeline/blender/jamnova_kit.py` (outlines, `loft`,
-`lathe`, `block`, `chamfer`, `collar`, `stud`, `cut`, `build_objects`, `audit`). The method and
-the reference models it comes from are in `art/references/MODELS.md`.
+**Build by script.** Hand-built props use `pipeline/blender/jamnova_kit.py`: planar solids
+(`prism`, `ring`, `loft`, `trim`), round working parts (`lathe`, `pipe`, `rotor`), edges chosen
+by how a part is made (`edge`), seated parts (`seat`, `sunk`), `cut`, `build_objects`, and the
+readings `audit(objects, approach=)`, `values` and `coplanar`. The framework it serves is in
+`.claude/skills/roblox-environment-artist/references/roblox-styles.md`; the approved benchmark
+built with it is described in `art/references/BENCHMARK.md`. The kit's older defaults (`block`,
+`collar`, `chamfer()` with no width, 10 sides) belong to the moulded-toy approach
+(`art/references/MODELS.md`). Self-test:
+`blender -b --factory-startup --python pipeline/blender/jamnova_kit.py -- --selftest`.
 
 **Measure.** `bin/jamnova measure FILE|DIR|SLUG` reports how a model is built (chamfer size per
-piece, raw corners, piece tiers, flat cuts) for comparison with the reference models. It
-imports and reads only.
+piece, raw corners, piece tiers, flat cuts) for comparison with the references for the chosen
+approach and with the benchmark (`art/references/benchmark/`). The figures are readings, not
+pass marks. It imports and reads only.
 
 **Review.** Open `assets/previews/<slug>.png`. Reject fused parts, holes, baked shadows or a
 melted silhouette here, where it costs nothing.

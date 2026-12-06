@@ -1,14 +1,20 @@
 # Reference models
 
-The user's standard for stylised modelling (2026-12-04): "These assets represent the standard
-of stylised 3D modelling I want you to achieve." Consult them before building any asset.
+The user's first standard for stylised modelling (2026-12-04): "These assets represent the
+standard of stylised 3D modelling I want you to achieve." **Since 2026-12-06 they are the
+reference for one approach only, the moulded toy** (ART_STYLE C29–C33, section 3b): applied to
+every asset, what is measured here produced work the user called "slightly too bubbly, rounded
+and toy-like". Consult them when an asset is asked for in that look or must match one approved
+in it (the desk set, the chair, PC V5, the tiers). For everything else start from
+`BENCHMARK.md`, `ROBLOX_GAMES.md` and the skill's `roblox-styles.md`; the techniques below are
+then tools to choose from, not requirements.
 
 - **Where:** `models/kaykit/<pack>/Assets/fbx/*.fbx` (also gltf, obj). Three KayKit packs by
   Kay Lousberg, 177 models: Fantasy Weapons, Holiday, RPG Tools. Licence CC0 (`License.txt`).
   Read-only: never edit, re-save or convert them.
 - **Take from them:** form, proportion, chamfers, layering, construction. Their textures and
   materials are studied in `TEXTURES.md` and applied only when the user asks (models are
-  neutral grey by default). **Do not take:** their 8-sided rounds (ours have 10).
+  neutral grey by default). Side counts are chosen per form (ART_STYLE A17; the fixed 10 was withdrawn by C30).
 - **Figures:** `models/stats/*.json`, made by `bin/jamnova measure`.
 
 ## How to consult
