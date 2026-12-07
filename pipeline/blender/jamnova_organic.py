@@ -32,6 +32,8 @@ I model without seeing, so a brush is a call with numbers and every call is repe
 
     check                       closed, one skin, volume, counts, how even the skin is
     object                      the dense result as a Blender object
+    Clay.of, write              take an existing object's mesh as clay, points as they are, to go
+                                on shaping it; put the result back in place
 
 Units are studs. `detail` is the size of the skin's faces: about a fiftieth of the form's size
 keeps brushes smooth without making the mesh heavy.
@@ -182,9 +184,32 @@ class Clay:
         self.detail = float(detail)
         self.axis = None if symmetry is None else "XYZ".index(symmetry.upper())
         self.plane = float(plane)
+        self.home = None                      # the object this clay was taken from, if any
         self._refuse(_joined(parts))
         if smooth:
             self.smooth(repeat=smooth)
+
+    @classmethod
+    def of(cls, obj, detail=None):
+        """An existing object (or its name) as clay, to go on shaping it. Its points are taken
+        exactly as they are: no new skin is made, so nothing already shaped is lost. `detail`
+        and the symmetry are those the object was made with when a clay made it; otherwise
+        `detail` is the mesh's own average edge. A clay holds only the form: UVs and other data
+        on the mesh are not kept. Coordinates are the object's own."""
+        ob = bpy.data.objects[obj] if isinstance(obj, str) else obj
+        if ob.type != "MESH":
+            raise ValueError(f"{ob.name} is not a mesh")
+        kept = ob.get("jn_clay")
+        kept = kept.to_dict() if kept is not None else {}
+        clay = cls.__new__(cls)
+        clay.axis = "XYZ".index(kept["symmetry"]) if kept.get("symmetry") else None
+        clay.plane = float(kept.get("plane", 0.0))
+        clay.home = ob.name
+        clay._adopt(ob.data.copy())
+        if detail is None:
+            detail = kept.get("detail") or float(np.linalg.norm(clay.co[clay._edges[:, 0]] - clay.co[clay._edges[:, 1]], axis=1).mean())
+        clay.detail = float(detail)
+        return clay
 
     # ------------------------------------------------------------------ the skin as arrays
     def _adopt(self, mesh):
@@ -609,7 +634,7 @@ class Clay:
             "sound": closed and skins == 1 and volume > 0 and bool(np.isfinite(self.co).all()),
         }
 
-    def object(self, name, collection=None):
+    def object(self, name, collection=None, material=None):
         """The dense form as an object (a copy; the clay can still be worked). An object of the
         same name in the collection is replaced."""
         col = bpy.context.scene.collection
@@ -626,8 +651,35 @@ class Clay:
                 bpy.data.meshes.remove(data)
         ob = bpy.data.objects.new(name, self._mesh(name))
         col.objects.link(ob)
+        if material is not None:
+            ob.data.materials.append(material)
+        self._remember(ob)
         bpy.context.view_layer.update()
         return ob
+
+    def write(self, obj=None):
+        """Put the clay back into the object it was taken from (or `obj`), in place: the
+        object, its position, parent, materials, modifiers and properties stay, and only its
+        form is replaced. Returns the object. The clay can still be worked."""
+        if obj is None and self.home is None:
+            raise ValueError("this clay was not taken from an object: say which to write to, or use object()")
+        target = obj if obj is not None else self.home
+        ob = bpy.data.objects[target] if isinstance(target, str) else target
+        old, new = ob.data, self._mesh("_jn_clay")
+        for material in old.materials:
+            new.materials.append(material)
+        name = old.name
+        for user in [o for o in bpy.data.objects if o.data is old]:
+            user.data = new
+        bpy.data.meshes.remove(old)
+        new.name = name
+        self._remember(ob)
+        bpy.context.view_layer.update()
+        return ob
+
+    def _remember(self, ob):
+        ob["jn_clay"] = {"detail": self.detail, "symmetry": "" if self.axis is None else "XYZ"[self.axis], "plane": self.plane}
+        self.home = ob.name
 
 
 # ---------------------------------------------------------------------- helpers

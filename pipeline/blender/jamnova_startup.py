@@ -64,11 +64,24 @@ def _configure_scene(scene) -> None:
             setattr(scene, prop, bool(os.environ.get(env_name)))
 
 
+def _start_bridge() -> None:
+    """Start the add-on's server on the port just set. The add-on starts itself once, on the
+    port the scene had when it looked; if that was its default and another Blender holds it
+    (always so for a second Blender), it gives up and never looks again."""
+    if bpy.app.background or not hasattr(bpy.context.scene, "blendermcp_port"):
+        return
+    try:
+        bpy.ops.blendermcp.start_server()          # does nothing if it is already serving
+    except Exception as error:                     # noqa: BLE001 - reported, never fatal to Blender starting
+        print(f"[jamnova] could not start the MCP bridge: {error}", flush=True)
+
+
 def _configure_all():
     for scene in bpy.data.scenes:
         _configure_scene(scene)
+    _start_bridge()
     print(f"[jamnova] Blender {bpy.app.version_string} ready; MCP port {os.environ.get('BLENDER_PORT', '9876')}; "
-          f"online access: {bpy.app.online_access}")
+          f"online access: {bpy.app.online_access}", flush=True)
     return None  # run once
 
 

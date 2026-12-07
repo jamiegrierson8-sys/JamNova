@@ -23,11 +23,39 @@ carry seated kit hardware. A `Clay` takes kit solids and Surfaces as its startin
 `merge` makes several static parts one mesh; keep apart what moves, what is glass, and what
 Roblox must recolour or light on its own.
 
+## Working in steps
+
+A part that is clear in the head is still quickest written whole. A form that has to be found
+by looking is better found in steps, in the Blender that is open: make a move, look, correct
+that one place, try an alternative, go back. Which to use is a judgement for each component;
+nothing requires steps, or any number of looks or alternatives. (C58)
+
+    uv run pipeline/blender/live.py --session NAME --step "block out the body" --look step.py
+
+- **`jamnova_session.py`**: `Session`. `step` runs code as the next step and keeps it in the
+  journal; a failed step leaves no trace. `undo`, `checkpoint`, `restore`. `look` and `compare`
+  show the same views at one scale and mark what differs. `outside` brings in a reference to
+  stand beside the work. After the journal is edited by hand, `rebuild` re-runs only from the
+  first changed step: change a proportion in step 1 and the later corrections are made again.
+- **Opening again.** A step finds earlier work by name. `Surface.of("Body")` gives the surface
+  back as it was worked and `Clay.of("Grip")` the clay point for point; `write()` puts either
+  back in place. Kit-built and imported meshes open too.
+- **Alternatives** are checkpoints: name a state, try a form, name it, `restore` the first, try
+  another, `compare` them a row each, and `restore` the one to keep.
+- **The journal is the build script**: ordinary code in `# %%` cells, in the session's folder
+  (`assets/blender/work/<name>/`, git-ignored), run by `jamnova_session.replay`. `verify`
+  replays it in a clean Blender and compares geometry, normals, UVs, materials, pixels and
+  each object's place, parent, collections, modifiers and properties. A finished asset's
+  journal is copied to `pipeline/blender/builds/`.
+- **`live.py`** sends code to the Blender on a given port; its docstring says how to start a
+  second Blender beside the main one.
+
 ## Modules
 
 - **`jamnova_kit.py`** builds every approved asset and is not changed, only added beside. Its
   defaults are the settings those assets were built with, not art direction.
-- **`jamnova_surface.py`**: `Surface`. Make one (`box`, `loft`, `grid`, `from_data`), choose
+- **`jamnova_surface.py`**: `Surface`. Make one (`box`, `loft`, `grid`, `from_data`) or open
+  an object's (`of`), choose
   faces and edges by where they are or which way they face, then `extrude`, `inset`, `recess`,
   `protrude`, `lip`, `groove`, `loop_cut`, `slide`, `cut_plane`, `taper`, `shear`, `flatten`,
   `bevel` (chosen edges, hard or soft), `sharp`/`soft`, `carve`/`union`, `mirror`. `tag` names
@@ -63,10 +91,15 @@ Roblox must recolour or light on its own.
   map says how much correcting there is. In Roblox that second use is unproven: see below.
 - **Counts.** Triangles are read (`bake.triangles`, `Surface.triangles`, `Clay.check`), never
   estimated.
+- **Steps.** A step may use only what the journal's own steps make; what was in the file
+  before will not be there on replay, and `verify` says so. Change the file only in steps:
+  anything else is refused at the next one. Keep a surface in a name while reading its `bm`
+  (`Surface.of(x).bm.verts` frees the mesh under the loop and Blender crashes). An object that
+  another tool changed after it was written opens as the mesh now is.
 
 ## Tests
 
-    python3 pipeline/blender/tests/run.py                  all four, in background Blender
+    python3 pipeline/blender/tests/run.py                  all five, in background Blender
     python3 pipeline/blender/tests/run.py surface bake     only these
     python3 pipeline/blender/tests/run.py --out DIR        also save each test's pieces
 
@@ -76,6 +109,7 @@ Roblox must recolour or light on its own.
 | `organic` | Fusing, each brush, symmetry, cuts, and a sculpted grip, by volume and position. |
 | `bake` | Reduction, quads, wrapping, UV quality, each bake (the normal map is decoded and compared with the dense form's true surface), `shading_error`, painting, glow, merging, export; that the scene on screen is left exactly as it was. |
 | `reproduce` | The kit's self-test, then every approved build script is run and each asset compared, point for point, with the export stored when it was approved. |
+| `session` | Surfaces and clay opened again and written back in place. Steps: failure without trace, undo, checkpoints, alternatives, a file changed outside a step, an edited journal. That a journal replayed in a clean Blender reproduces geometry, materials, images and object state, and that `verify` says so when it does not. Pictures, and that the scene on screen is left alone. |
 
 Run them after any change under `pipeline/blender/`. `reproduce` needs the stored exports,
 which are git-ignored and exist in the main checkout; it finds them from a worktree and writes
@@ -123,6 +157,11 @@ which uploads nothing and is not an import. Captures:
   basis `bake` uses, so this may belong to in-memory meshes only; an import will tell. Until
   then a sculpted part goes to Roblox as a moderately light mesh with no normal map: the test
   grip at 4,000 triangles kept the sculpt's form there, without its fine grain.
+- **Working in steps on a real asset.** Used live on one small test prop in a second Blender
+  (`art/references/renders/toolkit-tests/blender-session-*.jpg`). Whether it improves a hero
+  asset is not known until one is made with it. A session's state does not include curves,
+  text, armatures, lights or the world; a file a step writes to disk is not taken back;
+  Blender's own undo is outside it.
 - **Art.** The test pieces are technical. No hero asset has been made by these routes. Sculpting
   by numbers is the least proven: it made a believable grip, and nothing more demanding.
 - **Not built:** the Roblox form of glow (a one-channel mask, with the glow colour painted into

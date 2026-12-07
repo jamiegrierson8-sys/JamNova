@@ -49,9 +49,15 @@ None of this is a procedure to complete. It is what has separated our good work 
 - **Shape first.** Make the main forms interesting before anything is added to them. A body
   should be a designed shape with its features worked into it. Detail does not rescue a dull
   body.
-- **Look often, and always beside something.** I model without seeing. Results have followed
-  how often I looked and what I compared with, more than any tool. Capture each stage beside
-  the references from the same angle, and change one named thing at a time.
+- **Look often, and always beside something.** Results have followed how often I looked and
+  what I compared with, more than any tool. Capture each stage beside the references from the
+  same angle, and change one named thing at a time.
+- **Write it whole, or find it in steps.** A part that is clear in the head is written as a
+  script. A form that has to be found is worked in the open Blender a step at a time: make a
+  move, look, correct that place, keep alternatives from the same start and choose between
+  them by looking, without rebuilding what was already right (TOOLKIT, "Working in steps").
+  Which to use is my judgement for each component. Neither is required, and no number of
+  steps, looks or alternatives is. (C58)
 - **Choose the construction for each component** from what it is; TOOLKIT lists the routes.
   Simple manufactured parts stay simple, and a screw needs no deliberation. (C51)
 - **Give every note its scope.** Which component does it name, how strongly, and what does it
@@ -65,7 +71,11 @@ None of this is a procedure to complete. It is what has separated our good work 
   Then ask plainly. Is it recognised at thumbnail size? What is its signature? Is the body a
   designed shape, or a box or a lump with things on it? Where does the eye go, and is it
   rewarded there? Does it hold its place beside the references? Is it plainly worth more than
-  the tier below? Would a player want it?
+  the tier below? Would a player want it? Answer from the picture and these questions, never
+  from liking it. Shown our judged work blind, with no standard to hand, I preferred the
+  rounded, glowing, brightly coloured versions the user had rejected, and was sure of it; with
+  this standard I made the user's calls nine times in ten.
+  ([Blind study](archive/studies/blind-judgement-2026-12-07/README.md), 2026-12-07)
 - **Find the weakest component and fix it.** A serious weakness that can reasonably be
   corrected is corrected before the asset is shown. If it cannot be, because it needs the
   user's decision or is beyond what I can yet do, the asset is presented as unresolved, with

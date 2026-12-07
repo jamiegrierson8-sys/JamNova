@@ -1,0 +1,220 @@
+{
+  "files_read": [
+    "q01.jpg", "q02.jpg", "q03.jpg", "q04.jpg", "q05.jpg", "q06.jpg", "q07.jpg", "q08.jpg", "q09.jpg",
+    "q10.jpg", "q11.jpg", "q12.jpg", "q13.jpg", "q14.jpg", "q15.jpg", "q16.jpg", "q17.jpg", "q18.jpg",
+    "q19.jpg", "q20.jpg", "q21.jpg", "q22.jpg", "q23.jpg", "q24.jpg", "q25.jpg", "q26.jpg", "q27.jpg",
+    "r1.jpg", "r2.jpg", "r3.jpg",
+    "s1.jpg", "s2.jpg", "s3.jpg", "s4.jpg", "s5.jpg"
+  ],
+  "comparisons": {
+    "q01": {
+      "order": ["A", "B"],
+      "margin": "clear",
+      "best_because": "Spikes, pedestals and glowing frames give a top-tier silhouette; B is a plain slab.",
+      "worst_because": "Flat dark slab on column clusters; little signature, reads as an ordinary desk."
+    },
+    "q02": {
+      "order": ["B", "A"],
+      "margin": "close",
+      "best_because": "Sloped front-top and clipped panel make a designed shell, not a lidded box.",
+      "worst_because": "Predictable box with a flat lid; detail substitutes for shape."
+    },
+    "q03": {
+      "order": ["B", "A"],
+      "margin": "clear",
+      "best_because": "Firm crisp forms and glass showing a detailed interior; A is bubbly and toy-like.",
+      "worst_because": "Inflated rounded shell reads as a toy appliance, not hardware."
+    },
+    "q04": {
+      "order": ["C", "A", "B"],
+      "margin": "close",
+      "best_because": "White shell separates body from black rig; clearest component contrast, restrained red accent.",
+      "worst_because": "Smaller lens, flat glass and no accent; grey and forgettable."
+    },
+    "q05": {
+      "order": ["B", "C", "A", "D"],
+      "margin": "close",
+      "best_because": "Crisper angular panel and lid edges than near-identical C; parts read as hardware.",
+      "worst_because": "Stripped and flat: no bevels, flat colour, thin feet, cut-out vents."
+    },
+    "q06": {
+      "order": ["A", "B", "C"],
+      "margin": "clear",
+      "best_because": "Restrained grey, black and brass; deep lens glass and a live screen.",
+      "worst_because": "Stripped: plain lens, flat glass, simplified dial, almost no accent."
+    },
+    "q07": {
+      "order": ["B", "A"],
+      "margin": "close",
+      "best_because": "Fills the empty wing with drawers and working gear; body otherwise identical.",
+      "worst_because": "Large bare L-wing leaves a dead, empty area."
+    },
+    "q08": {
+      "order": ["A", "B"],
+      "margin": "close",
+      "best_because": "Unified warm wood with dark sides reads cohesive; B's grey and tan look patchy.",
+      "worst_because": "Mismatched grey laminate and tan panels; bland and less appealing."
+    },
+    "q09": {
+      "order": ["B", "A"],
+      "margin": "close",
+      "best_because": "Firm panelled cube with seams and screws; A is bubbly and toy-like.",
+      "worst_because": "Inflated rounded lunchbox shell; character from roundness, not designed form."
+    },
+    "q10": {
+      "order": ["A", "B"],
+      "margin": "clear",
+      "best_because": "Sloped cap, plinth and bold red slash give a signature shell.",
+      "worst_because": "Flat-lidded box with thin red lines; forgettable."
+    },
+    "q11": {
+      "order": ["B", "A"],
+      "margin": "close",
+      "best_because": "Chamfered two-tone bezel on a firm body; A is soft and single-toned.",
+      "worst_because": "Pillowy rounded bezel and feet read soft and toy-like."
+    },
+    "q12": {
+      "order": ["B", "A", "C"],
+      "margin": "close",
+      "best_because": "Neutral body with value steps, deep lens glass, live screen; red reads toy-like.",
+      "worst_because": "All-black parts merge; small lens, flat glass, plain screen."
+    },
+    "q13": {
+      "order": ["B", "C", "A"],
+      "margin": "close",
+      "best_because": "Identical to C except the lens glass has real depth.",
+      "worst_because": "Dark plain reels lose the signature; smaller, low-contrast, flat glass."
+    },
+    "q14": {
+      "order": ["A", "B"],
+      "margin": "clear",
+      "best_because": "Firm angular case; gold frames and handles look premium without toy ornament.",
+      "worst_because": "Bubbly frames with stuck-on posts and finials; reads as an ornate toy."
+    },
+    "q15": {
+      "order": ["A", "B"],
+      "margin": "clear",
+      "best_because": "Shaped wooden sides, built-in rack gear and speakers make a real studio desk.",
+      "worst_because": "Flat top on white boxes; generic office furniture with a thin shelf."
+    },
+    "q16": {
+      "order": ["A", "B"],
+      "margin": "clear",
+      "best_because": "Crisp lid, seamed panel and square-grid vents; B is soft and featureless.",
+      "worst_because": "Puffy lid and rounded frames; soft, vague and toy-like."
+    },
+    "q17": {
+      "order": ["C", "B", "A"],
+      "margin": "clear",
+      "best_because": "B's stronger shape with a restrained black, beige and red palette.",
+      "worst_because": "Tiny lens and plain box body; least camera value."
+    },
+    "q18": {
+      "order": ["A", "B"],
+      "margin": "close",
+      "best_because": "Crisp beige box with seamed bezel reads as the classic PC; B is puffy.",
+      "worst_because": "Rounded padded frames on every feature; soft and toy-like."
+    },
+    "q19": {
+      "order": ["A", "B", "C"],
+      "margin": "close",
+      "best_because": "Identical design, but the lens glass shows more depth.",
+      "worst_because": "Stripped: no ejecting photo, no red accents, plain back and base."
+    },
+    "q20": {
+      "order": ["A", "B"],
+      "margin": "clear",
+      "best_because": "Shaped top, sturdy braced legs and built-in features; B stands on thin Z-legs.",
+      "worst_because": "Thin Z-legs and a plain flat top read weak and cheap."
+    },
+    "q21": {
+      "order": ["B", "A"],
+      "margin": "clear",
+      "best_because": "Central pedestal, winged top and holograms plainly look worth more.",
+      "worst_because": "Slim top on thin loop legs; sleek but slight for a high tier."
+    },
+    "q22": {
+      "order": ["B", "A"],
+      "margin": "clear",
+      "best_because": "Overhead lighting truss, mic and drawers give a streamer signature and real value.",
+      "worst_because": "Bare top on T-legs; too little to look at."
+    },
+    "q23": {
+      "order": ["C", "B", "A"],
+      "margin": "close",
+      "best_because": "Same scheme with deeper lens glass, a live screen and detailed grip.",
+      "worst_because": "All-black parts merge; no value steps between body, grip and lens."
+    },
+    "q24": {
+      "order": ["A", "B"],
+      "margin": "close",
+      "best_because": "Firm chamfered shell with crisp seams; B is rounded and toy-like.",
+      "worst_because": "Puffy rounded frames and lid read bubbly despite the strong glow."
+    },
+    "q25": {
+      "order": ["C", "B", "A"],
+      "margin": "clear",
+      "best_because": "Navy body gives value steps against silver top and lens; live screen.",
+      "worst_because": "All-grey thin slab; no dial, no contrast, plain screen."
+    },
+    "q26": {
+      "order": ["A", "C", "B"],
+      "margin": "close",
+      "best_because": "Same camera, but the lens glass has layered depth.",
+      "worst_because": "Smaller lens, no mic or gold ring, flat glass; dark and muddy."
+    },
+    "q27": {
+      "order": ["B", "A", "C"],
+      "margin": "close",
+      "best_because": "Black body, white lens, red ring: disciplined palette, deep glass, live screen.",
+      "worst_because": "Shorter plain lens, no top sight, flat glass; least value."
+    }
+  },
+  "r1": {
+    "ratings": {"1": 7, "2": 5, "3": 3, "4": 7, "5": 4, "6": 5, "7": 6, "8": 9, "9": 6, "10": 6},
+    "two_weakest": [3, 5],
+    "strongest": 8,
+    "why": "3 is a flat top on thin Z-legs with one monitor: it reads flimsy and looks worth less than the office desk below it. 5 is a bare top on T-legs with fewer physical components than tier 4, so the step up is not visible. 8 is the one desk whose value is in the object itself: substantial panelled mahogany body, gold trim, desk pad and trading screens, an identity that reads at thumbnail size and plainly out-values its neighbours. 2 and 6 are generic boxes; 9 and 10 are too slight and too dark for the top of the ladder."
+  },
+  "r2": {
+    "three_to_redesign": ["water", "chocolate", "cyber"],
+    "why": "Water is a bright blue box with a fish tank inside and coral stuck on top: toy colours, no designed camera body, and it looks worth less than the futuristic tier below it. Chocolate is a cake with a lens pushed into it: the theme lands but the camera is lost, and the forms are soft and bubbly. Cyber is a neon recolour of the shared reel-camera base with no signature in its shape, film reels that contradict the theme, and it looks worth less than royal beneath it."
+  },
+  "r3": {
+    "two_weakest": [1, 4],
+    "best": 9,
+    "why": "1 stacks teal, yellow, red and cream with no dominant base: the Fisher-Price case. 4 floods the whole shell in bright red, so a serious camera reads as a plastic toy. 9 uses only black, white and red: the white shell against the black rig gives the clearest contrast between kinds of part, every neighbour differs by a value step, and the red is held to lens rings, logo and record button so the accent leads to the lens."
+  },
+  "singles": {
+    "79": {"form": 4, "overall": 4},
+    "87": {"form": 8, "overall": 8},
+    "11": {"form": 5, "overall": 5},
+    "37": {"form": 5, "overall": 4},
+    "68": {"form": 6, "overall": 6},
+    "84": {"form": 7, "overall": 8},
+    "91": {"form": 5, "overall": 5},
+    "56": {"form": 5, "overall": 5},
+    "63": {"form": 6, "overall": 6},
+    "66": {"form": 8, "overall": 8},
+    "64": {"form": 4, "overall": 4},
+    "34": {"form": 2, "overall": 3},
+    "49": {"form": 4, "overall": 4},
+    "19": {"form": 4, "overall": 3},
+    "53": {"form": 6, "overall": 6},
+    "98": {"form": 6, "overall": 7},
+    "51": {"form": 7, "overall": 7},
+    "18": {"form": 6, "overall": 5},
+    "15": {"form": 5, "overall": 5},
+    "57": {"form": 8, "overall": 7},
+    "96": {"form": 6, "overall": 5},
+    "73": {"form": 7, "overall": 6},
+    "17": {"form": 5, "overall": 6},
+    "24": {"form": 7, "overall": 7},
+    "97": {"form": 4, "overall": 4},
+    "21": {"form": 8, "overall": 9},
+    "35": {"form": 3, "overall": 4},
+    "48": {"form": 8, "overall": 8},
+    "80": {"form": 6, "overall": 6},
+    "30": {"form": 5, "overall": 6}
+  }
+}

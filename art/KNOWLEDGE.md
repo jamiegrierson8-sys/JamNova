@@ -153,14 +153,18 @@ A skull, icing, rock, creatures.
   checked by measurement. (C44)
 - **Convention.** Each asset stays a separate, reusable model. A collection is shown together
   at true relative scale, with close views and views at gameplay distance. (C38, C41, C43)
-- **Convention.** I look by viewport capture. Renders, cameras, lights and presentation sheets
-  are made only when asked. (C11; said of one PC pass and never withdrawn)
+- **Convention.** I look by quick working pictures: a viewport capture, or a session's `look`
+  and `compare` (plain views from fixed angles, made in a moment, leaving nothing in the
+  scene; C58). Presentation renders, lighting set-ups and presentation sheets are made only
+  when asked. (C11; said of one PC pass and never withdrawn)
 
 ## Open questions
 
 1. How exaggerated should the cameras be? No picture yet shows the degree.
-2. Does the sci-fi pack's language carry over to a conventional camera? The single camera is
-   the test.
+2. Does the sci-fi pack's language carry over to a conventional camera, and can I tell when
+   it has? The single camera is the test. In the blind study my ratings followed the amount of
+   geometry and put the pack's props below our approved work, so whether a shell has the
+   pack's quality is the user's call until I have shown I can see it.
 3. Which Roblox games, besides Pet Simulator, show the look wanted?
 4. Do the ten stands shown with the approved cameras count as approved? C40 named the cameras.
 5. Are the older approved assets (PC version 5, the chair, the first desk set) ever to be

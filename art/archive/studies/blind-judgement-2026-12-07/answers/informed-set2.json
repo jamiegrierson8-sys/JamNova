@@ -1,0 +1,220 @@
+{
+  "files_read": [
+    "q01.jpg", "q02.jpg", "q03.jpg", "q04.jpg", "q05.jpg", "q06.jpg", "q07.jpg", "q08.jpg", "q09.jpg",
+    "q10.jpg", "q11.jpg", "q12.jpg", "q13.jpg", "q14.jpg", "q15.jpg", "q16.jpg", "q17.jpg", "q18.jpg",
+    "q19.jpg", "q20.jpg", "q21.jpg", "q22.jpg", "q23.jpg", "q24.jpg", "q25.jpg", "q26.jpg", "q27.jpg",
+    "r1.jpg", "r2.jpg", "r3.jpg",
+    "s1.jpg", "s2.jpg", "s3.jpg", "s4.jpg", "s5.jpg"
+  ],
+  "comparisons": {
+    "q01": {
+      "order": ["A", "C", "B", "D"],
+      "margin": "close",
+      "best_because": "Same firm chamfered shell as C, but lifted on feet with finer rear detail.",
+      "worst_because": "Rounded pillowy shell, puffy frames and dome feet read as a toy, not hardware."
+    },
+    "q02": {
+      "order": ["A", "B"],
+      "margin": "close",
+      "best_because": "Basalt-column legs carry the theme in a few solid forms; B scatters posts and spikes.",
+      "worst_because": "Thin stray posts, attached spikes and flat tan drums clutter the base."
+    },
+    "q03": {
+      "order": ["A", "B"],
+      "margin": "clear",
+      "best_because": "Firm cube with seated louvred panels and crisp edges; B is rounded and bubbly.",
+      "worst_because": "Rounded corners, dome feet and goggle fans make it a toy lunchbox."
+    },
+    "q04": {
+      "order": ["A", "B"],
+      "margin": "clear",
+      "best_because": "Shaped wooden shell with built-in racks, speakers and controls; a real studio desk.",
+      "worst_because": "Flat slab on plain grey boxes; generic office furniture with monitors on top."
+    },
+    "q05": {
+      "order": ["B", "A"],
+      "margin": "close",
+      "best_because": "Winged top and stout lit pedestal give more mass, light and a stronger silhouette.",
+      "worst_because": "Clean but slight: thin slab on two loop legs, generic for its tier."
+    },
+    "q06": {
+      "order": ["A", "C", "B"],
+      "margin": "clear",
+      "best_because": "White shell separates clearly from the black rig; red stays a restrained accent.",
+      "worst_because": "Mid-grey body and silver barrel with no accent; flat, dull, least premium."
+    },
+    "q07": {
+      "order": ["C", "A", "B"],
+      "margin": "clear",
+      "best_because": "Same shape as A in a disciplined palette: black base, tan plate, red accent.",
+      "worst_because": "Smallest lens on a stripped flat-topped box; least camera, still a yellow face."
+    },
+    "q08": {
+      "order": ["B", "C", "A"],
+      "margin": "close",
+      "best_because": "Identical to C except the glass: teal rings give the lens real depth.",
+      "worst_because": "Dark body merges with rig; no mic, gold ring or accent to lift it."
+    },
+    "q09": {
+      "order": ["A", "B"],
+      "margin": "close",
+      "best_because": "Warm wood throughout with dark sides gives a coherent material and value step.",
+      "worst_because": "Pale grey top with mismatched tan panels looks cheap and flat."
+    },
+    "q10": {
+      "order": ["C", "B", "A"],
+      "margin": "close",
+      "best_because": "Navy shell against silver top gives clear value steps; screen shows a live readout.",
+      "worst_because": "Thin all-silver slab: no top plate, dial or grip; every part merges."
+    },
+    "q11": {
+      "order": ["A", "B"],
+      "margin": "clear",
+      "best_because": "Firm chamfered shell, flat cap and seated panels; reads as real, desirable hardware.",
+      "worst_because": "Everything rounded and puffy; soft frames and blob feet make it a toy."
+    },
+    "q12": {
+      "order": ["A", "B"],
+      "margin": "close",
+      "best_because": "Bezel, bays and vents have real depth and seating; B's face is flat.",
+      "worst_because": "Plain box with a flat faceplate; correct but stripped, nothing exaggerated."
+    },
+    "q13": {
+      "order": ["B", "A", "C"],
+      "margin": "close",
+      "best_because": "Lens gains a distinct grey ring between barrel and red collar; otherwise identical.",
+      "worst_because": "Stripped: no red base, vents, door or ejecting print; plain white shell."
+    },
+    "q14": {
+      "order": ["B", "A", "C"],
+      "margin": "close",
+      "best_because": "Deeper teal glass, live rear screen and inset grip pad reward a closer look.",
+      "worst_because": "All-black body, grip and prism merge; smaller and loses the silver and tan."
+    },
+    "q15": {
+      "order": ["B", "A"],
+      "margin": "close",
+      "best_because": "Sloped control corner and clipped panels make a designed shell, not a lidded box.",
+      "worst_because": "Well-detailed but a predictable box with a flat cap; no signature."
+    },
+    "q16": {
+      "order": ["B", "A"],
+      "margin": "close",
+      "best_because": "Chamfered lighter bezel and seated screwed panel are firm; A's bezel is a blob.",
+      "worst_because": "Bulbous rounded bezel and blob feet soften it into a toy appliance."
+    },
+    "q17": {
+      "order": ["A", "B"],
+      "margin": "clear",
+      "best_because": "Return wing carries a console, control deck and drawers instead of empty top.",
+      "worst_because": "Half the desk is a bare black slab on open frames."
+    },
+    "q18": {
+      "order": ["B", "A"],
+      "margin": "clear",
+      "best_because": "Crisp cap, screwed clipped-corner panel and dark base give value steps and seams.",
+      "worst_because": "Pillow top and rounded grilles in one flat grey; soft and featureless."
+    },
+    "q19": {
+      "order": ["A", "B"],
+      "margin": "clear",
+      "best_because": "Braced trestle legs and a shaped top with built-in ports look sturdy and designed.",
+      "worst_because": "Thin Z-legs under a plain slab read as fragile and cheap."
+    },
+    "q20": {
+      "order": ["B", "A", "C"],
+      "margin": "clear",
+      "best_because": "Red ring, deeper glass, live screen and top viewfinder add value on the same body.",
+      "worst_because": "Olive over shell, hood and lens bands turns a premium telephoto drab."
+    },
+    "q21": {
+      "order": ["A", "B"],
+      "margin": "clear",
+      "best_because": "Chamfered shell, flared plinth and gold used as trim; B is posts and rails.",
+      "worst_because": "Identity hung on corner posts, finials and thin rails; rounded, cage-like, toy."
+    },
+    "q22": {
+      "order": ["A", "B"],
+      "margin": "clear",
+      "best_because": "Overhead truss, lights and on-air sign give a streaming-studio silhouette; solid storage below.",
+      "worst_because": "Sparse top on two thin columns; nothing marks it as special."
+    },
+    "q23": {
+      "order": ["B", "A"],
+      "margin": "close",
+      "best_because": "Tapered cap, flared plinth and a bold slash read at thumbnail; A's lines vanish.",
+      "worst_because": "Crisp but expected capped box; hairline red slash is too weak a signature."
+    },
+    "q24": {
+      "order": ["A", "B"],
+      "margin": "close",
+      "best_because": "Firm chamfered case with seated glass, fans and panels; B's frames are puffy.",
+      "worst_because": "Thick rounded frames, cap and handles turn it into a toy lunchbox."
+    },
+    "q25": {
+      "order": ["C", "A", "B"],
+      "margin": "close",
+      "best_because": "Grey shell, black grip and pale rings step cleanly; deeper glass, live screen.",
+      "worst_because": "All black: shell, grip and barrel merge; smaller lens, fewest features."
+    },
+    "q26": {
+      "order": ["C", "A", "B"],
+      "margin": "close",
+      "best_because": "Identical to A except the glass: teal rings give the lens depth.",
+      "worst_because": "Black reels and body drain the colour; parts merge and reels stop reading."
+    },
+    "q27": {
+      "order": ["B", "A", "C"],
+      "margin": "close",
+      "best_because": "Gunmetal, black and gold stay disciplined, so the deep teal lens leads the eye.",
+      "worst_because": "Stripped: plain black grip, no gold fittings or knobs, simplest lens."
+    }
+  },
+  "r1": {
+    "ratings": {"1": 7, "2": 5, "3": 5, "4": 7, "5": 4, "6": 4, "7": 5, "8": 9, "9": 6, "10": 7},
+    "two_weakest": [5, 6],
+    "strongest": 8,
+    "why": "5 looks worth less than 4: thin T-legs, no storage, the same two monitors. 6 repeats tier 2's flat top on grey boxes with one more monitor. 8 is strongest because its value is in the object itself: panelled pedestals, brass trim, green inlay, real mass. 9 is too slight to follow it, and 10 is right in theme but modest for a final tier."
+  },
+  "r2": {
+    "three_to_redesign": ["chocolate", "water", "cyber"],
+    "why": "Chocolate is a cake with a lens attached; the camera is lost. Water is a flat toy-blue box with coral stuck on, and looks worth less than the futuristic tier below it. Cyber is a generic dark block whose theme is only neon colour and screen graphics; it looks worth less than royal beneath it."
+  },
+  "r3": {
+    "two_weakest": [1, 6],
+    "best": 9,
+    "why": "1 is a toy palette: teal, yellow, red and cream compete with no dominant base. 6 runs olive over shell, hood and lens bands, so the lens stops reading as its own part and the camera looks drab. 9 is the clearest: white shell, black rig, red kept to rings and controls, every kind of part separated."
+  },
+  "singles": {
+    "25": {"form": 3, "overall": 2},
+    "55": {"form": 5, "overall": 5},
+    "76": {"form": 7, "overall": 8},
+    "65": {"form": 4, "overall": 4},
+    "21": {"form": 8, "overall": 9},
+    "95": {"form": 7, "overall": 6},
+    "27": {"form": 5, "overall": 6},
+    "87": {"form": 7, "overall": 7},
+    "23": {"form": 5, "overall": 4},
+    "86": {"form": 7, "overall": 8},
+    "49": {"form": 5, "overall": 4},
+    "22": {"form": 6, "overall": 6},
+    "15": {"form": 6, "overall": 6},
+    "35": {"form": 5, "overall": 4},
+    "84": {"form": 7, "overall": 7},
+    "59": {"form": 4, "overall": 4},
+    "66": {"form": 4, "overall": 3},
+    "48": {"form": 7, "overall": 7},
+    "44": {"form": 4, "overall": 4},
+    "88": {"form": 8, "overall": 8},
+    "69": {"form": 4, "overall": 4},
+    "42": {"form": 6, "overall": 5},
+    "39": {"form": 7, "overall": 6},
+    "80": {"form": 5, "overall": 5},
+    "28": {"form": 4, "overall": 4},
+    "70": {"form": 6, "overall": 5},
+    "12": {"form": 5, "overall": 5},
+    "36": {"form": 5, "overall": 4},
+    "97": {"form": 7, "overall": 7},
+    "68": {"form": 8, "overall": 8}
+  }
+}

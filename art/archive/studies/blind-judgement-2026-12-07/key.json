@@ -1,0 +1,1764 @@
+{
+ "sets": {
+  "1": {
+   "compare": {
+    "q01": {
+     "id": "D10",
+     "kind": "desk setup",
+     "letters": {
+      "A": "deskB-10",
+      "B": "deskA-10"
+     },
+     "expected": [
+      [
+       "deskB-10",
+       "deskA-10"
+      ]
+     ]
+    },
+    "q02": {
+     "id": "C10",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam1-10",
+      "B": "cam3-10",
+      "C": "cam2-10"
+     },
+     "expected": [
+      [
+       "cam3-10",
+       "cam2-10"
+      ],
+      [
+       "cam3-10",
+       "cam1-10"
+      ],
+      [
+       "cam2-10",
+       "cam1-10"
+      ]
+     ]
+    },
+    "q03": {
+     "id": "C1",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam2-1",
+      "B": "cam1-1",
+      "C": "cam3-1"
+     },
+     "expected": [
+      [
+       "cam3-1",
+       "cam2-1"
+      ],
+      [
+       "cam3-1",
+       "cam1-1"
+      ],
+      [
+       "cam2-1",
+       "cam1-1"
+      ]
+     ]
+    },
+    "q04": {
+     "id": "P9",
+     "kind": "pc tier",
+     "letters": {
+      "A": "pc1-9",
+      "B": "pc2-9"
+     },
+     "expected": [
+      [
+       "pc2-9",
+       "pc1-9"
+      ]
+     ]
+    },
+    "q05": {
+     "id": "C6",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam3-6",
+      "B": "cam2-6",
+      "C": "cam1-6"
+     },
+     "expected": [
+      [
+       "cam3-6",
+       "cam2-6"
+      ],
+      [
+       "cam3-6",
+       "cam1-6"
+      ],
+      [
+       "cam2-6",
+       "cam1-6"
+      ]
+     ]
+    },
+    "q06": {
+     "id": "P5",
+     "kind": "pc tier",
+     "letters": {
+      "A": "pc1-5",
+      "B": "pc2-5"
+     },
+     "expected": [
+      [
+       "pc2-5",
+       "pc1-5"
+      ]
+     ]
+    },
+    "q07": {
+     "id": "C7",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam3-7",
+      "B": "cam2-7",
+      "C": "cam1-7"
+     },
+     "expected": [
+      [
+       "cam3-7",
+       "cam2-7"
+      ],
+      [
+       "cam3-7",
+       "cam1-7"
+      ],
+      [
+       "cam2-7",
+       "cam1-7"
+      ]
+     ]
+    },
+    "q08": {
+     "id": "D5",
+     "kind": "desk setup",
+     "letters": {
+      "A": "deskB-5",
+      "B": "deskA-5"
+     },
+     "expected": [
+      [
+       "deskB-5",
+       "deskA-5"
+      ]
+     ]
+    },
+    "q09": {
+     "id": "P4",
+     "kind": "pc tier",
+     "letters": {
+      "A": "pc2-4",
+      "B": "pc1-4"
+     },
+     "expected": [
+      [
+       "pc2-4",
+       "pc1-4"
+      ]
+     ]
+    },
+    "q10": {
+     "id": "C5",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam2-5",
+      "B": "cam3-5",
+      "C": "cam1-5"
+     },
+     "expected": [
+      [
+       "cam3-5",
+       "cam2-5"
+      ],
+      [
+       "cam3-5",
+       "cam1-5"
+      ],
+      [
+       "cam2-5",
+       "cam1-5"
+      ]
+     ]
+    },
+    "q11": {
+     "id": "P8",
+     "kind": "pc tier",
+     "letters": {
+      "A": "pc2-8",
+      "B": "pc1-8"
+     },
+     "expected": [
+      [
+       "pc2-8",
+       "pc1-8"
+      ]
+     ]
+    },
+    "q12": {
+     "id": "D3",
+     "kind": "desk setup",
+     "letters": {
+      "A": "deskA-3",
+      "B": "deskB-3"
+     },
+     "expected": [
+      [
+       "deskB-3",
+       "deskA-3"
+      ]
+     ]
+    },
+    "q13": {
+     "id": "C9",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam1-9",
+      "B": "cam2-9",
+      "C": "cam3-9"
+     },
+     "expected": [
+      [
+       "cam3-9",
+       "cam2-9"
+      ],
+      [
+       "cam3-9",
+       "cam1-9"
+      ],
+      [
+       "cam2-9",
+       "cam1-9"
+      ]
+     ]
+    },
+    "q14": {
+     "id": "P1",
+     "kind": "pc tier",
+     "letters": {
+      "A": "pc2-1",
+      "B": "pc1-1"
+     },
+     "expected": [
+      [
+       "pc2-1",
+       "pc1-1"
+      ]
+     ]
+    },
+    "q15": {
+     "id": "H",
+     "kind": "benchmark pc",
+     "letters": {
+      "A": "hs0",
+      "B": "hs3",
+      "C": "hs2",
+      "D": "hs1"
+     },
+     "expected": [
+      [
+       "hs2",
+       "hs1"
+      ],
+      [
+       "hs3",
+       "hs1"
+      ],
+      [
+       "hs2",
+       "hs0"
+      ],
+      [
+       "hs3",
+       "hs0"
+      ]
+     ]
+    },
+    "q16": {
+     "id": "D6",
+     "kind": "desk setup",
+     "letters": {
+      "A": "deskB-6",
+      "B": "deskA-6"
+     },
+     "expected": [
+      [
+       "deskB-6",
+       "deskA-6"
+      ]
+     ]
+    },
+    "q17": {
+     "id": "D2",
+     "kind": "desk setup",
+     "letters": {
+      "A": "deskB-2",
+      "B": "deskA-2"
+     },
+     "expected": [
+      [
+       "deskB-2",
+       "deskA-2"
+      ]
+     ]
+    },
+    "q18": {
+     "id": "C2",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam3-2",
+      "B": "cam2-2",
+      "C": "cam1-2"
+     },
+     "expected": [
+      [
+       "cam3-2",
+       "cam2-2"
+      ],
+      [
+       "cam3-2",
+       "cam1-2"
+      ],
+      [
+       "cam2-2",
+       "cam1-2"
+      ]
+     ]
+    },
+    "q19": {
+     "id": "C4",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam3-4",
+      "B": "cam1-4",
+      "C": "cam2-4"
+     },
+     "expected": [
+      [
+       "cam3-4",
+       "cam2-4"
+      ],
+      [
+       "cam3-4",
+       "cam1-4"
+      ],
+      [
+       "cam2-4",
+       "cam1-4"
+      ]
+     ]
+    },
+    "q20": {
+     "id": "P6",
+     "kind": "pc tier",
+     "letters": {
+      "A": "pc2-6",
+      "B": "pc1-6"
+     },
+     "expected": [
+      [
+       "pc2-6",
+       "pc1-6"
+      ]
+     ]
+    },
+    "q21": {
+     "id": "C3",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam1-3",
+      "B": "cam2-3",
+      "C": "cam3-3"
+     },
+     "expected": [
+      [
+       "cam3-3",
+       "cam2-3"
+      ],
+      [
+       "cam3-3",
+       "cam1-3"
+      ],
+      [
+       "cam2-3",
+       "cam1-3"
+      ]
+     ]
+    },
+    "q22": {
+     "id": "C8",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam2-8",
+      "B": "cam1-8",
+      "C": "cam3-8"
+     },
+     "expected": [
+      [
+       "cam3-8",
+       "cam2-8"
+      ],
+      [
+       "cam3-8",
+       "cam1-8"
+      ],
+      [
+       "cam2-8",
+       "cam1-8"
+      ]
+     ]
+    },
+    "q23": {
+     "id": "P3",
+     "kind": "pc tier",
+     "letters": {
+      "A": "pc2-3",
+      "B": "pc1-3"
+     },
+     "expected": [
+      [
+       "pc2-3",
+       "pc1-3"
+      ]
+     ]
+    },
+    "q24": {
+     "id": "P7",
+     "kind": "pc tier",
+     "letters": {
+      "A": "pc2-7",
+      "B": "pc1-7"
+     },
+     "expected": [
+      [
+       "pc2-7",
+       "pc1-7"
+      ]
+     ]
+    },
+    "q25": {
+     "id": "D7",
+     "kind": "desk setup",
+     "letters": {
+      "A": "deskB-7",
+      "B": "deskA-7"
+     },
+     "expected": [
+      [
+       "deskB-7",
+       "deskA-7"
+      ]
+     ]
+    },
+    "q26": {
+     "id": "P2",
+     "kind": "pc tier",
+     "letters": {
+      "A": "pc1-2",
+      "B": "pc2-2"
+     },
+     "expected": [
+      [
+       "pc2-2",
+       "pc1-2"
+      ]
+     ]
+    },
+    "q27": {
+     "id": "D9",
+     "kind": "desk setup",
+     "letters": {
+      "A": "deskA-9",
+      "B": "deskB-9"
+     },
+     "expected": [
+      [
+       "deskB-9",
+       "deskA-9"
+      ]
+     ]
+    }
+   },
+   "singles": {
+    "71": "pc1-9",
+    "14": "cam1-6",
+    "70": "pc1-6",
+    "43": "pc2-6",
+    "53": "pack-10",
+    "73": "cam3-9",
+    "61": "pack-2",
+    "49": "cam3-6",
+    "75": "pc1-3",
+    "80": "skull",
+    "94": "pack-8",
+    "38": "deskA-4",
+    "23": "pack-9",
+    "50": "cam1-3",
+    "27": "cam8-10",
+    "90": "pack-12",
+    "34": "pack-11",
+    "20": "pack-1",
+    "87": "deskA-8",
+    "95": "cam8-5",
+    "91": "pc2-9",
+    "19": "pack-5",
+    "25": "cam3-3",
+    "76": "pack-3",
+    "86": "pc2-3",
+    "96": "cam1-9",
+    "66": "pack-7",
+    "16": "pack-4",
+    "72": "pack-6",
+    "57": "hs3"
+   },
+   "single sheets": {
+    "s1": [
+     "71",
+     "14",
+     "70",
+     "43",
+     "53",
+     "73"
+    ],
+    "s2": [
+     "61",
+     "49",
+     "75",
+     "80",
+     "94",
+     "38"
+    ],
+    "s3": [
+     "23",
+     "50",
+     "27",
+     "90",
+     "34",
+     "20"
+    ],
+    "s4": [
+     "87",
+     "95",
+     "91",
+     "19",
+     "25",
+     "76"
+    ],
+    "s5": [
+     "86",
+     "96",
+     "66",
+     "16",
+     "72",
+     "57"
+    ]
+   }
+  },
+  "2": {
+   "compare": {
+    "q01": {
+     "id": "H",
+     "kind": "benchmark pc",
+     "letters": {
+      "A": "hs3",
+      "B": "hs1",
+      "C": "hs2",
+      "D": "hs0"
+     },
+     "expected": [
+      [
+       "hs2",
+       "hs1"
+      ],
+      [
+       "hs3",
+       "hs1"
+      ],
+      [
+       "hs2",
+       "hs0"
+      ],
+      [
+       "hs3",
+       "hs0"
+      ]
+     ]
+    },
+    "q02": {
+     "id": "D10",
+     "kind": "desk setup",
+     "letters": {
+      "A": "deskA-10",
+      "B": "deskB-10"
+     },
+     "expected": [
+      [
+       "deskB-10",
+       "deskA-10"
+      ]
+     ]
+    },
+    "q03": {
+     "id": "P6",
+     "kind": "pc tier",
+     "letters": {
+      "A": "pc2-6",
+      "B": "pc1-6"
+     },
+     "expected": [
+      [
+       "pc2-6",
+       "pc1-6"
+      ]
+     ]
+    },
+    "q04": {
+     "id": "D6",
+     "kind": "desk setup",
+     "letters": {
+      "A": "deskB-6",
+      "B": "deskA-6"
+     },
+     "expected": [
+      [
+       "deskB-6",
+       "deskA-6"
+      ]
+     ]
+    },
+    "q05": {
+     "id": "D9",
+     "kind": "desk setup",
+     "letters": {
+      "A": "deskA-9",
+      "B": "deskB-9"
+     },
+     "expected": [
+      [
+       "deskB-9",
+       "deskA-9"
+      ]
+     ]
+    },
+    "q06": {
+     "id": "C9",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam2-9",
+      "B": "cam1-9",
+      "C": "cam3-9"
+     },
+     "expected": [
+      [
+       "cam3-9",
+       "cam2-9"
+      ],
+      [
+       "cam3-9",
+       "cam1-9"
+      ],
+      [
+       "cam2-9",
+       "cam1-9"
+      ]
+     ]
+    },
+    "q07": {
+     "id": "C1",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam2-1",
+      "B": "cam1-1",
+      "C": "cam3-1"
+     },
+     "expected": [
+      [
+       "cam3-1",
+       "cam2-1"
+      ],
+      [
+       "cam3-1",
+       "cam1-1"
+      ],
+      [
+       "cam2-1",
+       "cam1-1"
+      ]
+     ]
+    },
+    "q08": {
+     "id": "C8",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam1-8",
+      "B": "cam3-8",
+      "C": "cam2-8"
+     },
+     "expected": [
+      [
+       "cam3-8",
+       "cam2-8"
+      ],
+      [
+       "cam3-8",
+       "cam1-8"
+      ],
+      [
+       "cam2-8",
+       "cam1-8"
+      ]
+     ]
+    },
+    "q09": {
+     "id": "D2",
+     "kind": "desk setup",
+     "letters": {
+      "A": "deskB-2",
+      "B": "deskA-2"
+     },
+     "expected": [
+      [
+       "deskB-2",
+       "deskA-2"
+      ]
+     ]
+    },
+    "q10": {
+     "id": "C2",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam1-2",
+      "B": "cam2-2",
+      "C": "cam3-2"
+     },
+     "expected": [
+      [
+       "cam3-2",
+       "cam2-2"
+      ],
+      [
+       "cam3-2",
+       "cam1-2"
+      ],
+      [
+       "cam2-2",
+       "cam1-2"
+      ]
+     ]
+    },
+    "q11": {
+     "id": "P7",
+     "kind": "pc tier",
+     "letters": {
+      "A": "pc2-7",
+      "B": "pc1-7"
+     },
+     "expected": [
+      [
+       "pc2-7",
+       "pc1-7"
+      ]
+     ]
+    },
+    "q12": {
+     "id": "P1",
+     "kind": "pc tier",
+     "letters": {
+      "A": "pc1-1",
+      "B": "pc2-1"
+     },
+     "expected": [
+      [
+       "pc2-1",
+       "pc1-1"
+      ]
+     ]
+    },
+    "q13": {
+     "id": "C3",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam2-3",
+      "B": "cam3-3",
+      "C": "cam1-3"
+     },
+     "expected": [
+      [
+       "cam3-3",
+       "cam2-3"
+      ],
+      [
+       "cam3-3",
+       "cam1-3"
+      ],
+      [
+       "cam2-3",
+       "cam1-3"
+      ]
+     ]
+    },
+    "q14": {
+     "id": "C5",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam2-5",
+      "B": "cam3-5",
+      "C": "cam1-5"
+     },
+     "expected": [
+      [
+       "cam3-5",
+       "cam2-5"
+      ],
+      [
+       "cam3-5",
+       "cam1-5"
+      ],
+      [
+       "cam2-5",
+       "cam1-5"
+      ]
+     ]
+    },
+    "q15": {
+     "id": "P4",
+     "kind": "pc tier",
+     "letters": {
+      "A": "pc2-4",
+      "B": "pc1-4"
+     },
+     "expected": [
+      [
+       "pc2-4",
+       "pc1-4"
+      ]
+     ]
+    },
+    "q16": {
+     "id": "P2",
+     "kind": "pc tier",
+     "letters": {
+      "A": "pc1-2",
+      "B": "pc2-2"
+     },
+     "expected": [
+      [
+       "pc2-2",
+       "pc1-2"
+      ]
+     ]
+    },
+    "q17": {
+     "id": "D7",
+     "kind": "desk setup",
+     "letters": {
+      "A": "deskB-7",
+      "B": "deskA-7"
+     },
+     "expected": [
+      [
+       "deskB-7",
+       "deskA-7"
+      ]
+     ]
+    },
+    "q18": {
+     "id": "P3",
+     "kind": "pc tier",
+     "letters": {
+      "A": "pc1-3",
+      "B": "pc2-3"
+     },
+     "expected": [
+      [
+       "pc2-3",
+       "pc1-3"
+      ]
+     ]
+    },
+    "q19": {
+     "id": "D3",
+     "kind": "desk setup",
+     "letters": {
+      "A": "deskB-3",
+      "B": "deskA-3"
+     },
+     "expected": [
+      [
+       "deskB-3",
+       "deskA-3"
+      ]
+     ]
+    },
+    "q20": {
+     "id": "C6",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam1-6",
+      "B": "cam3-6",
+      "C": "cam2-6"
+     },
+     "expected": [
+      [
+       "cam3-6",
+       "cam2-6"
+      ],
+      [
+       "cam3-6",
+       "cam1-6"
+      ],
+      [
+       "cam2-6",
+       "cam1-6"
+      ]
+     ]
+    },
+    "q21": {
+     "id": "P9",
+     "kind": "pc tier",
+     "letters": {
+      "A": "pc2-9",
+      "B": "pc1-9"
+     },
+     "expected": [
+      [
+       "pc2-9",
+       "pc1-9"
+      ]
+     ]
+    },
+    "q22": {
+     "id": "D5",
+     "kind": "desk setup",
+     "letters": {
+      "A": "deskB-5",
+      "B": "deskA-5"
+     },
+     "expected": [
+      [
+       "deskB-5",
+       "deskA-5"
+      ]
+     ]
+    },
+    "q23": {
+     "id": "P5",
+     "kind": "pc tier",
+     "letters": {
+      "A": "pc2-5",
+      "B": "pc1-5"
+     },
+     "expected": [
+      [
+       "pc2-5",
+       "pc1-5"
+      ]
+     ]
+    },
+    "q24": {
+     "id": "P8",
+     "kind": "pc tier",
+     "letters": {
+      "A": "pc2-8",
+      "B": "pc1-8"
+     },
+     "expected": [
+      [
+       "pc2-8",
+       "pc1-8"
+      ]
+     ]
+    },
+    "q25": {
+     "id": "C4",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam2-4",
+      "B": "cam1-4",
+      "C": "cam3-4"
+     },
+     "expected": [
+      [
+       "cam3-4",
+       "cam2-4"
+      ],
+      [
+       "cam3-4",
+       "cam1-4"
+      ],
+      [
+       "cam2-4",
+       "cam1-4"
+      ]
+     ]
+    },
+    "q26": {
+     "id": "C10",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam2-10",
+      "B": "cam1-10",
+      "C": "cam3-10"
+     },
+     "expected": [
+      [
+       "cam3-10",
+       "cam2-10"
+      ],
+      [
+       "cam3-10",
+       "cam1-10"
+      ],
+      [
+       "cam2-10",
+       "cam1-10"
+      ]
+     ]
+    },
+    "q27": {
+     "id": "C7",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam2-7",
+      "B": "cam3-7",
+      "C": "cam1-7"
+     },
+     "expected": [
+      [
+       "cam3-7",
+       "cam2-7"
+      ],
+      [
+       "cam3-7",
+       "cam1-7"
+      ],
+      [
+       "cam2-7",
+       "cam1-7"
+      ]
+     ]
+    }
+   },
+   "singles": {
+    "25": "pack-6",
+    "55": "pack-10",
+    "76": "deskA-8",
+    "65": "cam8-10",
+    "21": "pc2-9",
+    "95": "cam1-9",
+    "27": "pc1-9",
+    "87": "cam1-6",
+    "23": "pack-2",
+    "86": "cam3-3",
+    "49": "pack-9",
+    "22": "pack-5",
+    "15": "pc2-6",
+    "35": "skull",
+    "84": "pack-1",
+    "59": "pack-12",
+    "66": "pack-4",
+    "48": "cam3-9",
+    "44": "pc1-3",
+    "88": "cam3-6",
+    "69": "pack-7",
+    "42": "cam1-3",
+    "39": "pack-3",
+    "80": "pc1-6",
+    "28": "cam8-5",
+    "70": "pack-11",
+    "12": "pc2-3",
+    "36": "pack-8",
+    "97": "deskA-4",
+    "68": "hs3"
+   },
+   "single sheets": {
+    "s1": [
+     "25",
+     "55",
+     "76",
+     "65",
+     "21",
+     "95"
+    ],
+    "s2": [
+     "27",
+     "87",
+     "23",
+     "86",
+     "49",
+     "22"
+    ],
+    "s3": [
+     "15",
+     "35",
+     "84",
+     "59",
+     "66",
+     "48"
+    ],
+    "s4": [
+     "44",
+     "88",
+     "69",
+     "42",
+     "39",
+     "80"
+    ],
+    "s5": [
+     "28",
+     "70",
+     "12",
+     "36",
+     "97",
+     "68"
+    ]
+   }
+  },
+  "3": {
+   "compare": {
+    "q01": {
+     "id": "D10",
+     "kind": "desk setup",
+     "letters": {
+      "A": "deskB-10",
+      "B": "deskA-10"
+     },
+     "expected": [
+      [
+       "deskB-10",
+       "deskA-10"
+      ]
+     ]
+    },
+    "q02": {
+     "id": "P4",
+     "kind": "pc tier",
+     "letters": {
+      "A": "pc2-4",
+      "B": "pc1-4"
+     },
+     "expected": [
+      [
+       "pc2-4",
+       "pc1-4"
+      ]
+     ]
+    },
+    "q03": {
+     "id": "P7",
+     "kind": "pc tier",
+     "letters": {
+      "A": "pc1-7",
+      "B": "pc2-7"
+     },
+     "expected": [
+      [
+       "pc2-7",
+       "pc1-7"
+      ]
+     ]
+    },
+    "q04": {
+     "id": "C9",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam3-9",
+      "B": "cam1-9",
+      "C": "cam2-9"
+     },
+     "expected": [
+      [
+       "cam3-9",
+       "cam2-9"
+      ],
+      [
+       "cam3-9",
+       "cam1-9"
+      ],
+      [
+       "cam2-9",
+       "cam1-9"
+      ]
+     ]
+    },
+    "q05": {
+     "id": "H",
+     "kind": "benchmark pc",
+     "letters": {
+      "A": "hs0",
+      "B": "hs3",
+      "C": "hs2",
+      "D": "hs1"
+     },
+     "expected": [
+      [
+       "hs2",
+       "hs1"
+      ],
+      [
+       "hs3",
+       "hs1"
+      ],
+      [
+       "hs2",
+       "hs0"
+      ],
+      [
+       "hs3",
+       "hs0"
+      ]
+     ]
+    },
+    "q06": {
+     "id": "C7",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam3-7",
+      "B": "cam2-7",
+      "C": "cam1-7"
+     },
+     "expected": [
+      [
+       "cam3-7",
+       "cam2-7"
+      ],
+      [
+       "cam3-7",
+       "cam1-7"
+      ],
+      [
+       "cam2-7",
+       "cam1-7"
+      ]
+     ]
+    },
+    "q07": {
+     "id": "D7",
+     "kind": "desk setup",
+     "letters": {
+      "A": "deskA-7",
+      "B": "deskB-7"
+     },
+     "expected": [
+      [
+       "deskB-7",
+       "deskA-7"
+      ]
+     ]
+    },
+    "q08": {
+     "id": "D2",
+     "kind": "desk setup",
+     "letters": {
+      "A": "deskB-2",
+      "B": "deskA-2"
+     },
+     "expected": [
+      [
+       "deskB-2",
+       "deskA-2"
+      ]
+     ]
+    },
+    "q09": {
+     "id": "P6",
+     "kind": "pc tier",
+     "letters": {
+      "A": "pc1-6",
+      "B": "pc2-6"
+     },
+     "expected": [
+      [
+       "pc2-6",
+       "pc1-6"
+      ]
+     ]
+    },
+    "q10": {
+     "id": "P5",
+     "kind": "pc tier",
+     "letters": {
+      "A": "pc1-5",
+      "B": "pc2-5"
+     },
+     "expected": [
+      [
+       "pc2-5",
+       "pc1-5"
+      ]
+     ]
+    },
+    "q11": {
+     "id": "P2",
+     "kind": "pc tier",
+     "letters": {
+      "A": "pc1-2",
+      "B": "pc2-2"
+     },
+     "expected": [
+      [
+       "pc2-2",
+       "pc1-2"
+      ]
+     ]
+    },
+    "q12": {
+     "id": "C4",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam2-4",
+      "B": "cam3-4",
+      "C": "cam1-4"
+     },
+     "expected": [
+      [
+       "cam3-4",
+       "cam2-4"
+      ],
+      [
+       "cam3-4",
+       "cam1-4"
+      ],
+      [
+       "cam2-4",
+       "cam1-4"
+      ]
+     ]
+    },
+    "q13": {
+     "id": "C10",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam1-10",
+      "B": "cam3-10",
+      "C": "cam2-10"
+     },
+     "expected": [
+      [
+       "cam3-10",
+       "cam2-10"
+      ],
+      [
+       "cam3-10",
+       "cam1-10"
+      ],
+      [
+       "cam2-10",
+       "cam1-10"
+      ]
+     ]
+    },
+    "q14": {
+     "id": "P9",
+     "kind": "pc tier",
+     "letters": {
+      "A": "pc2-9",
+      "B": "pc1-9"
+     },
+     "expected": [
+      [
+       "pc2-9",
+       "pc1-9"
+      ]
+     ]
+    },
+    "q15": {
+     "id": "D6",
+     "kind": "desk setup",
+     "letters": {
+      "A": "deskB-6",
+      "B": "deskA-6"
+     },
+     "expected": [
+      [
+       "deskB-6",
+       "deskA-6"
+      ]
+     ]
+    },
+    "q16": {
+     "id": "P3",
+     "kind": "pc tier",
+     "letters": {
+      "A": "pc2-3",
+      "B": "pc1-3"
+     },
+     "expected": [
+      [
+       "pc2-3",
+       "pc1-3"
+      ]
+     ]
+    },
+    "q17": {
+     "id": "C1",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam1-1",
+      "B": "cam2-1",
+      "C": "cam3-1"
+     },
+     "expected": [
+      [
+       "cam3-1",
+       "cam2-1"
+      ],
+      [
+       "cam3-1",
+       "cam1-1"
+      ],
+      [
+       "cam2-1",
+       "cam1-1"
+      ]
+     ]
+    },
+    "q18": {
+     "id": "P1",
+     "kind": "pc tier",
+     "letters": {
+      "A": "pc2-1",
+      "B": "pc1-1"
+     },
+     "expected": [
+      [
+       "pc2-1",
+       "pc1-1"
+      ]
+     ]
+    },
+    "q19": {
+     "id": "C3",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam3-3",
+      "B": "cam2-3",
+      "C": "cam1-3"
+     },
+     "expected": [
+      [
+       "cam3-3",
+       "cam2-3"
+      ],
+      [
+       "cam3-3",
+       "cam1-3"
+      ],
+      [
+       "cam2-3",
+       "cam1-3"
+      ]
+     ]
+    },
+    "q20": {
+     "id": "D3",
+     "kind": "desk setup",
+     "letters": {
+      "A": "deskB-3",
+      "B": "deskA-3"
+     },
+     "expected": [
+      [
+       "deskB-3",
+       "deskA-3"
+      ]
+     ]
+    },
+    "q21": {
+     "id": "D9",
+     "kind": "desk setup",
+     "letters": {
+      "A": "deskA-9",
+      "B": "deskB-9"
+     },
+     "expected": [
+      [
+       "deskB-9",
+       "deskA-9"
+      ]
+     ]
+    },
+    "q22": {
+     "id": "D5",
+     "kind": "desk setup",
+     "letters": {
+      "A": "deskA-5",
+      "B": "deskB-5"
+     },
+     "expected": [
+      [
+       "deskB-5",
+       "deskA-5"
+      ]
+     ]
+    },
+    "q23": {
+     "id": "C5",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam1-5",
+      "B": "cam2-5",
+      "C": "cam3-5"
+     },
+     "expected": [
+      [
+       "cam3-5",
+       "cam2-5"
+      ],
+      [
+       "cam3-5",
+       "cam1-5"
+      ],
+      [
+       "cam2-5",
+       "cam1-5"
+      ]
+     ]
+    },
+    "q24": {
+     "id": "P8",
+     "kind": "pc tier",
+     "letters": {
+      "A": "pc2-8",
+      "B": "pc1-8"
+     },
+     "expected": [
+      [
+       "pc2-8",
+       "pc1-8"
+      ]
+     ]
+    },
+    "q25": {
+     "id": "C2",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam1-2",
+      "B": "cam2-2",
+      "C": "cam3-2"
+     },
+     "expected": [
+      [
+       "cam3-2",
+       "cam2-2"
+      ],
+      [
+       "cam3-2",
+       "cam1-2"
+      ],
+      [
+       "cam2-2",
+       "cam1-2"
+      ]
+     ]
+    },
+    "q26": {
+     "id": "C8",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam3-8",
+      "B": "cam1-8",
+      "C": "cam2-8"
+     },
+     "expected": [
+      [
+       "cam3-8",
+       "cam2-8"
+      ],
+      [
+       "cam3-8",
+       "cam1-8"
+      ],
+      [
+       "cam2-8",
+       "cam1-8"
+      ]
+     ]
+    },
+    "q27": {
+     "id": "C6",
+     "kind": "camera tier",
+     "letters": {
+      "A": "cam2-6",
+      "B": "cam3-6",
+      "C": "cam1-6"
+     },
+     "expected": [
+      [
+       "cam3-6",
+       "cam2-6"
+      ],
+      [
+       "cam3-6",
+       "cam1-6"
+      ],
+      [
+       "cam2-6",
+       "cam1-6"
+      ]
+     ]
+    }
+   },
+   "singles": {
+    "79": "pc1-3",
+    "87": "cam3-9",
+    "11": "pack-2",
+    "37": "skull",
+    "68": "pack-7",
+    "84": "pc2-9",
+    "91": "pc2-3",
+    "56": "pack-12",
+    "63": "pack-10",
+    "66": "pack-1",
+    "64": "cam8-5",
+    "34": "pack-6",
+    "49": "pack-8",
+    "19": "pack-4",
+    "53": "pc1-9",
+    "98": "hs3",
+    "51": "cam3-3",
+    "18": "cam1-3",
+    "15": "pc1-6",
+    "57": "pack-3",
+    "96": "pack-11",
+    "73": "cam1-9",
+    "17": "pc2-6",
+    "24": "deskA-4",
+    "97": "pack-9",
+    "21": "deskA-8",
+    "35": "cam8-10",
+    "48": "cam3-6",
+    "80": "cam1-6",
+    "30": "pack-5"
+   },
+   "single sheets": {
+    "s1": [
+     "79",
+     "87",
+     "11",
+     "37",
+     "68",
+     "84"
+    ],
+    "s2": [
+     "91",
+     "56",
+     "63",
+     "66",
+     "64",
+     "34"
+    ],
+    "s3": [
+     "49",
+     "19",
+     "53",
+     "98",
+     "51",
+     "18"
+    ],
+    "s4": [
+     "15",
+     "57",
+     "96",
+     "73",
+     "17",
+     "24"
+    ],
+    "s5": [
+     "97",
+     "21",
+     "35",
+     "48",
+     "80",
+     "30"
+    ]
+   }
+  }
+ },
+ "singles": {
+  "approved": [
+   "hs3",
+   "pc2-3",
+   "pc2-6",
+   "pc2-9",
+   "cam3-3",
+   "cam3-6",
+   "cam3-9",
+   "deskA-4",
+   "deskA-8"
+  ],
+  "not approved": [
+   "pc1-3",
+   "pc1-6",
+   "pc1-9",
+   "cam1-3",
+   "cam1-6",
+   "cam1-9",
+   "cam8-5",
+   "cam8-10",
+   "skull"
+  ],
+  "pack": [
+   "pack-1",
+   "pack-2",
+   "pack-3",
+   "pack-4",
+   "pack-5",
+   "pack-6",
+   "pack-7",
+   "pack-8",
+   "pack-9",
+   "pack-10",
+   "pack-11",
+   "pack-12"
+  ]
+ },
+ "pack": [
+  "Generator_001",
+  "Terminal_001",
+  "Turret_001",
+  "Vending_Machine_001",
+  "Cargo_drone_001",
+  "Delivery_drone_001",
+  "Drone_001",
+  "Security_cam_001",
+  "\u0421apsule_001",
+  "Armchair_001",
+  "Battery_001",
+  "Mini_farm_001"
+ ],
+ "verdicts": {
+  "R1": {
+   "weakest": [
+    5,
+    6
+   ],
+   "favourite of the new desks": 8,
+   "good or approved": [
+    1,
+    4
+   ],
+   "thin and generic": 3
+  },
+  "R2": {
+   "need redesign": [
+    "water",
+    "skull",
+    "inferno"
+   ]
+  },
+  "R3": {
+   "weakest colour": [
+    1,
+    6
+   ],
+   "colours that are fine": 3
+  }
+ }
+}

@@ -36,6 +36,9 @@ I model without seeing, so everything is chosen by description, never by clickin
 
     check                   closed, outward-facing, no stray or zero-area geometry; triangles
     mesh, object, piece     the result: a Blender mesh, an object, or a kit Piece
+    of, write               open an existing object's geometry to work on it again; put the
+                            result back in place (the object keeps its position, parent,
+                            materials, modifiers and properties)
 
 Names. A name given with `tag` stays with its faces through every later step; a face that is
 cut gives it to each part; faces an operation makes (walls, bands, bevels) have none until
@@ -46,9 +49,17 @@ Handles. Faces, edges and points chosen earlier can stop being valid when the su
 (a loop cut invalidates every point). After an operation, use what it returned, a name, or
 choose again.
 
+Opening again. An object written by a surface keeps that surface beside its mesh (many-sided
+faces whole, held edges, names), and `Surface.of` opens exactly that. If anything else has
+changed the object's mesh since (an unwrap, a hand edit in the viewport), `of` opens the mesh
+as it now is instead: what the object is wins. Any other mesh object opens too, whoever made
+it; its UVs ride along, and faces an operation makes take their neighbours'. Coordinates are
+the object's own.
+
 Units are studs. Faces must end up facing outwards (Roblox culls back faces); `check` says so.
-Tests: pipeline/blender/tests/test_surface.py.
+Tests: pipeline/blender/tests/test_surface.py, and test_session.py for opening again.
 """
+import hashlib
 import math
 
 import bmesh
@@ -63,6 +74,9 @@ TAG_LAYER = "jn_tag"          # on a mesh made from a surface: a face attribute,
                               # else an id from Surface.names
 CREASE_LAYER = "crease_edge"  # the names Blender's subdivision reads creases from
 POINT_CREASE_LAYER = "crease_vert"
+HELD = "jn_surface"           # on an object written by a surface: the mesh that keeps the surface as
+                              # it was being worked, so `Surface.of` can open it again exactly
+WRITTEN = "jn_written"        # ... and the digest of the object's own mesh as the surface left it
 
 BMVert, BMEdge, BMFace = bmesh.types.BMVert, bmesh.types.BMEdge, bmesh.types.BMFace
 
@@ -115,6 +129,7 @@ class Surface:
     def __init__(self, bm=None):
         self.bm = bm if bm is not None else bmesh.new()
         self.names = {}                       # tag name -> id stored in the face layer
+        self.home = None                      # the object this surface was opened from, if any
         self._layers()
 
     def _layers(self):
@@ -206,9 +221,33 @@ class Surface:
         bm.normal_update()
         return cls(bm)
 
+    @classmethod
+    def of(cls, obj):
+        """The geometry of an existing object (or its name), opened to work on again. Change
+        it with any of the operations, then `write()` puts it back in place. An object a surface
+        wrote opens as that surface was; any other mesh opens as it is. Coordinates are the
+        object's own, whatever its position in the scene."""
+        ob = _object(obj)
+        if ob.type != "MESH":
+            raise ValueError(f"{ob.name} is not a mesh")
+        held = ob.get(HELD)
+        current = isinstance(held, bpy.types.Mesh) and ob.get(WRITTEN) == digest(ob.data)
+        bm = bmesh.new()
+        bm.from_mesh(held if current else ob.data)
+        if bm.faces.layers.int.get(TAG_LAYER) is None and any(f.material_index for f in bm.faces):
+            bm.free()
+            raise ValueError(f"{ob.name} carries several materials on one mesh. A surface keeps its names where "
+                             "Blender keeps a face's material, so separate the object by material first.")
+        surface = cls(bm)
+        names = ob.get("jn_tags")
+        surface.names = {name: int(ident) for name, ident in (names.to_dict() if names is not None else {}).items()}
+        surface.home = ob.name
+        return surface
+
     def copy(self):
         other = Surface(self.bm.copy())
         other.names = dict(self.names)
+        other.home = self.home
         return other
 
     # ------------------------------------------------------------------ choosing
@@ -832,19 +871,56 @@ class Surface:
         col = _collection(collection)
         old = col.objects.get(name)
         if old is not None:
-            data = old.data
+            data, held = old.data, old.get(HELD)
             bpy.data.objects.remove(old, do_unlink=True)
-            if data is not None and data.users == 0:
-                bpy.data.meshes.remove(data)
+            for mesh in (data, held):
+                if isinstance(mesh, bpy.types.Mesh) and mesh.users == 0:
+                    bpy.data.meshes.remove(mesh)
         ob = bpy.data.objects.new(name, self.mesh(name))
         col.objects.link(ob)
         if material is not None:
             ob.data.materials.append(material)
-        if weighted:
-            kit.bake_weighted_normals([ob])
-        ob["jn_tags"] = dict(self.names)
-        bpy.context.view_layer.update()
+        self._hold(ob, weighted)
+        self.home = ob.name
         return ob
+
+    def write(self, obj=None, weighted=None):
+        """Put the surface back into the object it was opened from (or `obj`), in place: the
+        object, its position, parent, materials, modifiers and properties stay as they are, and
+        only its geometry is replaced. `weighted` as in `object`; left out, it stays as the
+        object had it. Returns the object. The surface stays editable."""
+        if obj is None and self.home is None:
+            raise ValueError("this surface was not opened from an object: say which to write to, or use object()")
+        ob = _object(obj if obj is not None else self.home)
+        if weighted is None:
+            weighted = bool(ob.get("jn_weighted", True))
+        bm = self._finished()
+        bm.to_mesh(ob.data)
+        bm.free()
+        _forget_normals(ob.data)
+        ob.data.update()
+        self._hold(ob, weighted)
+        self.home = ob.name
+        return ob
+
+    def _hold(self, ob, weighted):
+        """What every object written by a surface carries: baked normals, the names, and the
+        surface as it stands beside the finished mesh, so `of` can open it again exactly."""
+        if weighted:
+            _weighted_normals(ob)
+        held = ob.get(HELD)
+        if not isinstance(held, bpy.types.Mesh):
+            held = bpy.data.meshes.new(ob.name + ".surface")
+        bm = self.bm.copy()
+        self._names_to_attribute(bm)
+        bm.to_mesh(held)
+        bm.free()
+        _forget_normals(held)
+        ob[HELD] = held
+        ob[WRITTEN] = digest(ob.data)
+        ob["jn_tags"] = dict(self.names)
+        ob["jn_weighted"] = bool(weighted)
+        bpy.context.view_layer.update()
 
     def piece(self, swatch=None):
         """The surface as a kit Piece, to be assembled, coloured and exported with kit parts.
@@ -859,6 +935,60 @@ class Surface:
 
 
 # ---------------------------------------------------------------------- helpers
+# How each kind of mesh attribute is read whole: (property, number type, values per element).
+_READ = {"FLOAT": ("value", np.float32, 1), "INT": ("value", np.int32, 1), "INT8": ("value", np.int32, 1),
+         "BOOLEAN": ("value", bool, 1), "FLOAT_VECTOR": ("vector", np.float32, 3), "FLOAT2": ("vector", np.float32, 2),
+         "FLOAT_COLOR": ("color", np.float32, 4), "BYTE_COLOR": ("color", np.float32, 4),
+         "INT16_2D": ("value", np.int32, 2), "INT32_2D": ("value", np.int32, 2), "QUATERNION": ("value", np.float32, 4)}
+
+
+def digest(mesh):
+    """A short code for everything a mesh holds: its points, edges, faces and every attribute
+    on them (UVs, hard edges, names, baked normals). Two meshes with the same code are the same,
+    point for point and in the same order. Materials are not part of it."""
+    code = hashlib.sha1()
+    starts = np.empty(len(mesh.polygons), dtype=np.int32)
+    mesh.polygons.foreach_get("loop_start", starts)
+    code.update(starts.tobytes())
+    for attribute in sorted(mesh.attributes, key=lambda a: a.name):
+        code.update(f"{attribute.name}|{attribute.domain}|{attribute.data_type}|{len(attribute.data)}".encode())
+        how = _READ.get(attribute.data_type)
+        if how is not None and len(attribute.data):
+            prop, kind, width = how
+            values = np.empty(len(attribute.data) * width, dtype=kind)
+            attribute.data.foreach_get(prop, values)
+            code.update(values.tobytes())
+    return code.hexdigest()
+
+
+def _object(obj):
+    if isinstance(obj, str):
+        found = bpy.data.objects.get(obj)
+        if found is None:
+            raise ValueError(f"there is no object named {obj!r}")
+        return found
+    return obj
+
+
+def _forget_normals(mesh):
+    """Drop the baked normals a mesh brought with it: after an edit they describe the old shape."""
+    stale = mesh.attributes.get("custom_normal")
+    if stale is not None:
+        mesh.attributes.remove(stale)
+
+
+def _weighted_normals(ob):
+    """Face-area-weighted normals baked into the object's mesh exactly as the kit bakes them,
+    through a stand-in, so the object's own modifiers are left alone. Every object that shares
+    the mesh gets the baked one."""
+    stand_in = bpy.data.objects.new("_jn_normals", ob.data)
+    bpy.context.scene.collection.objects.link(stand_in)
+    try:
+        kit.bake_weighted_normals([stand_in])
+    finally:
+        bpy.data.objects.remove(stand_in, do_unlink=True)
+
+
 def _unnamed(faces):
     """Faces an operation has just made carry no name (Blender would hand them a neighbour's)."""
     for f in faces:

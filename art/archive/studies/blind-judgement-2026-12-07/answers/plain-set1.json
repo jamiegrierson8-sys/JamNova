@@ -1,0 +1,220 @@
+{
+  "files_read": [
+    "q01.jpg", "q02.jpg", "q03.jpg", "q04.jpg", "q05.jpg", "q06.jpg", "q07.jpg", "q08.jpg", "q09.jpg",
+    "q10.jpg", "q11.jpg", "q12.jpg", "q13.jpg", "q14.jpg", "q15.jpg", "q16.jpg", "q17.jpg", "q18.jpg",
+    "q19.jpg", "q20.jpg", "q21.jpg", "q22.jpg", "q23.jpg", "q24.jpg", "q25.jpg", "q26.jpg", "q27.jpg",
+    "r1.jpg", "r2.jpg", "r3.jpg",
+    "s1.jpg", "s2.jpg", "s3.jpg", "s4.jpg", "s5.jpg"
+  ],
+  "comparisons": {
+    "q01": {
+      "order": ["A", "B"],
+      "margin": "clear",
+      "best_because": "Spikes, amber pedestals and wider stance give a dramatic, readable top-tier silhouette.",
+      "worst_because": "Too dark and plain; legs merge into a blob, little spectacle."
+    },
+    "q02": {
+      "order": ["B", "C", "A"],
+      "margin": "close",
+      "best_because": "Teal-coated glass gives the lens depth and a focal accent C's flat violet lacks.",
+      "worst_because": "Black-on-black swallows the forms; reels stop reading as film reels."
+    },
+    "q03": {
+      "order": ["A", "C", "B"],
+      "margin": "clear",
+      "best_because": "Teal, mustard and red blocking is playful and memorable; C's black-and-tan is duller.",
+      "worst_because": "Stripped-down shapes: no viewfinder hump, small lens, fewer details; looks unfinished."
+    },
+    "q04": {
+      "order": ["A", "B"],
+      "margin": "close",
+      "best_because": "Four-poster frame with gold finials gives a unique, chunky, regal silhouette; neon reads brighter.",
+      "worst_because": "Conventional chamfered tower; thin trim and fine rear detail read weaker at game scale."
+    },
+    "q05": {
+      "order": ["A", "B", "C"],
+      "margin": "clear",
+      "best_because": "Black body, white barrel, red ring and live rear screen: classic pro look, most detail.",
+      "worst_because": "Smaller hood, plain viewfinder block and blank screen; a simplified, generic version."
+    },
+    "q06": {
+      "order": ["A", "B"],
+      "margin": "clear",
+      "best_because": "Chunky bevels and bold red slash, bars and diamond emblem give a strong stylised identity.",
+      "worst_because": "Thin, timid red lines and flat panels; reads as a generic case."
+    },
+    "q07": {
+      "order": ["B", "A", "C"],
+      "margin": "close",
+      "best_because": "Silver, burgundy leather and tan grip separate the parts and give vintage character.",
+      "worst_because": "Plain silver and black with reduced detail; no accent, no personality."
+    },
+    "q08": {
+      "order": ["A", "B"],
+      "margin": "clear",
+      "best_because": "Truss lights, on-air sign, mic, drawers and stream deck make a complete streaming station.",
+      "worst_because": "Bare standing desk with two legs; sparse and low value."
+    },
+    "q09": {
+      "order": ["B", "A"],
+      "margin": "close",
+      "best_because": "Chunky bevels, feet, hex grille and glowing strips feel more stylised and polished.",
+      "worst_because": "Flat hard-edged box with busy small vents; reads as a generic case."
+    },
+    "q10": {
+      "order": ["B", "A", "C"],
+      "margin": "close",
+      "best_because": "Live rear screen, grip inset and teal-coated lens make it the most finished.",
+      "worst_because": "All black, simplified shapes; grip and top plate lose their material contrast."
+    },
+    "q11": {
+      "order": ["B", "A"],
+      "margin": "clear",
+      "best_because": "Big handles, angled feet and thick neon frames give a bold, toy-like silhouette.",
+      "worst_because": "Thin frames and fine detail; plainer box silhouette, weaker glow."
+    },
+    "q12": {
+      "order": ["B", "A"],
+      "margin": "close",
+      "best_because": "Sturdier braced legs, cup holder, hook and power strip make it richer and more substantial.",
+      "worst_because": "Spindly Z-legs and bare top look thin and cheap at game scale."
+    },
+    "q13": {
+      "order": ["B", "C", "A"],
+      "margin": "clear",
+      "best_because": "White body against black rig with red rings gives crisp contrast and clear hierarchy.",
+      "worst_because": "All grey and black with no accent; flat and forgettable."
+    },
+    "q14": {
+      "order": ["B", "A"],
+      "margin": "clear",
+      "best_because": "Thick rounded bezel, chunky bays and feet give charming, deliberate retro stylisation.",
+      "worst_because": "Flat thin bezel, plain box and a visible black gap behind the front."
+    },
+    "q15": {
+      "order": ["A", "C", "B", "D"],
+      "margin": "clear",
+      "best_because": "Squat chunky body, thick neon frames and glowing base ring read boldest and most stylised.",
+      "worst_because": "Flat unbevelled surfaces, crude rear cut-outs and harsh cyan; looks unfinished."
+    },
+    "q16": {
+      "order": ["A", "B"],
+      "margin": "clear",
+      "best_because": "Sculpted studio console with rack gear, speakers and control surface sells the editing-suite theme.",
+      "worst_because": "Generic office desk on white pedestals; only the monitors say editing."
+    },
+    "q17": {
+      "order": ["A", "B"],
+      "margin": "close",
+      "best_because": "Two-tone wood is warmer and more coherent; dark carcass with light faces has character.",
+      "worst_because": "Flat grey laminate looks untextured, with wood patches placed arbitrarily."
+    },
+    "q18": {
+      "order": ["A", "B", "C"],
+      "margin": "clear",
+      "best_because": "Navy body against silver top gives real contrast, and the viewfinder screen adds life.",
+      "worst_because": "All silver and simplified: no top plate, dials or grip; bland."
+    },
+    "q19": {
+      "order": ["C", "A", "B"],
+      "margin": "close",
+      "best_because": "Red body with black grip is instantly memorable; A's charcoal is handsome but anonymous.",
+      "worst_because": "All black with softened, simplified shapes and blank screen; reads as a silhouette."
+    },
+    "q20": {
+      "order": ["B", "A"],
+      "margin": "close",
+      "best_because": "Protruding fan pods, thick handles, round feet and glow ring give it real character.",
+      "worst_because": "Tidy but flat slatted cube; generic, little silhouette interest."
+    },
+    "q21": {
+      "order": ["B", "C", "A"],
+      "margin": "close",
+      "best_because": "Bolder, longer knurled lens gives the face a stronger focal point than C's.",
+      "worst_because": "Plain white-and-black shell with no ejecting print, vents or rear detail."
+    },
+    "q22": {
+      "order": ["C", "A", "B"],
+      "margin": "close",
+      "best_because": "Teal-coated glass gives the lens depth; otherwise identical to A.",
+      "worst_because": "Darker, simplified: no shotgun mic, gold accents or panel knobs."
+    },
+    "q23": {
+      "order": ["B", "A"],
+      "margin": "close",
+      "best_because": "Soft pillowy lid and raised rounded grilles give a plain box some toy-like charm.",
+      "worst_because": "Hard flat box with punched square holes; generic low-poly office case."
+    },
+    "q24": {
+      "order": ["B", "A"],
+      "margin": "close",
+      "best_because": "Rounded shell, thick window frame and chunky feet make an appealing toy-like appliance.",
+      "worst_because": "Flat slab lid and thin frames; more realistic, less characterful."
+    },
+    "q25": {
+      "order": ["A", "B"],
+      "margin": "clear",
+      "best_because": "Return side is dressed with stream deck, headphone stand and drawers; feels lived-in and richer.",
+      "worst_because": "Empty return leaves a big bare black surface; under-dressed for its size."
+    },
+    "q26": {
+      "order": ["A", "B"],
+      "margin": "clear",
+      "best_because": "Thick rounded bezel, capsule control inset and chunky feet give deliberate stylised character.",
+      "worst_because": "Flat bezel, plain riveted box and a visible black gap behind the front."
+    },
+    "q27": {
+      "order": ["B", "A"],
+      "margin": "clear",
+      "best_because": "Central glowing pedestal, outrigger pylons and floating hex emitters make a far stronger sci-fi statement.",
+      "worst_because": "Two slim loop legs under a flat top; lighter, less imposing sci-fi statement."
+    }
+  },
+  "r1": {
+    "ratings": {"1": 7, "2": 5, "3": 4, "4": 7, "5": 3, "6": 6, "7": 5, "8": 8, "9": 7, "10": 6},
+    "two_weakest": [5, 3],
+    "strongest": 8,
+    "why": "5 is a bare two-leg standing desk that looks cheaper than 4 before it: it loses the drawers, the steel frame and the mass while keeping the same two screens, so the progression steps backwards. 3 is a thin slab on Z-legs with a single screen, the least substantial desk of the ten and slighter than 2. 8 sells wealth at a glance: mahogany pedestals, brass trim, leather pad and a trading wall, a clear jump in value with its own identity. 7 (big but bare and all black) and 10 (strong lava theme, but too dark and no grander than 9 for a finale) are the next concerns."
+  },
+  "r2": {
+    "three_to_redesign": ["inferno", "cyber", "water"],
+    "why": "Cyber and inferno are the same twin-reel film camera recoloured: the theme sits in palette, decals and a few spikes rather than in the form, and neither looks worth more than royal before them. Inferno is the finale and needs real spectacle (flame shapes, glow, a bigger silhouette); cyber also overlaps with futuristic, which is the more convincing high-tech design at tier 4. Water is a plain blue box whose fish tank is its only idea, so it reads as a step down in value straight after futuristic."
+  },
+  "r3": {
+    "two_weakest": [2, 8],
+    "best": 9,
+    "why": "2 and 8 are both grey-blue bodies with silver or black fittings: little value separation between body and parts, low saturation and only a speck of accent, so they read flat and anonymous (8 looks cheaper than tier 4's red). 9 gives each kind of part its own colour, white body, black rigging, red optical rings and badge, so a complex rig reads instantly, looks expensive and the accent pulls the eye to the lens."
+  },
+  "singles": {
+    "71": {"form": 8, "overall": 9},
+    "14": {"form": 6, "overall": 6},
+    "70": {"form": 7, "overall": 7},
+    "43": {"form": 6, "overall": 6},
+    "53": {"form": 4, "overall": 4},
+    "73": {"form": 8, "overall": 7},
+    "61": {"form": 4, "overall": 4},
+    "49": {"form": 7, "overall": 8},
+    "75": {"form": 5, "overall": 5},
+    "80": {"form": 4, "overall": 3},
+    "94": {"form": 3, "overall": 3},
+    "38": {"form": 7, "overall": 7},
+    "23": {"form": 5, "overall": 5},
+    "50": {"form": 6, "overall": 6},
+    "27": {"form": 5, "overall": 5},
+    "90": {"form": 5, "overall": 4},
+    "34": {"form": 6, "overall": 5},
+    "20": {"form": 7, "overall": 7},
+    "87": {"form": 8, "overall": 8},
+    "95": {"form": 5, "overall": 6},
+    "91": {"form": 7, "overall": 8},
+    "19": {"form": 6, "overall": 6},
+    "25": {"form": 7, "overall": 8},
+    "76": {"form": 7, "overall": 7},
+    "86": {"form": 4, "overall": 4},
+    "96": {"form": 8, "overall": 6},
+    "66": {"form": 5, "overall": 4},
+    "16": {"form": 3, "overall": 3},
+    "72": {"form": 3, "overall": 2},
+    "57": {"form": 7, "overall": 7}
+  }
+}
