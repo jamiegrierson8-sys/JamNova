@@ -113,7 +113,8 @@ nothing requires steps, or any number of looks or alternatives. (C58)
 
 Run them after any change under `pipeline/blender/`. `reproduce` needs the stored exports,
 which are git-ignored and exist in the main checkout; it finds them from a worktree and writes
-nothing there. Nine assets of the first desk set match their stored exports in points and UVs
+nothing there. Once a worktree holds exports of its own, name the store:
+`JAMNOVA_STORED=/path/to/main python3 pipeline/blender/tests/run.py`. Nine assets of the first desk set match their stored exports in points and UVs
 but not in normals: they were exported before the kit's normals last changed, on 5 December
 2026. The test records this and allows only that.
 

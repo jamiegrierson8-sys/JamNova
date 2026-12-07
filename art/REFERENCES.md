@@ -66,6 +66,8 @@ Kept exactly as judged, for comparison. Some are imported by approved scripts.
 | Nine PC tiers, first build | C29 too bubbly and toy-like; rebuilt |
 | Test PC `gaming-pc-hs` | C31 right direction, overcorrected |
 | PCs, versions 1 to 3; the style studies of C20 to C22 | Superseded; set aside by C23 |
+| Reflex camera, three body shells (A Facet, B Shroud, C Deck) | C60: the approved camera preferred to all three; "generic low-poly props"; geometric novelty put before good design. Pictures and step files in `references/renders/reflex-shells/` |
+| Camera `camera-tier-04-v9`: the approved tier 4 camera with its grip, small hardware and seams remade (C60) | Awaiting the user's judgement. Built by `camera_tier_04_v9.py`; review in `references/renders/camera-tier-04-v9/` |
 
 The full notes on each are in the [old index](archive/framework-until-2026-12-07/INDEX.md).
 

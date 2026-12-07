@@ -17,16 +17,20 @@ Direction comes from the user. Their words are kept in the
   what they play for. It has to be desirable, memorable and exciting. Appeal and quality are
   requirements, and geometry, texture and effort are spent wherever they improve the look.
   Background props may be plain. Their plainness is never a reason for a plain hero. (C54, C55)
-- **The geometric language is the sci-fi pack's.** It carries more weight than any other
-  reference, the approved PCs and desks included. What we take from it: shells that are
-  deliberately designed, interesting angular transitions, controlled tapering, substantial
-  geometry and features integrated into the form. We do not take its subject matter. (C55)
-- **Character comes from slopes, tapers, chamfers and changes of angle on firm forms.** It does
-  not come from making things rounder, and it does not come from stripping them bare. (C55)
+- **Good design comes first.** Convincing proportions, a clear product identity, a hierarchy of
+  components and a desirable whole are what make an asset good. Slopes, tapers, chamfers,
+  recesses and worked surfaces are tools for that. They are never aims, and they are not a sign
+  of quality: a simple rectangular body can be the more sophisticated one. Geometry is added
+  where it serves the design, and never to be distinctive or to show what I can model. (C60)
+- **The sci-fi pack is the strongest reference for how well a thing is designed and made:**
+  deliberate shells, considered transitions, substance, features that belong to the form. It
+  outweighs the other references on that. It is not a shape vocabulary to apply, and we do not
+  take its subject matter. (C55, read with C60)
 - **Treatment is chosen component by component.** One asset usually holds sharp, rounded, flat
   and smooth parts together. What a component is, and how it would be made, decides. (C50)
 - **Approved assets are successful examples and stay exactly as they are.** They show what the
-  user has accepted. They are not the ceiling. (C55)
+  user has accepted, and they are the starting point for new work of their kind: keep what
+  makes them succeed and improve on it. They are not the ceiling. (C55, C60)
 - **Colour, texture and mesh layout are chosen for the asset.** Colour follows its identity and
   its role in the game; a dark body is one option among many. A hero may have its own painted
   texture, normal map, baked detail and glow, and the shared gradient atlas is still there for
@@ -46,9 +50,9 @@ None of this is a procedure to complete. It is what has separated our good work 
   signature feature, what is sharp and what is soft, where the colour goes, what makes it look
   valuable. A brief in words of degree ("more expressive") with no picture is a reason to find
   one, or to draw rough alternatives before building.
-- **Shape first.** Make the main forms interesting before anything is added to them. A body
-  should be a designed shape with its features worked into it. Detail does not rescue a dull
-  body.
+- **Shape first.** Get the main forms right before anything is added to them: their
+  proportions, how they sit together, which one leads. Right is not the same as elaborate.
+  Detail does not rescue a badly proportioned body, and neither do facets.
 - **Look often, and always beside something.** Results have followed how often I looked and
   what I compared with, more than any tool. Capture each stage beside the references from the
   same angle, and change one named thing at a time.
@@ -68,14 +72,17 @@ None of this is a procedure to complete. It is what has separated our good work 
 
 - **Judge the look first, beside the references:** the target, the nearest sci-fi pack asset,
   the nearest approved asset and the new work in one capture, close up and at gameplay size.
-  Then ask plainly. Is it recognised at thumbnail size? What is its signature? Is the body a
-  designed shape, or a box or a lump with things on it? Where does the eye go, and is it
-  rewarded there? Does it hold its place beside the references? Is it plainly worth more than
+  Then ask plainly. Is it recognised at thumbnail size? What is its signature? Are the
+  proportions convincing, and does it look like a product someone designed, with one thing
+  leading and the rest in order? Does every slope, chamfer and recess earn its place? Where
+  does the eye go, and is it rewarded there? Does it hold its place beside the references? Is it plainly worth more than
   the tier below? Would a player want it? Answer from the picture and these questions, never
   from liking it. Shown our judged work blind, with no standard to hand, I preferred the
   rounded, glowing, brightly coloured versions the user had rejected, and was sure of it; with
   this standard I made the user's calls nine times in ten.
-  ([Blind study](archive/studies/blind-judgement-2026-12-07/README.md), 2026-12-07)
+  ([Blind study](archive/studies/blind-judgement-2026-12-07/README.md), 2026-12-07) I then
+  ranked three faceted camera shells above the approved camera because they were more
+  elaborate; the user preferred the approved camera to all three. (C60)
 - **Find the weakest component and fix it.** A serious weakness that can reasonably be
   corrected is corrected before the asset is shown. If it cannot be, because it needs the
   user's decision or is beyond what I can yet do, the asset is presented as unresolved, with

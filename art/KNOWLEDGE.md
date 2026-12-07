@@ -17,14 +17,16 @@ Nothing here is a number to hit or a treatment to apply everywhere.
 
 ## Any hero asset
 
-- **Principle.** The primary forms carry the asset. Make them interesting before adding
-  secondary detail. A few well-shaped components beat many dull ones, and identity belongs in
-  the shape, not in decoration attached to it. (C52, C53; said of cameras, and true of every
-  reference studied)
-- **Principle.** In the strongest references the main body is one designed surface. Its slopes,
-  recesses, lips and openings are modelled into it, the separate parts are few and large, and
-  things that are separate in reality meet through a visible joint. Our approved work does the
-  joints well and the designed body hardly at all. (Investigation, sections 3 and 7; C48, C50)
+- **Principle.** The primary forms carry the asset: their proportions, their hierarchy and the
+  product they add up to. A few well-proportioned components beat many dull ones, and identity
+  belongs in the shape, not in decoration attached to it. A well-proportioned simple body is a
+  designed body; making a form more elaborate does not make it more designed. (C52, C53, C60)
+- **Principle.** In the strongest references features belong to the body: recesses, lips and
+  openings are modelled into it, the separate parts are few and large, and things that are
+  separate in reality meet through a visible joint. This is about integration and finish. It
+  is not a call for sloped or faceted bodies: three camera shells built that way read as
+  "generic low-poly props" beside the approved box-bodied camera. (Investigation, sections 3
+  and 7; C48, C50; C60)
 - **Principle.** Detail is welcome where it has a purpose and sits on a good form: an area that
   feels empty gets a seam, a recess or a working feature. Detail is not a substitute for shape.
   (C39, C47; C52)
@@ -65,9 +67,11 @@ PC cases, rigs, camera bodies and fittings, desk frames.
 - **Preference.** "Angular structural components and rounded functional components": said of
   the benchmark PC and asked to be carried to other assets. It holds for assembled hardware. It
   does not make every enclosure angular; a mouse's shell is smooth. (C32, read with C50)
-- **Open.** These bodies are still mostly boxes. The sci-fi pack gives the same kind of object
-  slopes, tapers, large chamfers, steps and leaning faces. We have not yet shown that we can.
-  (C55; investigation, section 3.3)
+- **Preference.** A box body is not a fault. The approved tier 4 camera's rectangular body,
+  hump and grip have "more convincing proportions, stronger product identity, better component
+  hierarchy" than sloped and faceted alternatives. New hardware starts from the approved asset
+  of its kind and improves surfaces, integration and finish where that is a real gain. (C60,
+  replacing an open question that treated boxes as the weakness)
 
 ## Moulded and soft shells
 
