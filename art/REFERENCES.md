@@ -1,0 +1,89 @@
+# References and the state of the work
+
+What to look at, how much each reference weighs, where every asset stands, and what each
+third-party pack's licence allows. The reasoning behind the weights is in [GUIDE.md](GUIDE.md).
+
+## What to look at, in order of weight
+
+1. **The sci-fi pack.** The primary reference for style and geometry (C55). Study how its bodies
+   are built; leave its subject matter and its muted palette. Good places to start:
+   - terminal 014: one console surface holding a deck, a rolled lip, a leaning screen wall with
+     a recessed bay and sloping side cheeks; five changes of direction in profile, all between
+     flat faces;
+   - vending machine 001 and generator 002: openings, notches, a lip and a handle that belong
+     to the body;
+   - security camera 013: an eight-sided housing with a tapering tail, soft only in its shading;
+   - turret 008: an angular shroud round concentric rings, top-heavy and still standing.
+
+   It is a local file, `assets/reference/packs/scifi-props/Sci-Fi_Props.blend`. Open it in a
+   scene of its own (`pipeline/blender/ref_view.py`), look at the mesh and its wireframe as
+   well as the picture, and close it again without saving.
+2. **The user's pictures for the asset in hand**: a brief's concept images, `references/user/`.
+3. **Our approved assets** (below): what the user has accepted. Successful examples, not the
+   ceiling.
+4. **The Pet Simulator picture** (`references/user/investigation-2026-12-07/`): how a top
+   simulator signals value through colour, painted pattern, glow and thick trim.
+5. **KayKit and Quaternius packs**: designed bodies on a small budget, the gradient atlas,
+   trim sheets with normal maps. Background and gameplay-prop level.
+6. **Three Roblox games and the first KayKit study**
+   ([ROBLOX_GAMES.md](archive/studies/ROBLOX_GAMES.md), [MODELS.md](archive/studies/MODELS.md)):
+   for background and environment props only.
+
+Match the reference to the job. A hero asset is not judged against an environment prop.
+
+## Approved assets
+
+Never edited. Exports (`assets/roblox-ready/<slug>/`) and scenes (`assets/blender/`) are
+git-ignored and exist on disk in the main checkout. Reviews and captures are in
+`references/renders/<folder>/`.
+
+| Asset | Approved | Built by | Why it works |
+|---|---|---|---|
+| Benchmark PC `gaming-pc-hs-v3` | C33 "perfect… officially approved" | `gaming_pc_hs_v3.py` | A frame with cut corners and large openings; a rich, well-seated middle layer (fans, card, handle, side screen); crisp chamfers; value steps between neighbours |
+| PC `gaming-pc-hs-v2` | C32, refined into the benchmark | `gaming_pc_hs_v2.py` | The balance of angular structure and round working parts |
+| Nine PC tiers `pc-tier-NN-v2` | C36 | `pc_tiers_v2.py` | One chassis grammar; each tier adds light, openings and one silhouette idea |
+| Ten cameras `camera-tier-NN-v3` | C40 (the stands were shown, not named) | `camera_tiers_v3.py`, on `camera_tiers.py` and `camera_tiers_v2.py` | Seated hardware, stepped lens rings, a base, secondary and accent colour each |
+| Desk setup `gaming-desk-v4`, `monitor-v4`, `monitor-side-v4`, `keyboard-v4`, `mouse-v4` | C43 | `desk_setup_v4.py`, on `desk_setup_v3.py` | Substantial structure, painted screens, a tactile keyboard, a mouse of lofted shells |
+| Ten desk setups, revised (`-v2`) | C45 "im a fan" | `desk_tiers_v2.py`, on `desk_tiers*.py` | Each desk shows its tier by itself; tier 8 was the user's favourite (C44); the top tiers leave realism |
+| PC version 5 `gaming-pc`, chair `gaming-chair` | C24 "perfect", C27 | `gaming_pc.py`, `desk_set.py` | The earlier, softer style; the chair's smooth upholstery on a crisp frame |
+| PC version 4 | C17 "broadly approved" | `gaming_pc_v4.py` | Superseded by version 5 |
+
+The first desk set ("Desk V2", `desk_set.py`) was the baseline from C23 to C33, and its texturing
+was liked (C25).
+
+## Judged and kept, not approved
+
+Kept exactly as judged, for comparison. Some are imported by approved scripts.
+
+| Work | Verdict |
+|---|---|
+| Cameras, first and second versions | C38 good at distance, plain close up; C39 colour flat. Both feed the approved third version |
+| Cameras, fourth collection (themed) | C47 "good", a targeted pass asked for |
+| Cameras, fifth to eighth versions | No verdict of their own. C52 restarted the collection, and C54 said the recent camera experiments showed the limits of my judgement and modelling. Treat as unsuccessful experiments |
+| Desk setup, third version | C42 very close; polished into the approved fourth |
+| Ten desk setups, first collection | C44 style good, designs revised |
+| Form studies | C49 promising technique, looks below the approved standard |
+| Nine PC tiers, first build | C29 too bubbly and toy-like; rebuilt |
+| Test PC `gaming-pc-hs` | C31 right direction, overcorrected |
+| PCs, versions 1 to 3; the style studies of C20 to C22 | Superseded; set aside by C23 |
+
+The full notes on each are in the [old index](archive/framework-until-2026-12-07/INDEX.md).
+
+## Licences
+
+The repository is public. Pack files sit in `assets/reference/packs/`, which git ignores.
+
+| Material | Author and licence | What that allows | Kept out of git? |
+|---|---|---|---|
+| Sci-fi props (`scifi-props/`) | No licence in the file. Identified, with high confidence, as ithappy studios' "Sci-Fi Props" pack, sold under a royalty-free licence that forbids resale, redistribution and repackaging | Use by the purchaser, including as a study reference. I cannot verify the purchase | Yes: the pack, and every capture of it |
+| KayKit Restaurant Bits 1.0, free (`kaykit-restaurant-bits/`) | Kay Lousberg, CC0 | Anything | Not required |
+| Quaternius Fantasy Props MegaKit, standard (`fantasy-props-megakit/`) | Quaternius, CC0 | Anything | Not required |
+| KayKit packs in `references/models/kaykit/` | Kay Lousberg, CC0 | Anything | Already in git |
+| Fantasy Weapons, free sample (`fantasy-weapons-sample/`) | Arkast Studio. No sharing, no public repositories, no use to train AI | Use in the buyer's own projects | Yes. **No longer used** as a reference or as test input |
+| Nature pack (`blends-nature/`) | No licence in the download. Probably Quaternius' "Ultimate Stylized Nature Pack" (CC0); not confirmed | Unknown until confirmed | Yes, until confirmed |
+| The Pet Simulator picture, and the user's other reference pictures | Third parties | Looking at them | Yes for new ones. Earlier ones are already on the public remote: the user's decision |
+
+Nothing from any pack is copied into an asset: no mesh, no texture. Captures that show a
+restricted pack go in `references/restricted/`, which git ignores, as it does the investigation's
+figures 1, 2, 6, 7, 8, 9, 10, 12 and 13 and the reference pictures supplied since the cameras
+began (`.gitignore` lists them).

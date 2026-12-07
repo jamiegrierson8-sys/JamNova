@@ -604,6 +604,24 @@ for was on the page.
 asset in the presentation beside the new work. Approved assets are left alone: the weaknesses
 listed in their review stay notes unless the user asks for them.
 
+**L-061 — A second family on the same grammar: twenty assets built on the first run.**
+*What:* the ten cameras and ten stands (C37) all built on the first run of a new script, because
+it calls the approved code (the benchmark's plates and sunk slots, the tiers' louvres and
+one-piece vents) through three small helpers of its own: a body that collects its pockets and
+cuts them once, a lens made of stages, and a tripod made of parameters. The faults were all
+found by looking and by the gate, not by the build: a hood collar drawn as a capped lathe was a
+solid disc across the lens; shade plates crossed the lens until they were cut with a hole; caps
+hidden inside the lens stack lay 0.01 apart; a pocket that ended exactly on a chamfer line left
+a zero-area sliver that only the export check saw (134.9 degrees of normal drift on three
+corners); the first tripods were toothpicks; two neighbouring tiers had the same body colour.
+*From now on:* a capped lathe is a solid, so use a ring wherever something must pass through.
+Never end a pocket on an existing edge or chamfer line: stop short of it. When a helper stacks
+turned parts, give every hidden cap its own depth. Thin real-world parts (legs, rods, aerials)
+want about half as much again as feels right. Capture each asset alone (hide the rest) and the
+family together: the first shows faults, the second shows which neighbours look alike. The
+audit's corner figures were made for boxes; for an asset that is nearly all tubes, say so and
+look instead of adding corners.
+
 ## Not yet verified
 
 Nothing below has been observed; treat it as a risk until it has.

@@ -1,4 +1,4 @@
-"""JamNova modelling kit: the shared helpers for building stylised props in Blender by script.
+"""JamNova modelling kit: the shared helpers that build every approved asset.
 
 Use from a build script or the Blender MCP:
 
@@ -6,37 +6,30 @@ Use from a build script or the Blender MCP:
     sys.path.insert(0, "<JamNova>/pipeline/blender")
     import jamnova_kit as kit; importlib.reload(kit)
 
-The kit is a toolbox for every modelling approach (faceted low-poly world, classic part-built,
-dark hard-surface, moulded toy: `.claude/skills/roblox-environment-artist/references/roblox-styles.md`).
-It does not choose a look. What it encodes, from the approved benchmark and the progression that
-led to it (`art/references/BENCHMARK.md`):
+What the kit does well is seated, assembled hardware:
 
-- **Structure is angular, function is round.** What holds or encloses is planes (`prism`, `ring`,
-  `loft`, `trim`); what turns, flows, is gripped or pressed is properly round (`lathe`, `pipe`,
-  `rotor`), with sides chosen for its size (`sides`) and smooth shading.
-- **Edges say how a part is made.** `edge(bm, made, size)`: "cut" leaves the corner raw,
-  "machined" and "folded" give a narrow flat chamfer, "feature" the one designed chamfer on a
-  main mass, "moulded" the wide per-piece chamfer of the moulded-toy approach. A plain box is a
-  legitimate shape; a bevel is a decision.
-- **Parts are seated and fastened.** `seat` (a pocket and the plate that sits in it, with a real
-  seam), `sunk` (slots in a one-piece plate), `shadow_gap`, `bar_handle` (a bar on bolted tabs).
-- **Value separates parts.** When an asset is coloured: `tone` maps a piece into a narrow
-  stretch of a gradient swatch (a value step, one fall of light over the asset), `flat` gives a
-  single value; `values` reports how light each object is and which neighbours merge.
-- **Figures are readings, not pass marks.** `audit(objects, approach=...)` compares with the
-  ranges for the chosen approach and asks a question when a figure is outside them.
-- Whole closed solids pushed into each other; objects split by intended Roblox colour,
-  transparency and animation; `coplanar` finds z-fighting before export.
-- Neutral grey by default. Texturing is opt-in: nothing here makes UVs, textures or coloured
-  materials unless the user asked for them on this asset; then `build_objects(..., uv="swatch")`
-  with a swatch on each Piece (art/references/TEXTURES.md).
+- outlines pushed, turned or run along a path (`prism`, `ring`, `loft`, `trim`, `lathe`, `pipe`,
+  `rotor`), with sides chosen for the form (`sides`);
+- edges treated one by one (`edge`, `chamfer`, `bevel`, with `where=`);
+- parts that sit in the body and are fastened to it (`cut`, `seat`, `sunk`, `shadow_gap`,
+  `bar_handle`);
+- gradient-atlas colouring (`write_atlas`, `tone`, `flat`, `values`) and readings (`audit`,
+  `coplanar`).
 
-Legacy defaults, kept so the approved moulded-toy assets (the desk set, PC V5, the tiers)
-rebuild exactly: `SIDES` = 10 on round forms, `chamfer()` with no width (12 % of the piece on
-every hard edge), `block`, `collar`, `stud`, `TARGETS`. They describe that one approach
-(art/references/MODELS.md). New work passes `sides=`, uses `edge`, and names its approach.
+It makes whole closed solids facing outwards (Roblox culls back faces), split into objects by
+intended Roblox colour, transparency and animation. Units are studs.
 
-Everything here is closed solids facing outwards (Roblox culls back faces). Units are studs.
+It cannot change a surface once it is made. Designed shells, organic forms, unwrapping, baking
+and hero textures are in the modules beside it: `jamnova_surface.py`, `jamnova_organic.py`,
+`jamnova_bake.py` (art/TOOLKIT.md). A surface from those goes into an asset here through
+`Surface.piece()`.
+
+The defaults in this file (10 sides, the 40-degree sharp rule, one-segment chamfers, grey with no
+UVs unless `uv=` is passed, `block`, `collar`, `stud`, `TARGETS`, `RANGES`, `EDGES`) are the
+settings the approved assets were built with, kept so that those assets rebuild exactly. They are
+not art direction. Art direction is in art/GUIDE.md, and where a comment in this file reads as a
+rule, the guide decides. The figures from `audit` are evidence to look at, never targets.
+
 Run the self-test with:  blender -b --factory-startup --python jamnova_kit.py -- --selftest
 """
 import math

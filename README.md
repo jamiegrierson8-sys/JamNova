@@ -43,8 +43,8 @@ assets/roblox-ready/<slug>/  final .glb + .fbx + manifest — the Studio upload 
 assets/previews/             a preview render per asset; QA sheets under qa/<slug>/
 assets/registry.jsonl        every prepped asset, its size, triangle count and Roblox asset ID
 worlds/<slug>/               per-environment brief, style bible, plan, captures, log
-art/                         the artistic standard: ART_STYLE.md, LESSONS_LEARNED.md, QA.md,
-                             and references/ (annotated reference images and asset renders)
+art/                         the art framework: GUIDE.md, KNOWLEDGE.md, REFERENCES.md, TOOLKIT.md;
+                             references/ (pictures, captures, reviews); archive/ (history)
 pipeline/                    Blender prep script and Luau recipes for Studio
 mcp/                         launchers, smoke test, shell tool-caller
 .claude/skills/              the environment-artist skill
@@ -57,7 +57,8 @@ backups/                     copies of every config this setup touched
 - [docs/SETUP.md](docs/SETUP.md) — what was installed and why, and how to reproduce it on another Mac
 - [docs/WORKFLOW.md](docs/WORKFLOW.md) — the asset pipeline and environment workflow in detail
 - [docs/TEST-REPORT.md](docs/TEST-REPORT.md) — what has been tested, with results, and what is still pending
-- [art/ART_STYLE.md](art/ART_STYLE.md) — the visual standard: what you have confirmed, what the agent is still assuming
-- [art/LESSONS_LEARNED.md](art/LESSONS_LEARNED.md) — mistakes, fixes and the modelling rules that came out of them
-- [art/QA.md](art/QA.md) — the check every asset goes through before it is shown to you
-- [art/references/INDEX.md](art/references/INDEX.md) — the annotated reference library
+- [art/GUIDE.md](art/GUIDE.md) — the art direction, how the agent works and judges, and how knowledge is kept
+- [art/KNOWLEDGE.md](art/KNOWLEDGE.md) — what has been learned so far, by kind of asset, with open questions
+- [art/REFERENCES.md](art/REFERENCES.md) — what the agent looks at, the state of every asset, and pack licences
+- [art/TOOLKIT.md](art/TOOLKIT.md) — the modelling toolkit and its tests
+- [art/archive/](art/archive/README.md) — your notes word for word, the earlier framework and the studies

@@ -20,9 +20,11 @@ The bible is one page that every later decision is checked against. Write it to
 Three short phrases that settle arguments, e.g. *faceted and hand-made · sun-bleached coastal ·
 readable from 60 studs*. If a choice serves none of them, it does not belong.
 
-The first pillar names the **modelling approach** from `roblox-styles.md` (faceted low-poly
-world, classic part-built, dark hard-surface, or moulded toy on request). Sections 3 and 5
-below are then filled in from that approach's recipe, not invented afresh.
+The first pillar names the world's **modelling style**, taken from the user's references for
+this place. Four styles seen in the Roblox games studied earlier (faceted low-poly world,
+classic part-built, dark hard-surface, moulded toy) are described in
+`art/archive/studies/ROBLOX_GAMES.md`; they describe those games and are not a menu to obey.
+Hero assets follow `art/GUIDE.md` whatever the world's style.
 
 ## 2. Palette
 
@@ -51,13 +53,12 @@ Record swatches as a table: name, hex, where it is used. Luau wants `Color3.from
   smooth (foliage, cloth, rope, characters), and the few places a flat chamfer is allowed
   (the outline of a hero mass; a designed plane). The same wide bevel on every edge reads as
   moulded plastic. Widths may differ where the parts are made differently (a narrow chamfer on
-  folded metal, a small one on a machined plate): say which and why (`roblox-styles.md`,
-  section 2.2).
-- **Structure and function**: structural parts angular, working parts (wheels, hinges, pipes,
-  knobs, lamps, fasteners) truly round. Say which parts of this world's assets are which.
-- **Proportion exaggeration**: name the one or two features per asset type that get enlarged
-  (a cannon's barrel and wheels, a barrel's hoops) and leave the rest ordinary. Exaggerating
-  everything reads as a toy. The dark hard-surface approach uses real proportions.
+  folded metal, a small one on a machined plate): say which and why.
+- **Structure and function**: say which parts of this world's assets are angular and which
+  are round. In assembled hardware, structure is usually angular and working parts (wheels,
+  hinges, pipes, knobs, lamps, fasteners) truly round.
+- **Proportion exaggeration**: name the features per asset type that get enlarged (a cannon's
+  barrel and wheels, a barrel's hoops). Exaggerating everything equally reads as a toy.
 - **Faceted or smooth**: flat shading for built things, smooth for grown things and for round
   working parts, and hold it.
 - **Construction grammar**: how wood, metal, stone, cloth and foliage are each built (boards
@@ -150,7 +151,7 @@ In Blender, on a copy, in this order — stop as soon as it matches:
    material, or remap the texture's hues toward the nearest swatches.
 3. **Remove baked light** — flatten value extremes in the colour map, or drop the map for flat
    colours.
-4. **Simplify** — decimate to the tier budget; delete interior and underside faces nobody sees.
+4. **Simplify** — decimate to what the asset's role needs; delete interior and underside faces nobody sees.
 5. **Match the bevel and shading rule** — flat-shade or smooth to match its neighbours.
 
 If it still stands out after that, replace it. One stubborn asset costs more cohesion than it

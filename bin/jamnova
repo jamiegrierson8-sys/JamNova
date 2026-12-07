@@ -147,13 +147,13 @@ def cmd_doctor(_args) -> int:
 
     skill = HOME / ".claude/skills/roblox-environment-artist/SKILL.md"
     add("environment artist skill", skill.exists(), str(skill.relative_to(HOME)))
-    art_files = ("ART_STYLE.md", "LESSONS_LEARNED.md", "QA.md", "references/INDEX.md")
+    art_files = ("GUIDE.md", "KNOWLEDGE.md", "REFERENCES.md", "TOOLKIT.md", "archive/record/direction.md")
     missing = [f"art/{n}" for n in art_files if not (HOME / "art" / n).exists()]
-    add("art standard, lessons, QA gate, references", not missing,
+    add("art guide, knowledge, references, toolkit, direction record", not missing,
         "art/" if not missing else "missing: " + ", ".join(missing))
     claude_md = HOME / "CLAUDE.md"
-    wired = claude_md.exists() and all(n in claude_md.read_text() for n in ("art/ART_STYLE.md", "art/LESSONS_LEARNED.md", "art/QA.md"))
-    add("CLAUDE.md points at the art standard", wired, "CLAUDE.md")
+    wired = claude_md.exists() and all(n in claude_md.read_text() for n in ("@art/GUIDE.md", "@art/KNOWLEDGE.md"))
+    add("CLAUDE.md imports the art guide", wired, "CLAUDE.md")
     wb = HOME / "vendor/world-builder/.claude/skills/build-world/SKILL.md"
     add("World Builder checkout", wb.exists(), "vendor/world-builder")
     for key in ("generated", "reference", "textures", "blender", "roblox_ready", "previews"):
@@ -300,7 +300,7 @@ def cmd_prep(args) -> int:
 
 # ----------------------------------------------------------------------------- qa
 def cmd_qa(args) -> int:
-    """Render the QA contact sheet for an asset (see art/QA.md)."""
+    """Render the QA contact sheet for an asset (only when renders are asked for; see art/GUIDE.md)."""
     if not BLENDER_BIN.exists():
         raise SystemExit(f"{BLENDER_APP} not found")
     target = Path(args.asset).expanduser()
@@ -337,7 +337,7 @@ def cmd_qa(args) -> int:
     if args.max_tris and meta["triangles"] > args.max_tris:
         print(f"  OVER BUDGET: {meta['triangles']} > {args.max_tris} triangles")
         return 2
-    print("  next: look at the sheet and work through art/QA.md before calling the asset done")
+    print("  next: look at the sheet beside the references (art/GUIDE.md, \"Judging\")")
     return 0
 
 

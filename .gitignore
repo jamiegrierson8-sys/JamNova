@@ -28,3 +28,28 @@ __pycache__/
 
 # Logs
 logs/
+
+# Restricted third-party reference material. This repository is public: see art/REFERENCES.md,
+# "Licences". Captures that show a restricted pack, and pictures supplied as references, stay local.
+art/references/restricted/
+art/references/user/investigation-2026-12-07/
+art/references/user/camera-tiers/
+art/references/user/camera-tiers-v4/
+art/references/user/modelling-methodology/
+art/archive/studies/investigation-2026-12-07/img/01-new-reference-packs.jpg
+art/archive/studies/investigation-2026-12-07/img/02-pieces-references.jpg
+art/archive/studies/investigation-2026-12-07/img/06-scifi-closeups.jpg
+art/archive/studies/investigation-2026-12-07/img/07-texture-schemes.jpg
+art/archive/studies/investigation-2026-12-07/img/08-shield-high-to-low.jpg
+art/archive/studies/investigation-2026-12-07/img/09-weapons-baked-textures.jpg
+art/archive/studies/investigation-2026-12-07/img/10-probe-bake-chain.jpg
+art/archive/studies/investigation-2026-12-07/img/12-concepts-and-what-was-built.jpg
+art/archive/studies/investigation-2026-12-07/img/13-nature-and-weapons.jpg
+# Per-model measurements of packs that are restricted or whose licence is unconfirmed. The
+# investigation's text and its summary of medians stay; the per-model files stay local.
+art/archive/studies/investigation-2026-12-07/data/scifi-props.json
+art/archive/studies/investigation-2026-12-07/data/fantasy-weapons-gameready.json
+art/archive/studies/investigation-2026-12-07/data/fantasy-weapons-hd.json
+art/archive/studies/investigation-2026-12-07/data/nature-blends.json
+art/archive/studies/investigation-2026-12-07/data/probes/shield4k.json
+art/archive/studies/investigation-2026-12-07/data/probes/shield4k-prep-manifest.json

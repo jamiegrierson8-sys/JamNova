@@ -30,7 +30,10 @@ get a letter suffix. Never overwrite a raw download; re-generate under a new slu
 
 ## 2. Budgets and hard limits
 
-| | Hero | Mid | Filler |
+Starting points for the props of an environment. They are not targets and not caps: an
+unlockable hero asset is given the geometry and texture its look needs (`art/GUIDE.md`).
+
+| | Landmark | Mid | Filler |
 |---|---|---|---|
 | Triangles per mesh | up to 10,000 | 1,500–3,000 | 150–800 |
 | Texture | 1024 | 512 | 256 or flat colour |

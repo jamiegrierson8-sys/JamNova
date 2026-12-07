@@ -44,29 +44,23 @@ the signed URL). Raw downloads are never edited.
 8. exports `.glb` and `.fbx` with embedded textures, saves a `.blend`, renders a preview
 9. writes `<slug>.manifest.json` and appends to `assets/registry.jsonl`
 
-**Build by script.** Hand-built props use `pipeline/blender/jamnova_kit.py`: planar solids
-(`prism`, `ring`, `loft`, `trim`), round working parts (`lathe`, `pipe`, `rotor`), edges chosen
-by how a part is made (`edge`), seated parts (`seat`, `sunk`), `cut`, `build_objects`, and the
-readings `audit(objects, approach=)`, `values` and `coplanar`. The framework it serves is in
-`.claude/skills/roblox-environment-artist/references/roblox-styles.md`; the approved benchmark
-built with it is described in `art/references/BENCHMARK.md`. The kit's older defaults (`block`,
-`collar`, `chamfer()` with no width, 10 sides) belong to the moulded-toy approach
-(`art/references/MODELS.md`). Self-test:
-`blender -b --factory-startup --python pipeline/blender/jamnova_kit.py -- --selftest`.
+**Build by script.** `art/TOOLKIT.md` describes the modelling toolkit under
+`pipeline/blender/`: the kit (`jamnova_kit.py`) that builds every approved asset, and the added
+modules for designed shells, organic forms, unwrapping, baking and hero textures. Its tests,
+including the one that rebuilds the approved assets, are listed there.
 
 **Measure.** `bin/jamnova measure FILE|DIR|SLUG` reports how a model is built (chamfer size per
-piece, raw corners, piece tiers, flat cuts) for comparison with the references for the chosen
-approach and with the benchmark (`art/references/benchmark/`). The figures are readings, not
-pass marks. It imports and reads only.
+piece, raw corners, piece tiers, flat cuts). The figures are evidence to look at, never targets.
+It imports and reads only.
 
 **Review.** Open `assets/previews/<slug>.png`. Reject fused parts, holes, baked shadows or a
 melted silhouette here, where it costs nothing.
 
 **Quality gate.** `bin/jamnova qa <slug> --reference image.png` renders one sheet: the
 reference beside hero, front, right, back and gameplay views, a black silhouette, and a
-"distance read" tile that shows what survives at play distance. The agent must look at it,
-critique it against `art/QA.md`, fix what it finds and record what it learned before calling
-the asset finished. Sheets are written to `assets/previews/qa/<slug>/`; the final one is filed
+"distance read" tile that shows what survives at play distance. It is made only when renders
+are asked for; day to day the agent judges by viewport capture beside the references
+(`art/GUIDE.md`, "Judging"). Sheets are written to `assets/previews/qa/<slug>/`; the final one is filed
 in `art/references/renders/<slug>/`.
 
 **Modify.** Fix or restyle in Blender (through the `blender` MCP server or by hand) on a copy,
@@ -87,8 +81,9 @@ Studs.
   Roblox's X/Y/Z order.
 - **Origin.** Bottom centre, so `PivotTo` on a ground position places the asset correctly.
 - **Slugs.** `lowercase-with-hyphens`, describing the object; variants end in a letter.
-- **Budgets.** Hero ≤ 10,000 triangles / 1024 px; mid 1,500–3,000 / 512 px; filler 150–800 /
-  256 px or flat colour.
+- **Budgets.** For environment props, as starting points: landmark up to 10,000 triangles /
+  1024 px; mid 1,500–3,000 / 512 px; filler 150–800 / 256 px or flat colour. Unlockable hero
+  assets get what their look needs, inside Roblox's limits (`art/TOOLKIT.md`).
 
 ## Building an environment
 

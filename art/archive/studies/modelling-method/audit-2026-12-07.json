@@ -1,0 +1,9395 @@
+{
+ "gaming-pc-hs-v3": {
+  "longest": 2.113,
+  "tris": 15744,
+  "pieces": 162,
+  "objects": {
+   "PCH3_Cables": {
+    "pieces": 2,
+    "tris": 312,
+    "thick": 0.02,
+    "soft": 1.0,
+    "pushed": 0
+   },
+   "PCH3_Case_Dark": {
+    "pieces": 3,
+    "tris": 68,
+    "thick": 0.019,
+    "soft": 0.0,
+    "pushed": 1
+   },
+   "PCH3_Case_Frame": {
+    "pieces": 2,
+    "tris": 294,
+    "thick": 0.025,
+    "soft": 0.01,
+    "pushed": 0
+   },
+   "PCH3_Case_Panels": {
+    "pieces": 1,
+    "tris": 240,
+    "thick": 0.019,
+    "soft": 0.01,
+    "pushed": 0
+   },
+   "PCH3_Case_Shell": {
+    "pieces": 1,
+    "tris": 376,
+    "thick": 0.022,
+    "soft": 0.02,
+    "pushed": 0
+   },
+   "PCH3_Components_Dark": {
+    "pieces": 11,
+    "tris": 636,
+    "thick": 0.019,
+    "soft": 0.11,
+    "pushed": 0
+   },
+   "PCH3_Fan_Frames": {
+    "pieces": 42,
+    "tris": 2772,
+    "thick": 0.006,
+    "soft": 0.18,
+    "pushed": 28
+   },
+   "PCH3_Fan_Rotor_01": {
+    "pieces": 1,
+    "tris": 456,
+    "thick": 0.005,
+    "soft": 0.49,
+    "pushed": 0
+   },
+   "PCH3_Fan_Rotor_02": {
+    "pieces": 1,
+    "tris": 456,
+    "thick": 0.005,
+    "soft": 0.49,
+    "pushed": 0
+   },
+   "PCH3_Fan_Rotor_03": {
+    "pieces": 1,
+    "tris": 456,
+    "thick": 0.005,
+    "soft": 0.49,
+    "pushed": 0
+   },
+   "PCH3_Fan_Rotor_04": {
+    "pieces": 1,
+    "tris": 456,
+    "thick": 0.005,
+    "soft": 0.49,
+    "pushed": 0
+   },
+   "PCH3_Fan_Rotor_05": {
+    "pieces": 1,
+    "tris": 456,
+    "thick": 0.005,
+    "soft": 0.49,
+    "pushed": 0
+   },
+   "PCH3_Fan_Rotor_06": {
+    "pieces": 1,
+    "tris": 456,
+    "thick": 0.005,
+    "soft": 0.49,
+    "pushed": 0
+   },
+   "PCH3_Fan_Rotor_07": {
+    "pieces": 1,
+    "tris": 456,
+    "thick": 0.004,
+    "soft": 0.49,
+    "pushed": 0
+   },
+   "PCH3_Fan_Rotor_08": {
+    "pieces": 1,
+    "tris": 456,
+    "thick": 0.005,
+    "soft": 0.49,
+    "pushed": 0
+   },
+   "PCH3_Fan_Rotor_09": {
+    "pieces": 1,
+    "tris": 456,
+    "thick": 0.005,
+    "soft": 0.49,
+    "pushed": 0
+   },
+   "PCH3_Glass": {
+    "pieces": 2,
+    "tris": 24,
+    "thick": 0.009,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "PCH3_Glow_Accents": {
+    "pieces": 5,
+    "tris": 168,
+    "thick": 0.009,
+    "soft": 0.09,
+    "pushed": 0
+   },
+   "PCH3_Glow_Base": {
+    "pieces": 1,
+    "tris": 40,
+    "thick": 0.022,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "PCH3_Glow_Button": {
+    "pieces": 1,
+    "tris": 60,
+    "thick": 0.01,
+    "soft": 0.28,
+    "pushed": 0
+   },
+   "PCH3_Glow_Fan_Rings": {
+    "pieces": 7,
+    "tris": 2016,
+    "thick": 0.012,
+    "soft": 0.28,
+    "pushed": 0
+   },
+   "PCH3_Glow_RAM": {
+    "pieces": 4,
+    "tris": 80,
+    "thick": 0.02,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "PCH3_Metal_Dark": {
+    "pieces": 30,
+    "tris": 2050,
+    "thick": 0.013,
+    "soft": 0.08,
+    "pushed": 10
+   },
+   "PCH3_Metal_Light": {
+    "pieces": 28,
+    "tris": 1380,
+    "thick": 0.016,
+    "soft": 0.23,
+    "pushed": 0
+   },
+   "PCH3_Motherboard": {
+    "pieces": 1,
+    "tris": 20,
+    "thick": 0.019,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "PCH3_Rubber": {
+    "pieces": 5,
+    "tris": 92,
+    "thick": 0.016,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "PCH3_Screen": {
+    "pieces": 1,
+    "tris": 12,
+    "thick": 0.014,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "PCH3_Trim": {
+    "pieces": 4,
+    "tris": 576,
+    "thick": 0.021,
+    "soft": 0.12,
+    "pushed": 0
+   },
+   "PCH3_Tubes": {
+    "pieces": 2,
+    "tris": 424,
+    "thick": 0.037,
+    "soft": 1.0,
+    "pushed": 0
+   }
+  },
+  "pushed": [
+   [
+    "PCH3_Case_Dark",
+    "PCH3_Case_Dark",
+    0.009
+   ],
+   [
+    "PCH3_Case_Dark",
+    "PCH3_Case_Shell",
+    0.006
+   ],
+   [
+    "PCH3_Case_Dark",
+    "PCH3_Case_Frame",
+    0.016
+   ],
+   [
+    "PCH3_Case_Frame",
+    "PCH3_Metal_Dark",
+    0.006
+   ],
+   [
+    "PCH3_Case_Panels",
+    "PCH3_Metal_Light",
+    0.005
+   ],
+   [
+    "PCH3_Case_Panels",
+    "PCH3_Metal_Light",
+    0.005
+   ],
+   [
+    "PCH3_Case_Shell",
+    "PCH3_Glass",
+    0.016
+   ],
+   [
+    "PCH3_Case_Shell",
+    "PCH3_Glass",
+    0.016
+   ],
+   [
+    "PCH3_Case_Shell",
+    "PCH3_Glow_Accents",
+    0.007
+   ],
+   [
+    "PCH3_Case_Shell",
+    "PCH3_Metal_Dark",
+    0.004
+   ],
+   [
+    "PCH3_Case_Shell",
+    "PCH3_Metal_Dark",
+    0.004
+   ],
+   [
+    "PCH3_Case_Shell",
+    "PCH3_Metal_Dark",
+    0.004
+   ],
+   [
+    "PCH3_Case_Shell",
+    "PCH3_Metal_Dark",
+    0.004
+   ],
+   [
+    "PCH3_Case_Shell",
+    "PCH3_Screen",
+    0.008
+   ],
+   [
+    "PCH3_Case_Shell",
+    "PCH3_Trim",
+    0.011
+   ],
+   [
+    "PCH3_Case_Shell",
+    "PCH3_Trim",
+    0.011
+   ],
+   [
+    "PCH3_Case_Shell",
+    "PCH3_Trim",
+    0.009
+   ],
+   [
+    "PCH3_Case_Shell",
+    "PCH3_Trim",
+    0.011
+   ],
+   [
+    "PCH3_Components_Dark",
+    "PCH3_Metal_Dark",
+    0.006
+   ],
+   [
+    "PCH3_Components_Dark",
+    "PCH3_Metal_Light",
+    0.013
+   ],
+   [
+    "PCH3_Components_Dark",
+    "PCH3_Tubes",
+    0.006
+   ],
+   [
+    "PCH3_Components_Dark",
+    "PCH3_Tubes",
+    0.006
+   ],
+   [
+    "PCH3_Components_Dark",
+    "PCH3_Rubber",
+    0.006
+   ],
+   [
+    "PCH3_Components_Dark",
+    "PCH3_Rubber",
+    0.006
+   ],
+   [
+    "PCH3_Components_Dark",
+    "PCH3_Rubber",
+    0.006
+   ],
+   [
+    "PCH3_Components_Dark",
+    "PCH3_Rubber",
+    0.006
+   ],
+   [
+    "PCH3_Fan_Frames",
+    "PCH3_Fan_Frames",
+    0.007
+   ],
+   [
+    "PCH3_Fan_Frames",
+    "PCH3_Fan_Frames",
+    0.007
+   ],
+   [
+    "PCH3_Fan_Frames",
+    "PCH3_Fan_Frames",
+    0.007
+   ],
+   [
+    "PCH3_Fan_Frames",
+    "PCH3_Fan_Frames",
+    0.007
+   ],
+   [
+    "PCH3_Fan_Frames",
+    "PCH3_Fan_Frames",
+    0.007
+   ],
+   [
+    "PCH3_Fan_Frames",
+    "PCH3_Fan_Frames",
+    0.007
+   ],
+   [
+    "PCH3_Fan_Frames",
+    "PCH3_Fan_Frames",
+    0.007
+   ],
+   [
+    "PCH3_Fan_Frames",
+    "PCH3_Fan_Frames",
+    0.007
+   ],
+   [
+    "PCH3_Fan_Frames",
+    "PCH3_Fan_Frames",
+    0.007
+   ],
+   [
+    "PCH3_Fan_Frames",
+    "PCH3_Fan_Frames",
+    0.007
+   ],
+   [
+    "PCH3_Fan_Frames",
+    "PCH3_Fan_Frames",
+    0.007
+   ],
+   [
+    "PCH3_Fan_Frames",
+    "PCH3_Fan_Frames",
+    0.007
+   ],
+   [
+    "PCH3_Fan_Frames",
+    "PCH3_Fan_Frames",
+    0.007
+   ],
+   [
+    "PCH3_Fan_Frames",
+    "PCH3_Fan_Frames",
+    0.007
+   ],
+   [
+    "PCH3_Fan_Frames",
+    "PCH3_Fan_Frames",
+    0.007
+   ],
+   [
+    "PCH3_Fan_Frames",
+    "PCH3_Fan_Frames",
+    0.007
+   ],
+   [
+    "PCH3_Fan_Frames",
+    "PCH3_Fan_Frames",
+    0.007
+   ],
+   [
+    "PCH3_Fan_Frames",
+    "PCH3_Fan_Frames",
+    0.007
+   ],
+   [
+    "PCH3_Fan_Frames",
+    "PCH3_Fan_Frames",
+    0.007
+   ],
+   [
+    "PCH3_Fan_Frames",
+    "PCH3_Fan_Frames",
+    0.007
+   ],
+   [
+    "PCH3_Fan_Frames",
+    "PCH3_Fan_Frames",
+    0.007
+   ],
+   [
+    "PCH3_Fan_Frames",
+    "PCH3_Fan_Frames",
+    0.007
+   ],
+   [
+    "PCH3_Fan_Frames",
+    "PCH3_Fan_Frames",
+    0.007
+   ],
+   [
+    "PCH3_Fan_Frames",
+    "PCH3_Fan_Frames",
+    0.007
+   ],
+   [
+    "PCH3_Fan_Frames",
+    "PCH3_Fan_Frames",
+    0.006
+   ],
+   [
+    "PCH3_Fan_Frames",
+    "PCH3_Fan_Frames",
+    0.006
+   ],
+   [
+    "PCH3_Fan_Frames",
+    "PCH3_Fan_Frames",
+    0.006
+   ],
+   [
+    "PCH3_Fan_Frames",
+    "PCH3_Fan_Frames",
+    0.006
+   ],
+   [
+    "PCH3_Glow_Button",
+    "PCH3_Metal_Light",
+    0.01
+   ],
+   [
+    "PCH3_Metal_Dark",
+    "PCH3_Metal_Dark",
+    0.004
+   ],
+   [
+    "PCH3_Metal_Dark",
+    "PCH3_Metal_Dark",
+    0.007
+   ],
+   [
+    "PCH3_Metal_Dark",
+    "PCH3_Trim",
+    0.008
+   ],
+   [
+    "PCH3_Metal_Dark",
+    "PCH3_Metal_Dark",
+    0.004
+   ],
+   [
+    "PCH3_Metal_Dark",
+    "PCH3_Metal_Dark",
+    0.007
+   ],
+   [
+    "PCH3_Metal_Dark",
+    "PCH3_Trim",
+    0.008
+   ],
+   [
+    "PCH3_Metal_Dark",
+    "PCH3_Metal_Dark",
+    0.004
+   ],
+   [
+    "PCH3_Metal_Dark",
+    "PCH3_Metal_Dark",
+    0.007
+   ],
+   [
+    "PCH3_Metal_Dark",
+    "PCH3_Trim",
+    0.008
+   ],
+   [
+    "PCH3_Metal_Dark",
+    "PCH3_Metal_Dark",
+    0.004
+   ],
+   [
+    "PCH3_Metal_Dark",
+    "PCH3_Metal_Dark",
+    0.007
+   ],
+   [
+    "PCH3_Metal_Dark",
+    "PCH3_Trim",
+    0.008
+   ],
+   [
+    "PCH3_Metal_Dark",
+    "PCH3_Metal_Light",
+    0.005
+   ],
+   [
+    "PCH3_Metal_Dark",
+    "PCH3_Metal_Light",
+    0.005
+   ],
+   [
+    "PCH3_Metal_Dark",
+    "PCH3_Metal_Light",
+    0.005
+   ],
+   [
+    "PCH3_Metal_Dark",
+    "PCH3_Metal_Light",
+    0.005
+   ],
+   [
+    "PCH3_Metal_Dark",
+    "PCH3_Metal_Light",
+    0.005
+   ],
+   [
+    "PCH3_Metal_Dark",
+    "PCH3_Metal_Light",
+    0.005
+   ],
+   [
+    "PCH3_Metal_Dark",
+    "PCH3_Metal_Light",
+    0.005
+   ],
+   [
+    "PCH3_Metal_Dark",
+    "PCH3_Metal_Light",
+    0.005
+   ],
+   [
+    "PCH3_Metal_Dark",
+    "PCH3_Metal_Light",
+    0.005
+   ],
+   [
+    "PCH3_Metal_Dark",
+    "PCH3_Metal_Dark",
+    0.01
+   ],
+   [
+    "PCH3_Metal_Dark",
+    "PCH3_Metal_Dark",
+    0.006
+   ],
+   [
+    "PCH3_Metal_Dark",
+    "PCH3_Tubes",
+    0.006
+   ],
+   [
+    "PCH3_Metal_Dark",
+    "PCH3_Tubes",
+    0.006
+   ],
+   [
+    "PCH3_Metal_Light",
+    "PCH3_Tubes",
+    0.01
+   ],
+   [
+    "PCH3_Metal_Light",
+    "PCH3_Tubes",
+    0.018
+   ],
+   [
+    "PCH3_Metal_Light",
+    "PCH3_Tubes",
+    0.01
+   ],
+   [
+    "PCH3_Metal_Light",
+    "PCH3_Tubes",
+    0.018
+   ]
+  ],
+  "blobs": [],
+  "slight": [
+   [
+    "PCH3_Cables",
+    0.02,
+    13.6
+   ],
+   [
+    "PCH3_Cables",
+    0.02,
+    13.2
+   ],
+   [
+    "PCH3_Case_Frame",
+    0.025,
+    40.3
+   ],
+   [
+    "PCH3_Case_Panels",
+    0.019,
+    55.1
+   ],
+   [
+    "PCH3_Fan_Rotor_01",
+    0.005,
+    29.6
+   ],
+   [
+    "PCH3_Fan_Rotor_02",
+    0.005,
+    29.6
+   ],
+   [
+    "PCH3_Fan_Rotor_03",
+    0.005,
+    29.6
+   ],
+   [
+    "PCH3_Fan_Rotor_04",
+    0.005,
+    29.6
+   ],
+   [
+    "PCH3_Fan_Rotor_05",
+    0.005,
+    29.6
+   ],
+   [
+    "PCH3_Fan_Rotor_06",
+    0.005,
+    29.6
+   ],
+   [
+    "PCH3_Fan_Rotor_08",
+    0.005,
+    29.6
+   ],
+   [
+    "PCH3_Fan_Rotor_09",
+    0.005,
+    29.6
+   ],
+   [
+    "PCH3_Metal_Dark",
+    0.024,
+    9.7
+   ],
+   [
+    "PCH3_Metal_Dark",
+    0.024,
+    9.7
+   ],
+   [
+    "PCH3_Metal_Dark",
+    0.024,
+    19.7
+   ],
+   [
+    "PCH3_Metal_Dark",
+    0.024,
+    18.2
+   ],
+   [
+    "PCH3_Motherboard",
+    0.019,
+    47.9
+   ],
+   [
+    "PCH3_Tubes",
+    0.037,
+    7.0
+   ]
+  ],
+  "floor": [
+   [
+    "PCH3_Cables",
+    0.02
+   ],
+   [
+    "PCH3_Cables",
+    0.02
+   ],
+   [
+    "PCH3_Case_Frame",
+    0.025
+   ],
+   [
+    "PCH3_Case_Panels",
+    0.019
+   ],
+   [
+    "PCH3_Fan_Rotor_01",
+    0.005
+   ],
+   [
+    "PCH3_Fan_Rotor_02",
+    0.005
+   ],
+   [
+    "PCH3_Fan_Rotor_03",
+    0.005
+   ],
+   [
+    "PCH3_Fan_Rotor_04",
+    0.005
+   ],
+   [
+    "PCH3_Fan_Rotor_05",
+    0.005
+   ],
+   [
+    "PCH3_Fan_Rotor_06",
+    0.005
+   ],
+   [
+    "PCH3_Fan_Rotor_08",
+    0.005
+   ],
+   [
+    "PCH3_Fan_Rotor_09",
+    0.005
+   ],
+   [
+    "PCH3_Metal_Dark",
+    0.024
+   ],
+   [
+    "PCH3_Metal_Dark",
+    0.024
+   ],
+   [
+    "PCH3_Metal_Dark",
+    0.024
+   ],
+   [
+    "PCH3_Metal_Dark",
+    0.024
+   ],
+   [
+    "PCH3_Motherboard",
+    0.019
+   ]
+  ],
+  "plates": 132,
+  "shading": {
+   "hard": 0.44,
+   "mixed": 0.51,
+   "smooth": 0.05
+  },
+  "questions": []
+ },
+ "pc-tier-09-v2": {
+  "longest": 2.633,
+  "tris": 17598,
+  "pieces": 172,
+  "objects": {
+   "PC09v2_Cables": {
+    "pieces": 4,
+    "tris": 624,
+    "thick": 0.016,
+    "soft": 1.0,
+    "pushed": 0
+   },
+   "PC09v2_Case_Dark": {
+    "pieces": 3,
+    "tris": 68,
+    "thick": 0.015,
+    "soft": 0.0,
+    "pushed": 1
+   },
+   "PC09v2_Case_Frame": {
+    "pieces": 2,
+    "tris": 296,
+    "thick": 0.035,
+    "soft": 0.01,
+    "pushed": 0
+   },
+   "PC09v2_Case_Panels": {
+    "pieces": 1,
+    "tris": 288,
+    "thick": 0.019,
+    "soft": 0.01,
+    "pushed": 0
+   },
+   "PC09v2_Case_Shell": {
+    "pieces": 1,
+    "tris": 392,
+    "thick": 0.018,
+    "soft": 0.02,
+    "pushed": 0
+   },
+   "PC09v2_Components_Dark": {
+    "pieces": 12,
+    "tris": 738,
+    "thick": 0.025,
+    "soft": 0.13,
+    "pushed": 0
+   },
+   "PC09v2_Fan_Frames": {
+    "pieces": 42,
+    "tris": 2772,
+    "thick": 0.005,
+    "soft": 0.18,
+    "pushed": 28
+   },
+   "PC09v2_Fan_Rotor_01": {
+    "pieces": 1,
+    "tris": 456,
+    "thick": 0.005,
+    "soft": 0.49,
+    "pushed": 0
+   },
+   "PC09v2_Fan_Rotor_02": {
+    "pieces": 1,
+    "tris": 456,
+    "thick": 0.005,
+    "soft": 0.49,
+    "pushed": 0
+   },
+   "PC09v2_Fan_Rotor_03": {
+    "pieces": 1,
+    "tris": 456,
+    "thick": 0.005,
+    "soft": 0.49,
+    "pushed": 0
+   },
+   "PC09v2_Fan_Rotor_04": {
+    "pieces": 1,
+    "tris": 456,
+    "thick": 0.004,
+    "soft": 0.49,
+    "pushed": 0
+   },
+   "PC09v2_Fan_Rotor_05": {
+    "pieces": 1,
+    "tris": 456,
+    "thick": 0.004,
+    "soft": 0.49,
+    "pushed": 0
+   },
+   "PC09v2_Fan_Rotor_06": {
+    "pieces": 1,
+    "tris": 456,
+    "thick": 0.004,
+    "soft": 0.49,
+    "pushed": 0
+   },
+   "PC09v2_Fan_Rotor_07": {
+    "pieces": 1,
+    "tris": 456,
+    "thick": 0.003,
+    "soft": 0.49,
+    "pushed": 0
+   },
+   "PC09v2_Fan_Rotor_08": {
+    "pieces": 1,
+    "tris": 456,
+    "thick": 0.004,
+    "soft": 0.49,
+    "pushed": 0
+   },
+   "PC09v2_Fan_Rotor_09": {
+    "pieces": 1,
+    "tris": 456,
+    "thick": 0.004,
+    "soft": 0.49,
+    "pushed": 0
+   },
+   "PC09v2_Fan_Rotor_10": {
+    "pieces": 1,
+    "tris": 456,
+    "thick": 0.004,
+    "soft": 0.49,
+    "pushed": 0
+   },
+   "PC09v2_Fan_Rotor_11": {
+    "pieces": 1,
+    "tris": 456,
+    "thick": 0.004,
+    "soft": 0.49,
+    "pushed": 0
+   },
+   "PC09v2_Glass": {
+    "pieces": 2,
+    "tris": 24,
+    "thick": 0.008,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "PC09v2_Glow_Accents": {
+    "pieces": 6,
+    "tris": 188,
+    "thick": 0.007,
+    "soft": 0.08,
+    "pushed": 0
+   },
+   "PC09v2_Glow_Base": {
+    "pieces": 1,
+    "tris": 40,
+    "thick": 0.018,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "PC09v2_Glow_Button": {
+    "pieces": 1,
+    "tris": 60,
+    "thick": 0.008,
+    "soft": 0.28,
+    "pushed": 0
+   },
+   "PC09v2_Glow_Fan_Rings": {
+    "pieces": 7,
+    "tris": 2016,
+    "thick": 0.01,
+    "soft": 0.28,
+    "pushed": 0
+   },
+   "PC09v2_Glow_RAM": {
+    "pieces": 4,
+    "tris": 80,
+    "thick": 0.016,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "PC09v2_Metal_Dark": {
+    "pieces": 30,
+    "tris": 2266,
+    "thick": 0.01,
+    "soft": 0.07,
+    "pushed": 6
+   },
+   "PC09v2_Metal_Light": {
+    "pieces": 31,
+    "tris": 1200,
+    "thick": 0.013,
+    "soft": 0.25,
+    "pushed": 0
+   },
+   "PC09v2_Motherboard": {
+    "pieces": 1,
+    "tris": 20,
+    "thick": 0.015,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "PC09v2_Rubber": {
+    "pieces": 1,
+    "tris": 12,
+    "thick": 0.013,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "PC09v2_Screen": {
+    "pieces": 1,
+    "tris": 12,
+    "thick": 0.011,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "PC09v2_Supply_Cover": {
+    "pieces": 2,
+    "tris": 170,
+    "thick": 0.015,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "PC09v2_Trim": {
+    "pieces": 1,
+    "tris": 288,
+    "thick": 0.018,
+    "soft": 0.23,
+    "pushed": 0
+   },
+   "PC09v2_Trim_Gold": {
+    "pieces": 6,
+    "tris": 604,
+    "thick": 0.017,
+    "soft": 0.05,
+    "pushed": 0
+   },
+   "PC09v2_Tubes": {
+    "pieces": 2,
+    "tris": 424,
+    "thick": 0.029,
+    "soft": 1.0,
+    "pushed": 0
+   }
+  },
+  "pushed": [
+   [
+    "PC09v2_Case_Dark",
+    "PC09v2_Case_Dark",
+    0.008
+   ],
+   [
+    "PC09v2_Case_Dark",
+    "PC09v2_Case_Frame",
+    0.013
+   ],
+   [
+    "PC09v2_Case_Dark",
+    "PC09v2_Case_Shell",
+    0.005
+   ],
+   [
+    "PC09v2_Case_Shell",
+    "PC09v2_Glass",
+    0.013
+   ],
+   [
+    "PC09v2_Case_Shell",
+    "PC09v2_Glass",
+    0.013
+   ],
+   [
+    "PC09v2_Case_Shell",
+    "PC09v2_Glow_Accents",
+    0.006
+   ],
+   [
+    "PC09v2_Case_Shell",
+    "PC09v2_Screen",
+    0.005
+   ],
+   [
+    "PC09v2_Case_Shell",
+    "PC09v2_Trim",
+    0.009
+   ],
+   [
+    "PC09v2_Case_Shell",
+    "PC09v2_Trim_Gold",
+    0.009
+   ],
+   [
+    "PC09v2_Case_Shell",
+    "PC09v2_Trim_Gold",
+    0.009
+   ],
+   [
+    "PC09v2_Case_Shell",
+    "PC09v2_Trim_Gold",
+    0.008
+   ],
+   [
+    "PC09v2_Components_Dark",
+    "PC09v2_Metal_Dark",
+    0.005
+   ],
+   [
+    "PC09v2_Components_Dark",
+    "PC09v2_Metal_Light",
+    0.01
+   ],
+   [
+    "PC09v2_Components_Dark",
+    "PC09v2_Metal_Dark",
+    0.005
+   ],
+   [
+    "PC09v2_Components_Dark",
+    "PC09v2_Metal_Light",
+    0.01
+   ],
+   [
+    "PC09v2_Components_Dark",
+    "PC09v2_Tubes",
+    0.005
+   ],
+   [
+    "PC09v2_Components_Dark",
+    "PC09v2_Tubes",
+    0.005
+   ],
+   [
+    "PC09v2_Components_Dark",
+    "PC09v2_Rubber",
+    0.005
+   ],
+   [
+    "PC09v2_Components_Dark",
+    "PC09v2_Rubber",
+    0.005
+   ],
+   [
+    "PC09v2_Components_Dark",
+    "PC09v2_Rubber",
+    0.005
+   ],
+   [
+    "PC09v2_Components_Dark",
+    "PC09v2_Rubber",
+    0.005
+   ],
+   [
+    "PC09v2_Fan_Frames",
+    "PC09v2_Fan_Frames",
+    0.007
+   ],
+   [
+    "PC09v2_Fan_Frames",
+    "PC09v2_Fan_Frames",
+    0.007
+   ],
+   [
+    "PC09v2_Fan_Frames",
+    "PC09v2_Fan_Frames",
+    0.007
+   ],
+   [
+    "PC09v2_Fan_Frames",
+    "PC09v2_Fan_Frames",
+    0.007
+   ],
+   [
+    "PC09v2_Fan_Frames",
+    "PC09v2_Fan_Frames",
+    0.007
+   ],
+   [
+    "PC09v2_Fan_Frames",
+    "PC09v2_Fan_Frames",
+    0.007
+   ],
+   [
+    "PC09v2_Fan_Frames",
+    "PC09v2_Fan_Frames",
+    0.007
+   ],
+   [
+    "PC09v2_Fan_Frames",
+    "PC09v2_Fan_Frames",
+    0.007
+   ],
+   [
+    "PC09v2_Fan_Frames",
+    "PC09v2_Fan_Frames",
+    0.007
+   ],
+   [
+    "PC09v2_Fan_Frames",
+    "PC09v2_Fan_Frames",
+    0.007
+   ],
+   [
+    "PC09v2_Fan_Frames",
+    "PC09v2_Fan_Frames",
+    0.007
+   ],
+   [
+    "PC09v2_Fan_Frames",
+    "PC09v2_Fan_Frames",
+    0.007
+   ],
+   [
+    "PC09v2_Fan_Frames",
+    "PC09v2_Fan_Frames",
+    0.006
+   ],
+   [
+    "PC09v2_Fan_Frames",
+    "PC09v2_Fan_Frames",
+    0.006
+   ],
+   [
+    "PC09v2_Fan_Frames",
+    "PC09v2_Fan_Frames",
+    0.006
+   ],
+   [
+    "PC09v2_Fan_Frames",
+    "PC09v2_Fan_Frames",
+    0.006
+   ],
+   [
+    "PC09v2_Fan_Frames",
+    "PC09v2_Fan_Frames",
+    0.006
+   ],
+   [
+    "PC09v2_Fan_Frames",
+    "PC09v2_Fan_Frames",
+    0.006
+   ],
+   [
+    "PC09v2_Fan_Frames",
+    "PC09v2_Fan_Frames",
+    0.006
+   ],
+   [
+    "PC09v2_Fan_Frames",
+    "PC09v2_Fan_Frames",
+    0.006
+   ],
+   [
+    "PC09v2_Fan_Frames",
+    "PC09v2_Fan_Frames",
+    0.006
+   ],
+   [
+    "PC09v2_Fan_Frames",
+    "PC09v2_Fan_Frames",
+    0.006
+   ],
+   [
+    "PC09v2_Fan_Frames",
+    "PC09v2_Fan_Frames",
+    0.006
+   ],
+   [
+    "PC09v2_Fan_Frames",
+    "PC09v2_Fan_Frames",
+    0.006
+   ],
+   [
+    "PC09v2_Fan_Frames",
+    "PC09v2_Fan_Frames",
+    0.005
+   ],
+   [
+    "PC09v2_Fan_Frames",
+    "PC09v2_Fan_Frames",
+    0.005
+   ],
+   [
+    "PC09v2_Fan_Frames",
+    "PC09v2_Fan_Frames",
+    0.005
+   ],
+   [
+    "PC09v2_Fan_Frames",
+    "PC09v2_Fan_Frames",
+    0.005
+   ],
+   [
+    "PC09v2_Glow_Button",
+    "PC09v2_Metal_Light",
+    0.008
+   ],
+   [
+    "PC09v2_Metal_Dark",
+    "PC09v2_Metal_Dark",
+    0.006
+   ],
+   [
+    "PC09v2_Metal_Dark",
+    "PC09v2_Trim",
+    0.006
+   ],
+   [
+    "PC09v2_Metal_Dark",
+    "PC09v2_Metal_Dark",
+    0.006
+   ],
+   [
+    "PC09v2_Metal_Dark",
+    "PC09v2_Trim",
+    0.006
+   ],
+   [
+    "PC09v2_Metal_Dark",
+    "PC09v2_Metal_Dark",
+    0.006
+   ],
+   [
+    "PC09v2_Metal_Dark",
+    "PC09v2_Trim",
+    0.006
+   ],
+   [
+    "PC09v2_Metal_Dark",
+    "PC09v2_Metal_Dark",
+    0.006
+   ],
+   [
+    "PC09v2_Metal_Dark",
+    "PC09v2_Trim",
+    0.006
+   ],
+   [
+    "PC09v2_Metal_Dark",
+    "PC09v2_Metal_Dark",
+    0.008
+   ],
+   [
+    "PC09v2_Metal_Dark",
+    "PC09v2_Metal_Dark",
+    0.005
+   ],
+   [
+    "PC09v2_Metal_Dark",
+    "PC09v2_Tubes",
+    0.005
+   ],
+   [
+    "PC09v2_Metal_Dark",
+    "PC09v2_Tubes",
+    0.005
+   ],
+   [
+    "PC09v2_Metal_Light",
+    "PC09v2_Tubes",
+    0.015
+   ],
+   [
+    "PC09v2_Metal_Light",
+    "PC09v2_Tubes",
+    0.015
+   ],
+   [
+    "PC09v2_Metal_Light",
+    "PC09v2_Tubes",
+    0.008
+   ],
+   [
+    "PC09v2_Metal_Light",
+    "PC09v2_Tubes",
+    0.015
+   ]
+  ],
+  "blobs": [],
+  "slight": [
+   [
+    "PC09v2_Cables",
+    0.016,
+    13.6
+   ],
+   [
+    "PC09v2_Cables",
+    0.016,
+    13.6
+   ],
+   [
+    "PC09v2_Case_Frame",
+    0.035,
+    25.4
+   ],
+   [
+    "PC09v2_Fan_Rotor_08",
+    0.004,
+    29.6
+   ],
+   [
+    "PC09v2_Fan_Rotor_09",
+    0.004,
+    29.6
+   ],
+   [
+    "PC09v2_Fan_Rotor_10",
+    0.004,
+    29.6
+   ],
+   [
+    "PC09v2_Fan_Rotor_11",
+    0.004,
+    29.6
+   ],
+   [
+    "PC09v2_Metal_Dark",
+    0.019,
+    9.7
+   ],
+   [
+    "PC09v2_Metal_Dark",
+    0.019,
+    19.7
+   ],
+   [
+    "PC09v2_Metal_Dark",
+    0.019,
+    19.7
+   ],
+   [
+    "PC09v2_Metal_Dark",
+    0.019,
+    18.2
+   ],
+   [
+    "PC09v2_Motherboard",
+    0.015,
+    56.6
+   ],
+   [
+    "PC09v2_Tubes",
+    0.029,
+    7.0
+   ]
+  ],
+  "floor": [
+   [
+    "PC09v2_Cables",
+    0.016
+   ],
+   [
+    "PC09v2_Cables",
+    0.016
+   ],
+   [
+    "PC09v2_Fan_Rotor_08",
+    0.004
+   ],
+   [
+    "PC09v2_Fan_Rotor_09",
+    0.004
+   ],
+   [
+    "PC09v2_Fan_Rotor_10",
+    0.004
+   ],
+   [
+    "PC09v2_Fan_Rotor_11",
+    0.004
+   ],
+   [
+    "PC09v2_Metal_Dark",
+    0.019
+   ],
+   [
+    "PC09v2_Metal_Dark",
+    0.019
+   ],
+   [
+    "PC09v2_Metal_Dark",
+    0.019
+   ],
+   [
+    "PC09v2_Metal_Dark",
+    0.019
+   ],
+   [
+    "PC09v2_Metal_Dark",
+    0.03
+   ],
+   [
+    "PC09v2_Metal_Dark",
+    0.03
+   ],
+   [
+    "PC09v2_Metal_Dark",
+    0.03
+   ],
+   [
+    "PC09v2_Metal_Dark",
+    0.03
+   ],
+   [
+    "PC09v2_Motherboard",
+    0.015
+   ],
+   [
+    "PC09v2_Tubes",
+    0.029
+   ]
+  ],
+  "plates": 148,
+  "shading": {
+   "hard": 0.43,
+   "mixed": 0.51,
+   "smooth": 0.06
+  },
+  "questions": []
+ },
+ "gaming-chair": {
+  "longest": 5.273,
+  "tris": 7396,
+  "pieces": 55,
+  "objects": {
+   "Chair_Fabric": {
+    "pieces": 6,
+    "tris": 2232,
+    "thick": 0.049,
+    "soft": 0.92,
+    "pushed": 10
+   },
+   "Chair_Frame": {
+    "pieces": 1,
+    "tris": 140,
+    "thick": 0.027,
+    "soft": 0.1,
+    "pushed": 0
+   },
+   "Chair_Glow": {
+    "pieces": 5,
+    "tris": 388,
+    "thick": 0.018,
+    "soft": 0.13,
+    "pushed": 2
+   },
+   "Chair_Metal": {
+    "pieces": 3,
+    "tris": 192,
+    "thick": 0.038,
+    "soft": 0.42,
+    "pushed": 0
+   },
+   "Chair_Rubber": {
+    "pieces": 7,
+    "tris": 1004,
+    "thick": 0.044,
+    "soft": 0.81,
+    "pushed": 0
+   },
+   "Chair_Shell": {
+    "pieces": 17,
+    "tris": 2496,
+    "thick": 0.013,
+    "soft": 0.53,
+    "pushed": 15
+   },
+   "Chair_Trim": {
+    "pieces": 16,
+    "tris": 944,
+    "thick": 0.013,
+    "soft": 0.27,
+    "pushed": 0
+   }
+  },
+  "pushed": [
+   [
+    "Chair_Fabric",
+    "Chair_Fabric",
+    0.035
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Fabric",
+    0.035
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Fabric",
+    0.006
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Fabric",
+    0.006
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Glow",
+    0.025
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Glow",
+    0.025
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Shell",
+    0.006
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Shell",
+    0.012
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Shell",
+    0.007
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Shell",
+    0.007
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Trim",
+    0.006
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Fabric",
+    0.021
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Fabric",
+    0.03
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Glow",
+    0.006
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Glow",
+    0.025
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Shell",
+    0.013
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Shell",
+    0.013
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Shell",
+    0.011
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Fabric",
+    0.022
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Fabric",
+    0.031
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Glow",
+    0.006
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Glow",
+    0.023
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Shell",
+    0.013
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Shell",
+    0.013
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Shell",
+    0.011
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Fabric",
+    0.04
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Fabric",
+    0.039
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Glow",
+    0.019
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Glow",
+    0.019
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Shell",
+    0.015
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Shell",
+    0.008
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Trim",
+    0.006
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Trim",
+    0.006
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Trim",
+    0.006
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Trim",
+    0.006
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Trim",
+    0.006
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Glow",
+    0.032
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Shell",
+    0.006
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Glow",
+    0.032
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Shell",
+    0.006
+   ],
+   [
+    "Chair_Frame",
+    "Chair_Glow",
+    0.008
+   ],
+   [
+    "Chair_Frame",
+    "Chair_Shell",
+    0.011
+   ],
+   [
+    "Chair_Glow",
+    "Chair_Glow",
+    0.005
+   ],
+   [
+    "Chair_Glow",
+    "Chair_Glow",
+    0.005
+   ],
+   [
+    "Chair_Metal",
+    "Chair_Shell",
+    0.011
+   ],
+   [
+    "Chair_Metal",
+    "Chair_Shell",
+    0.032
+   ],
+   [
+    "Chair_Metal",
+    "Chair_Shell",
+    0.015
+   ],
+   [
+    "Chair_Metal",
+    "Chair_Shell",
+    0.008
+   ],
+   [
+    "Chair_Metal",
+    "Chair_Shell",
+    0.008
+   ],
+   [
+    "Chair_Rubber",
+    "Chair_Shell",
+    0.024
+   ],
+   [
+    "Chair_Rubber",
+    "Chair_Trim",
+    0.005
+   ],
+   [
+    "Chair_Rubber",
+    "Chair_Trim",
+    0.005
+   ],
+   [
+    "Chair_Rubber",
+    "Chair_Shell",
+    0.024
+   ],
+   [
+    "Chair_Rubber",
+    "Chair_Trim",
+    0.005
+   ],
+   [
+    "Chair_Rubber",
+    "Chair_Trim",
+    0.005
+   ],
+   [
+    "Chair_Rubber",
+    "Chair_Shell",
+    0.024
+   ],
+   [
+    "Chair_Rubber",
+    "Chair_Trim",
+    0.005
+   ],
+   [
+    "Chair_Rubber",
+    "Chair_Trim",
+    0.005
+   ],
+   [
+    "Chair_Rubber",
+    "Chair_Shell",
+    0.024
+   ],
+   [
+    "Chair_Rubber",
+    "Chair_Trim",
+    0.005
+   ],
+   [
+    "Chair_Rubber",
+    "Chair_Trim",
+    0.005
+   ],
+   [
+    "Chair_Rubber",
+    "Chair_Shell",
+    0.024
+   ],
+   [
+    "Chair_Rubber",
+    "Chair_Trim",
+    0.005
+   ],
+   [
+    "Chair_Rubber",
+    "Chair_Trim",
+    0.005
+   ],
+   [
+    "Chair_Rubber",
+    "Chair_Shell",
+    0.006
+   ],
+   [
+    "Chair_Rubber",
+    "Chair_Shell",
+    0.006
+   ],
+   [
+    "Chair_Shell",
+    "Chair_Shell",
+    0.03
+   ],
+   [
+    "Chair_Shell",
+    "Chair_Shell",
+    0.03
+   ],
+   [
+    "Chair_Shell",
+    "Chair_Shell",
+    0.048
+   ],
+   [
+    "Chair_Shell",
+    "Chair_Shell",
+    0.03
+   ],
+   [
+    "Chair_Shell",
+    "Chair_Shell",
+    0.048
+   ],
+   [
+    "Chair_Shell",
+    "Chair_Shell",
+    0.03
+   ],
+   [
+    "Chair_Shell",
+    "Chair_Shell",
+    0.048
+   ],
+   [
+    "Chair_Shell",
+    "Chair_Shell",
+    0.03
+   ],
+   [
+    "Chair_Shell",
+    "Chair_Shell",
+    0.048
+   ],
+   [
+    "Chair_Shell",
+    "Chair_Shell",
+    0.048
+   ],
+   [
+    "Chair_Shell",
+    "Chair_Shell",
+    0.021
+   ],
+   [
+    "Chair_Shell",
+    "Chair_Shell",
+    0.012
+   ],
+   [
+    "Chair_Shell",
+    "Chair_Shell",
+    0.012
+   ],
+   [
+    "Chair_Shell",
+    "Chair_Shell",
+    0.019
+   ],
+   [
+    "Chair_Shell",
+    "Chair_Shell",
+    0.019
+   ]
+  ],
+  "blobs": [
+   [
+    "Chair_Fabric",
+    "Chair_Fabric",
+    0.035
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Fabric",
+    0.035
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Fabric",
+    0.006
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Fabric",
+    0.006
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Shell",
+    0.012
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Fabric",
+    0.021
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Fabric",
+    0.03
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Fabric",
+    0.022
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Fabric",
+    0.031
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Fabric",
+    0.04
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Fabric",
+    0.039
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Shell",
+    0.015
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Shell",
+    0.006
+   ],
+   [
+    "Chair_Fabric",
+    "Chair_Shell",
+    0.006
+   ]
+  ],
+  "slight": [
+   [
+    "Chair_Rubber",
+    0.044,
+    6.4
+   ],
+   [
+    "Chair_Rubber",
+    0.044,
+    6.4
+   ]
+  ],
+  "floor": [],
+  "plates": 29,
+  "shading": {
+   "hard": 0.19,
+   "mixed": 0.29,
+   "smooth": 0.52
+  },
+  "questions": []
+ },
+ "gaming-desk-v4": {
+  "longest": 9.24,
+  "tris": 4816,
+  "pieces": 60,
+  "objects": {
+   "DESKv4_Back_Panel": {
+    "pieces": 1,
+    "tris": 268,
+    "thick": 0.005,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "DESKv4_Body_Dark": {
+    "pieces": 2,
+    "tris": 120,
+    "thick": 0.003,
+    "soft": 0.23,
+    "pushed": 0
+   },
+   "DESKv4_Bolts": {
+    "pieces": 18,
+    "tris": 988,
+    "thick": 0.004,
+    "soft": 0.17,
+    "pushed": 0
+   },
+   "DESKv4_Carcass": {
+    "pieces": 1,
+    "tris": 164,
+    "thick": 0.092,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "DESKv4_Drawer_Fronts": {
+    "pieces": 3,
+    "tris": 132,
+    "thick": 0.007,
+    "soft": 0.01,
+    "pushed": 0
+   },
+   "DESKv4_Feet": {
+    "pieces": 4,
+    "tris": 464,
+    "thick": 0.012,
+    "soft": 0.32,
+    "pushed": 0
+   },
+   "DESKv4_Footrest": {
+    "pieces": 1,
+    "tris": 92,
+    "thick": 0.021,
+    "soft": 0.98,
+    "pushed": 0
+   },
+   "DESKv4_Frame": {
+    "pieces": 8,
+    "tris": 592,
+    "thick": 0.004,
+    "soft": 0.02,
+    "pushed": 0
+   },
+   "DESKv4_Frame_Plates": {
+    "pieces": 5,
+    "tris": 1272,
+    "thick": 0.005,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "DESKv4_Glow": {
+    "pieces": 1,
+    "tris": 12,
+    "thick": 0.002,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "DESKv4_Mat": {
+    "pieces": 1,
+    "tris": 44,
+    "thick": 0.004,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "DESKv4_Pulls": {
+    "pieces": 11,
+    "tris": 580,
+    "thick": 0.009,
+    "soft": 0.77,
+    "pushed": 6
+   },
+   "DESKv4_Wood_Shelf": {
+    "pieces": 1,
+    "tris": 28,
+    "thick": 0.023,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "DESKv4_Wood_Top": {
+    "pieces": 3,
+    "tris": 60,
+    "thick": 0.029,
+    "soft": 0.0,
+    "pushed": 0
+   }
+  },
+  "pushed": [
+   [
+    "DESKv4_Body_Dark",
+    "DESKv4_Bolts",
+    0.005
+   ],
+   [
+    "DESKv4_Body_Dark",
+    "DESKv4_Bolts",
+    0.005
+   ],
+   [
+    "DESKv4_Footrest",
+    "DESKv4_Pulls",
+    0.009
+   ],
+   [
+    "DESKv4_Footrest",
+    "DESKv4_Pulls",
+    0.009
+   ],
+   [
+    "DESKv4_Pulls",
+    "DESKv4_Pulls",
+    0.007
+   ],
+   [
+    "DESKv4_Pulls",
+    "DESKv4_Pulls",
+    0.007
+   ],
+   [
+    "DESKv4_Pulls",
+    "DESKv4_Pulls",
+    0.007
+   ],
+   [
+    "DESKv4_Pulls",
+    "DESKv4_Pulls",
+    0.007
+   ],
+   [
+    "DESKv4_Pulls",
+    "DESKv4_Pulls",
+    0.007
+   ],
+   [
+    "DESKv4_Pulls",
+    "DESKv4_Pulls",
+    0.007
+   ]
+  ],
+  "blobs": [],
+  "slight": [
+   [
+    "DESKv4_Frame",
+    0.049,
+    8.8
+   ],
+   [
+    "DESKv4_Frame",
+    0.049,
+    8.8
+   ],
+   [
+    "DESKv4_Pulls",
+    0.015,
+    9.4
+   ],
+   [
+    "DESKv4_Pulls",
+    0.015,
+    9.4
+   ],
+   [
+    "DESKv4_Pulls",
+    0.015,
+    9.4
+   ],
+   [
+    "DESKv4_Wood_Shelf",
+    0.023,
+    30.0
+   ]
+  ],
+  "floor": [
+   [
+    "DESKv4_Pulls",
+    0.015
+   ],
+   [
+    "DESKv4_Pulls",
+    0.015
+   ],
+   [
+    "DESKv4_Pulls",
+    0.015
+   ],
+   [
+    "DESKv4_Wood_Shelf",
+    0.023
+   ]
+  ],
+  "plates": 53,
+  "shading": {
+   "hard": 0.6,
+   "mixed": 0.32,
+   "smooth": 0.08
+  },
+  "questions": []
+ },
+ "mouse-v4": {
+  "longest": 1.207,
+  "tris": 2268,
+  "pieces": 11,
+  "objects": {
+   "MOUSEv4_Accent": {
+    "pieces": 1,
+    "tris": 44,
+    "thick": 0.061,
+    "soft": 0.07,
+    "pushed": 0
+   },
+   "MOUSEv4_Base": {
+    "pieces": 1,
+    "tris": 284,
+    "thick": 0.044,
+    "soft": 0.2,
+    "pushed": 0
+   },
+   "MOUSEv4_Body": {
+    "pieces": 1,
+    "tris": 744,
+    "thick": 0.266,
+    "soft": 0.77,
+    "pushed": 0
+   },
+   "MOUSEv4_Buttons": {
+    "pieces": 2,
+    "tris": 408,
+    "thick": 0.101,
+    "soft": 0.61,
+    "pushed": 0
+   },
+   "MOUSEv4_Glide": {
+    "pieces": 1,
+    "tris": 172,
+    "thick": 0.028,
+    "soft": 0.16,
+    "pushed": 0
+   },
+   "MOUSEv4_Glow": {
+    "pieces": 1,
+    "tris": 48,
+    "thick": 0.033,
+    "soft": 0.11,
+    "pushed": 0
+   },
+   "MOUSEv4_Palm": {
+    "pieces": 1,
+    "tris": 308,
+    "thick": 0.143,
+    "soft": 0.77,
+    "pushed": 0
+   },
+   "MOUSEv4_Thumb": {
+    "pieces": 2,
+    "tris": 136,
+    "thick": 0.052,
+    "soft": 0.43,
+    "pushed": 0
+   },
+   "MOUSEv4_Wheel": {
+    "pieces": 1,
+    "tris": 124,
+    "thick": 0.077,
+    "soft": 0.54,
+    "pushed": 0
+   }
+  },
+  "pushed": [
+   [
+    "MOUSEv4_Accent",
+    "MOUSEv4_Body",
+    0.026
+   ],
+   [
+    "MOUSEv4_Base",
+    "MOUSEv4_Body",
+    0.017
+   ],
+   [
+    "MOUSEv4_Base",
+    "MOUSEv4_Glide",
+    0.008
+   ],
+   [
+    "MOUSEv4_Body",
+    "MOUSEv4_Buttons",
+    0.116
+   ],
+   [
+    "MOUSEv4_Body",
+    "MOUSEv4_Buttons",
+    0.116
+   ],
+   [
+    "MOUSEv4_Body",
+    "MOUSEv4_Glow",
+    0.117
+   ],
+   [
+    "MOUSEv4_Body",
+    "MOUSEv4_Palm",
+    0.116
+   ],
+   [
+    "MOUSEv4_Body",
+    "MOUSEv4_Thumb",
+    0.022
+   ],
+   [
+    "MOUSEv4_Body",
+    "MOUSEv4_Thumb",
+    0.023
+   ],
+   [
+    "MOUSEv4_Body",
+    "MOUSEv4_Wheel",
+    0.085
+   ]
+  ],
+  "blobs": [],
+  "slight": [],
+  "floor": [],
+  "plates": 3,
+  "shading": {
+   "hard": 0.12,
+   "mixed": 0.88,
+   "smooth": 0.0
+  },
+  "questions": []
+ },
+ "keyboard-v4": {
+  "longest": 2.667,
+  "tris": 1944,
+  "pieces": 69,
+  "objects": {
+   "KEYBv4_Badge": {
+    "pieces": 1,
+    "tris": 100,
+    "thick": 0.019,
+    "soft": 0.03,
+    "pushed": 0
+   },
+   "KEYBv4_Case": {
+    "pieces": 1,
+    "tris": 68,
+    "thick": 0.078,
+    "soft": 0.03,
+    "pushed": 0
+   },
+   "KEYBv4_Glow": {
+    "pieces": 1,
+    "tris": 12,
+    "thick": 0.007,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "KEYBv4_Keys_Accent": {
+    "pieces": 2,
+    "tris": 40,
+    "thick": 0.05,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "KEYBv4_Keys_Dark": {
+    "pieces": 14,
+    "tris": 280,
+    "thick": 0.05,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "KEYBv4_Keys_Light": {
+    "pieces": 42,
+    "tris": 840,
+    "thick": 0.05,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "KEYBv4_Knob": {
+    "pieces": 2,
+    "tris": 414,
+    "thick": 0.025,
+    "soft": 0.46,
+    "pushed": 1
+   },
+   "KEYBv4_Pads": {
+    "pieces": 4,
+    "tris": 48,
+    "thick": 0.012,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "KEYBv4_Port": {
+    "pieces": 1,
+    "tris": 28,
+    "thick": 0.022,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "KEYBv4_Top_Plate": {
+    "pieces": 1,
+    "tris": 114,
+    "thick": 0.01,
+    "soft": 0.01,
+    "pushed": 0
+   }
+  },
+  "pushed": [
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Accent",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Accent",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Dark",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Dark",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Dark",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Dark",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Dark",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Dark",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Dark",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Dark",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Dark",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Dark",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Dark",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Dark",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Dark",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Dark",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Keys_Light",
+    0.01
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Pads",
+    0.005
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Pads",
+    0.005
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Pads",
+    0.005
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Pads",
+    0.005
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Port",
+    0.007
+   ],
+   [
+    "KEYBv4_Case",
+    "KEYBv4_Top_Plate",
+    0.018
+   ],
+   [
+    "KEYBv4_Knob",
+    "KEYBv4_Knob",
+    0.007
+   ],
+   [
+    "KEYBv4_Knob",
+    "KEYBv4_Top_Plate",
+    0.005
+   ]
+  ],
+  "blobs": [],
+  "slight": [
+   [
+    "KEYBv4_Keys_Light",
+    0.05,
+    7.7
+   ]
+  ],
+  "floor": [],
+  "plates": 10,
+  "shading": {
+   "hard": 0.79,
+   "mixed": 0.21,
+   "smooth": 0.0
+  },
+  "questions": []
+ },
+ "monitor-v4": {
+  "longest": 3.533,
+  "tris": 1872,
+  "pieces": 19,
+  "objects": {
+   "MONv4_Badge": {
+    "pieces": 1,
+    "tris": 100,
+    "thick": 0.014,
+    "soft": 0.03,
+    "pushed": 0
+   },
+   "MONv4_Base": {
+    "pieces": 1,
+    "tris": 80,
+    "thick": 0.028,
+    "soft": 0.01,
+    "pushed": 0
+   },
+   "MONv4_Base_Plate": {
+    "pieces": 1,
+    "tris": 152,
+    "thick": 0.014,
+    "soft": 0.01,
+    "pushed": 0
+   },
+   "MONv4_Bezel": {
+    "pieces": 1,
+    "tris": 68,
+    "thick": 0.014,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "MONv4_Buttons": {
+    "pieces": 1,
+    "tris": 70,
+    "thick": 0.014,
+    "soft": 0.37,
+    "pushed": 0
+   },
+   "MONv4_Glow": {
+    "pieces": 1,
+    "tris": 12,
+    "thick": 0.005,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "MONv4_Hinge": {
+    "pieces": 1,
+    "tris": 124,
+    "thick": 0.074,
+    "soft": 0.79,
+    "pushed": 0
+   },
+   "MONv4_Housing": {
+    "pieces": 1,
+    "tris": 194,
+    "thick": 0.087,
+    "soft": 0.01,
+    "pushed": 0
+   },
+   "MONv4_Ports": {
+    "pieces": 1,
+    "tris": 140,
+    "thick": 0.014,
+    "soft": 0.01,
+    "pushed": 0
+   },
+   "MONv4_Screen": {
+    "pieces": 1,
+    "tris": 12,
+    "thick": 0.013,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "MONv4_Shell": {
+    "pieces": 1,
+    "tris": 180,
+    "thick": 0.047,
+    "soft": 0.03,
+    "pushed": 0
+   },
+   "MONv4_Stand": {
+    "pieces": 1,
+    "tris": 80,
+    "thick": 0.083,
+    "soft": 0.03,
+    "pushed": 0
+   },
+   "MONv4_Stand_Bright": {
+    "pieces": 2,
+    "tris": 120,
+    "thick": 0.008,
+    "soft": 0.3,
+    "pushed": 0
+   },
+   "MONv4_Stand_Metal": {
+    "pieces": 2,
+    "tris": 72,
+    "thick": 0.032,
+    "soft": 0.02,
+    "pushed": 0
+   },
+   "MONv4_Vents": {
+    "pieces": 3,
+    "tris": 468,
+    "thick": 0.014,
+    "soft": 0.0,
+    "pushed": 0
+   }
+  },
+  "pushed": [
+   [
+    "MONv4_Bezel",
+    "MONv4_Screen",
+    0.005
+   ],
+   [
+    "MONv4_Hinge",
+    "MONv4_Stand",
+    0.027
+   ],
+   [
+    "MONv4_Hinge",
+    "MONv4_Stand_Metal",
+    0.017
+   ],
+   [
+    "MONv4_Housing",
+    "MONv4_Stand_Metal",
+    0.008
+   ],
+   [
+    "MONv4_Stand",
+    "MONv4_Stand_Metal",
+    0.03
+   ]
+  ],
+  "blobs": [],
+  "slight": [],
+  "floor": [],
+  "plates": 16,
+  "shading": {
+   "hard": 0.83,
+   "mixed": 0.17,
+   "smooth": 0.0
+  },
+  "questions": []
+ },
+ "camera-tier-06-v3": {
+  "longest": 3.02,
+  "tris": 6084,
+  "pieces": 55,
+  "objects": {
+   "CAM06v3_Accent": {
+    "pieces": 2,
+    "tris": 116,
+    "thick": 0.006,
+    "soft": 0.25,
+    "pushed": 0
+   },
+   "CAM06v3_Badge": {
+    "pieces": 1,
+    "tris": 100,
+    "thick": 0.017,
+    "soft": 0.03,
+    "pushed": 0
+   },
+   "CAM06v3_Body": {
+    "pieces": 1,
+    "tris": 210,
+    "thick": 0.254,
+    "soft": 0.01,
+    "pushed": 0
+   },
+   "CAM06v3_Body_Dark": {
+    "pieces": 1,
+    "tris": 92,
+    "thick": 0.019,
+    "soft": 0.16,
+    "pushed": 0
+   },
+   "CAM06v3_Buttons": {
+    "pieces": 6,
+    "tris": 434,
+    "thick": 0.007,
+    "soft": 0.3,
+    "pushed": 1
+   },
+   "CAM06v3_Card_Door": {
+    "pieces": 1,
+    "tris": 68,
+    "thick": 0.017,
+    "soft": 0.02,
+    "pushed": 0
+   },
+   "CAM06v3_Dials": {
+    "pieces": 2,
+    "tris": 414,
+    "thick": 0.022,
+    "soft": 0.38,
+    "pushed": 1
+   },
+   "CAM06v3_Grip": {
+    "pieces": 2,
+    "tris": 200,
+    "thick": 0.024,
+    "soft": 0.03,
+    "pushed": 0
+   },
+   "CAM06v3_Grip_Pad": {
+    "pieces": 2,
+    "tris": 232,
+    "thick": 0.017,
+    "soft": 0.01,
+    "pushed": 0
+   },
+   "CAM06v3_Lens_Baffle": {
+    "pieces": 1,
+    "tris": 192,
+    "thick": 0.008,
+    "soft": 0.08,
+    "pushed": 0
+   },
+   "CAM06v3_Lens_Barrel": {
+    "pieces": 5,
+    "tris": 1132,
+    "thick": 0.011,
+    "soft": 0.34,
+    "pushed": 1
+   },
+   "CAM06v3_Lens_Bezel": {
+    "pieces": 1,
+    "tris": 192,
+    "thick": 0.008,
+    "soft": 0.09,
+    "pushed": 0
+   },
+   "CAM06v3_Lens_Coating": {
+    "pieces": 1,
+    "tris": 140,
+    "thick": 0.009,
+    "soft": 0.18,
+    "pushed": 0
+   },
+   "CAM06v3_Lens_Foot": {
+    "pieces": 3,
+    "tris": 158,
+    "thick": 0.026,
+    "soft": 0.23,
+    "pushed": 1
+   },
+   "CAM06v3_Lens_Glass": {
+    "pieces": 4,
+    "tris": 288,
+    "thick": 0.008,
+    "soft": 0.32,
+    "pushed": 0
+   },
+   "CAM06v3_Lens_Grip": {
+    "pieces": 1,
+    "tris": 544,
+    "thick": 0.035,
+    "soft": 0.41,
+    "pushed": 0
+   },
+   "CAM06v3_Lens_Hood": {
+    "pieces": 2,
+    "tris": 480,
+    "thick": 0.013,
+    "soft": 0.33,
+    "pushed": 0
+   },
+   "CAM06v3_Lens_Mount": {
+    "pieces": 1,
+    "tris": 140,
+    "thick": 0.026,
+    "soft": 0.19,
+    "pushed": 0
+   },
+   "CAM06v3_Lens_Rings": {
+    "pieces": 2,
+    "tris": 376,
+    "thick": 0.02,
+    "soft": 0.17,
+    "pushed": 0
+   },
+   "CAM06v3_Metal_Light": {
+    "pieces": 4,
+    "tris": 136,
+    "thick": 0.008,
+    "soft": 0.09,
+    "pushed": 0
+   },
+   "CAM06v3_Ports": {
+    "pieces": 1,
+    "tris": 68,
+    "thick": 0.017,
+    "soft": 0.01,
+    "pushed": 0
+   },
+   "CAM06v3_Prism": {
+    "pieces": 1,
+    "tris": 92,
+    "thick": 0.177,
+    "soft": 0.06,
+    "pushed": 0
+   },
+   "CAM06v3_Screen": {
+    "pieces": 2,
+    "tris": 32,
+    "thick": 0.006,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "CAM06v3_Screen_Bezel": {
+    "pieces": 1,
+    "tris": 68,
+    "thick": 0.007,
+    "soft": 0.01,
+    "pushed": 0
+   },
+   "CAM06v3_Screen_UI": {
+    "pieces": 5,
+    "tris": 60,
+    "thick": 0.007,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "CAM06v3_Sight": {
+    "pieces": 2,
+    "tris": 120,
+    "thick": 0.033,
+    "soft": 0.52,
+    "pushed": 0
+   }
+  },
+  "pushed": [
+   [
+    "CAM06v3_Badge",
+    "CAM06v3_Prism",
+    0.013
+   ],
+   [
+    "CAM06v3_Body",
+    "CAM06v3_Dials",
+    0.004
+   ],
+   [
+    "CAM06v3_Body",
+    "CAM06v3_Grip",
+    0.066
+   ],
+   [
+    "CAM06v3_Body",
+    "CAM06v3_Lens_Mount",
+    0.004
+   ],
+   [
+    "CAM06v3_Body",
+    "CAM06v3_Prism",
+    0.007
+   ],
+   [
+    "CAM06v3_Body_Dark",
+    "CAM06v3_Lens_Barrel",
+    0.012
+   ],
+   [
+    "CAM06v3_Buttons",
+    "CAM06v3_Buttons",
+    0.019
+   ],
+   [
+    "CAM06v3_Dials",
+    "CAM06v3_Dials",
+    0.007
+   ],
+   [
+    "CAM06v3_Grip",
+    "CAM06v3_Prism",
+    0.004
+   ],
+   [
+    "CAM06v3_Lens_Barrel",
+    "CAM06v3_Lens_Foot",
+    0.019
+   ],
+   [
+    "CAM06v3_Lens_Barrel",
+    "CAM06v3_Lens_Foot",
+    0.004
+   ],
+   [
+    "CAM06v3_Lens_Barrel",
+    "CAM06v3_Lens_Barrel",
+    0.004
+   ],
+   [
+    "CAM06v3_Lens_Barrel",
+    "CAM06v3_Lens_Hood",
+    0.004
+   ],
+   [
+    "CAM06v3_Lens_Foot",
+    "CAM06v3_Lens_Foot",
+    0.009
+   ]
+  ],
+  "blobs": [],
+  "slight": [
+   [
+    "CAM06v3_Lens_Foot",
+    0.026,
+    9.6
+   ],
+   [
+    "CAM06v3_Lens_Hood",
+    0.013,
+    36.2
+   ]
+  ],
+  "floor": [
+   [
+    "CAM06v3_Lens_Foot",
+    0.026
+   ],
+   [
+    "CAM06v3_Lens_Hood",
+    0.013
+   ]
+  ],
+  "plates": 42,
+  "shading": {
+   "hard": 0.45,
+   "mixed": 0.55,
+   "smooth": 0.0
+  },
+  "questions": []
+ },
+ "camera-tier-07-v3": {
+  "longest": 2.453,
+  "tris": 4700,
+  "pieces": 44,
+  "objects": {
+   "CAM07v3_Back": {
+    "pieces": 1,
+    "tris": 92,
+    "thick": 0.086,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "CAM07v3_Badge": {
+    "pieces": 1,
+    "tris": 100,
+    "thick": 0.02,
+    "soft": 0.03,
+    "pushed": 0
+   },
+   "CAM07v3_Body": {
+    "pieces": 1,
+    "tris": 196,
+    "thick": 0.473,
+    "soft": 0.01,
+    "pushed": 0
+   },
+   "CAM07v3_Body_Dark": {
+    "pieces": 1,
+    "tris": 92,
+    "thick": 0.023,
+    "soft": 0.19,
+    "pushed": 0
+   },
+   "CAM07v3_Buttons": {
+    "pieces": 3,
+    "tris": 210,
+    "thick": 0.012,
+    "soft": 0.3,
+    "pushed": 0
+   },
+   "CAM07v3_Crank": {
+    "pieces": 2,
+    "tris": 606,
+    "thick": 0.022,
+    "soft": 0.26,
+    "pushed": 1
+   },
+   "CAM07v3_Finder": {
+    "pieces": 1,
+    "tris": 88,
+    "thick": 0.147,
+    "soft": 0.06,
+    "pushed": 0
+   },
+   "CAM07v3_Front_Plate": {
+    "pieces": 1,
+    "tris": 44,
+    "thick": 0.02,
+    "soft": 0.01,
+    "pushed": 0
+   },
+   "CAM07v3_Grip": {
+    "pieces": 2,
+    "tris": 196,
+    "thick": 0.03,
+    "soft": 0.02,
+    "pushed": 0
+   },
+   "CAM07v3_Leather": {
+    "pieces": 2,
+    "tris": 88,
+    "thick": 0.02,
+    "soft": 0.01,
+    "pushed": 0
+   },
+   "CAM07v3_Lens_Baffle": {
+    "pieces": 1,
+    "tris": 192,
+    "thick": 0.01,
+    "soft": 0.1,
+    "pushed": 0
+   },
+   "CAM07v3_Lens_Barrel": {
+    "pieces": 2,
+    "tris": 380,
+    "thick": 0.013,
+    "soft": 0.32,
+    "pushed": 0
+   },
+   "CAM07v3_Lens_Bezel": {
+    "pieces": 1,
+    "tris": 192,
+    "thick": 0.01,
+    "soft": 0.11,
+    "pushed": 0
+   },
+   "CAM07v3_Lens_Coating": {
+    "pieces": 1,
+    "tris": 140,
+    "thick": 0.011,
+    "soft": 0.21,
+    "pushed": 0
+   },
+   "CAM07v3_Lens_Glass": {
+    "pieces": 3,
+    "tris": 244,
+    "thick": 0.01,
+    "soft": 0.23,
+    "pushed": 0
+   },
+   "CAM07v3_Lens_Grip": {
+    "pieces": 1,
+    "tris": 544,
+    "thick": 0.043,
+    "soft": 0.37,
+    "pushed": 0
+   },
+   "CAM07v3_Lens_Hood": {
+    "pieces": 2,
+    "tris": 192,
+    "thick": 0.019,
+    "soft": 0.05,
+    "pushed": 1
+   },
+   "CAM07v3_Lens_Rings": {
+    "pieces": 3,
+    "tris": 564,
+    "thick": 0.022,
+    "soft": 0.13,
+    "pushed": 0
+   },
+   "CAM07v3_Metal_Light": {
+    "pieces": 2,
+    "tris": 80,
+    "thick": 0.014,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "CAM07v3_Screen": {
+    "pieces": 1,
+    "tris": 12,
+    "thick": 0.008,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "CAM07v3_Screen_Bezel": {
+    "pieces": 1,
+    "tris": 68,
+    "thick": 0.008,
+    "soft": 0.01,
+    "pushed": 0
+   },
+   "CAM07v3_Screen_UI": {
+    "pieces": 7,
+    "tris": 100,
+    "thick": 0.008,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "CAM07v3_Trim_Gold": {
+    "pieces": 4,
+    "tris": 280,
+    "thick": 0.022,
+    "soft": 0.46,
+    "pushed": 0
+   }
+  },
+  "pushed": [
+   [
+    "CAM07v3_Back",
+    "CAM07v3_Body",
+    0.005
+   ],
+   [
+    "CAM07v3_Body",
+    "CAM07v3_Finder",
+    0.011
+   ],
+   [
+    "CAM07v3_Body",
+    "CAM07v3_Grip",
+    0.005
+   ],
+   [
+    "CAM07v3_Body",
+    "CAM07v3_Metal_Light",
+    0.008
+   ],
+   [
+    "CAM07v3_Body_Dark",
+    "CAM07v3_Lens_Bezel",
+    0.004
+   ],
+   [
+    "CAM07v3_Body_Dark",
+    "CAM07v3_Lens_Rings",
+    0.012
+   ],
+   [
+    "CAM07v3_Crank",
+    "CAM07v3_Crank",
+    0.008
+   ],
+   [
+    "CAM07v3_Crank",
+    "CAM07v3_Leather",
+    0.005
+   ],
+   [
+    "CAM07v3_Finder",
+    "CAM07v3_Grip",
+    0.005
+   ],
+   [
+    "CAM07v3_Grip",
+    "CAM07v3_Leather",
+    0.01
+   ],
+   [
+    "CAM07v3_Lens_Barrel",
+    "CAM07v3_Lens_Hood",
+    0.005
+   ],
+   [
+    "CAM07v3_Lens_Barrel",
+    "CAM07v3_Lens_Rings",
+    0.006
+   ],
+   [
+    "CAM07v3_Lens_Coating",
+    "CAM07v3_Lens_Glass",
+    0.004
+   ],
+   [
+    "CAM07v3_Lens_Hood",
+    "CAM07v3_Lens_Hood",
+    0.008
+   ]
+  ],
+  "blobs": [],
+  "slight": [
+   [
+    "CAM07v3_Lens_Hood",
+    0.022,
+    32.9
+   ]
+  ],
+  "floor": [
+   [
+    "CAM07v3_Lens_Hood",
+    0.022
+   ],
+   [
+    "CAM07v3_Trim_Gold",
+    0.022
+   ]
+  ],
+  "plates": 34,
+  "shading": {
+   "hard": 0.49,
+   "mixed": 0.51,
+   "smooth": 0.0
+  },
+  "questions": []
+ },
+ "camera-stand-07-v3": {
+  "longest": 3.387,
+  "tris": 1096,
+  "pieces": 15,
+  "objects": {
+   "STD07v3_Arm": {
+    "pieces": 2,
+    "tris": 72,
+    "thick": 0.039,
+    "soft": 0.0,
+    "pushed": 1
+   },
+   "STD07v3_Base": {
+    "pieces": 1,
+    "tris": 68,
+    "thick": 0.051,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "STD07v3_Carriage": {
+    "pieces": 2,
+    "tris": 128,
+    "thick": 0.047,
+    "soft": 0.04,
+    "pushed": 0
+   },
+   "STD07v3_Column": {
+    "pieces": 1,
+    "tris": 60,
+    "thick": 0.098,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "STD07v3_Hand_Wheel": {
+    "pieces": 3,
+    "tris": 536,
+    "thick": 0.02,
+    "soft": 0.36,
+    "pushed": 1
+   },
+   "STD07v3_Plate": {
+    "pieces": 1,
+    "tris": 44,
+    "thick": 0.024,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "STD07v3_Rail": {
+    "pieces": 1,
+    "tris": 12,
+    "thick": 0.006,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "STD07v3_Wheels": {
+    "pieces": 4,
+    "tris": 176,
+    "thick": 0.039,
+    "soft": 0.46,
+    "pushed": 0
+   }
+  },
+  "pushed": [
+   [
+    "STD07v3_Arm",
+    "STD07v3_Arm",
+    0.012
+   ],
+   [
+    "STD07v3_Arm",
+    "STD07v3_Carriage",
+    0.01
+   ],
+   [
+    "STD07v3_Base",
+    "STD07v3_Wheels",
+    0.024
+   ],
+   [
+    "STD07v3_Base",
+    "STD07v3_Wheels",
+    0.023
+   ],
+   [
+    "STD07v3_Base",
+    "STD07v3_Wheels",
+    0.024
+   ],
+   [
+    "STD07v3_Base",
+    "STD07v3_Wheels",
+    0.023
+   ],
+   [
+    "STD07v3_Carriage",
+    "STD07v3_Column",
+    0.026
+   ],
+   [
+    "STD07v3_Carriage",
+    "STD07v3_Hand_Wheel",
+    0.006
+   ],
+   [
+    "STD07v3_Hand_Wheel",
+    "STD07v3_Hand_Wheel",
+    0.006
+   ]
+  ],
+  "blobs": [],
+  "slight": [
+   [
+    "STD07v3_Plate",
+    0.024,
+    9.4
+   ]
+  ],
+  "floor": [
+   [
+    "STD07v3_Hand_Wheel",
+    0.021
+   ],
+   [
+    "STD07v3_Plate",
+    0.024
+   ]
+  ],
+  "plates": 8,
+  "shading": {
+   "hard": 0.35,
+   "mixed": 0.65,
+   "smooth": 0.0
+  },
+  "questions": []
+ },
+ "camera-tier-06-v4": {
+  "longest": 2.52,
+  "tris": 4222,
+  "pieces": 52,
+  "objects": {
+   "CAM06v4_Bar_Pieces": {
+    "pieces": 2,
+    "tris": 88,
+    "thick": 0.053,
+    "soft": 0.09,
+    "pushed": 0
+   },
+   "CAM06v4_Body_Dark": {
+    "pieces": 2,
+    "tris": 120,
+    "thick": 0.013,
+    "soft": 0.18,
+    "pushed": 0
+   },
+   "CAM06v4_Cherry": {
+    "pieces": 1,
+    "tris": 48,
+    "thick": 0.078,
+    "soft": 0.31,
+    "pushed": 0
+   },
+   "CAM06v4_Cherry_Stalk": {
+    "pieces": 1,
+    "tris": 12,
+    "thick": 0.013,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "CAM06v4_Chocolate": {
+    "pieces": 1,
+    "tris": 28,
+    "thick": 0.19,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "CAM06v4_Chocolate_Dark": {
+    "pieces": 1,
+    "tris": 44,
+    "thick": 0.138,
+    "soft": 0.02,
+    "pushed": 0
+   },
+   "CAM06v4_Cream": {
+    "pieces": 1,
+    "tris": 28,
+    "thick": 0.024,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "CAM06v4_Dial": {
+    "pieces": 2,
+    "tris": 428,
+    "thick": 0.037,
+    "soft": 0.34,
+    "pushed": 1
+   },
+   "CAM06v4_Dial_Cream": {
+    "pieces": 1,
+    "tris": 70,
+    "thick": 0.019,
+    "soft": 0.29,
+    "pushed": 0
+   },
+   "CAM06v4_Eyepiece": {
+    "pieces": 1,
+    "tris": 108,
+    "thick": 0.155,
+    "soft": 0.47,
+    "pushed": 0
+   },
+   "CAM06v4_Eyepiece_Glass": {
+    "pieces": 1,
+    "tris": 52,
+    "thick": 0.009,
+    "soft": 0.14,
+    "pushed": 0
+   },
+   "CAM06v4_Hood": {
+    "pieces": 1,
+    "tris": 92,
+    "thick": 0.028,
+    "soft": 0.01,
+    "pushed": 0
+   },
+   "CAM06v4_Hood_Band": {
+    "pieces": 1,
+    "tris": 192,
+    "thick": 0.034,
+    "soft": 0.06,
+    "pushed": 0
+   },
+   "CAM06v4_Icing": {
+    "pieces": 5,
+    "tris": 664,
+    "thick": 0.036,
+    "soft": 0.04,
+    "pushed": 4
+   },
+   "CAM06v4_Lens_Baffle": {
+    "pieces": 1,
+    "tris": 192,
+    "thick": 0.008,
+    "soft": 0.1,
+    "pushed": 0
+   },
+   "CAM06v4_Lens_Barrel": {
+    "pieces": 3,
+    "tris": 568,
+    "thick": 0.013,
+    "soft": 0.35,
+    "pushed": 1
+   },
+   "CAM06v4_Lens_Bezel": {
+    "pieces": 1,
+    "tris": 192,
+    "thick": 0.008,
+    "soft": 0.11,
+    "pushed": 0
+   },
+   "CAM06v4_Lens_Glass": {
+    "pieces": 1,
+    "tris": 92,
+    "thick": 0.012,
+    "soft": 0.17,
+    "pushed": 0
+   },
+   "CAM06v4_Lens_Rings": {
+    "pieces": 1,
+    "tris": 188,
+    "thick": 0.032,
+    "soft": 0.17,
+    "pushed": 0
+   },
+   "CAM06v4_Lens_Shine": {
+    "pieces": 2,
+    "tris": 48,
+    "thick": 0.01,
+    "soft": 0.09,
+    "pushed": 0
+   },
+   "CAM06v4_Mount": {
+    "pieces": 1,
+    "tris": 44,
+    "thick": 0.042,
+    "soft": 0.03,
+    "pushed": 0
+   },
+   "CAM06v4_Segments": {
+    "pieces": 6,
+    "tris": 264,
+    "thick": 0.025,
+    "soft": 0.09,
+    "pushed": 0
+   },
+   "CAM06v4_Sprinkles": {
+    "pieces": 6,
+    "tris": 264,
+    "thick": 0.019,
+    "soft": 0.2,
+    "pushed": 0
+   },
+   "CAM06v4_Swirl": {
+    "pieces": 4,
+    "tris": 224,
+    "thick": 0.053,
+    "soft": 0.36,
+    "pushed": 3
+   },
+   "CAM06v4_Wafer": {
+    "pieces": 1,
+    "tris": 28,
+    "thick": 0.09,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "CAM06v4_Wafer_Roll": {
+    "pieces": 1,
+    "tris": 36,
+    "thick": 0.05,
+    "soft": 0.89,
+    "pushed": 0
+   },
+   "CAM06v4_Wafer_Roll_Bands": {
+    "pieces": 3,
+    "tris": 108,
+    "thick": 0.026,
+    "soft": 0.38,
+    "pushed": 0
+   }
+  },
+  "pushed": [
+   [
+    "CAM06v4_Bar_Pieces",
+    "CAM06v4_Icing",
+    0.026
+   ],
+   [
+    "CAM06v4_Bar_Pieces",
+    "CAM06v4_Icing",
+    0.026
+   ],
+   [
+    "CAM06v4_Body_Dark",
+    "CAM06v4_Lens_Barrel",
+    0.015
+   ],
+   [
+    "CAM06v4_Body_Dark",
+    "CAM06v4_Hood",
+    0.008
+   ],
+   [
+    "CAM06v4_Body_Dark",
+    "CAM06v4_Lens_Barrel",
+    0.011
+   ],
+   [
+    "CAM06v4_Cherry",
+    "CAM06v4_Cherry_Stalk",
+    0.009
+   ],
+   [
+    "CAM06v4_Cherry",
+    "CAM06v4_Swirl",
+    0.008
+   ],
+   [
+    "CAM06v4_Chocolate",
+    "CAM06v4_Eyepiece",
+    0.005
+   ],
+   [
+    "CAM06v4_Chocolate",
+    "CAM06v4_Icing",
+    0.005
+   ],
+   [
+    "CAM06v4_Chocolate",
+    "CAM06v4_Icing",
+    0.008
+   ],
+   [
+    "CAM06v4_Chocolate",
+    "CAM06v4_Icing",
+    0.008
+   ],
+   [
+    "CAM06v4_Chocolate",
+    "CAM06v4_Icing",
+    0.008
+   ],
+   [
+    "CAM06v4_Chocolate",
+    "CAM06v4_Icing",
+    0.008
+   ],
+   [
+    "CAM06v4_Chocolate",
+    "CAM06v4_Lens_Barrel",
+    0.005
+   ],
+   [
+    "CAM06v4_Chocolate",
+    "CAM06v4_Segments",
+    0.005
+   ],
+   [
+    "CAM06v4_Chocolate",
+    "CAM06v4_Segments",
+    0.005
+   ],
+   [
+    "CAM06v4_Chocolate",
+    "CAM06v4_Segments",
+    0.005
+   ],
+   [
+    "CAM06v4_Chocolate",
+    "CAM06v4_Segments",
+    0.005
+   ],
+   [
+    "CAM06v4_Chocolate",
+    "CAM06v4_Segments",
+    0.005
+   ],
+   [
+    "CAM06v4_Chocolate",
+    "CAM06v4_Segments",
+    0.005
+   ],
+   [
+    "CAM06v4_Chocolate",
+    "CAM06v4_Wafer",
+    0.005
+   ],
+   [
+    "CAM06v4_Chocolate_Dark",
+    "CAM06v4_Dial",
+    0.005
+   ],
+   [
+    "CAM06v4_Chocolate_Dark",
+    "CAM06v4_Dial",
+    0.016
+   ],
+   [
+    "CAM06v4_Chocolate_Dark",
+    "CAM06v4_Lens_Barrel",
+    0.005
+   ],
+   [
+    "CAM06v4_Chocolate_Dark",
+    "CAM06v4_Mount",
+    0.005
+   ],
+   [
+    "CAM06v4_Chocolate_Dark",
+    "CAM06v4_Wafer",
+    0.005
+   ],
+   [
+    "CAM06v4_Cream",
+    "CAM06v4_Wafer",
+    0.033
+   ],
+   [
+    "CAM06v4_Dial",
+    "CAM06v4_Dial",
+    0.015
+   ],
+   [
+    "CAM06v4_Eyepiece",
+    "CAM06v4_Icing",
+    0.033
+   ],
+   [
+    "CAM06v4_Hood",
+    "CAM06v4_Hood_Band",
+    0.014
+   ],
+   [
+    "CAM06v4_Hood",
+    "CAM06v4_Lens_Barrel",
+    0.005
+   ],
+   [
+    "CAM06v4_Hood",
+    "CAM06v4_Lens_Rings",
+    0.015
+   ],
+   [
+    "CAM06v4_Icing",
+    "CAM06v4_Icing",
+    0.008
+   ],
+   [
+    "CAM06v4_Icing",
+    "CAM06v4_Icing",
+    0.008
+   ],
+   [
+    "CAM06v4_Icing",
+    "CAM06v4_Icing",
+    0.008
+   ],
+   [
+    "CAM06v4_Icing",
+    "CAM06v4_Icing",
+    0.008
+   ],
+   [
+    "CAM06v4_Icing",
+    "CAM06v4_Sprinkles",
+    0.005
+   ],
+   [
+    "CAM06v4_Icing",
+    "CAM06v4_Sprinkles",
+    0.005
+   ],
+   [
+    "CAM06v4_Icing",
+    "CAM06v4_Sprinkles",
+    0.005
+   ],
+   [
+    "CAM06v4_Icing",
+    "CAM06v4_Sprinkles",
+    0.005
+   ],
+   [
+    "CAM06v4_Icing",
+    "CAM06v4_Sprinkles",
+    0.005
+   ],
+   [
+    "CAM06v4_Icing",
+    "CAM06v4_Sprinkles",
+    0.005
+   ],
+   [
+    "CAM06v4_Icing",
+    "CAM06v4_Swirl",
+    0.005
+   ],
+   [
+    "CAM06v4_Icing",
+    "CAM06v4_Wafer_Roll",
+    0.026
+   ],
+   [
+    "CAM06v4_Icing",
+    "CAM06v4_Segments",
+    0.012
+   ],
+   [
+    "CAM06v4_Icing",
+    "CAM06v4_Segments",
+    0.016
+   ],
+   [
+    "CAM06v4_Icing",
+    "CAM06v4_Segments",
+    0.016
+   ],
+   [
+    "CAM06v4_Icing",
+    "CAM06v4_Segments",
+    0.012
+   ],
+   [
+    "CAM06v4_Icing",
+    "CAM06v4_Segments",
+    0.016
+   ],
+   [
+    "CAM06v4_Icing",
+    "CAM06v4_Segments",
+    0.016
+   ],
+   [
+    "CAM06v4_Lens_Barrel",
+    "CAM06v4_Lens_Barrel",
+    0.005
+   ],
+   [
+    "CAM06v4_Swirl",
+    "CAM06v4_Swirl",
+    0.008
+   ],
+   [
+    "CAM06v4_Swirl",
+    "CAM06v4_Swirl",
+    0.011
+   ],
+   [
+    "CAM06v4_Swirl",
+    "CAM06v4_Swirl",
+    0.016
+   ],
+   [
+    "CAM06v4_Wafer_Roll",
+    "CAM06v4_Wafer_Roll_Bands",
+    0.018
+   ],
+   [
+    "CAM06v4_Wafer_Roll",
+    "CAM06v4_Wafer_Roll_Bands",
+    0.018
+   ],
+   [
+    "CAM06v4_Wafer_Roll",
+    "CAM06v4_Wafer_Roll_Bands",
+    0.018
+   ]
+  ],
+  "blobs": [],
+  "slight": [
+   [
+    "CAM06v4_Cherry_Stalk",
+    0.013,
+    6.0
+   ],
+   [
+    "CAM06v4_Hood",
+    0.028,
+    21.8
+   ],
+   [
+    "CAM06v4_Lens_Bezel",
+    0.008,
+    32.5
+   ],
+   [
+    "CAM06v4_Mount",
+    0.042,
+    8.8
+   ]
+  ],
+  "floor": [
+   [
+    "CAM06v4_Cherry_Stalk",
+    0.013
+   ],
+   [
+    "CAM06v4_Hood",
+    0.028
+   ],
+   [
+    "CAM06v4_Lens_Bezel",
+    0.008
+   ]
+  ],
+  "plates": 33,
+  "shading": {
+   "hard": 0.54,
+   "mixed": 0.45,
+   "smooth": 0.01
+  },
+  "questions": []
+ },
+ "camera-tier-07-v4": {
+  "longest": 2.807,
+  "tris": 4542,
+  "pieces": 81,
+  "objects": {
+   "CAM07v4_Battery": {
+    "pieces": 1,
+    "tris": 60,
+    "thick": 0.085,
+    "soft": 0.07,
+    "pushed": 0
+   },
+   "CAM07v4_Body": {
+    "pieces": 1,
+    "tris": 94,
+    "thick": 0.487,
+    "soft": 0.02,
+    "pushed": 0
+   },
+   "CAM07v4_Body_Dark": {
+    "pieces": 1,
+    "tris": 92,
+    "thick": 0.021,
+    "soft": 0.25,
+    "pushed": 0
+   },
+   "CAM07v4_Bone_Handle": {
+    "pieces": 5,
+    "tris": 268,
+    "thick": 0.045,
+    "soft": 0.49,
+    "pushed": 6
+   },
+   "CAM07v4_Brackets": {
+    "pieces": 2,
+    "tris": 56,
+    "thick": 0.026,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "CAM07v4_Eyepiece": {
+    "pieces": 1,
+    "tris": 92,
+    "thick": 0.119,
+    "soft": 0.44,
+    "pushed": 0
+   },
+   "CAM07v4_Film": {
+    "pieces": 2,
+    "tris": 152,
+    "thick": 0.063,
+    "soft": 0.5,
+    "pushed": 0
+   },
+   "CAM07v4_Glow": {
+    "pieces": 3,
+    "tris": 76,
+    "thick": 0.008,
+    "soft": 0.08,
+    "pushed": 0
+   },
+   "CAM07v4_Jaw": {
+    "pieces": 1,
+    "tris": 86,
+    "thick": 0.095,
+    "soft": 0.04,
+    "pushed": 0
+   },
+   "CAM07v4_Lens_Baffle": {
+    "pieces": 1,
+    "tris": 192,
+    "thick": 0.007,
+    "soft": 0.11,
+    "pushed": 0
+   },
+   "CAM07v4_Lens_Barrel": {
+    "pieces": 3,
+    "tris": 568,
+    "thick": 0.012,
+    "soft": 0.41,
+    "pushed": 1
+   },
+   "CAM07v4_Lens_Bezel": {
+    "pieces": 1,
+    "tris": 192,
+    "thick": 0.007,
+    "soft": 0.12,
+    "pushed": 0
+   },
+   "CAM07v4_Lens_Glass": {
+    "pieces": 1,
+    "tris": 92,
+    "thick": 0.011,
+    "soft": 0.17,
+    "pushed": 0
+   },
+   "CAM07v4_Lens_Rings": {
+    "pieces": 1,
+    "tris": 188,
+    "thick": 0.024,
+    "soft": 0.17,
+    "pushed": 0
+   },
+   "CAM07v4_Lens_Shine": {
+    "pieces": 2,
+    "tris": 48,
+    "thick": 0.009,
+    "soft": 0.09,
+    "pushed": 0
+   },
+   "CAM07v4_Magazine": {
+    "pieces": 1,
+    "tris": 44,
+    "thick": 0.086,
+    "soft": 0.03,
+    "pushed": 0
+   },
+   "CAM07v4_Mount": {
+    "pieces": 1,
+    "tris": 44,
+    "thick": 0.038,
+    "soft": 0.02,
+    "pushed": 0
+   },
+   "CAM07v4_Plates": {
+    "pieces": 2,
+    "tris": 88,
+    "thick": 0.018,
+    "soft": 0.02,
+    "pushed": 0
+   },
+   "CAM07v4_Reels": {
+    "pieces": 24,
+    "tris": 880,
+    "thick": 0.011,
+    "soft": 0.17,
+    "pushed": 20
+   },
+   "CAM07v4_Reels_Hub": {
+    "pieces": 2,
+    "tris": 184,
+    "thick": 0.074,
+    "soft": 0.67,
+    "pushed": 0
+   },
+   "CAM07v4_Ribs": {
+    "pieces": 3,
+    "tris": 132,
+    "thick": 0.026,
+    "soft": 0.1,
+    "pushed": 0
+   },
+   "CAM07v4_Rivets": {
+    "pieces": 10,
+    "tris": 460,
+    "thick": 0.009,
+    "soft": 0.07,
+    "pushed": 0
+   },
+   "CAM07v4_Screen": {
+    "pieces": 1,
+    "tris": 12,
+    "thick": 0.007,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "CAM07v4_Screen_Bezel": {
+    "pieces": 1,
+    "tris": 68,
+    "thick": 0.007,
+    "soft": 0.01,
+    "pushed": 0
+   },
+   "CAM07v4_Skull": {
+    "pieces": 1,
+    "tris": 134,
+    "thick": 0.109,
+    "soft": 0.1,
+    "pushed": 0
+   },
+   "CAM07v4_Spikes": {
+    "pieces": 4,
+    "tris": 80,
+    "thick": 0.019,
+    "soft": 0.0,
+    "pushed": 2
+   },
+   "CAM07v4_Spine": {
+    "pieces": 3,
+    "tris": 132,
+    "thick": 0.038,
+    "soft": 0.09,
+    "pushed": 0
+   },
+   "CAM07v4_Teeth": {
+    "pieces": 2,
+    "tris": 28,
+    "thick": 0.045,
+    "soft": 0.0,
+    "pushed": 0
+   }
+  },
+  "pushed": [
+   [
+    "CAM07v4_Battery",
+    "CAM07v4_Body",
+    0.005
+   ],
+   [
+    "CAM07v4_Body",
+    "CAM07v4_Brackets",
+    0.005
+   ],
+   [
+    "CAM07v4_Body",
+    "CAM07v4_Brackets",
+    0.005
+   ],
+   [
+    "CAM07v4_Body",
+    "CAM07v4_Eyepiece",
+    0.005
+   ],
+   [
+    "CAM07v4_Body",
+    "CAM07v4_Jaw",
+    0.029
+   ],
+   [
+    "CAM07v4_Body",
+    "CAM07v4_Magazine",
+    0.005
+   ],
+   [
+    "CAM07v4_Body",
+    "CAM07v4_Mount",
+    0.005
+   ],
+   [
+    "CAM07v4_Body",
+    "CAM07v4_Plates",
+    0.005
+   ],
+   [
+    "CAM07v4_Body",
+    "CAM07v4_Plates",
+    0.005
+   ],
+   [
+    "CAM07v4_Body",
+    "CAM07v4_Ribs",
+    0.005
+   ],
+   [
+    "CAM07v4_Body",
+    "CAM07v4_Ribs",
+    0.005
+   ],
+   [
+    "CAM07v4_Body",
+    "CAM07v4_Ribs",
+    0.005
+   ],
+   [
+    "CAM07v4_Body",
+    "CAM07v4_Skull",
+    0.029
+   ],
+   [
+    "CAM07v4_Body",
+    "CAM07v4_Spikes",
+    0.005
+   ],
+   [
+    "CAM07v4_Body",
+    "CAM07v4_Spikes",
+    0.007
+   ],
+   [
+    "CAM07v4_Body",
+    "CAM07v4_Spikes",
+    0.005
+   ],
+   [
+    "CAM07v4_Body",
+    "CAM07v4_Spikes",
+    0.007
+   ],
+   [
+    "CAM07v4_Body",
+    "CAM07v4_Spine",
+    0.005
+   ],
+   [
+    "CAM07v4_Body",
+    "CAM07v4_Spine",
+    0.005
+   ],
+   [
+    "CAM07v4_Body",
+    "CAM07v4_Spine",
+    0.005
+   ],
+   [
+    "CAM07v4_Body",
+    "CAM07v4_Teeth",
+    0.014
+   ],
+   [
+    "CAM07v4_Body",
+    "CAM07v4_Teeth",
+    0.014
+   ],
+   [
+    "CAM07v4_Body_Dark",
+    "CAM07v4_Lens_Barrel",
+    0.013
+   ],
+   [
+    "CAM07v4_Bone_Handle",
+    "CAM07v4_Bone_Handle",
+    0.026
+   ],
+   [
+    "CAM07v4_Bone_Handle",
+    "CAM07v4_Bone_Handle",
+    0.026
+   ],
+   [
+    "CAM07v4_Bone_Handle",
+    "CAM07v4_Bone_Handle",
+    0.026
+   ],
+   [
+    "CAM07v4_Bone_Handle",
+    "CAM07v4_Bone_Handle",
+    0.026
+   ],
+   [
+    "CAM07v4_Bone_Handle",
+    "CAM07v4_Brackets",
+    0.018
+   ],
+   [
+    "CAM07v4_Bone_Handle",
+    "CAM07v4_Brackets",
+    0.018
+   ],
+   [
+    "CAM07v4_Bone_Handle",
+    "CAM07v4_Bone_Handle",
+    0.027
+   ],
+   [
+    "CAM07v4_Bone_Handle",
+    "CAM07v4_Brackets",
+    0.012
+   ],
+   [
+    "CAM07v4_Bone_Handle",
+    "CAM07v4_Bone_Handle",
+    0.027
+   ],
+   [
+    "CAM07v4_Bone_Handle",
+    "CAM07v4_Brackets",
+    0.012
+   ],
+   [
+    "CAM07v4_Film",
+    "CAM07v4_Reels",
+    0.005
+   ],
+   [
+    "CAM07v4_Film",
+    "CAM07v4_Reels",
+    0.005
+   ],
+   [
+    "CAM07v4_Film",
+    "CAM07v4_Reels_Hub",
+    0.017
+   ],
+   [
+    "CAM07v4_Film",
+    "CAM07v4_Reels",
+    0.005
+   ],
+   [
+    "CAM07v4_Film",
+    "CAM07v4_Reels",
+    0.005
+   ],
+   [
+    "CAM07v4_Film",
+    "CAM07v4_Reels_Hub",
+    0.017
+   ],
+   [
+    "CAM07v4_Glow",
+    "CAM07v4_Skull",
+    0.005
+   ],
+   [
+    "CAM07v4_Glow",
+    "CAM07v4_Skull",
+    0.005
+   ],
+   [
+    "CAM07v4_Lens_Barrel",
+    "CAM07v4_Skull",
+    0.019
+   ],
+   [
+    "CAM07v4_Lens_Barrel",
+    "CAM07v4_Lens_Barrel",
+    0.005
+   ],
+   [
+    "CAM07v4_Magazine",
+    "CAM07v4_Reels",
+    0.024
+   ],
+   [
+    "CAM07v4_Magazine",
+    "CAM07v4_Reels",
+    0.024
+   ],
+   [
+    "CAM07v4_Magazine",
+    "CAM07v4_Reels",
+    0.024
+   ],
+   [
+    "CAM07v4_Magazine",
+    "CAM07v4_Reels",
+    0.024
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels",
+    0.008
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels",
+    0.008
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels",
+    0.008
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels",
+    0.008
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels",
+    0.008
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels_Hub",
+    0.011
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels_Hub",
+    0.012
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels_Hub",
+    0.011
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels_Hub",
+    0.011
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels_Hub",
+    0.012
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels",
+    0.008
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels",
+    0.008
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels",
+    0.008
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels",
+    0.008
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels",
+    0.008
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels_Hub",
+    0.011
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels_Hub",
+    0.012
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels_Hub",
+    0.011
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels_Hub",
+    0.011
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels_Hub",
+    0.012
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels",
+    0.008
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels",
+    0.008
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels",
+    0.008
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels",
+    0.008
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels",
+    0.008
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels_Hub",
+    0.011
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels_Hub",
+    0.012
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels_Hub",
+    0.011
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels_Hub",
+    0.012
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels_Hub",
+    0.011
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels",
+    0.008
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels",
+    0.008
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels",
+    0.008
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels",
+    0.008
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels",
+    0.008
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels_Hub",
+    0.011
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels_Hub",
+    0.012
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels_Hub",
+    0.011
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels_Hub",
+    0.012
+   ],
+   [
+    "CAM07v4_Reels",
+    "CAM07v4_Reels_Hub",
+    0.011
+   ],
+   [
+    "CAM07v4_Skull",
+    "CAM07v4_Spine",
+    0.033
+   ],
+   [
+    "CAM07v4_Skull",
+    "CAM07v4_Teeth",
+    0.005
+   ],
+   [
+    "CAM07v4_Skull",
+    "CAM07v4_Teeth",
+    0.005
+   ],
+   [
+    "CAM07v4_Spikes",
+    "CAM07v4_Spikes",
+    0.013
+   ],
+   [
+    "CAM07v4_Spikes",
+    "CAM07v4_Spikes",
+    0.013
+   ]
+  ],
+  "blobs": [],
+  "slight": [
+   [
+    "CAM07v4_Lens_Rings",
+    0.024,
+    11.2
+   ],
+   [
+    "CAM07v4_Mount",
+    0.038,
+    9.7
+   ]
+  ],
+  "floor": [
+   [
+    "CAM07v4_Lens_Rings",
+    0.024
+   ]
+  ],
+  "plates": 59,
+  "shading": {
+   "hard": 0.56,
+   "mixed": 0.42,
+   "smooth": 0.02
+  },
+  "questions": []
+ },
+ "camera-tier-06-v5": {
+  "longest": 2.52,
+  "tris": 4866,
+  "pieces": 52,
+  "objects": {
+   "CAM06v5_Bar_Pieces.001": {
+    "pieces": 2,
+    "tris": 88,
+    "thick": 0.053,
+    "soft": 0.09,
+    "pushed": 0
+   },
+   "CAM06v5_Body_Dark.001": {
+    "pieces": 2,
+    "tris": 120,
+    "thick": 0.013,
+    "soft": 0.18,
+    "pushed": 0
+   },
+   "CAM06v5_Cherry.001": {
+    "pieces": 1,
+    "tris": 120,
+    "thick": 0.084,
+    "soft": 1.0,
+    "pushed": 0
+   },
+   "CAM06v5_Cherry_Stalk.001": {
+    "pieces": 1,
+    "tris": 12,
+    "thick": 0.02,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "CAM06v5_Chocolate.001": {
+    "pieces": 1,
+    "tris": 60,
+    "thick": 0.19,
+    "soft": 0.41,
+    "pushed": 0
+   },
+   "CAM06v5_Chocolate_Dark.001": {
+    "pieces": 1,
+    "tris": 124,
+    "thick": 0.138,
+    "soft": 0.6,
+    "pushed": 0
+   },
+   "CAM06v5_Cream.001": {
+    "pieces": 1,
+    "tris": 60,
+    "thick": 0.024,
+    "soft": 0.08,
+    "pushed": 0
+   },
+   "CAM06v5_Dial.001": {
+    "pieces": 2,
+    "tris": 444,
+    "thick": 0.037,
+    "soft": 0.35,
+    "pushed": 1
+   },
+   "CAM06v5_Dial_Cream.001": {
+    "pieces": 1,
+    "tris": 82,
+    "thick": 0.019,
+    "soft": 0.32,
+    "pushed": 0
+   },
+   "CAM06v5_Eyepiece.001": {
+    "pieces": 1,
+    "tris": 140,
+    "thick": 0.156,
+    "soft": 0.53,
+    "pushed": 0
+   },
+   "CAM06v5_Eyepiece_Glass.001": {
+    "pieces": 1,
+    "tris": 68,
+    "thick": 0.009,
+    "soft": 0.17,
+    "pushed": 0
+   },
+   "CAM06v5_Hood.001": {
+    "pieces": 1,
+    "tris": 92,
+    "thick": 0.028,
+    "soft": 0.01,
+    "pushed": 0
+   },
+   "CAM06v5_Hood_Band.001": {
+    "pieces": 1,
+    "tris": 192,
+    "thick": 0.034,
+    "soft": 0.06,
+    "pushed": 0
+   },
+   "CAM06v5_Icing.001": {
+    "pieces": 5,
+    "tris": 744,
+    "thick": 0.036,
+    "soft": 0.13,
+    "pushed": 4
+   },
+   "CAM06v5_Lens_Baffle.001": {
+    "pieces": 1,
+    "tris": 192,
+    "thick": 0.008,
+    "soft": 0.1,
+    "pushed": 0
+   },
+   "CAM06v5_Lens_Barrel.001": {
+    "pieces": 3,
+    "tris": 568,
+    "thick": 0.013,
+    "soft": 0.35,
+    "pushed": 1
+   },
+   "CAM06v5_Lens_Bezel.001": {
+    "pieces": 1,
+    "tris": 192,
+    "thick": 0.008,
+    "soft": 0.11,
+    "pushed": 0
+   },
+   "CAM06v5_Lens_Glass.001": {
+    "pieces": 1,
+    "tris": 92,
+    "thick": 0.012,
+    "soft": 0.17,
+    "pushed": 0
+   },
+   "CAM06v5_Lens_Rings.001": {
+    "pieces": 1,
+    "tris": 188,
+    "thick": 0.032,
+    "soft": 0.17,
+    "pushed": 0
+   },
+   "CAM06v5_Lens_Shine.001": {
+    "pieces": 2,
+    "tris": 48,
+    "thick": 0.01,
+    "soft": 0.09,
+    "pushed": 0
+   },
+   "CAM06v5_Mount.001": {
+    "pieces": 1,
+    "tris": 124,
+    "thick": 0.042,
+    "soft": 0.57,
+    "pushed": 0
+   },
+   "CAM06v5_Segments.001": {
+    "pieces": 6,
+    "tris": 264,
+    "thick": 0.025,
+    "soft": 0.09,
+    "pushed": 0
+   },
+   "CAM06v5_Sprinkles.001": {
+    "pieces": 6,
+    "tris": 264,
+    "thick": 0.03,
+    "soft": 0.23,
+    "pushed": 0
+   },
+   "CAM06v5_Swirl.001": {
+    "pieces": 4,
+    "tris": 320,
+    "thick": 0.053,
+    "soft": 0.44,
+    "pushed": 3
+   },
+   "CAM06v5_Wafer.001": {
+    "pieces": 1,
+    "tris": 60,
+    "thick": 0.09,
+    "soft": 0.25,
+    "pushed": 0
+   },
+   "CAM06v5_Wafer_Roll.001": {
+    "pieces": 1,
+    "tris": 52,
+    "thick": 0.077,
+    "soft": 0.88,
+    "pushed": 0
+   },
+   "CAM06v5_Wafer_Roll_Bands.001": {
+    "pieces": 3,
+    "tris": 156,
+    "thick": 0.026,
+    "soft": 0.38,
+    "pushed": 0
+   }
+  },
+  "pushed": [
+   [
+    "CAM06v5_Bar_Pieces.001",
+    "CAM06v5_Icing.001",
+    0.026
+   ],
+   [
+    "CAM06v5_Bar_Pieces.001",
+    "CAM06v5_Icing.001",
+    0.026
+   ],
+   [
+    "CAM06v5_Body_Dark.001",
+    "CAM06v5_Lens_Barrel.001",
+    0.015
+   ],
+   [
+    "CAM06v5_Body_Dark.001",
+    "CAM06v5_Hood.001",
+    0.008
+   ],
+   [
+    "CAM06v5_Body_Dark.001",
+    "CAM06v5_Lens_Barrel.001",
+    0.011
+   ],
+   [
+    "CAM06v5_Cherry.001",
+    "CAM06v5_Cherry_Stalk.001",
+    0.012
+   ],
+   [
+    "CAM06v5_Cherry.001",
+    "CAM06v5_Swirl.001",
+    0.008
+   ],
+   [
+    "CAM06v5_Chocolate.001",
+    "CAM06v5_Eyepiece.001",
+    0.005
+   ],
+   [
+    "CAM06v5_Chocolate.001",
+    "CAM06v5_Icing.001",
+    0.005
+   ],
+   [
+    "CAM06v5_Chocolate.001",
+    "CAM06v5_Icing.001",
+    0.008
+   ],
+   [
+    "CAM06v5_Chocolate.001",
+    "CAM06v5_Icing.001",
+    0.008
+   ],
+   [
+    "CAM06v5_Chocolate.001",
+    "CAM06v5_Icing.001",
+    0.008
+   ],
+   [
+    "CAM06v5_Chocolate.001",
+    "CAM06v5_Icing.001",
+    0.008
+   ],
+   [
+    "CAM06v5_Chocolate.001",
+    "CAM06v5_Lens_Barrel.001",
+    0.005
+   ],
+   [
+    "CAM06v5_Chocolate.001",
+    "CAM06v5_Segments.001",
+    0.005
+   ],
+   [
+    "CAM06v5_Chocolate.001",
+    "CAM06v5_Segments.001",
+    0.005
+   ],
+   [
+    "CAM06v5_Chocolate.001",
+    "CAM06v5_Segments.001",
+    0.005
+   ],
+   [
+    "CAM06v5_Chocolate.001",
+    "CAM06v5_Segments.001",
+    0.005
+   ],
+   [
+    "CAM06v5_Chocolate.001",
+    "CAM06v5_Segments.001",
+    0.005
+   ],
+   [
+    "CAM06v5_Chocolate.001",
+    "CAM06v5_Segments.001",
+    0.005
+   ],
+   [
+    "CAM06v5_Chocolate.001",
+    "CAM06v5_Wafer.001",
+    0.005
+   ],
+   [
+    "CAM06v5_Chocolate_Dark.001",
+    "CAM06v5_Dial.001",
+    0.005
+   ],
+   [
+    "CAM06v5_Chocolate_Dark.001",
+    "CAM06v5_Dial.001",
+    0.016
+   ],
+   [
+    "CAM06v5_Chocolate_Dark.001",
+    "CAM06v5_Lens_Barrel.001",
+    0.005
+   ],
+   [
+    "CAM06v5_Chocolate_Dark.001",
+    "CAM06v5_Mount.001",
+    0.005
+   ],
+   [
+    "CAM06v5_Chocolate_Dark.001",
+    "CAM06v5_Wafer.001",
+    0.005
+   ],
+   [
+    "CAM06v5_Cream.001",
+    "CAM06v5_Wafer.001",
+    0.033
+   ],
+   [
+    "CAM06v5_Dial.001",
+    "CAM06v5_Dial.001",
+    0.016
+   ],
+   [
+    "CAM06v5_Eyepiece.001",
+    "CAM06v5_Icing.001",
+    0.033
+   ],
+   [
+    "CAM06v5_Hood.001",
+    "CAM06v5_Hood_Band.001",
+    0.014
+   ],
+   [
+    "CAM06v5_Hood.001",
+    "CAM06v5_Lens_Barrel.001",
+    0.005
+   ],
+   [
+    "CAM06v5_Hood.001",
+    "CAM06v5_Lens_Rings.001",
+    0.015
+   ],
+   [
+    "CAM06v5_Icing.001",
+    "CAM06v5_Icing.001",
+    0.008
+   ],
+   [
+    "CAM06v5_Icing.001",
+    "CAM06v5_Icing.001",
+    0.008
+   ],
+   [
+    "CAM06v5_Icing.001",
+    "CAM06v5_Icing.001",
+    0.008
+   ],
+   [
+    "CAM06v5_Icing.001",
+    "CAM06v5_Icing.001",
+    0.008
+   ],
+   [
+    "CAM06v5_Icing.001",
+    "CAM06v5_Sprinkles.001",
+    0.009
+   ],
+   [
+    "CAM06v5_Icing.001",
+    "CAM06v5_Sprinkles.001",
+    0.009
+   ],
+   [
+    "CAM06v5_Icing.001",
+    "CAM06v5_Sprinkles.001",
+    0.009
+   ],
+   [
+    "CAM06v5_Icing.001",
+    "CAM06v5_Sprinkles.001",
+    0.009
+   ],
+   [
+    "CAM06v5_Icing.001",
+    "CAM06v5_Sprinkles.001",
+    0.009
+   ],
+   [
+    "CAM06v5_Icing.001",
+    "CAM06v5_Sprinkles.001",
+    0.009
+   ],
+   [
+    "CAM06v5_Icing.001",
+    "CAM06v5_Swirl.001",
+    0.005
+   ],
+   [
+    "CAM06v5_Icing.001",
+    "CAM06v5_Wafer_Roll.001",
+    0.026
+   ],
+   [
+    "CAM06v5_Icing.001",
+    "CAM06v5_Segments.001",
+    0.012
+   ],
+   [
+    "CAM06v5_Icing.001",
+    "CAM06v5_Segments.001",
+    0.016
+   ],
+   [
+    "CAM06v5_Icing.001",
+    "CAM06v5_Segments.001",
+    0.016
+   ],
+   [
+    "CAM06v5_Icing.001",
+    "CAM06v5_Segments.001",
+    0.012
+   ],
+   [
+    "CAM06v5_Icing.001",
+    "CAM06v5_Segments.001",
+    0.016
+   ],
+   [
+    "CAM06v5_Icing.001",
+    "CAM06v5_Segments.001",
+    0.016
+   ],
+   [
+    "CAM06v5_Lens_Barrel.001",
+    "CAM06v5_Lens_Barrel.001",
+    0.005
+   ],
+   [
+    "CAM06v5_Swirl.001",
+    "CAM06v5_Swirl.001",
+    0.008
+   ],
+   [
+    "CAM06v5_Swirl.001",
+    "CAM06v5_Swirl.001",
+    0.011
+   ],
+   [
+    "CAM06v5_Swirl.001",
+    "CAM06v5_Swirl.001",
+    0.016
+   ],
+   [
+    "CAM06v5_Wafer_Roll.001",
+    "CAM06v5_Wafer_Roll_Bands.001",
+    0.026
+   ],
+   [
+    "CAM06v5_Wafer_Roll.001",
+    "CAM06v5_Wafer_Roll_Bands.001",
+    0.03
+   ],
+   [
+    "CAM06v5_Wafer_Roll.001",
+    "CAM06v5_Wafer_Roll_Bands.001",
+    0.03
+   ]
+  ],
+  "blobs": [],
+  "slight": [
+   [
+    "CAM06v5_Hood.001",
+    0.028,
+    21.8
+   ],
+   [
+    "CAM06v5_Lens_Bezel.001",
+    0.008,
+    32.5
+   ],
+   [
+    "CAM06v5_Mount.001",
+    0.042,
+    8.8
+   ]
+  ],
+  "floor": [
+   [
+    "CAM06v5_Cherry_Stalk.001",
+    0.02
+   ],
+   [
+    "CAM06v5_Hood.001",
+    0.028
+   ],
+   [
+    "CAM06v5_Lens_Bezel.001",
+    0.008
+   ]
+  ],
+  "plates": 33,
+  "shading": {
+   "hard": 0.44,
+   "mixed": 0.53,
+   "smooth": 0.04
+  },
+  "questions": []
+ },
+ "camera-tier-07-v5": {
+  "longest": 2.64,
+  "tris": 9128,
+  "pieces": 106,
+  "objects": {
+   "CAM07v5_Battery.001": {
+    "pieces": 1,
+    "tris": 60,
+    "thick": 0.099,
+    "soft": 0.08,
+    "pushed": 0
+   },
+   "CAM07v5_Body_Dark.001": {
+    "pieces": 2,
+    "tris": 104,
+    "thick": 0.023,
+    "soft": 0.22,
+    "pushed": 0
+   },
+   "CAM07v5_Bone_Handle.001": {
+    "pieces": 5,
+    "tris": 668,
+    "thick": 0.059,
+    "soft": 1.0,
+    "pushed": 6
+   },
+   "CAM07v5_Brackets.001": {
+    "pieces": 2,
+    "tris": 56,
+    "thick": 0.03,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "CAM07v5_Brow.001": {
+    "pieces": 2,
+    "tris": 216,
+    "thick": 0.08,
+    "soft": 1.0,
+    "pushed": 0
+   },
+   "CAM07v5_Chassis.001": {
+    "pieces": 1,
+    "tris": 96,
+    "thick": 0.357,
+    "soft": 0.04,
+    "pushed": 0
+   },
+   "CAM07v5_Cheeks.001": {
+    "pieces": 2,
+    "tris": 240,
+    "thick": 0.113,
+    "soft": 1.0,
+    "pushed": 0
+   },
+   "CAM07v5_Eyepiece.001": {
+    "pieces": 1,
+    "tris": 140,
+    "thick": 0.119,
+    "soft": 0.62,
+    "pushed": 0
+   },
+   "CAM07v5_Film.001": {
+    "pieces": 2,
+    "tris": 152,
+    "thick": 0.067,
+    "soft": 0.52,
+    "pushed": 0
+   },
+   "CAM07v5_Glow.001": {
+    "pieces": 5,
+    "tris": 508,
+    "thick": 0.011,
+    "soft": 0.58,
+    "pushed": 0
+   },
+   "CAM07v5_Hinge_Bolts.001": {
+    "pieces": 2,
+    "tris": 68,
+    "thick": 0.013,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "CAM07v5_Hinges.001": {
+    "pieces": 2,
+    "tris": 184,
+    "thick": 0.091,
+    "soft": 0.55,
+    "pushed": 0
+   },
+   "CAM07v5_Jaw_Lower.001": {
+    "pieces": 3,
+    "tris": 372,
+    "thick": 0.074,
+    "soft": 1.0,
+    "pushed": 2
+   },
+   "CAM07v5_Jaw_Upper.001": {
+    "pieces": 1,
+    "tris": 188,
+    "thick": 0.089,
+    "soft": 1.0,
+    "pushed": 0
+   },
+   "CAM07v5_Lens_Baffle.001": {
+    "pieces": 1,
+    "tris": 192,
+    "thick": 0.008,
+    "soft": 0.1,
+    "pushed": 0
+   },
+   "CAM07v5_Lens_Barrel.001": {
+    "pieces": 3,
+    "tris": 568,
+    "thick": 0.013,
+    "soft": 0.46,
+    "pushed": 1
+   },
+   "CAM07v5_Lens_Bezel.001": {
+    "pieces": 1,
+    "tris": 192,
+    "thick": 0.008,
+    "soft": 0.11,
+    "pushed": 0
+   },
+   "CAM07v5_Lens_Glass.001": {
+    "pieces": 1,
+    "tris": 92,
+    "thick": 0.011,
+    "soft": 0.17,
+    "pushed": 0
+   },
+   "CAM07v5_Lens_Grip.001": {
+    "pieces": 1,
+    "tris": 284,
+    "thick": 0.066,
+    "soft": 0.25,
+    "pushed": 0
+   },
+   "CAM07v5_Lens_Rings.001": {
+    "pieces": 1,
+    "tris": 188,
+    "thick": 0.03,
+    "soft": 0.2,
+    "pushed": 0
+   },
+   "CAM07v5_Lens_Shine.001": {
+    "pieces": 2,
+    "tris": 48,
+    "thick": 0.01,
+    "soft": 0.09,
+    "pushed": 0
+   },
+   "CAM07v5_Magazine.001": {
+    "pieces": 1,
+    "tris": 44,
+    "thick": 0.162,
+    "soft": 0.04,
+    "pushed": 0
+   },
+   "CAM07v5_Mount.001": {
+    "pieces": 1,
+    "tris": 44,
+    "thick": 0.04,
+    "soft": 0.03,
+    "pushed": 0
+   },
+   "CAM07v5_Reels.001": {
+    "pieces": 24,
+    "tris": 880,
+    "thick": 0.012,
+    "soft": 0.18,
+    "pushed": 20
+   },
+   "CAM07v5_Reels_Hub.001": {
+    "pieces": 2,
+    "tris": 248,
+    "thick": 0.074,
+    "soft": 0.74,
+    "pushed": 0
+   },
+   "CAM07v5_Rivets.001": {
+    "pieces": 16,
+    "tris": 640,
+    "thick": 0.015,
+    "soft": 0.36,
+    "pushed": 0
+   },
+   "CAM07v5_Screen.001": {
+    "pieces": 1,
+    "tris": 12,
+    "thick": 0.007,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "CAM07v5_Screen_Bezel.001": {
+    "pieces": 1,
+    "tris": 68,
+    "thick": 0.008,
+    "soft": 0.01,
+    "pushed": 0
+   },
+   "CAM07v5_Skull.001": {
+    "pieces": 1,
+    "tris": 436,
+    "thick": 0.467,
+    "soft": 0.9,
+    "pushed": 0
+   },
+   "CAM07v5_Spine.001": {
+    "pieces": 5,
+    "tris": 940,
+    "thick": 0.076,
+    "soft": 1.0,
+    "pushed": 0
+   },
+   "CAM07v5_Strap.001": {
+    "pieces": 1,
+    "tris": 384,
+    "thick": 0.038,
+    "soft": 0.27,
+    "pushed": 0
+   },
+   "CAM07v5_Teeth.001": {
+    "pieces": 12,
+    "tris": 816,
+    "thick": 0.032,
+    "soft": 1.0,
+    "pushed": 0
+   }
+  },
+  "pushed": [
+   [
+    "CAM07v5_Battery.001",
+    "CAM07v5_Chassis.001",
+    0.008
+   ],
+   [
+    "CAM07v5_Body_Dark.001",
+    "CAM07v5_Chassis.001",
+    0.005
+   ],
+   [
+    "CAM07v5_Body_Dark.001",
+    "CAM07v5_Jaw_Lower.001",
+    0.008
+   ],
+   [
+    "CAM07v5_Body_Dark.001",
+    "CAM07v5_Jaw_Lower.001",
+    0.032
+   ],
+   [
+    "CAM07v5_Body_Dark.001",
+    "CAM07v5_Jaw_Lower.001",
+    0.032
+   ],
+   [
+    "CAM07v5_Body_Dark.001",
+    "CAM07v5_Jaw_Upper.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Body_Dark.001",
+    "CAM07v5_Lens_Barrel.001",
+    0.015
+   ],
+   [
+    "CAM07v5_Body_Dark.001",
+    "CAM07v5_Skull.001",
+    0.035
+   ],
+   [
+    "CAM07v5_Body_Dark.001",
+    "CAM07v5_Teeth.001",
+    0.006
+   ],
+   [
+    "CAM07v5_Body_Dark.001",
+    "CAM07v5_Teeth.001",
+    0.006
+   ],
+   [
+    "CAM07v5_Body_Dark.001",
+    "CAM07v5_Lens_Barrel.001",
+    0.014
+   ],
+   [
+    "CAM07v5_Bone_Handle.001",
+    "CAM07v5_Bone_Handle.001",
+    0.035
+   ],
+   [
+    "CAM07v5_Bone_Handle.001",
+    "CAM07v5_Bone_Handle.001",
+    0.035
+   ],
+   [
+    "CAM07v5_Bone_Handle.001",
+    "CAM07v5_Bone_Handle.001",
+    0.035
+   ],
+   [
+    "CAM07v5_Bone_Handle.001",
+    "CAM07v5_Bone_Handle.001",
+    0.035
+   ],
+   [
+    "CAM07v5_Bone_Handle.001",
+    "CAM07v5_Brackets.001",
+    0.029
+   ],
+   [
+    "CAM07v5_Bone_Handle.001",
+    "CAM07v5_Brackets.001",
+    0.029
+   ],
+   [
+    "CAM07v5_Bone_Handle.001",
+    "CAM07v5_Bone_Handle.001",
+    0.034
+   ],
+   [
+    "CAM07v5_Bone_Handle.001",
+    "CAM07v5_Brackets.001",
+    0.012
+   ],
+   [
+    "CAM07v5_Bone_Handle.001",
+    "CAM07v5_Brackets.001",
+    0.032
+   ],
+   [
+    "CAM07v5_Bone_Handle.001",
+    "CAM07v5_Bone_Handle.001",
+    0.034
+   ],
+   [
+    "CAM07v5_Bone_Handle.001",
+    "CAM07v5_Brackets.001",
+    0.012
+   ],
+   [
+    "CAM07v5_Bone_Handle.001",
+    "CAM07v5_Brackets.001",
+    0.032
+   ],
+   [
+    "CAM07v5_Brackets.001",
+    "CAM07v5_Chassis.001",
+    0.005
+   ],
+   [
+    "CAM07v5_Brackets.001",
+    "CAM07v5_Chassis.001",
+    0.005
+   ],
+   [
+    "CAM07v5_Brow.001",
+    "CAM07v5_Skull.001",
+    0.084
+   ],
+   [
+    "CAM07v5_Brow.001",
+    "CAM07v5_Strap.001",
+    0.011
+   ],
+   [
+    "CAM07v5_Brow.001",
+    "CAM07v5_Skull.001",
+    0.084
+   ],
+   [
+    "CAM07v5_Brow.001",
+    "CAM07v5_Strap.001",
+    0.011
+   ],
+   [
+    "CAM07v5_Chassis.001",
+    "CAM07v5_Hinges.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Chassis.001",
+    "CAM07v5_Hinges.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Chassis.001",
+    "CAM07v5_Jaw_Lower.001",
+    0.036
+   ],
+   [
+    "CAM07v5_Chassis.001",
+    "CAM07v5_Jaw_Lower.001",
+    0.037
+   ],
+   [
+    "CAM07v5_Chassis.001",
+    "CAM07v5_Mount.001",
+    0.005
+   ],
+   [
+    "CAM07v5_Chassis.001",
+    "CAM07v5_Skull.001",
+    0.03
+   ],
+   [
+    "CAM07v5_Chassis.001",
+    "CAM07v5_Strap.001",
+    0.045
+   ],
+   [
+    "CAM07v5_Cheeks.001",
+    "CAM07v5_Jaw_Upper.001",
+    0.048
+   ],
+   [
+    "CAM07v5_Cheeks.001",
+    "CAM07v5_Skull.001",
+    0.051
+   ],
+   [
+    "CAM07v5_Cheeks.001",
+    "CAM07v5_Jaw_Upper.001",
+    0.048
+   ],
+   [
+    "CAM07v5_Cheeks.001",
+    "CAM07v5_Skull.001",
+    0.051
+   ],
+   [
+    "CAM07v5_Eyepiece.001",
+    "CAM07v5_Glow.001",
+    0.013
+   ],
+   [
+    "CAM07v5_Eyepiece.001",
+    "CAM07v5_Skull.001",
+    0.048
+   ],
+   [
+    "CAM07v5_Film.001",
+    "CAM07v5_Reels.001",
+    0.005
+   ],
+   [
+    "CAM07v5_Film.001",
+    "CAM07v5_Reels.001",
+    0.005
+   ],
+   [
+    "CAM07v5_Film.001",
+    "CAM07v5_Reels_Hub.001",
+    0.017
+   ],
+   [
+    "CAM07v5_Film.001",
+    "CAM07v5_Reels.001",
+    0.005
+   ],
+   [
+    "CAM07v5_Film.001",
+    "CAM07v5_Reels.001",
+    0.005
+   ],
+   [
+    "CAM07v5_Film.001",
+    "CAM07v5_Reels_Hub.001",
+    0.017
+   ],
+   [
+    "CAM07v5_Glow.001",
+    "CAM07v5_Skull.001",
+    0.023
+   ],
+   [
+    "CAM07v5_Glow.001",
+    "CAM07v5_Skull.001",
+    0.023
+   ],
+   [
+    "CAM07v5_Glow.001",
+    "CAM07v5_Jaw_Lower.001",
+    0.015
+   ],
+   [
+    "CAM07v5_Hinge_Bolts.001",
+    "CAM07v5_Jaw_Lower.001",
+    0.024
+   ],
+   [
+    "CAM07v5_Hinge_Bolts.001",
+    "CAM07v5_Jaw_Lower.001",
+    0.023
+   ],
+   [
+    "CAM07v5_Hinges.001",
+    "CAM07v5_Jaw_Lower.001",
+    0.031
+   ],
+   [
+    "CAM07v5_Hinges.001",
+    "CAM07v5_Jaw_Lower.001",
+    0.04
+   ],
+   [
+    "CAM07v5_Jaw_Lower.001",
+    "CAM07v5_Jaw_Lower.001",
+    0.033
+   ],
+   [
+    "CAM07v5_Jaw_Lower.001",
+    "CAM07v5_Jaw_Lower.001",
+    0.033
+   ],
+   [
+    "CAM07v5_Jaw_Lower.001",
+    "CAM07v5_Lens_Barrel.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Jaw_Lower.001",
+    "CAM07v5_Lens_Rings.001",
+    0.023
+   ],
+   [
+    "CAM07v5_Jaw_Lower.001",
+    "CAM07v5_Teeth.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Jaw_Lower.001",
+    "CAM07v5_Teeth.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Jaw_Lower.001",
+    "CAM07v5_Teeth.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Jaw_Lower.001",
+    "CAM07v5_Teeth.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Jaw_Lower.001",
+    "CAM07v5_Teeth.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Jaw_Lower.001",
+    "CAM07v5_Teeth.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Jaw_Lower.001",
+    "CAM07v5_Teeth.001",
+    0.019
+   ],
+   [
+    "CAM07v5_Jaw_Lower.001",
+    "CAM07v5_Teeth.001",
+    0.019
+   ],
+   [
+    "CAM07v5_Jaw_Upper.001",
+    "CAM07v5_Lens_Barrel.001",
+    0.019
+   ],
+   [
+    "CAM07v5_Jaw_Upper.001",
+    "CAM07v5_Lens_Rings.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Jaw_Upper.001",
+    "CAM07v5_Skull.001",
+    0.075
+   ],
+   [
+    "CAM07v5_Jaw_Upper.001",
+    "CAM07v5_Teeth.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Jaw_Upper.001",
+    "CAM07v5_Teeth.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Jaw_Upper.001",
+    "CAM07v5_Teeth.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Jaw_Upper.001",
+    "CAM07v5_Teeth.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Jaw_Upper.001",
+    "CAM07v5_Teeth.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Jaw_Upper.001",
+    "CAM07v5_Teeth.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Lens_Barrel.001",
+    "CAM07v5_Skull.001",
+    0.048
+   ],
+   [
+    "CAM07v5_Lens_Barrel.001",
+    "CAM07v5_Lens_Barrel.001",
+    0.005
+   ],
+   [
+    "CAM07v5_Lens_Grip.001",
+    "CAM07v5_Lens_Rings.001",
+    0.008
+   ],
+   [
+    "CAM07v5_Magazine.001",
+    "CAM07v5_Reels.001",
+    0.03
+   ],
+   [
+    "CAM07v5_Magazine.001",
+    "CAM07v5_Reels.001",
+    0.03
+   ],
+   [
+    "CAM07v5_Magazine.001",
+    "CAM07v5_Reels.001",
+    0.03
+   ],
+   [
+    "CAM07v5_Magazine.001",
+    "CAM07v5_Reels.001",
+    0.03
+   ],
+   [
+    "CAM07v5_Magazine.001",
+    "CAM07v5_Skull.001",
+    0.115
+   ],
+   [
+    "CAM07v5_Magazine.001",
+    "CAM07v5_Spine.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Magazine.001",
+    "CAM07v5_Strap.001",
+    0.064
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels_Hub.001",
+    0.011
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels_Hub.001",
+    0.011
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels_Hub.001",
+    0.012
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels_Hub.001",
+    0.012
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels_Hub.001",
+    0.011
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels_Hub.001",
+    0.011
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels_Hub.001",
+    0.011
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels_Hub.001",
+    0.012
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels_Hub.001",
+    0.012
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels_Hub.001",
+    0.011
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels_Hub.001",
+    0.012
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels_Hub.001",
+    0.011
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels_Hub.001",
+    0.011
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels_Hub.001",
+    0.011
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels_Hub.001",
+    0.012
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels_Hub.001",
+    0.012
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels_Hub.001",
+    0.011
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels_Hub.001",
+    0.011
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels_Hub.001",
+    0.011
+   ],
+   [
+    "CAM07v5_Reels.001",
+    "CAM07v5_Reels_Hub.001",
+    0.012
+   ],
+   [
+    "CAM07v5_Rivets.001",
+    "CAM07v5_Strap.001",
+    0.008
+   ],
+   [
+    "CAM07v5_Rivets.001",
+    "CAM07v5_Strap.001",
+    0.009
+   ],
+   [
+    "CAM07v5_Rivets.001",
+    "CAM07v5_Strap.001",
+    0.009
+   ],
+   [
+    "CAM07v5_Rivets.001",
+    "CAM07v5_Strap.001",
+    0.008
+   ],
+   [
+    "CAM07v5_Skull.001",
+    "CAM07v5_Spine.001",
+    0.028
+   ],
+   [
+    "CAM07v5_Skull.001",
+    "CAM07v5_Spine.001",
+    0.028
+   ],
+   [
+    "CAM07v5_Skull.001",
+    "CAM07v5_Spine.001",
+    0.026
+   ],
+   [
+    "CAM07v5_Skull.001",
+    "CAM07v5_Spine.001",
+    0.028
+   ],
+   [
+    "CAM07v5_Skull.001",
+    "CAM07v5_Spine.001",
+    0.028
+   ],
+   [
+    "CAM07v5_Skull.001",
+    "CAM07v5_Strap.001",
+    0.022
+   ]
+  ],
+  "blobs": [
+   [
+    "CAM07v5_Bone_Handle.001",
+    "CAM07v5_Bone_Handle.001",
+    0.035
+   ],
+   [
+    "CAM07v5_Bone_Handle.001",
+    "CAM07v5_Bone_Handle.001",
+    0.035
+   ],
+   [
+    "CAM07v5_Bone_Handle.001",
+    "CAM07v5_Bone_Handle.001",
+    0.035
+   ],
+   [
+    "CAM07v5_Bone_Handle.001",
+    "CAM07v5_Bone_Handle.001",
+    0.035
+   ],
+   [
+    "CAM07v5_Bone_Handle.001",
+    "CAM07v5_Bone_Handle.001",
+    0.034
+   ],
+   [
+    "CAM07v5_Bone_Handle.001",
+    "CAM07v5_Bone_Handle.001",
+    0.034
+   ],
+   [
+    "CAM07v5_Brow.001",
+    "CAM07v5_Skull.001",
+    0.084
+   ],
+   [
+    "CAM07v5_Brow.001",
+    "CAM07v5_Skull.001",
+    0.084
+   ],
+   [
+    "CAM07v5_Cheeks.001",
+    "CAM07v5_Jaw_Upper.001",
+    0.048
+   ],
+   [
+    "CAM07v5_Cheeks.001",
+    "CAM07v5_Skull.001",
+    0.051
+   ],
+   [
+    "CAM07v5_Cheeks.001",
+    "CAM07v5_Jaw_Upper.001",
+    0.048
+   ],
+   [
+    "CAM07v5_Cheeks.001",
+    "CAM07v5_Skull.001",
+    0.051
+   ],
+   [
+    "CAM07v5_Glow.001",
+    "CAM07v5_Skull.001",
+    0.023
+   ],
+   [
+    "CAM07v5_Glow.001",
+    "CAM07v5_Skull.001",
+    0.023
+   ],
+   [
+    "CAM07v5_Jaw_Lower.001",
+    "CAM07v5_Jaw_Lower.001",
+    0.033
+   ],
+   [
+    "CAM07v5_Jaw_Lower.001",
+    "CAM07v5_Jaw_Lower.001",
+    0.033
+   ],
+   [
+    "CAM07v5_Jaw_Lower.001",
+    "CAM07v5_Teeth.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Jaw_Lower.001",
+    "CAM07v5_Teeth.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Jaw_Lower.001",
+    "CAM07v5_Teeth.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Jaw_Lower.001",
+    "CAM07v5_Teeth.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Jaw_Lower.001",
+    "CAM07v5_Teeth.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Jaw_Lower.001",
+    "CAM07v5_Teeth.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Jaw_Lower.001",
+    "CAM07v5_Teeth.001",
+    0.019
+   ],
+   [
+    "CAM07v5_Jaw_Lower.001",
+    "CAM07v5_Teeth.001",
+    0.019
+   ],
+   [
+    "CAM07v5_Jaw_Upper.001",
+    "CAM07v5_Skull.001",
+    0.075
+   ],
+   [
+    "CAM07v5_Jaw_Upper.001",
+    "CAM07v5_Teeth.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Jaw_Upper.001",
+    "CAM07v5_Teeth.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Jaw_Upper.001",
+    "CAM07v5_Teeth.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Jaw_Upper.001",
+    "CAM07v5_Teeth.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Jaw_Upper.001",
+    "CAM07v5_Teeth.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Jaw_Upper.001",
+    "CAM07v5_Teeth.001",
+    0.01
+   ],
+   [
+    "CAM07v5_Skull.001",
+    "CAM07v5_Spine.001",
+    0.028
+   ],
+   [
+    "CAM07v5_Skull.001",
+    "CAM07v5_Spine.001",
+    0.028
+   ],
+   [
+    "CAM07v5_Skull.001",
+    "CAM07v5_Spine.001",
+    0.026
+   ],
+   [
+    "CAM07v5_Skull.001",
+    "CAM07v5_Spine.001",
+    0.028
+   ],
+   [
+    "CAM07v5_Skull.001",
+    "CAM07v5_Spine.001",
+    0.028
+   ]
+  ],
+  "slight": [
+   [
+    "CAM07v5_Glow.001",
+    0.025,
+    11.4
+   ],
+   [
+    "CAM07v5_Lens_Bezel.001",
+    0.008,
+    32.0
+   ],
+   [
+    "CAM07v5_Mount.001",
+    0.04,
+    9.7
+   ]
+  ],
+  "floor": [
+   [
+    "CAM07v5_Glow.001",
+    0.025
+   ],
+   [
+    "CAM07v5_Lens_Bezel.001",
+    0.008
+   ]
+  ],
+  "plates": 63,
+  "shading": {
+   "hard": 0.2,
+   "mixed": 0.32,
+   "smooth": 0.48
+  },
+  "questions": []
+ },
+ "camera-stand-06-v5": {
+  "longest": 2.478,
+  "tris": 2360,
+  "pieces": 27,
+  "objects": {
+   "STD06v5_Biscuit.001": {
+    "pieces": 1,
+    "tris": 140,
+    "thick": 0.065,
+    "soft": 0.19,
+    "pushed": 0
+   },
+   "STD06v5_Crown.001": {
+    "pieces": 1,
+    "tris": 124,
+    "thick": 0.113,
+    "soft": 0.36,
+    "pushed": 0
+   },
+   "STD06v5_Dip.001": {
+    "pieces": 3,
+    "tris": 324,
+    "thick": 0.15,
+    "soft": 0.73,
+    "pushed": 0
+   },
+   "STD06v5_Doughnut.001": {
+    "pieces": 1,
+    "tris": 212,
+    "thick": 0.094,
+    "soft": 0.25,
+    "pushed": 0
+   },
+   "STD06v5_Doughnut_Hole.001": {
+    "pieces": 1,
+    "tris": 68,
+    "thick": 0.07,
+    "soft": 0.43,
+    "pushed": 0
+   },
+   "STD06v5_Glaze.001": {
+    "pieces": 1,
+    "tris": 216,
+    "thick": 0.035,
+    "soft": 0.16,
+    "pushed": 0
+   },
+   "STD06v5_Head_Plate.001": {
+    "pieces": 1,
+    "tris": 124,
+    "thick": 0.032,
+    "soft": 0.56,
+    "pushed": 0
+   },
+   "STD06v5_Leg_Bands.001": {
+    "pieces": 9,
+    "tris": 468,
+    "thick": 0.053,
+    "soft": 0.48,
+    "pushed": 0
+   },
+   "STD06v5_Legs.001": {
+    "pieces": 3,
+    "tris": 156,
+    "thick": 0.11,
+    "soft": 0.95,
+    "pushed": 0
+   },
+   "STD06v5_Melt.001": {
+    "pieces": 6,
+    "tris": 528,
+    "thick": 0.023,
+    "soft": 0.21,
+    "pushed": 0
+   }
+  },
+  "pushed": [
+   [
+    "STD06v5_Biscuit.001",
+    "STD06v5_Crown.001",
+    0.011
+   ],
+   [
+    "STD06v5_Biscuit.001",
+    "STD06v5_Melt.001",
+    0.005
+   ],
+   [
+    "STD06v5_Biscuit.001",
+    "STD06v5_Melt.001",
+    0.015
+   ],
+   [
+    "STD06v5_Biscuit.001",
+    "STD06v5_Melt.001",
+    0.013
+   ],
+   [
+    "STD06v5_Biscuit.001",
+    "STD06v5_Melt.001",
+    0.015
+   ],
+   [
+    "STD06v5_Biscuit.001",
+    "STD06v5_Melt.001",
+    0.013
+   ],
+   [
+    "STD06v5_Biscuit.001",
+    "STD06v5_Melt.001",
+    0.013
+   ],
+   [
+    "STD06v5_Crown.001",
+    "STD06v5_Legs.001",
+    0.053
+   ],
+   [
+    "STD06v5_Crown.001",
+    "STD06v5_Legs.001",
+    0.053
+   ],
+   [
+    "STD06v5_Crown.001",
+    "STD06v5_Legs.001",
+    0.053
+   ],
+   [
+    "STD06v5_Dip.001",
+    "STD06v5_Legs.001",
+    0.042
+   ],
+   [
+    "STD06v5_Dip.001",
+    "STD06v5_Legs.001",
+    0.042
+   ],
+   [
+    "STD06v5_Dip.001",
+    "STD06v5_Legs.001",
+    0.042
+   ],
+   [
+    "STD06v5_Doughnut.001",
+    "STD06v5_Glaze.001",
+    0.016
+   ],
+   [
+    "STD06v5_Doughnut.001",
+    "STD06v5_Legs.001",
+    0.042
+   ],
+   [
+    "STD06v5_Doughnut.001",
+    "STD06v5_Legs.001",
+    0.042
+   ],
+   [
+    "STD06v5_Doughnut.001",
+    "STD06v5_Legs.001",
+    0.042
+   ],
+   [
+    "STD06v5_Doughnut_Hole.001",
+    "STD06v5_Glaze.001",
+    0.005
+   ],
+   [
+    "STD06v5_Glaze.001",
+    "STD06v5_Legs.001",
+    0.024
+   ],
+   [
+    "STD06v5_Glaze.001",
+    "STD06v5_Legs.001",
+    0.024
+   ],
+   [
+    "STD06v5_Glaze.001",
+    "STD06v5_Legs.001",
+    0.024
+   ],
+   [
+    "STD06v5_Head_Plate.001",
+    "STD06v5_Melt.001",
+    0.012
+   ],
+   [
+    "STD06v5_Leg_Bands.001",
+    "STD06v5_Legs.001",
+    0.043
+   ],
+   [
+    "STD06v5_Leg_Bands.001",
+    "STD06v5_Legs.001",
+    0.043
+   ],
+   [
+    "STD06v5_Leg_Bands.001",
+    "STD06v5_Legs.001",
+    0.043
+   ],
+   [
+    "STD06v5_Leg_Bands.001",
+    "STD06v5_Legs.001",
+    0.043
+   ],
+   [
+    "STD06v5_Leg_Bands.001",
+    "STD06v5_Legs.001",
+    0.043
+   ],
+   [
+    "STD06v5_Leg_Bands.001",
+    "STD06v5_Legs.001",
+    0.043
+   ],
+   [
+    "STD06v5_Leg_Bands.001",
+    "STD06v5_Legs.001",
+    0.043
+   ],
+   [
+    "STD06v5_Leg_Bands.001",
+    "STD06v5_Legs.001",
+    0.043
+   ],
+   [
+    "STD06v5_Leg_Bands.001",
+    "STD06v5_Legs.001",
+    0.043
+   ]
+  ],
+  "blobs": [],
+  "slight": [
+   [
+    "STD06v5_Melt.001",
+    0.028,
+    5.2
+   ]
+  ],
+  "floor": [
+   [
+    "STD06v5_Melt.001",
+    0.028
+   ],
+   [
+    "STD06v5_Melt.001",
+    0.028
+   ]
+  ],
+  "plates": 6,
+  "shading": {
+   "hard": 0.22,
+   "mixed": 0.72,
+   "smooth": 0.07
+  },
+  "questions": []
+ },
+ "camera-stand-07-v5": {
+  "longest": 2.736,
+  "tris": 3072,
+  "pieces": 47,
+  "objects": {
+   "STD07v5_Bones.001": {
+    "pieces": 15,
+    "tris": 2004,
+    "thick": 0.098,
+    "soft": 1.0,
+    "pushed": 21
+   },
+   "STD07v5_Claws.001": {
+    "pieces": 12,
+    "tris": 384,
+    "thick": 0.047,
+    "soft": 0.0,
+    "pushed": 15
+   },
+   "STD07v5_Collar.001": {
+    "pieces": 1,
+    "tris": 124,
+    "thick": 0.132,
+    "soft": 0.4,
+    "pushed": 0
+   },
+   "STD07v5_Glow.001": {
+    "pieces": 1,
+    "tris": 32,
+    "thick": 0.081,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "STD07v5_Head.001": {
+    "pieces": 1,
+    "tris": 44,
+    "thick": 0.123,
+    "soft": 0.06,
+    "pushed": 0
+   },
+   "STD07v5_Head_Bone.001": {
+    "pieces": 1,
+    "tris": 80,
+    "thick": 0.034,
+    "soft": 0.19,
+    "pushed": 0
+   },
+   "STD07v5_Head_Plate.001": {
+    "pieces": 1,
+    "tris": 44,
+    "thick": 0.029,
+    "soft": 0.03,
+    "pushed": 0
+   },
+   "STD07v5_Lantern.001": {
+    "pieces": 8,
+    "tris": 124,
+    "thick": 0.017,
+    "soft": 0.06,
+    "pushed": 12
+   },
+   "STD07v5_Lantern_Chain.001": {
+    "pieces": 1,
+    "tris": 44,
+    "thick": 0.033,
+    "soft": 0.9,
+    "pushed": 0
+   },
+   "STD07v5_Spikes.001": {
+    "pieces": 6,
+    "tris": 192,
+    "thick": 0.051,
+    "soft": 0.17,
+    "pushed": 0
+   }
+  },
+  "pushed": [
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.05
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.05
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.05
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.05
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Collar.001",
+    0.031
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Spikes.001",
+    0.004
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Spikes.001",
+    0.004
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.052
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Collar.001",
+    0.055
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Spikes.001",
+    0.034
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Collar.001",
+    0.055
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Spikes.001",
+    0.034
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.052
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Claws.001",
+    0.018
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Claws.001",
+    0.018
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.05
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.051
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.05
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.05
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.009
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Collar.001",
+    0.039
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Spikes.001",
+    0.074
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Spikes.001",
+    0.004
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.046
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Collar.001",
+    0.058
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Spikes.001",
+    0.033
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.02
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.056
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Collar.001",
+    0.052
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Lantern_Chain.001",
+    0.016
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.046
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Claws.001",
+    0.008
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Claws.001",
+    0.029
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.05
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.05
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.05
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.051
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Collar.001",
+    0.03
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Spikes.001",
+    0.073
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Spikes.001",
+    0.075
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.046
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Collar.001",
+    0.052
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Lantern_Chain.001",
+    0.016
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Collar.001",
+    0.058
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Spikes.001",
+    0.033
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.046
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Claws.001",
+    0.029
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Claws.001",
+    0.008
+   ],
+   [
+    "STD07v5_Claws.001",
+    "STD07v5_Claws.001",
+    0.019
+   ],
+   [
+    "STD07v5_Claws.001",
+    "STD07v5_Claws.001",
+    0.021
+   ],
+   [
+    "STD07v5_Claws.001",
+    "STD07v5_Claws.001",
+    0.013
+   ],
+   [
+    "STD07v5_Claws.001",
+    "STD07v5_Claws.001",
+    0.018
+   ],
+   [
+    "STD07v5_Claws.001",
+    "STD07v5_Claws.001",
+    0.018
+   ],
+   [
+    "STD07v5_Claws.001",
+    "STD07v5_Claws.001",
+    0.026
+   ],
+   [
+    "STD07v5_Claws.001",
+    "STD07v5_Claws.001",
+    0.02
+   ],
+   [
+    "STD07v5_Claws.001",
+    "STD07v5_Claws.001",
+    0.018
+   ],
+   [
+    "STD07v5_Claws.001",
+    "STD07v5_Claws.001",
+    0.012
+   ],
+   [
+    "STD07v5_Claws.001",
+    "STD07v5_Claws.001",
+    0.018
+   ],
+   [
+    "STD07v5_Claws.001",
+    "STD07v5_Claws.001",
+    0.019
+   ],
+   [
+    "STD07v5_Claws.001",
+    "STD07v5_Claws.001",
+    0.02
+   ],
+   [
+    "STD07v5_Claws.001",
+    "STD07v5_Claws.001",
+    0.018
+   ],
+   [
+    "STD07v5_Claws.001",
+    "STD07v5_Claws.001",
+    0.012
+   ],
+   [
+    "STD07v5_Claws.001",
+    "STD07v5_Claws.001",
+    0.012
+   ],
+   [
+    "STD07v5_Collar.001",
+    "STD07v5_Head_Bone.001",
+    0.005
+   ],
+   [
+    "STD07v5_Collar.001",
+    "STD07v5_Lantern_Chain.001",
+    0.01
+   ],
+   [
+    "STD07v5_Collar.001",
+    "STD07v5_Spikes.001",
+    0.017
+   ],
+   [
+    "STD07v5_Collar.001",
+    "STD07v5_Spikes.001",
+    0.015
+   ],
+   [
+    "STD07v5_Collar.001",
+    "STD07v5_Spikes.001",
+    0.017
+   ],
+   [
+    "STD07v5_Collar.001",
+    "STD07v5_Spikes.001",
+    0.017
+   ],
+   [
+    "STD07v5_Collar.001",
+    "STD07v5_Spikes.001",
+    0.015
+   ],
+   [
+    "STD07v5_Collar.001",
+    "STD07v5_Spikes.001",
+    0.017
+   ],
+   [
+    "STD07v5_Glow.001",
+    "STD07v5_Lantern.001",
+    0.007
+   ],
+   [
+    "STD07v5_Head.001",
+    "STD07v5_Head_Bone.001",
+    0.01
+   ],
+   [
+    "STD07v5_Head.001",
+    "STD07v5_Head_Plate.001",
+    0.005
+   ],
+   [
+    "STD07v5_Lantern.001",
+    "STD07v5_Lantern.001",
+    0.005
+   ],
+   [
+    "STD07v5_Lantern.001",
+    "STD07v5_Lantern.001",
+    0.005
+   ],
+   [
+    "STD07v5_Lantern.001",
+    "STD07v5_Lantern.001",
+    0.005
+   ],
+   [
+    "STD07v5_Lantern.001",
+    "STD07v5_Lantern.001",
+    0.005
+   ],
+   [
+    "STD07v5_Lantern.001",
+    "STD07v5_Lantern.001",
+    0.005
+   ],
+   [
+    "STD07v5_Lantern.001",
+    "STD07v5_Lantern.001",
+    0.005
+   ],
+   [
+    "STD07v5_Lantern.001",
+    "STD07v5_Lantern.001",
+    0.005
+   ],
+   [
+    "STD07v5_Lantern.001",
+    "STD07v5_Lantern.001",
+    0.005
+   ],
+   [
+    "STD07v5_Lantern.001",
+    "STD07v5_Lantern.001",
+    0.005
+   ],
+   [
+    "STD07v5_Lantern.001",
+    "STD07v5_Lantern.001",
+    0.005
+   ],
+   [
+    "STD07v5_Lantern.001",
+    "STD07v5_Lantern.001",
+    0.005
+   ],
+   [
+    "STD07v5_Lantern.001",
+    "STD07v5_Lantern.001",
+    0.005
+   ]
+  ],
+  "blobs": [
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.05
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.05
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.05
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.05
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.052
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.052
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.05
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.051
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.05
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.05
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.009
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.046
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.02
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.056
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Lantern_Chain.001",
+    0.016
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.046
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.05
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.05
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.05
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.051
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.046
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Lantern_Chain.001",
+    0.016
+   ],
+   [
+    "STD07v5_Bones.001",
+    "STD07v5_Bones.001",
+    0.046
+   ]
+  ],
+  "slight": [
+   [
+    "STD07v5_Head_Bone.001",
+    0.034,
+    9.1
+   ],
+   [
+    "STD07v5_Head_Plate.001",
+    0.029,
+    12.9
+   ]
+  ],
+  "floor": [
+   [
+    "STD07v5_Head_Plate.001",
+    0.029
+   ]
+  ],
+  "plates": 17,
+  "shading": {
+   "hard": 0.28,
+   "mixed": 0.05,
+   "smooth": 0.67
+  },
+  "questions": []
+ },
+ "camera-tier-06-v6": {
+  "longest": 2.52,
+  "tris": 7508,
+  "pieces": 45,
+  "objects": {
+   "CAM06v6_Bar_Pieces.001": {
+    "pieces": 2,
+    "tris": 88,
+    "thick": 0.053,
+    "soft": 0.09,
+    "pushed": 0
+   },
+   "CAM06v6_Body_Dark.001": {
+    "pieces": 2,
+    "tris": 120,
+    "thick": 0.013,
+    "soft": 0.18,
+    "pushed": 0
+   },
+   "CAM06v6_Cherry.001": {
+    "pieces": 1,
+    "tris": 120,
+    "thick": 0.089,
+    "soft": 1.0,
+    "pushed": 0
+   },
+   "CAM06v6_Cherry_Stalk.001": {
+    "pieces": 1,
+    "tris": 12,
+    "thick": 0.02,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "CAM06v6_Chocolate.001": {
+    "pieces": 1,
+    "tris": 60,
+    "thick": 0.19,
+    "soft": 0.41,
+    "pushed": 0
+   },
+   "CAM06v6_Chocolate_Dark.001": {
+    "pieces": 1,
+    "tris": 124,
+    "thick": 0.138,
+    "soft": 0.6,
+    "pushed": 0
+   },
+   "CAM06v6_Cream.001": {
+    "pieces": 1,
+    "tris": 60,
+    "thick": 0.024,
+    "soft": 0.08,
+    "pushed": 0
+   },
+   "CAM06v6_Dial.001": {
+    "pieces": 2,
+    "tris": 444,
+    "thick": 0.037,
+    "soft": 0.35,
+    "pushed": 1
+   },
+   "CAM06v6_Dial_Cream.001": {
+    "pieces": 1,
+    "tris": 82,
+    "thick": 0.019,
+    "soft": 0.32,
+    "pushed": 0
+   },
+   "CAM06v6_Eyepiece.001": {
+    "pieces": 1,
+    "tris": 140,
+    "thick": 0.156,
+    "soft": 0.53,
+    "pushed": 0
+   },
+   "CAM06v6_Eyepiece_Glass.001": {
+    "pieces": 1,
+    "tris": 68,
+    "thick": 0.009,
+    "soft": 0.17,
+    "pushed": 0
+   },
+   "CAM06v6_Hood.001": {
+    "pieces": 1,
+    "tris": 92,
+    "thick": 0.028,
+    "soft": 0.01,
+    "pushed": 0
+   },
+   "CAM06v6_Hood_Band.001": {
+    "pieces": 1,
+    "tris": 192,
+    "thick": 0.034,
+    "soft": 0.06,
+    "pushed": 0
+   },
+   "CAM06v6_Icing.001": {
+    "pieces": 1,
+    "tris": 3210,
+    "thick": 0.06,
+    "soft": 1.0,
+    "pushed": 0
+   },
+   "CAM06v6_Lens_Baffle.001": {
+    "pieces": 1,
+    "tris": 192,
+    "thick": 0.008,
+    "soft": 0.1,
+    "pushed": 0
+   },
+   "CAM06v6_Lens_Barrel.001": {
+    "pieces": 3,
+    "tris": 568,
+    "thick": 0.013,
+    "soft": 0.35,
+    "pushed": 1
+   },
+   "CAM06v6_Lens_Bezel.001": {
+    "pieces": 1,
+    "tris": 192,
+    "thick": 0.008,
+    "soft": 0.11,
+    "pushed": 0
+   },
+   "CAM06v6_Lens_Glass.001": {
+    "pieces": 1,
+    "tris": 92,
+    "thick": 0.012,
+    "soft": 0.17,
+    "pushed": 0
+   },
+   "CAM06v6_Lens_Rings.001": {
+    "pieces": 1,
+    "tris": 188,
+    "thick": 0.032,
+    "soft": 0.17,
+    "pushed": 0
+   },
+   "CAM06v6_Lens_Shine.001": {
+    "pieces": 2,
+    "tris": 48,
+    "thick": 0.01,
+    "soft": 0.09,
+    "pushed": 0
+   },
+   "CAM06v6_Mount.001": {
+    "pieces": 1,
+    "tris": 124,
+    "thick": 0.042,
+    "soft": 0.57,
+    "pushed": 0
+   },
+   "CAM06v6_Segments.001": {
+    "pieces": 6,
+    "tris": 264,
+    "thick": 0.025,
+    "soft": 0.09,
+    "pushed": 0
+   },
+   "CAM06v6_Sprinkles.001": {
+    "pieces": 6,
+    "tris": 264,
+    "thick": 0.03,
+    "soft": 0.23,
+    "pushed": 0
+   },
+   "CAM06v6_Swirl.001": {
+    "pieces": 1,
+    "tris": 496,
+    "thick": 0.07,
+    "soft": 1.0,
+    "pushed": 0
+   },
+   "CAM06v6_Wafer.001": {
+    "pieces": 1,
+    "tris": 60,
+    "thick": 0.09,
+    "soft": 0.25,
+    "pushed": 0
+   },
+   "CAM06v6_Wafer_Roll.001": {
+    "pieces": 1,
+    "tris": 52,
+    "thick": 0.077,
+    "soft": 0.89,
+    "pushed": 0
+   },
+   "CAM06v6_Wafer_Roll_Bands.001": {
+    "pieces": 3,
+    "tris": 156,
+    "thick": 0.028,
+    "soft": 0.39,
+    "pushed": 0
+   }
+  },
+  "pushed": [
+   [
+    "CAM06v6_Bar_Pieces.001",
+    "CAM06v6_Icing.001",
+    0.025
+   ],
+   [
+    "CAM06v6_Bar_Pieces.001",
+    "CAM06v6_Chocolate.001",
+    0.007
+   ],
+   [
+    "CAM06v6_Bar_Pieces.001",
+    "CAM06v6_Icing.001",
+    0.033
+   ],
+   [
+    "CAM06v6_Body_Dark.001",
+    "CAM06v6_Lens_Barrel.001",
+    0.015
+   ],
+   [
+    "CAM06v6_Body_Dark.001",
+    "CAM06v6_Hood.001",
+    0.008
+   ],
+   [
+    "CAM06v6_Body_Dark.001",
+    "CAM06v6_Lens_Barrel.001",
+    0.011
+   ],
+   [
+    "CAM06v6_Cherry.001",
+    "CAM06v6_Cherry_Stalk.001",
+    0.012
+   ],
+   [
+    "CAM06v6_Cherry.001",
+    "CAM06v6_Swirl.001",
+    0.013
+   ],
+   [
+    "CAM06v6_Chocolate.001",
+    "CAM06v6_Eyepiece.001",
+    0.005
+   ],
+   [
+    "CAM06v6_Chocolate.001",
+    "CAM06v6_Icing.001",
+    0.087
+   ],
+   [
+    "CAM06v6_Chocolate.001",
+    "CAM06v6_Lens_Barrel.001",
+    0.005
+   ],
+   [
+    "CAM06v6_Chocolate.001",
+    "CAM06v6_Segments.001",
+    0.005
+   ],
+   [
+    "CAM06v6_Chocolate.001",
+    "CAM06v6_Segments.001",
+    0.005
+   ],
+   [
+    "CAM06v6_Chocolate.001",
+    "CAM06v6_Segments.001",
+    0.005
+   ],
+   [
+    "CAM06v6_Chocolate.001",
+    "CAM06v6_Segments.001",
+    0.005
+   ],
+   [
+    "CAM06v6_Chocolate.001",
+    "CAM06v6_Segments.001",
+    0.005
+   ],
+   [
+    "CAM06v6_Chocolate.001",
+    "CAM06v6_Segments.001",
+    0.005
+   ],
+   [
+    "CAM06v6_Chocolate.001",
+    "CAM06v6_Wafer.001",
+    0.005
+   ],
+   [
+    "CAM06v6_Chocolate_Dark.001",
+    "CAM06v6_Dial.001",
+    0.005
+   ],
+   [
+    "CAM06v6_Chocolate_Dark.001",
+    "CAM06v6_Dial.001",
+    0.016
+   ],
+   [
+    "CAM06v6_Chocolate_Dark.001",
+    "CAM06v6_Lens_Barrel.001",
+    0.005
+   ],
+   [
+    "CAM06v6_Chocolate_Dark.001",
+    "CAM06v6_Mount.001",
+    0.005
+   ],
+   [
+    "CAM06v6_Chocolate_Dark.001",
+    "CAM06v6_Wafer.001",
+    0.005
+   ],
+   [
+    "CAM06v6_Cream.001",
+    "CAM06v6_Icing.001",
+    0.004
+   ],
+   [
+    "CAM06v6_Cream.001",
+    "CAM06v6_Wafer.001",
+    0.033
+   ],
+   [
+    "CAM06v6_Dial.001",
+    "CAM06v6_Dial.001",
+    0.016
+   ],
+   [
+    "CAM06v6_Hood.001",
+    "CAM06v6_Hood_Band.001",
+    0.014
+   ],
+   [
+    "CAM06v6_Hood.001",
+    "CAM06v6_Lens_Barrel.001",
+    0.005
+   ],
+   [
+    "CAM06v6_Hood.001",
+    "CAM06v6_Lens_Rings.001",
+    0.015
+   ],
+   [
+    "CAM06v6_Icing.001",
+    "CAM06v6_Lens_Barrel.001",
+    0.029
+   ],
+   [
+    "CAM06v6_Icing.001",
+    "CAM06v6_Segments.001",
+    0.024
+   ],
+   [
+    "CAM06v6_Icing.001",
+    "CAM06v6_Segments.001",
+    0.025
+   ],
+   [
+    "CAM06v6_Icing.001",
+    "CAM06v6_Segments.001",
+    0.022
+   ],
+   [
+    "CAM06v6_Icing.001",
+    "CAM06v6_Segments.001",
+    0.029
+   ],
+   [
+    "CAM06v6_Icing.001",
+    "CAM06v6_Segments.001",
+    0.01
+   ],
+   [
+    "CAM06v6_Icing.001",
+    "CAM06v6_Segments.001",
+    0.014
+   ],
+   [
+    "CAM06v6_Icing.001",
+    "CAM06v6_Sprinkles.001",
+    0.01
+   ],
+   [
+    "CAM06v6_Icing.001",
+    "CAM06v6_Sprinkles.001",
+    0.01
+   ],
+   [
+    "CAM06v6_Icing.001",
+    "CAM06v6_Sprinkles.001",
+    0.01
+   ],
+   [
+    "CAM06v6_Icing.001",
+    "CAM06v6_Sprinkles.001",
+    0.01
+   ],
+   [
+    "CAM06v6_Icing.001",
+    "CAM06v6_Sprinkles.001",
+    0.01
+   ],
+   [
+    "CAM06v6_Icing.001",
+    "CAM06v6_Sprinkles.001",
+    0.01
+   ],
+   [
+    "CAM06v6_Icing.001",
+    "CAM06v6_Swirl.001",
+    0.022
+   ],
+   [
+    "CAM06v6_Icing.001",
+    "CAM06v6_Wafer.001",
+    0.006
+   ],
+   [
+    "CAM06v6_Icing.001",
+    "CAM06v6_Wafer_Roll.001",
+    0.026
+   ],
+   [
+    "CAM06v6_Lens_Barrel.001",
+    "CAM06v6_Lens_Barrel.001",
+    0.005
+   ],
+   [
+    "CAM06v6_Wafer_Roll.001",
+    "CAM06v6_Wafer_Roll_Bands.001",
+    0.03
+   ],
+   [
+    "CAM06v6_Wafer_Roll.001",
+    "CAM06v6_Wafer_Roll_Bands.001",
+    0.026
+   ],
+   [
+    "CAM06v6_Wafer_Roll.001",
+    "CAM06v6_Wafer_Roll_Bands.001",
+    0.03
+   ]
+  ],
+  "blobs": [
+   [
+    "CAM06v6_Cherry.001",
+    "CAM06v6_Swirl.001",
+    0.013
+   ],
+   [
+    "CAM06v6_Icing.001",
+    "CAM06v6_Swirl.001",
+    0.022
+   ],
+   [
+    "CAM06v6_Icing.001",
+    "CAM06v6_Wafer_Roll.001",
+    0.026
+   ]
+  ],
+  "slight": [
+   [
+    "CAM06v6_Hood.001",
+    0.028,
+    21.8
+   ],
+   [
+    "CAM06v6_Lens_Bezel.001",
+    0.008,
+    32.5
+   ],
+   [
+    "CAM06v6_Mount.001",
+    0.042,
+    8.8
+   ]
+  ],
+  "floor": [
+   [
+    "CAM06v6_Cherry_Stalk.001",
+    0.02
+   ],
+   [
+    "CAM06v6_Hood.001",
+    0.028
+   ],
+   [
+    "CAM06v6_Lens_Bezel.001",
+    0.008
+   ]
+  ],
+  "plates": 29,
+  "shading": {
+   "hard": 0.2,
+   "mixed": 0.28,
+   "smooth": 0.52
+  },
+  "questions": []
+ },
+ "camera-tier-07-v6": {
+  "longest": 2.64,
+  "tris": 11292,
+  "pieces": 103,
+  "objects": {
+   "CAM07v6_Battery.001": {
+    "pieces": 1,
+    "tris": 60,
+    "thick": 0.099,
+    "soft": 0.08,
+    "pushed": 0
+   },
+   "CAM07v6_Body_Dark.001": {
+    "pieces": 2,
+    "tris": 104,
+    "thick": 0.023,
+    "soft": 0.22,
+    "pushed": 0
+   },
+   "CAM07v6_Bone_Handle.001": {
+    "pieces": 5,
+    "tris": 668,
+    "thick": 0.059,
+    "soft": 1.0,
+    "pushed": 6
+   },
+   "CAM07v6_Brackets.001": {
+    "pieces": 2,
+    "tris": 56,
+    "thick": 0.03,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "CAM07v6_Chassis.001": {
+    "pieces": 1,
+    "tris": 96,
+    "thick": 0.357,
+    "soft": 0.04,
+    "pushed": 0
+   },
+   "CAM07v6_Eyepiece.001": {
+    "pieces": 1,
+    "tris": 140,
+    "thick": 0.119,
+    "soft": 0.62,
+    "pushed": 0
+   },
+   "CAM07v6_Film.001": {
+    "pieces": 2,
+    "tris": 152,
+    "thick": 0.067,
+    "soft": 0.52,
+    "pushed": 0
+   },
+   "CAM07v6_Glow.001": {
+    "pieces": 5,
+    "tris": 508,
+    "thick": 0.011,
+    "soft": 0.58,
+    "pushed": 0
+   },
+   "CAM07v6_Hinge_Bolts.001": {
+    "pieces": 2,
+    "tris": 68,
+    "thick": 0.013,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "CAM07v6_Hinges.001": {
+    "pieces": 2,
+    "tris": 184,
+    "thick": 0.119,
+    "soft": 0.61,
+    "pushed": 0
+   },
+   "CAM07v6_Jaw_Lower.001": {
+    "pieces": 1,
+    "tris": 352,
+    "thick": 0.058,
+    "soft": 1.0,
+    "pushed": 0
+   },
+   "CAM07v6_Lens_Baffle.001": {
+    "pieces": 1,
+    "tris": 192,
+    "thick": 0.008,
+    "soft": 0.1,
+    "pushed": 0
+   },
+   "CAM07v6_Lens_Barrel.001": {
+    "pieces": 3,
+    "tris": 568,
+    "thick": 0.013,
+    "soft": 0.46,
+    "pushed": 1
+   },
+   "CAM07v6_Lens_Bezel.001": {
+    "pieces": 1,
+    "tris": 192,
+    "thick": 0.008,
+    "soft": 0.11,
+    "pushed": 0
+   },
+   "CAM07v6_Lens_Glass.001": {
+    "pieces": 1,
+    "tris": 92,
+    "thick": 0.011,
+    "soft": 0.17,
+    "pushed": 0
+   },
+   "CAM07v6_Lens_Grip.001": {
+    "pieces": 1,
+    "tris": 284,
+    "thick": 0.066,
+    "soft": 0.25,
+    "pushed": 0
+   },
+   "CAM07v6_Lens_Rings.001": {
+    "pieces": 1,
+    "tris": 188,
+    "thick": 0.03,
+    "soft": 0.2,
+    "pushed": 0
+   },
+   "CAM07v6_Lens_Shine.001": {
+    "pieces": 2,
+    "tris": 48,
+    "thick": 0.01,
+    "soft": 0.09,
+    "pushed": 0
+   },
+   "CAM07v6_Magazine.001": {
+    "pieces": 1,
+    "tris": 44,
+    "thick": 0.162,
+    "soft": 0.04,
+    "pushed": 0
+   },
+   "CAM07v6_Mount.001": {
+    "pieces": 1,
+    "tris": 44,
+    "thick": 0.04,
+    "soft": 0.03,
+    "pushed": 0
+   },
+   "CAM07v6_Reels.001": {
+    "pieces": 24,
+    "tris": 880,
+    "thick": 0.012,
+    "soft": 0.18,
+    "pushed": 20
+   },
+   "CAM07v6_Reels_Hub.001": {
+    "pieces": 2,
+    "tris": 248,
+    "thick": 0.074,
+    "soft": 0.74,
+    "pushed": 0
+   },
+   "CAM07v6_Rivets.001": {
+    "pieces": 16,
+    "tris": 640,
+    "thick": 0.015,
+    "soft": 0.36,
+    "pushed": 0
+   },
+   "CAM07v6_Screen.001": {
+    "pieces": 1,
+    "tris": 12,
+    "thick": 0.007,
+    "soft": 0.0,
+    "pushed": 0
+   },
+   "CAM07v6_Screen_Bezel.001": {
+    "pieces": 1,
+    "tris": 68,
+    "thick": 0.008,
+    "soft": 0.01,
+    "pushed": 0
+   },
+   "CAM07v6_Skull.001": {
+    "pieces": 1,
+    "tris": 2832,
+    "thick": 0.492,
+    "soft": 1.0,
+    "pushed": 0
+   },
+   "CAM07v6_Spine.001": {
+    "pieces": 5,
+    "tris": 940,
+    "thick": 0.076,
+    "soft": 1.0,
+    "pushed": 0
+   },
+   "CAM07v6_Strap.001": {
+    "pieces": 1,
+    "tris": 384,
+    "thick": 0.055,
+    "soft": 0.27,
+    "pushed": 0
+   },
+   "CAM07v6_Teeth.001": {
+    "pieces": 16,
+    "tris": 1248,
+    "thick": 0.046,
+    "soft": 1.0,
+    "pushed": 6
+   }
+  },
+  "pushed": [
+   [
+    "CAM07v6_Battery.001",
+    "CAM07v6_Chassis.001",
+    0.008
+   ],
+   [
+    "CAM07v6_Body_Dark.001",
+    "CAM07v6_Chassis.001",
+    0.005
+   ],
+   [
+    "CAM07v6_Body_Dark.001",
+    "CAM07v6_Lens_Barrel.001",
+    0.015
+   ],
+   [
+    "CAM07v6_Body_Dark.001",
+    "CAM07v6_Skull.001",
+    0.027
+   ],
+   [
+    "CAM07v6_Body_Dark.001",
+    "CAM07v6_Teeth.001",
+    0.011
+   ],
+   [
+    "CAM07v6_Body_Dark.001",
+    "CAM07v6_Teeth.001",
+    0.016
+   ],
+   [
+    "CAM07v6_Body_Dark.001",
+    "CAM07v6_Teeth.001",
+    0.01
+   ],
+   [
+    "CAM07v6_Body_Dark.001",
+    "CAM07v6_Teeth.001",
+    0.015
+   ],
+   [
+    "CAM07v6_Body_Dark.001",
+    "CAM07v6_Lens_Barrel.001",
+    0.014
+   ],
+   [
+    "CAM07v6_Bone_Handle.001",
+    "CAM07v6_Bone_Handle.001",
+    0.038
+   ],
+   [
+    "CAM07v6_Bone_Handle.001",
+    "CAM07v6_Bone_Handle.001",
+    0.038
+   ],
+   [
+    "CAM07v6_Bone_Handle.001",
+    "CAM07v6_Bone_Handle.001",
+    0.038
+   ],
+   [
+    "CAM07v6_Bone_Handle.001",
+    "CAM07v6_Bone_Handle.001",
+    0.038
+   ],
+   [
+    "CAM07v6_Bone_Handle.001",
+    "CAM07v6_Brackets.001",
+    0.028
+   ],
+   [
+    "CAM07v6_Bone_Handle.001",
+    "CAM07v6_Brackets.001",
+    0.028
+   ],
+   [
+    "CAM07v6_Bone_Handle.001",
+    "CAM07v6_Bone_Handle.001",
+    0.034
+   ],
+   [
+    "CAM07v6_Bone_Handle.001",
+    "CAM07v6_Brackets.001",
+    0.012
+   ],
+   [
+    "CAM07v6_Bone_Handle.001",
+    "CAM07v6_Brackets.001",
+    0.032
+   ],
+   [
+    "CAM07v6_Bone_Handle.001",
+    "CAM07v6_Bone_Handle.001",
+    0.034
+   ],
+   [
+    "CAM07v6_Bone_Handle.001",
+    "CAM07v6_Brackets.001",
+    0.012
+   ],
+   [
+    "CAM07v6_Bone_Handle.001",
+    "CAM07v6_Brackets.001",
+    0.032
+   ],
+   [
+    "CAM07v6_Brackets.001",
+    "CAM07v6_Chassis.001",
+    0.005
+   ],
+   [
+    "CAM07v6_Brackets.001",
+    "CAM07v6_Chassis.001",
+    0.005
+   ],
+   [
+    "CAM07v6_Chassis.001",
+    "CAM07v6_Hinges.001",
+    0.01
+   ],
+   [
+    "CAM07v6_Chassis.001",
+    "CAM07v6_Hinges.001",
+    0.01
+   ],
+   [
+    "CAM07v6_Chassis.001",
+    "CAM07v6_Mount.001",
+    0.005
+   ],
+   [
+    "CAM07v6_Chassis.001",
+    "CAM07v6_Skull.001",
+    0.019
+   ],
+   [
+    "CAM07v6_Chassis.001",
+    "CAM07v6_Spine.001",
+    0.004
+   ],
+   [
+    "CAM07v6_Chassis.001",
+    "CAM07v6_Strap.001",
+    0.039
+   ],
+   [
+    "CAM07v6_Eyepiece.001",
+    "CAM07v6_Glow.001",
+    0.013
+   ],
+   [
+    "CAM07v6_Eyepiece.001",
+    "CAM07v6_Skull.001",
+    0.05
+   ],
+   [
+    "CAM07v6_Film.001",
+    "CAM07v6_Reels.001",
+    0.005
+   ],
+   [
+    "CAM07v6_Film.001",
+    "CAM07v6_Reels.001",
+    0.005
+   ],
+   [
+    "CAM07v6_Film.001",
+    "CAM07v6_Reels_Hub.001",
+    0.017
+   ],
+   [
+    "CAM07v6_Film.001",
+    "CAM07v6_Reels.001",
+    0.005
+   ],
+   [
+    "CAM07v6_Film.001",
+    "CAM07v6_Reels.001",
+    0.005
+   ],
+   [
+    "CAM07v6_Film.001",
+    "CAM07v6_Reels_Hub.001",
+    0.017
+   ],
+   [
+    "CAM07v6_Glow.001",
+    "CAM07v6_Skull.001",
+    0.016
+   ],
+   [
+    "CAM07v6_Glow.001",
+    "CAM07v6_Skull.001",
+    0.016
+   ],
+   [
+    "CAM07v6_Hinges.001",
+    "CAM07v6_Jaw_Lower.001",
+    0.045
+   ],
+   [
+    "CAM07v6_Hinges.001",
+    "CAM07v6_Skull.001",
+    0.023
+   ],
+   [
+    "CAM07v6_Hinges.001",
+    "CAM07v6_Jaw_Lower.001",
+    0.045
+   ],
+   [
+    "CAM07v6_Hinges.001",
+    "CAM07v6_Skull.001",
+    0.023
+   ],
+   [
+    "CAM07v6_Jaw_Lower.001",
+    "CAM07v6_Rivets.001",
+    0.01
+   ],
+   [
+    "CAM07v6_Jaw_Lower.001",
+    "CAM07v6_Rivets.001",
+    0.01
+   ],
+   [
+    "CAM07v6_Jaw_Lower.001",
+    "CAM07v6_Teeth.001",
+    0.028
+   ],
+   [
+    "CAM07v6_Jaw_Lower.001",
+    "CAM07v6_Teeth.001",
+    0.025
+   ],
+   [
+    "CAM07v6_Jaw_Lower.001",
+    "CAM07v6_Teeth.001",
+    0.029
+   ],
+   [
+    "CAM07v6_Jaw_Lower.001",
+    "CAM07v6_Teeth.001",
+    0.027
+   ],
+   [
+    "CAM07v6_Jaw_Lower.001",
+    "CAM07v6_Teeth.001",
+    0.028
+   ],
+   [
+    "CAM07v6_Jaw_Lower.001",
+    "CAM07v6_Teeth.001",
+    0.027
+   ],
+   [
+    "CAM07v6_Jaw_Lower.001",
+    "CAM07v6_Teeth.001",
+    0.027
+   ],
+   [
+    "CAM07v6_Jaw_Lower.001",
+    "CAM07v6_Teeth.001",
+    0.026
+   ],
+   [
+    "CAM07v6_Lens_Barrel.001",
+    "CAM07v6_Skull.001",
+    0.03
+   ],
+   [
+    "CAM07v6_Lens_Barrel.001",
+    "CAM07v6_Teeth.001",
+    0.072
+   ],
+   [
+    "CAM07v6_Lens_Barrel.001",
+    "CAM07v6_Teeth.001",
+    0.037
+   ],
+   [
+    "CAM07v6_Lens_Barrel.001",
+    "CAM07v6_Teeth.001",
+    0.018
+   ],
+   [
+    "CAM07v6_Lens_Barrel.001",
+    "CAM07v6_Teeth.001",
+    0.072
+   ],
+   [
+    "CAM07v6_Lens_Barrel.001",
+    "CAM07v6_Teeth.001",
+    0.037
+   ],
+   [
+    "CAM07v6_Lens_Barrel.001",
+    "CAM07v6_Teeth.001",
+    0.017
+   ],
+   [
+    "CAM07v6_Lens_Barrel.001",
+    "CAM07v6_Lens_Barrel.001",
+    0.005
+   ],
+   [
+    "CAM07v6_Lens_Grip.001",
+    "CAM07v6_Lens_Rings.001",
+    0.008
+   ],
+   [
+    "CAM07v6_Magazine.001",
+    "CAM07v6_Reels.001",
+    0.03
+   ],
+   [
+    "CAM07v6_Magazine.001",
+    "CAM07v6_Reels.001",
+    0.03
+   ],
+   [
+    "CAM07v6_Magazine.001",
+    "CAM07v6_Reels.001",
+    0.03
+   ],
+   [
+    "CAM07v6_Magazine.001",
+    "CAM07v6_Reels.001",
+    0.03
+   ],
+   [
+    "CAM07v6_Magazine.001",
+    "CAM07v6_Skull.001",
+    0.129
+   ],
+   [
+    "CAM07v6_Magazine.001",
+    "CAM07v6_Strap.001",
+    0.068
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels_Hub.001",
+    0.011
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels_Hub.001",
+    0.011
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels_Hub.001",
+    0.012
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels_Hub.001",
+    0.012
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels_Hub.001",
+    0.011
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels_Hub.001",
+    0.011
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels_Hub.001",
+    0.011
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels_Hub.001",
+    0.012
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels_Hub.001",
+    0.012
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels_Hub.001",
+    0.011
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels_Hub.001",
+    0.012
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels_Hub.001",
+    0.011
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels_Hub.001",
+    0.011
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels_Hub.001",
+    0.011
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels_Hub.001",
+    0.012
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels.001",
+    0.008
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels_Hub.001",
+    0.012
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels_Hub.001",
+    0.011
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels_Hub.001",
+    0.011
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels_Hub.001",
+    0.011
+   ],
+   [
+    "CAM07v6_Reels.001",
+    "CAM07v6_Reels_Hub.001",
+    0.012
+   ],
+   [
+    "CAM07v6_Rivets.001",
+    "CAM07v6_Strap.001",
+    0.007
+   ],
+   [
+    "CAM07v6_Rivets.001",
+    "CAM07v6_Strap.001",
+    0.011
+   ],
+   [
+    "CAM07v6_Rivets.001",
+    "CAM07v6_Strap.001",
+    0.011
+   ],
+   [
+    "CAM07v6_Rivets.001",
+    "CAM07v6_Strap.001",
+    0.007
+   ],
+   [
+    "CAM07v6_Skull.001",
+    "CAM07v6_Spine.001",
+    0.033
+   ],
+   [
+    "CAM07v6_Skull.001",
+    "CAM07v6_Spine.001",
+    0.034
+   ],
+   [
+    "CAM07v6_Skull.001",
+    "CAM07v6_Spine.001",
+    0.032
+   ],
+   [
+    "CAM07v6_Skull.001",
+    "CAM07v6_Spine.001",
+    0.033
+   ],
+   [
+    "CAM07v6_Skull.001",
+    "CAM07v6_Spine.001",
+    0.032
+   ],
+   [
+    "CAM07v6_Skull.001",
+    "CAM07v6_Strap.001",
+    0.036
+   ],
+   [
+    "CAM07v6_Skull.001",
+    "CAM07v6_Teeth.001",
+    0.05
+   ],
+   [
+    "CAM07v6_Skull.001",
+    "CAM07v6_Teeth.001",
+    0.035
+   ],
+   [
+    "CAM07v6_Skull.001",
+    "CAM07v6_Teeth.001",
+    0.038
+   ],
+   [
+    "CAM07v6_Skull.001",
+    "CAM07v6_Teeth.001",
+    0.039
+   ],
+   [
+    "CAM07v6_Skull.001",
+    "CAM07v6_Teeth.001",
+    0.05
+   ],
+   [
+    "CAM07v6_Skull.001",
+    "CAM07v6_Teeth.001",
+    0.035
+   ],
+   [
+    "CAM07v6_Skull.001",
+    "CAM07v6_Teeth.001",
+    0.037
+   ],
+   [
+    "CAM07v6_Skull.001",
+    "CAM07v6_Teeth.001",
+    0.04
+   ],
+   [
+    "CAM07v6_Teeth.001",
+    "CAM07v6_Teeth.001",
+    0.017
+   ],
+   [
+    "CAM07v6_Teeth.001",
+    "CAM07v6_Teeth.001",
+    0.014
+   ],
+   [
+    "CAM07v6_Teeth.001",
+    "CAM07v6_Teeth.001",
+    0.009
+   ],
+   [
+    "CAM07v6_Teeth.001",
+    "CAM07v6_Teeth.001",
+    0.017
+   ],
+   [
+    "CAM07v6_Teeth.001",
+    "CAM07v6_Teeth.001",
+    0.014
+   ],
+   [
+    "CAM07v6_Teeth.001",
+    "CAM07v6_Teeth.001",
+    0.01
+   ]
+  ],
+  "blobs": [
+   [
+    "CAM07v6_Bone_Handle.001",
+    "CAM07v6_Bone_Handle.001",
+    0.038
+   ],
+   [
+    "CAM07v6_Bone_Handle.001",
+    "CAM07v6_Bone_Handle.001",
+    0.038
+   ],
+   [
+    "CAM07v6_Bone_Handle.001",
+    "CAM07v6_Bone_Handle.001",
+    0.038
+   ],
+   [
+    "CAM07v6_Bone_Handle.001",
+    "CAM07v6_Bone_Handle.001",
+    0.038
+   ],
+   [
+    "CAM07v6_Bone_Handle.001",
+    "CAM07v6_Bone_Handle.001",
+    0.034
+   ],
+   [
+    "CAM07v6_Bone_Handle.001",
+    "CAM07v6_Bone_Handle.001",
+    0.034
+   ],
+   [
+    "CAM07v6_Glow.001",
+    "CAM07v6_Skull.001",
+    0.016
+   ],
+   [
+    "CAM07v6_Glow.001",
+    "CAM07v6_Skull.001",
+    0.016
+   ],
+   [
+    "CAM07v6_Jaw_Lower.001",
+    "CAM07v6_Teeth.001",
+    0.028
+   ],
+   [
+    "CAM07v6_Jaw_Lower.001",
+    "CAM07v6_Teeth.001",
+    0.025
+   ],
+   [
+    "CAM07v6_Jaw_Lower.001",
+    "CAM07v6_Teeth.001",
+    0.029
+   ],
+   [
+    "CAM07v6_Jaw_Lower.001",
+    "CAM07v6_Teeth.001",
+    0.027
+   ],
+   [
+    "CAM07v6_Jaw_Lower.001",
+    "CAM07v6_Teeth.001",
+    0.028
+   ],
+   [
+    "CAM07v6_Jaw_Lower.001",
+    "CAM07v6_Teeth.001",
+    0.027
+   ],
+   [
+    "CAM07v6_Jaw_Lower.001",
+    "CAM07v6_Teeth.001",
+    0.027
+   ],
+   [
+    "CAM07v6_Jaw_Lower.001",
+    "CAM07v6_Teeth.001",
+    0.026
+   ],
+   [
+    "CAM07v6_Skull.001",
+    "CAM07v6_Spine.001",
+    0.033
+   ],
+   [
+    "CAM07v6_Skull.001",
+    "CAM07v6_Spine.001",
+    0.034
+   ],
+   [
+    "CAM07v6_Skull.001",
+    "CAM07v6_Spine.001",
+    0.032
+   ],
+   [
+    "CAM07v6_Skull.001",
+    "CAM07v6_Spine.001",
+    0.033
+   ],
+   [
+    "CAM07v6_Skull.001",
+    "CAM07v6_Spine.001",
+    0.032
+   ],
+   [
+    "CAM07v6_Skull.001",
+    "CAM07v6_Teeth.001",
+    0.05
+   ],
+   [
+    "CAM07v6_Skull.001",
+    "CAM07v6_Teeth.001",
+    0.035
+   ],
+   [
+    "CAM07v6_Skull.001",
+    "CAM07v6_Teeth.001",
+    0.038
+   ],
+   [
+    "CAM07v6_Skull.001",
+    "CAM07v6_Teeth.001",
+    0.039
+   ],
+   [
+    "CAM07v6_Skull.001",
+    "CAM07v6_Teeth.001",
+    0.05
+   ],
+   [
+    "CAM07v6_Skull.001",
+    "CAM07v6_Teeth.001",
+    0.035
+   ],
+   [
+    "CAM07v6_Skull.001",
+    "CAM07v6_Teeth.001",
+    0.037
+   ],
+   [
+    "CAM07v6_Skull.001",
+    "CAM07v6_Teeth.001",
+    0.04
+   ],
+   [
+    "CAM07v6_Teeth.001",
+    "CAM07v6_Teeth.001",
+    0.017
+   ],
+   [
+    "CAM07v6_Teeth.001",
+    "CAM07v6_Teeth.001",
+    0.014
+   ],
+   [
+    "CAM07v6_Teeth.001",
+    "CAM07v6_Teeth.001",
+    0.009
+   ],
+   [
+    "CAM07v6_Teeth.001",
+    "CAM07v6_Teeth.001",
+    0.017
+   ],
+   [
+    "CAM07v6_Teeth.001",
+    "CAM07v6_Teeth.001",
+    0.014
+   ],
+   [
+    "CAM07v6_Teeth.001",
+    "CAM07v6_Teeth.001",
+    0.01
+   ]
+  ],
+  "slight": [
+   [
+    "CAM07v6_Glow.001",
+    0.025,
+    11.4
+   ],
+   [
+    "CAM07v6_Lens_Bezel.001",
+    0.008,
+    32.0
+   ],
+   [
+    "CAM07v6_Lens_Rings.001",
+    0.03,
+    9.4
+   ],
+   [
+    "CAM07v6_Mount.001",
+    0.04,
+    9.7
+   ]
+  ],
+  "floor": [
+   [
+    "CAM07v6_Glow.001",
+    0.025
+   ],
+   [
+    "CAM07v6_Lens_Bezel.001",
+    0.008
+   ]
+  ],
+  "plates": 67,
+  "shading": {
+   "hard": 0.16,
+   "mixed": 0.26,
+   "smooth": 0.58
+  },
+  "questions": []
+ },
+ "camera-stand-06-v6": {
+  "longest": 2.478,
+  "tris": 3962,
+  "pieces": 21,
+  "objects": {
+   "STD06v6_Biscuit.001": {
+    "pieces": 1,
+    "tris": 140,
+    "thick": 0.065,
+    "soft": 0.19,
+    "pushed": 0
+   },
+   "STD06v6_Crown.001": {
+    "pieces": 1,
+    "tris": 124,
+    "thick": 0.113,
+    "soft": 0.36,
+    "pushed": 0
+   },
+   "STD06v6_Dip.001": {
+    "pieces": 3,
+    "tris": 324,
+    "thick": 0.15,
+    "soft": 0.73,
+    "pushed": 0
+   },
+   "STD06v6_Doughnut.001": {
+    "pieces": 1,
+    "tris": 400,
+    "thick": 0.117,
+    "soft": 1.0,
+    "pushed": 0
+   },
+   "STD06v6_Glaze.001": {
+    "pieces": 1,
+    "tris": 1248,
+    "thick": 0.044,
+    "soft": 1.0,
+    "pushed": 0
+   },
+   "STD06v6_Head_Plate.001": {
+    "pieces": 1,
+    "tris": 124,
+    "thick": 0.032,
+    "soft": 0.56,
+    "pushed": 0
+   },
+   "STD06v6_Leg_Bands.001": {
+    "pieces": 9,
+    "tris": 468,
+    "thick": 0.053,
+    "soft": 0.48,
+    "pushed": 0
+   },
+   "STD06v6_Legs.001": {
+    "pieces": 3,
+    "tris": 156,
+    "thick": 0.11,
+    "soft": 0.95,
+    "pushed": 0
+   },
+   "STD06v6_Melt.001": {
+    "pieces": 1,
+    "tris": 978,
+    "thick": 0.035,
+    "soft": 1.0,
+    "pushed": 0
+   }
+  },
+  "pushed": [
+   [
+    "STD06v6_Biscuit.001",
+    "STD06v6_Crown.001",
+    0.011
+   ],
+   [
+    "STD06v6_Biscuit.001",
+    "STD06v6_Melt.001",
+    0.031
+   ],
+   [
+    "STD06v6_Crown.001",
+    "STD06v6_Legs.001",
+    0.053
+   ],
+   [
+    "STD06v6_Crown.001",
+    "STD06v6_Legs.001",
+    0.053
+   ],
+   [
+    "STD06v6_Crown.001",
+    "STD06v6_Legs.001",
+    0.053
+   ],
+   [
+    "STD06v6_Dip.001",
+    "STD06v6_Legs.001",
+    0.042
+   ],
+   [
+    "STD06v6_Dip.001",
+    "STD06v6_Legs.001",
+    0.042
+   ],
+   [
+    "STD06v6_Dip.001",
+    "STD06v6_Legs.001",
+    0.042
+   ],
+   [
+    "STD06v6_Doughnut.001",
+    "STD06v6_Glaze.001",
+    0.043
+   ],
+   [
+    "STD06v6_Doughnut.001",
+    "STD06v6_Legs.001",
+    0.052
+   ],
+   [
+    "STD06v6_Doughnut.001",
+    "STD06v6_Legs.001",
+    0.053
+   ],
+   [
+    "STD06v6_Doughnut.001",
+    "STD06v6_Legs.001",
+    0.046
+   ],
+   [
+    "STD06v6_Glaze.001",
+    "STD06v6_Legs.001",
+    0.038
+   ],
+   [
+    "STD06v6_Glaze.001",
+    "STD06v6_Legs.001",
+    0.011
+   ],
+   [
+    "STD06v6_Glaze.001",
+    "STD06v6_Legs.001",
+    0.032
+   ],
+   [
+    "STD06v6_Head_Plate.001",
+    "STD06v6_Melt.001",
+    0.011
+   ],
+   [
+    "STD06v6_Leg_Bands.001",
+    "STD06v6_Legs.001",
+    0.043
+   ],
+   [
+    "STD06v6_Leg_Bands.001",
+    "STD06v6_Legs.001",
+    0.043
+   ],
+   [
+    "STD06v6_Leg_Bands.001",
+    "STD06v6_Legs.001",
+    0.043
+   ],
+   [
+    "STD06v6_Leg_Bands.001",
+    "STD06v6_Legs.001",
+    0.043
+   ],
+   [
+    "STD06v6_Leg_Bands.001",
+    "STD06v6_Legs.001",
+    0.043
+   ],
+   [
+    "STD06v6_Leg_Bands.001",
+    "STD06v6_Legs.001",
+    0.043
+   ],
+   [
+    "STD06v6_Leg_Bands.001",
+    "STD06v6_Legs.001",
+    0.043
+   ],
+   [
+    "STD06v6_Leg_Bands.001",
+    "STD06v6_Legs.001",
+    0.043
+   ],
+   [
+    "STD06v6_Leg_Bands.001",
+    "STD06v6_Legs.001",
+    0.043
+   ]
+  ],
+  "blobs": [
+   [
+    "STD06v6_Doughnut.001",
+    "STD06v6_Glaze.001",
+    0.043
+   ],
+   [
+    "STD06v6_Doughnut.001",
+    "STD06v6_Legs.001",
+    0.052
+   ],
+   [
+    "STD06v6_Doughnut.001",
+    "STD06v6_Legs.001",
+    0.053
+   ],
+   [
+    "STD06v6_Doughnut.001",
+    "STD06v6_Legs.001",
+    0.046
+   ],
+   [
+    "STD06v6_Glaze.001",
+    "STD06v6_Legs.001",
+    0.038
+   ],
+   [
+    "STD06v6_Glaze.001",
+    "STD06v6_Legs.001",
+    0.011
+   ],
+   [
+    "STD06v6_Glaze.001",
+    "STD06v6_Legs.001",
+    0.032
+   ]
+  ],
+  "slight": [
+   [
+    "STD06v6_Glaze.001",
+    0.044,
+    15.0
+   ],
+   [
+    "STD06v6_Melt.001",
+    0.035,
+    14.6
+   ]
+  ],
+  "floor": [],
+  "plates": 1,
+  "shading": {
+   "hard": 0.04,
+   "mixed": 0.26,
+   "smooth": 0.7
+  },
+  "questions": []
+ },
+ "form-study-skull-modelled": {
+  "longest": 1.653,
+  "tris": 1768,
+  "pieces": 2,
+  "objects": {
+   "FS_SkullModelled_Jaw": {
+    "pieces": 1,
+    "tris": 556,
+    "thick": 0.094,
+    "soft": 1.0,
+    "pushed": 0
+   },
+   "FS_SkullModelled_Skull": {
+    "pieces": 1,
+    "tris": 1212,
+    "thick": 0.733,
+    "soft": 1.0,
+    "pushed": 0
+   }
+  },
+  "pushed": [
+   [
+    "FS_SkullModelled_Jaw",
+    "FS_SkullModelled_Skull",
+    0.072
+   ]
+  ],
+  "blobs": [
+   [
+    "FS_SkullModelled_Jaw",
+    "FS_SkullModelled_Skull",
+    0.072
+   ]
+  ],
+  "slight": [],
+  "floor": [],
+  "plates": 0,
+  "shading": {
+   "hard": 0.0,
+   "mixed": 0.0,
+   "smooth": 1.0
+  },
+  "questions": []
+ },
+ "form-study-casing-modelled": {
+  "longest": 2.107,
+  "tris": 1912,
+  "pieces": 3,
+  "objects": {
+   "FS_CasingModelled_Body": {
+    "pieces": 1,
+    "tris": 1400,
+    "thick": 0.462,
+    "soft": 0.7,
+    "pushed": 0
+   },
+   "FS_CasingModelled_Grip": {
+    "pieces": 1,
+    "tris": 192,
+    "thick": 0.191,
+    "soft": 1.0,
+    "pushed": 0
+   },
+   "FS_CasingModelled_Hood": {
+    "pieces": 1,
+    "tris": 320,
+    "thick": 0.031,
+    "soft": 0.67,
+    "pushed": 0
+   }
+  },
+  "pushed": [
+   [
+    "FS_CasingModelled_Body",
+    "FS_CasingModelled_Grip",
+    0.036
+   ],
+   [
+    "FS_CasingModelled_Body",
+    "FS_CasingModelled_Hood",
+    0.016
+   ]
+  ],
+  "blobs": [],
+  "slight": [],
+  "floor": [],
+  "plates": 1,
+  "shading": {
+   "hard": 0.0,
+   "mixed": 0.9,
+   "smooth": 0.1
+  },
+  "questions": []
+ }
+}

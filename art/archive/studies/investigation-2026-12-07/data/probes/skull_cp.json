@@ -1,0 +1,25 @@
+{
+ "blender": "5.3.0",
+ "high_tris": 109296,
+ "high_build_s": 0.7,
+ "dims": [
+  0.754,
+  1.008,
+  0.953
+ ],
+ "reduce": {
+  "from": 109296,
+  "to": 1800,
+  "seconds": 0.2
+ },
+ "unwrap": {
+  "seconds": 0.0
+ },
+ "uv_islands": 78,
+ "bake_s": {
+  "normal": 0.1,
+  "ao": 2.2
+ },
+ "glb_bytes": 1382248,
+ "total_s": 3.4
+}
