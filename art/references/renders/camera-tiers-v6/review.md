@@ -1,6 +1,6 @@
 # The skull and chocolate cameras, sixth version — review
 
-Status: **awaiting verdict** · built 2026-12-07 · asked for by C49 (in full in `art/ART_STYLE.md`
+Status: **no verdict of its own; treated as an unsuccessful experiment (art/REFERENCES.md)** · built 2026-12-07 · asked for by C49 (in full in `art/archive/framework-until-2026-12-07/ART_STYLE.md`
 and `renders/form-studies/feedback-2026-12-07.md`):
 "After studying the references, apply these techniques to the actual skull and chocolate cameras.
 I want to evaluate complete assets rather than further isolated technical demonstrations.

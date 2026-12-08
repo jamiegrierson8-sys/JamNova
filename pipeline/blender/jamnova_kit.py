@@ -21,7 +21,7 @@ intended Roblox colour, transparency and animation. Units are studs.
 
 It cannot change a surface once it is made. Designed shells, organic forms, unwrapping, baking
 and hero textures are in the modules beside it: `jamnova_surface.py`, `jamnova_organic.py`,
-`jamnova_bake.py` (art/TOOLKIT.md). A surface from those goes into an asset here through
+`jamnova_bake.py`, `jamnova_paint.py` (art/TOOLKIT.md). A surface from those goes into an asset here through
 `Surface.piece()`.
 
 The defaults in this file (10 sides, the 40-degree sharp rule, one-segment chamfers, grey with no
@@ -50,7 +50,7 @@ CHAMFER = 0.12                # moulded toy: chamfer width as a share of the pie
 # Starting values read off the approved hard-surface benchmark; change them per asset.
 EDGES = {"cut": 0.0, "machined": 0.006, "folded": 0.012, "feature": 0.024}
 
-# The moulded-toy ranges (quartiles over 177 KayKit models, art/references/MODELS.md).
+# The moulded-toy ranges (quartiles over 177 KayKit models, art/archive/studies/MODELS.md).
 TARGETS = {
     "raw_hard": (0.0, 0.20, "share of feature edges left as raw 90-degree corners"),
     "bevel_of_piece": (0.08, 0.20, "chamfer width / middle dimension of the piece it is on"),
@@ -60,7 +60,7 @@ TARGETS = {
 }
 
 # Where each approach sits, for `audit(objects, approach=...)`. Readings, not pass marks: a figure
-# outside its range earns a question, not a fix. Sources: art/references/ROBLOX_GAMES.md for the
+# outside its range earns a question, not a fix. Sources: art/archive/studies/ROBLOX_GAMES.md for the
 # faceted and part-built ranges; three gaming PCs for hard-surface (inflated 0.28, stripped 0.84,
 # the approved benchmark 0.48).
 _RAW = "share of feature edges left as raw 90-degree corners"

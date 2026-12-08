@@ -56,7 +56,7 @@ backups/                     copies of every config this setup touched
 
 - [docs/SETUP.md](docs/SETUP.md) — what was installed and why, and how to reproduce it on another Mac
 - [docs/WORKFLOW.md](docs/WORKFLOW.md) — the asset pipeline and environment workflow in detail
-- [docs/TEST-REPORT.md](docs/TEST-REPORT.md) — what has been tested, with results, and what is still pending
+- [docs/TEST-REPORT.md](docs/TEST-REPORT.md) — the environment and integration tests of 4 December 2026 (the modelling toolkit's tests: `art/TOOLKIT.md`)
 - [art/GUIDE.md](art/GUIDE.md) — the art direction, how the agent works and judges, and how knowledge is kept
 - [art/KNOWLEDGE.md](art/KNOWLEDGE.md) — what has been learned so far, by kind of asset, with open questions
 - [art/REFERENCES.md](art/REFERENCES.md) — what the agent looks at, the state of every asset, and pack licences

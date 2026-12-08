@@ -1,6 +1,6 @@
 # PC tiers (nine progression towers) — review
 
-Status: **superseded; to be rebuilt in the new style** · judged 2026-12-06 (ART_STYLE C29, confirmed by C34): technically sound, "slightly too bubbly, rounded and toy-like"; "they need to be updated to the new style" · built 2026-12-06 · brief: ART_STYLE C28. Everything below describes the first build as it was presented, before the verdict.
+Status: **superseded; rebuilt as `pc-tier-NN-v2`, approved by C36** · judged 2026-12-06 (ART_STYLE C29, confirmed by C34): technically sound, "slightly too bubbly, rounded and toy-like"; "they need to be updated to the new style" · built 2026-12-06 · brief: ART_STYLE C28. Everything below describes the first build as it was presented, before the verdict.
 Brief: "create nine additional PC models, each progressively more sophisticated, modern and
 visually impressive than the last… a coherent progression system for a Roblox game." Low-end 1–3,
 mid-range 4–6, high-end 7–9; PC V5 "as the primary benchmark"; "Make sure all of them are textured."

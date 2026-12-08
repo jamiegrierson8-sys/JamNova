@@ -210,6 +210,45 @@ def panel(w=256, h=256, notch=True):
     return im
 
 
+def marks(far=False, w=384, h=128):
+    """Markings on the visor's cheeks: three chevrons, the model's number, a fine pink line under them."""
+    im = A.new(w, h)
+    ink, gold = (58, 72, 100, 255), (250, 190, 20, 255)
+    for k in range(3):
+        x0 = (0.06 + 0.075 * k) if not far else (0.94 - 0.075 * k)
+        s = 1 if not far else -1
+        A.poly(im, [(x0, 0.30), (x0 + s * 0.035, 0.30), (x0 + s * 0.085, 0.56), (x0 + s * 0.035, 0.82), (x0, 0.82), (x0 + s * 0.05, 0.56)], gold)
+    A.text(im, (w * (0.62 if not far else 0.38), h * 0.43), "NX-10", int(h * 0.50), ink)
+    A.line(im, [(0.34, 0.14), (0.94, 0.14)] if not far else [(0.06, 0.14), (0.66, 0.14)], (*PINK, 255), 0.030)
+    return im
+
+
+def stripe(w=768, h=48):
+    """A fine line across the back above the display: pink, a yellow stop, then ice."""
+    im = A.new(w, h)
+    A.line(im, [(0.02, 0.5), (0.34, 0.5)], (*PINK, 255), 0.30)
+    A.line(im, [(0.37, 0.5), (0.40, 0.5)], (250, 190, 20, 255), 0.30)
+    A.line(im, [(0.43, 0.5), (0.98, 0.5)], (96, 190, 232, 255), 0.12)
+    return im
+
+
+def deck(w=384, h=192):
+    """The visor's top: a service panel drawn in light lines on the slate, a grille of slots, two small lights."""
+    im = A.new(w, h)
+    edge, lite = (120, 168, 204, 255), (14, 20, 32, 255)
+    A.line(im, [(0.04, 0.10), (0.96, 0.10), (0.96, 0.90), (0.04, 0.90), (0.04, 0.10)], lite, 0.022)
+    A.line(im, [(0.05, 0.085), (0.95, 0.085)], edge, 0.010)
+    for k in range(6):
+        A.rounded(im, 0.14 + 0.085 * k, 0.28, 0.14 + 0.085 * k + 0.045, 0.72, 0.02, (8, 12, 22, 255))
+        A.line(im, [(0.14 + 0.085 * k + 0.052, 0.30), (0.14 + 0.085 * k + 0.052, 0.70)], (96, 132, 168, 255), 0.008)
+    glow = A.new(w, h)
+    A.disc(glow, 0.80, 0.62, 0.035, (*CYAN, 255))
+    A.disc(glow, 0.80, 0.38, 0.035, (*PINK, 255))
+    A.over(im, A.blur(glow, 4))
+    A.over(im, glow)
+    return im
+
+
 def vent():
     """Slots in the far side with light behind them."""
     w, h = 160, 256
@@ -264,3 +303,8 @@ if __name__ == "__main__":
     A.save(T, "panel-plain", panel(notch=False))
     A.save(T, "vent", vent())
     A.save(T, "dial", dial())
+    A.save(T, "mode", dial())
+    A.save(T, "marks", marks())
+    A.save(T, "marks-far", marks(True))
+    A.save(T, "stripe", stripe())
+    A.save(T, "deck", deck())

@@ -134,6 +134,63 @@ T.check("light spills from a lit part onto what is near, in its colour, and not 
         (p.colour[lit][:, 1] - was[lit][:, 1]).mean() > 0.10 and np.abs(p.colour[unlit] - was[unlit]).max() < 0.02
         and np.allclose(p.colour[lamp], p.base[lamp]))
 
+T.section("materials")
+m = paint.Painter(parts, "PT_materials", image, size=512, scale=SCALE)      # positions are in authored units: the body is 4 x 4 x 2
+mb, mx, my, mz = m.part("Body"), m.P[..., 0], m.P[..., 1], m.P[..., 2]
+mtop, others = mb & m.facing((0, 0, 1), 0.9), m.mask & ~mb
+fresh = m.colour.copy()
+
+
+def changed(name, fn, where):
+    """Run one material on the body: it must change the texels given, stay a colour, and touch nothing else."""
+    m.colour[:] = fresh
+    fn()
+    d = np.abs(m.colour - fresh).max(axis=-1)
+    T.check(f"{name} changes what it is given and nothing else", d[where].mean() > 0.01 and d[others].max() == 0.0
+            and m.colour[m.mask].min() >= 0.0 and m.colour[m.mask].max() <= 1.0, f"({d[where].mean()}, {d[others].max()})")
+    return luma(m.colour)
+
+
+luma = paint.luma
+fr_top = Frame((0.0, 0.0, 2.0), (0, 0, 1), up=(0, 1, 0))
+side = mb & m.facing((0, -1, 0), 0.9)
+got = changed("wood", lambda: paint.wood(m, mb, axis=0), mb)
+rows = [got[side & (np.abs(mz - z) < 0.06)] for z in np.linspace(0.4, 1.6, 4)]
+cols = [got[side & (np.abs(mx - x) < 0.06)] for x in np.linspace(-1.5, 1.5, 4)]
+T.check("wood's grain runs along its axis: tone varies less along it than across it",
+        np.mean([r.std() for r in rows]) < np.mean([c.std() for c in cols]), f"({np.mean([r.std() for r in rows])}, {np.mean([c.std() for c in cols])})")
+changed("leather", lambda: paint.leather(m, mb), mb)
+changed("brushed metal", lambda: paint.brushed(m, mb, axis=0, amount=0.3), mb)
+changed("turning marks", lambda: paint.turned(m, mtop, fr_top, amount=0.4, cell=0.2), mtop)
+got = changed("ribs", lambda: paint.ribs(m, side, axis=2, pitch=0.5), side)
+T.check("ribs are dark bands across the axis, one to a pitch",
+        got[side & (np.abs(mz - 0.625) < 0.05)].mean() < got[side & (np.abs(mz - 0.875) < 0.05)].mean() * 0.8)
+m.colour[:] = fresh
+paint.patina(m, mb, colour=(0.2, 0.9, 0.2), amount=0.9, cell=0.05)
+d = np.abs(m.colour - fresh).max(axis=-1)
+hollow, open_ = mb & (m.ao < 0.7), mb & (m.ao > 0.97)
+T.check("patina gathers in hollows and leaves open surface alone", hollow.any() and d[hollow].max() > 0.03 and d[open_].max() < 1e-6,
+        f"({d[hollow].max() if hollow.any() else None}, {d[open_].max()})")
+got = changed("a painted seam", lambda: paint.seam(m, mtop, mx, 0.8, width=0.12), mtop & (np.abs(mx - 0.8) < 0.05))
+T.check("a seam is a dark line with a light one beside it, and nothing further off",
+        got[mtop & (np.abs(mx - 0.8) < 0.04)].mean() < luma(fresh)[mtop].mean() * 0.7
+        and got[mtop & (np.abs(mx - 1.004) < 0.04)].mean() > luma(fresh)[mtop].mean() * 1.05
+        and np.allclose(m.colour[mtop & (np.abs(mx - 0.8) > 0.5)], fresh[mtop & (np.abs(mx - 0.8) > 0.5)]))
+got = changed("gloss", lambda: paint.gloss(m, mb, (0, 0, 1)), mtop)
+T.check("gloss lights what faces its direction and not what faces away", np.allclose(m.colour[side], fresh[side], atol=1e-6))
+got = changed("streaks", lambda: paint.streaks(m, mtop, fr_top, 0.0, 0.0, [(90, 20, 0.5), (-90, 20, -0.5)]), mtop)
+tx, ty, _ = m.plane(fr_top)
+ang = np.degrees(np.arctan2(ty, tx))
+T.check("streaks lighten at one angle and darken at another", got[mtop & (np.abs(ang - 90) < 8)].mean() > luma(fresh)[mtop].mean() * 1.1
+        and got[mtop & (np.abs(ang + 90) < 8)].mean() < luma(fresh)[mtop].mean() * 0.9)
+m.colour[:] = fresh
+paint.bounce(m, m.mask, amount=0.5)
+under = m.mask & m.facing((0, 0, -1), 0.9)
+T.check("bounced light reaches only what faces down", (not under.any() or (m.colour[under] - fresh[under]).mean() > 0.02)
+        and np.allclose(m.colour[mtop], fresh[mtop]) and np.allclose(m.colour[side], fresh[side]))
+for o in [o for o in bpy.data.objects if o.name.startswith("PT_materials")]:
+    bpy.data.objects.remove(o)
+
 T.section("the finished article")
 main, neon = p.finish(folder, "paint-test", out=256, split={"Neon": ["Lamp"]}, collection=COL)
 T.equal("one mesh, and the part split off as another", (main.name, neon.name), ("PT_whole", "PT_whole_Neon"))

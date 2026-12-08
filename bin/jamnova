@@ -7,7 +7,7 @@
   jamnova studio                      open Roblox Studio
   jamnova fetch URL --provider P --slug S   download a generated model into assets/generated/
   jamnova prep INPUT --slug S [...]   clean, decimate, scale to studs, export FBX+GLB
-  jamnova measure FILE|DIR|SLUG ...   bevels, detail density and construction, as ratios (art/references/MODELS.md)
+  jamnova measure FILE|DIR|SLUG ...   bevels, detail density and construction, as ratios (art/archive/studies/MODELS.md)
   jamnova record SLUG --asset-id N    note the Roblox asset ID after an upload
   jamnova list                        show the asset registry
   jamnova test [--only NAME ...]      run the MCP smoke tests

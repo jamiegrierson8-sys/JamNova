@@ -37,7 +37,7 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 HERE = Path(__file__).resolve().parent
-MODULES = ("jamnova_kit", "jamnova_workshop", "jamnova_surface", "jamnova_organic", "jamnova_bake", "jamnova_session")
+MODULES = ("jamnova_kit", "jamnova_workshop", "jamnova_surface", "jamnova_organic", "jamnova_bake", "jamnova_paint", "jamnova_session")
 DONE = "Code executed successfully: "
 
 

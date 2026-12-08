@@ -32,21 +32,24 @@ Direction comes from the user. Their words are kept in the
   user has accepted, and they are the starting point for new work of their kind: keep what
   makes them succeed and improve on it. They are not the ceiling. (C55, C60)
 - **Colour, texture and mesh layout are chosen for the asset.** Colour follows its identity and
-  its role in the game; a dark body is one option among many. A hero may have its own painted
-  texture, normal map, baked detail and glow, and the shared gradient atlas is still there for
-  what it does well. Static geometry may be merged; parts stay separate when they move, are
-  glass, glow, are re-coloured or need another material. Neither a low nor a high mesh count is
-  an aim. (C55)
+  its role in the game; a dark body is one option among many. The shared gradient atlas is
+  still there for what it does well: simple parts, whole families, background props. Neither
+  a low nor a high mesh count is an aim. (C55)
 - **Cameras** are a ladder of ten, worst to best: disposable, compact, bridge, reflex,
   camcorder, instant, security, steampunk, radioactive, futuristic. No stands yet. The
   pictures the user supplies lead: their richness, character, proportions and colour order
-  are the target, and each camera has its own construction. (C61, C62)
+  are the target, and each camera has its own construction. (C61, C62) The painted ten are
+  "our new artistic benchmark" and are accepted as the final collection; their colours and
+  painting stand as they are until they have been seen in Roblox. (C63, C64)
 - **Hero assets are painted.** Light, shadow, occlusion, caught edges, glass, marks and
   controlled wear go into a texture of the asset's own; the clean gradient atlas is the
   starting colour, not the finish. Stylised, never photoreal, never noisy. A display's
   contents are a picture in the texture, never modelled. A finished asset is one mesh with
-  one texture; geometry that must glow may be a second mesh. (C62; how: TOOLKIT, "Painting
-  an asset down")
+  one texture. A part leaves it only where Roblox must treat it differently (it moves, is
+  seen through, is recoloured, or must glow as Neon), and that is an exception to agree, not
+  a habit: of the ten cameras only the radioactive camera's pipe is separate. (C62, C64; how:
+  TOOLKIT, "Painting an asset down") This is the workflow for equipment from here on, and
+  earlier collections are expected to be revisited with it when the user asks. (C63)
 
 ## Working
 
@@ -58,6 +61,12 @@ None of this is a procedure to complete. It is what has separated our good work 
   signature feature, what is sharp and what is soft, where the colour goes, what makes it look
   valuable. A brief in words of degree ("more expressive") with no picture is a reason to find
   one, or to draw rough alternatives before building.
+- **Read the picture, then interpret it.** A reference gives the masses, the signature, the
+  order of colour, the materials and how much is going on; the asset is built to that
+  richness in our own construction, and is not a tracing. Where the picture is thin or shows
+  one side, design the rest up from what it does show. Marks and makers' names are replaced
+  with our own. Keep the picture beside the work to the end: fidelity is judged by looking,
+  from the picture's own angle. (C61, C62; C63: "reference fidelity")
 - **Shape first.** Get the main forms right before anything is added to them: their
   proportions, how they sit together, which one leads. Right is not the same as elaborate.
   Detail does not rescue a badly proportioned body, and neither do facets.
@@ -89,8 +98,8 @@ None of this is a procedure to complete. It is what has separated our good work 
   rounded, glowing, brightly coloured versions the user had rejected, and was sure of it; with
   this standard I made the user's calls nine times in ten.
   ([Blind study](archive/studies/blind-judgement-2026-12-07/README.md), 2026-12-07) I then
-  ranked three faceted camera shells above the approved camera because they were more
-  elaborate; the user preferred the approved camera to all three. (C60)
+  ranked three faceted camera shells above the approved third-version camera because they
+  were more elaborate; the user preferred that camera to all three. (C60)
 - **Find the weakest component and fix it.** A serious weakness that can reasonably be
   corrected is corrected before the asset is shown. If it cannot be, because it needs the
   user's decision or is beyond what I can yet do, the asset is presented as unresolved, with

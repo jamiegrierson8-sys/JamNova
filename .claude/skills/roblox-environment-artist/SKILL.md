@@ -34,7 +34,7 @@ and the earlier studies of three Roblox games and the KayKit packs describe that
 |---|---|---|
 | See, edit, test the place | `Roblox_Studio` MCP | `execute_luau`, `screen_capture`, `search_game_tree`, `inspect_instance`, `insert_asset`, `search_asset`, `generate_mesh`, `generate_material`, `open_cloud_invoke`, `get_roblox_skill` |
 | Model, fix, kitbash, preview | `blender` MCP | `execute_blender_code`, `look`, `get_scene_info`, `search_assets` / `import_asset` (Poly Haven, Poly Pizza), `generate_3d` |
-| Text/image to 3D, hero props | `meshy` MCP | hosted server: tools have no prefix; local server: `meshy_*` |
+| Text/image to 3D, landmark props | `meshy` MCP | hosted server: tools have no prefix; local server: `meshy_*` |
 | Text/image to 3D, alternates | `tripo` MCP | hosted Tripo Studio; read its tool list, names change |
 | Whole scene from one reference image | World Builder + `fal-ai` MCP | see `references/world-builder.md` (paid per run) |
 | Clean, decimate, scale, export | `bin/jamnova prep` | headless Blender; writes a manifest per asset |
@@ -119,7 +119,7 @@ Choose the source in this order, stopping at the first that fits:
    many matching variants. Build with `execute_blender_code`, check with `look`.
 3. **Free libraries** — Poly Pizza / Poly Haven through Blender (`search_assets` with
    `licence="CC0"`), or the Creator Store (`search_asset`). Check the licence and restyle.
-4. **AI generation** — hero and character-ful props that are slow to model: Meshy or Tripo for
+4. **AI generation** — landmark and character-ful props that are slow to model: Meshy or Tripo for
    quality, Studio's `generate_mesh` for speed (lands directly in the place, no upload).
 
 ### 4. Produce assets

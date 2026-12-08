@@ -5,7 +5,16 @@ third-party pack's licence allows. The reasoning behind the weights is in [GUIDE
 
 ## What to look at, in order of weight
 
-1. **The sci-fi pack.** The primary reference for style and geometry (C55). Study how its bodies
+1. **The user's pictures for the asset in hand** lead: a brief's concept images,
+   `references/user/`. For the camera ladder of C61: five pictures in
+   `references/restricted/camera-collection-c61/` (other people's work, kept out of git;
+   described in the C61 request file), and beside them the concept sheet for tiers 1 to 4
+   sent with C62 (its licence is not known, so it is kept there too; described in the C62
+   request file).
+2. **The painted cameras** (`camera-tier-NN-v10`, below): "our new artistic benchmark" (C63).
+   The standard for geometry, painting, material and fidelity to a reference.
+3. **The sci-fi pack.** The strongest reference for how well a thing is designed and made
+   (C55, read with C60), and the picture when the user has sent none. Study how its bodies
    are built; leave its subject matter and its muted palette. Good places to start:
    - terminal 014: one console surface holding a deck, a rolled lip, a leaning screen wall with
      a recessed bay and sloping side cheeks; five changes of direction in profile, all between
@@ -18,18 +27,13 @@ third-party pack's licence allows. The reasoning behind the weights is in [GUIDE
    It is a local file, `assets/reference/packs/scifi-props/Sci-Fi_Props.blend`. Open it in a
    scene of its own (`pipeline/blender/ref_view.py`), look at the mesh and its wireframe as
    well as the picture, and close it again without saving.
-2. **The user's pictures for the asset in hand**: a brief's concept images, `references/user/`.
-   For the camera ladder of C61: five pictures in `references/restricted/camera-collection-c61/`
-   (other people's work, kept out of git; described in the C61 request file), and beside them
-   the concept sheet for tiers 1 to 4 sent with C62 (its licence is not known, so it is kept
-   there too; described in the C62 request file).
-3. **Our approved assets** (below): what the user has accepted. Successful examples, not the
-   ceiling.
-4. **The Pet Simulator picture** (`references/user/investigation-2026-12-07/`): how a top
+4. **Our other approved assets** (below): what the user has accepted. Successful examples,
+   not the ceiling.
+5. **The Pet Simulator picture** (`references/user/investigation-2026-12-07/`): how a top
    simulator signals value through colour, painted pattern, glow and thick trim.
-5. **KayKit and Quaternius packs**: designed bodies on a small budget, the gradient atlas,
+6. **KayKit and Quaternius packs**: designed bodies on a small budget, the gradient atlas,
    trim sheets with normal maps. Background and gameplay-prop level.
-6. **Three Roblox games and the first KayKit study**
+7. **Three Roblox games and the first KayKit study**
    ([ROBLOX_GAMES.md](archive/studies/ROBLOX_GAMES.md), [MODELS.md](archive/studies/MODELS.md)):
    for background and environment props only.
 
@@ -38,11 +42,13 @@ Match the reference to the job. A hero asset is not judged against an environmen
 ## Approved assets
 
 Never edited. Exports (`assets/roblox-ready/<slug>/`) and scenes (`assets/blender/`) are
-git-ignored and exist on disk in the main checkout. Reviews and captures are in
-`references/renders/<folder>/`.
+git-ignored and exist on disk in the main checkout; the painted cameras' are in the
+experimental worktree, with `assets/blender/cameras.blend` holding all ten finished and
+`cameras-source.blend` their parts. Reviews and captures are in `references/renders/<folder>/`.
 
 | Asset | Approved | Built by | Why it works |
 |---|---|---|---|
+| Ten painted cameras `camera-tier-NN-v10` | C63 "This is our new artistic benchmark"; C64 "extremely happy with the final camera collection" (tier 10 in its second version). Colours stay as they are until seen in Roblox | `camera_v10_tNN.py` and `_art.py`, on `camera_tiers_v10.py` and `jamnova_paint.py` | Each built after a picture, with its own construction; one mesh with one painted texture (the radioactive camera's pipe apart, for Neon); material told by painted light, edges and wear; displays and marks as pictures. Review in `references/renders/camera-tiers-v10/` |
 | Benchmark PC `gaming-pc-hs-v3` | C33 "perfect… officially approved" | `gaming_pc_hs_v3.py` | A frame with cut corners and large openings; a rich, well-seated middle layer (fans, card, handle, side screen); crisp chamfers; value steps between neighbours |
 | PC `gaming-pc-hs-v2` | C32, refined into the benchmark | `gaming_pc_hs_v2.py` | The balance of angular structure and round working parts |
 | Nine PC tiers `pc-tier-NN-v2` | C36 | `pc_tiers_v2.py` | One chassis grammar; each tier adds light, openings and one silhouette idea |
@@ -72,7 +78,6 @@ Kept exactly as judged, for comparison. Some are imported by approved scripts.
 | PCs, versions 1 to 3; the style studies of C20 to C22 | Superseded; set aside by C23 |
 | Reflex camera, three body shells (A Facet, B Shroud, C Deck) | C60: the approved camera preferred to all three; "generic low-poly props"; geometric novelty put before good design. Pictures and step files in `references/renders/reflex-shells/` |
 | Camera `camera-tier-04-v9`: the approved tier 4 camera with its grip, small hardware and seams remade (C60) | C61 "a geometric improvement, but not a stylistic one". Built by `camera_tier_04_v9.py`; review in `references/renders/camera-tier-04-v9/` |
-| Cameras, tenth version: the painted collection of ten (`camera-tier-01-v10` to `camera-tier-10-v10`) | The first radioactive camera, unpainted: C62 "a substantial improvement". The collection, painted: C63 "This is our new artistic benchmark"; colours stay as they are until seen in Roblox; tier 10 alone to be redesigned ("does not currently feel sufficiently desirable compared with the radioactive camera"). Built by `camera_v10_tNN.py` on `camera_tiers_v10.py` and `jamnova_paint.py`; review in `references/renders/camera-tiers-v10/` |
 
 The full notes on each are in the [old index](archive/framework-until-2026-12-07/INDEX.md).
 

@@ -1,12 +1,12 @@
 """JamNova paint: a kit-built asset painted down to one mesh with one texture of its own.
 
-The kit builds an asset as many parts coloured from a shared gradient atlas. That is the editable
+The kit builds an asset as many parts coloured from a swatch atlas (its own, or a shared one). That is the editable
 source and stays as it is. This module makes the finished article from it (C62):
 
     p = Painter(parts, "CAM09v10", swatches=atlas_image, scale=2 / 3)
     p.occlude(); p.light(); p.edges()                  # painted shadow, light and caught edges
     p.decal(p.part("Screen"), FK, cx, cz, w, h, picture)    # a picture laid on by projection
-    main, neon = p.finish(folder, split={"Neon": ["Pipe"]})
+    main, neon = p.finish(folder, "camera-tier-09-v10", split={"Neon": ["Pipe"]})
 
 The parts are joined (copies; the source is untouched), faces buried inside other parts are
 removed, the whole is unwrapped into one texture, occlusion is baked, and every texel then knows
@@ -422,3 +422,101 @@ class Painter:
             ob["jn_painted"] = True
             bake._place(ob, ob.name, collection)
         return objects
+
+
+# --------------------------------------------------------------------------- materials
+# What a surface is made of, painted: each takes a Painter and the texels to work on. They go on
+# with the colour, before light and shadow (`gloss`, `streaks` and `bounce` are light: after).
+# All were first written for one camera of `camera-tiers-v10` and proved there; the cameras keep
+# their own copies, so the collection reproduces exactly whatever changes here.
+def _along(axis, squeeze):
+    stretch = np.ones(3)
+    stretch[axis] = squeeze
+    return stretch
+
+
+def wood(p, mask, axis=1, seed=3, lines=9.0, strength=1.0):
+    """Wood: long streaks along `axis`, darker growth lines that run with it and wander a little,
+    a slow change of tone."""
+    q = p.P[mask] * _along(axis, 0.08)
+    across = q[:, (axis + 1) % 3] + q[:, (axis + 2) % 3]
+    field = across * lines + noise(q, 0.22, seed) * 1.3
+    line = 1.0 - smooth(0.0, 0.34, np.abs((field % 1.0) - 0.5) * 2.0)
+    line = line * (0.45 + 0.55 * noise(q, 0.12, seed + 3))                       # some lines strong, some faint
+    streak, slow = noise(q, 0.040, seed + 1) - 0.5, noise(q, 0.50, seed + 2) - 0.5
+    c = p.colour[mask] * (1.0 + strength * (0.20 * streak + 0.26 * slow))[:, None]
+    p.colour[mask] = np.clip(c * (1.0 - strength * 0.50 * line[:, None] * np.array([0.85, 1.0, 1.1])), 0.0, 1.0)
+
+
+def leather(p, mask, seed=4):
+    """Leatherette: a fine, soft mottle, with a few pale flecks where its grain catches light."""
+    P = p.P[mask]
+    fine = noise(P, 0.028, seed) * 0.6 + noise(P + 0.37, 0.060, seed + 2) * 0.4
+    c = p.colour[mask] * (0.80 + 0.36 * fine)[:, None] * (0.90 + 0.20 * noise(P, 0.5, seed + 1))[:, None]
+    p.colour[mask] = 1.0 - (1.0 - c) * (1.0 - 0.10 * smooth(0.62, 0.80, fine)[:, None] * np.array([0.95, 0.92, 1.0]))
+
+
+def brushed(p, mask, axis=2, amount=0.10, seed=9):
+    """Brushed metal: fine streaks running along `axis`."""
+    n = noise(p.P[mask] * _along(axis, 0.06), 0.03, seed) - 0.5
+    p.colour[mask] = np.clip(p.colour[mask] * (1.0 + 2.0 * amount * n)[:, None], 0.0, 1.0)
+
+
+def turned(p, mask, fr, cx=0.0, cy=0.0, amount=0.12, cell=0.018, seed=8):
+    """Turning marks: fine rings about an axis (the drawing plane's normal through cx, cy)."""
+    x, y, d = p.plane(fr)
+    q = np.stack([np.hypot(x[mask] - cx, y[mask] - cy), d[mask], np.zeros(int(mask.sum()))], axis=1)
+    p.colour[mask] = np.clip(p.colour[mask] * (1.0 + 2.0 * amount * (noise(q, cell, seed) - 0.5))[:, None], 0.0, 1.0)
+
+
+def ribs(p, mask, axis=2, pitch=0.10, colour=(0.42, 0.48, 0.60), amount=0.75, lo=None, hi=None):
+    """Ribbed rubber: dark grooves across `axis`, one every `pitch`, fading out towards lo and hi."""
+    z = p.P[..., axis]
+    k = (np.sin(z * (2 * np.pi / pitch)) > 0.25).astype(np.float64)
+    if lo is not None:
+        k = k * smooth(lo, lo + pitch * 0.8, z)
+    if hi is not None:
+        k = k * (1.0 - smooth(hi - pitch * 0.8, hi, z))
+    p.tint(mask, colour, amount * k)
+
+
+def patina(p, mask, colour=(0.38, 0.74, 0.62), amount=0.55, cell=0.11, seed=6):
+    """Verdigris, grime, rust: a colour that gathers only in hollows, and there only in patches."""
+    hollow = smooth(0.18, 0.55, 1.0 - p.ao[mask] ** 0.6)
+    k = hollow * smooth(0.30, 0.62, noise(p.P[mask], cell, seed)) * amount
+    p.colour[mask] = mix(p.colour[mask], np.array(colour) * (0.55 + 0.45 * luma(p.colour[mask]))[:, None], k)
+
+
+def seam(p, mask, coord, at, width=0.020, depth=0.62):
+    """A panel seam with no geometry: a dark groove where `coord` (one number per texel, such as
+    `p.P[..., 0]`) passes `at`, and a caught light line beside it."""
+    d = coord - at
+    m = mask & (np.abs(d) < width * 4)
+    groove = 1.0 - smooth(width * 0.45, width, np.abs(d[m]))
+    lip = np.exp(-((d[m] - width * 1.7) / (width * 0.6)) ** 2)
+    c = p.colour[m] * (1.0 - depth * groove)[:, None]
+    p.colour[m] = 1.0 - (1.0 - c) * (1.0 - 0.6 * depth * lip[:, None])
+
+
+def gloss(p, mask, direction, power=14.0, amount=0.5, colour=(1.0, 0.95, 0.85)):
+    """A highlight on polished metal or gloss plastic: brightest where the surface faces `direction`."""
+    d = np.array(direction, dtype=np.float64)
+    k = np.clip(p.N[mask] @ (d / np.linalg.norm(d)), 0.0, 1.0) ** power
+    p.colour[mask] = 1.0 - (1.0 - p.colour[mask]) * (1.0 - np.array(colour) * (amount * k)[:, None])
+
+
+def streaks(p, mask, fr, cx, cy, bands):
+    """Reflections round a turned part, as polished metal and gloss plastic are drawn: bands of
+    light (amount > 0) and dark (< 0) at angles round its axis. bands: [(angle, width, amount)]."""
+    x, y, _ = p.plane(fr)
+    ang = np.degrees(np.arctan2(y[mask] - cy, x[mask] - cx))
+    c = p.colour[mask]
+    for at, width, amount in bands:
+        k = np.exp(-(((ang - at + 180.0) % 360.0 - 180.0) / width) ** 2)[:, None]
+        c = 1.0 - (1.0 - c) * (1.0 - amount * k) if amount > 0 else c * (1.0 + amount * k)
+    p.colour[mask] = c
+
+
+def bounce(p, mask, colour=(1.0, 0.60, 0.30), amount=0.25):
+    """Warm light thrown up from below onto whatever faces down."""
+    p.add(mask, colour, amount * np.clip(-p.N[..., 2], 0.0, 1.0) ** 1.2)

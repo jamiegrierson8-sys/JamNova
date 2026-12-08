@@ -1,6 +1,6 @@
 # Three conventional cameras, a study of shape (eighth version) — review
 
-Status: **awaiting verdict** · built 2026-12-07 · asked for by C53 (in full in `art/ART_STYLE.md` and
+Status: **no verdict of its own; treated as an unsuccessful experiment (art/REFERENCES.md)** · built 2026-12-07 · asked for by C53 (in full in `art/archive/framework-until-2026-12-07/ART_STYLE.md` and
 `feedback-2026-12-07.md` in this folder):
 "I want to completely restart the camera collection from a creative design perspective. Abandon the
 previous themed concepts entirely. ... create a progression of conventional photography and cinema

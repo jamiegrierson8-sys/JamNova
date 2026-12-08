@@ -2,7 +2,7 @@
 
 Blender applies a modifier, runs an operator or exports a file only inside a scene. Done in
 the scene on screen, that work would change what is selected and active there, add and remove
-objects, and switch the render engine. So jamnova_organic and jamnova_bake do it in a temporary
+objects, and switch the render engine. So jamnova_organic, jamnova_bake and jamnova_paint do it in a temporary
 scene, which is removed afterwards. It needs no particular context, so it behaves the same in
 background Blender, in the interface, and when called from a timer.
 

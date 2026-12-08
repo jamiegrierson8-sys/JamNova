@@ -46,10 +46,22 @@ Nothing here is a number to hit or a treatment to apply everywhere.
   C29; C39 for colour), and stripped, flat or plain (C31, C38); predictable boxy bodies (C52),
   and, by my own review, soft featureless ones (the eighth cameras). The cure for one is never
   the other applied everywhere. (C30, C31, C47, C50)
+- **Principle.** Geometry and paint share the work, and each does what it is good at.
+  Geometry is for what changes the silhouette, casts a shadow or catches light at game
+  distance: masses, rings, steps, seats, fittings. Paint is for what is flat, small or a
+  picture: displays, glass, lettering, signs, stripes, panel seams, flush fasteners, grilles,
+  grain, wear, and all light and shadow. They meet at a small step: a seated plate gives a
+  picture its edge, a recess gets its painted shadow, a ribbed ring is modelled and a ribbed
+  rubber pad is painted. (The painted cameras; C62, C63: "the geometry, texture painting,
+  material definition, individuality and reference fidelity are excellent")
+- **Preference.** A top tier is made "more advanced and premium through considered artistic
+  decisions": silhouette, construction and technological detail, one feature that leads. Not
+  elaboration, and not light added everywhere. Said of the futuristic camera, whose first
+  version was a plain shell with glowing seams and a sign on a post. (C63)
 - **Open.** How value is signalled in the top simulators. In the one Pet Simulator picture we
   have, it is mostly saturated colour, painted pattern, gradients, glow and thick trim on
-  simple, crisp forms. We can now make these and have not yet tried them on our own work.
-  (Investigation, section 2.3)
+  simple, crisp forms. The painted cameras use all of these; whether they want more of it
+  is open question 1. (Investigation, section 2.3; C63)
 
 ## Machined and assembled hardware
 
@@ -67,7 +79,7 @@ PC cases, rigs, camera bodies and fittings, desk frames.
 - **Preference.** "Angular structural components and rounded functional components": said of
   the benchmark PC and asked to be carried to other assets. It holds for assembled hardware. It
   does not make every enclosure angular; a mouse's shell is smooth. (C32, read with C50)
-- **Preference.** A box body is not a fault. The approved tier 4 camera's rectangular body,
+- **Preference.** A box body is not a fault. The third-version tier 4 camera's rectangular body,
   hump and grip have "more convincing proportions, stronger product identity, better component
   hierarchy" than sloped and faceted alternatives. New hardware starts from the approved asset
   of its kind and improves surfaces, integration and finish where that is a real gain. (C60,
@@ -110,13 +122,13 @@ A skull, icing, rock, creatures.
   stay. (C47, said of the fourth cameras)
 - **Open.** Tapered, flared and cone lenses were asked for as things to experiment with, and
   not on every camera. I put a flare on all three of the eighth cameras. The device is
-  available. How far to push it is not known, and there is still no picture of the degree
-  wanted. (C52, C53)
+  available, and the painted cameras use it where their pictures show it. It is not a
+  default. (C52, C53; C61, C62)
 
 ## Colour, material and light
 
 - **Principle.** Colour is chosen for this asset: its identity and its role in the game. (C55)
-- **Convention.** On the approved cameras: one dominant base, a supporting secondary and a
+- **Convention.** On the third-version cameras: one dominant base, a supporting secondary and a
   restrained accent; clear contrast between kinds of component (shell, grip, barrel, rings,
   controls, screen, mount); no colour placed without a reason. (C39, approved by C40)
 - **Preference.** On those cameras, bright toy colours read as "Fisher-Price". That is about
@@ -124,22 +136,36 @@ A skull, icing, rock, creatures.
 - **Convention.** Neighbouring parts differ by a step in value, and a moving part, its centre
   and its housing differ from each other. (C32; the benchmark PC)
 - **Convention.** Screen content is painted on the display surface, not modelled. (C42)
+- **Principle.** A material is told by how it takes light and how it ages, more than by its
+  colour. Each gets its own shadow colour, its own edge, its own shine and its own marks:
+  moulded plastic has clean soft edges and a broad sheen; bare metal has bright caught edges,
+  streaked reflections round a turned part, and grime or patina only in its hollows; rubber
+  is dark, matt and ribbed; leather is mottled; wood has grain that runs with the part; glass
+  has depth, a crescent and a glint. White and black have no tone of their own to show form,
+  so their light and coloured shadow are painted more strongly. Wear goes where the design is
+  worn, not everywhere. (The painted cameras, C62, C63; how: TOOLKIT, "Painting an asset down")
+- **Principle.** What is lit is painted lit, and its light is painted onto what is near it.
+  Geometry leaves the mesh to glow on its own only as an agreed exception: of the ten
+  cameras, the radioactive camera's pipe alone. (C62; C63: no "unnecessary neon elements";
+  C64)
 - **Preference.** Top tiers may leave what could really exist: said of desks (C44), and now
   asked of cameras: the upper six of the ladder are themed (C61, C62).
 
 ## Texture
 
 - **Convention.** The gradient atlas (one swatch per part, mapped by height) suits simple parts
-  and whole families. All approved work uses it. (C25; the approved families)
+  and whole families. All approved work before the painted cameras uses it. (C25; the approved families)
 - **Principle.** A hero has its own unwrapped, painted texture: light and shadow, occlusion,
   caught edges, glass, marks, displays, and wear where the design is worn. The first camera
   painted this way after a picture was "a substantial improvement" and the direction for the
-  whole collection (C62). A normal map and baked detail remain available where they help.
-  (C55, C62; how: TOOLKIT, "Painting an asset down")
-- **Convention.** In Roblox a normal map is proven for adding detail to a mesh whose own
-  shading is already right: bevels and surface detail on flat-faced, hard-edged shells. Glow is
-  painted into the colour texture in its glow colour, under a mask. (Seen in an unsaved Roblox
-  place, 2026-12-07; TOOLKIT, "Roblox facts")
+  whole collection (C62); the collection of ten is "our new artistic benchmark" (C63) and
+  is accepted (C64). A normal map and baked detail remain available where they help.
+  (C55, C62, C63, C64; how: TOOLKIT, "Painting an asset down")
+- **Convention.** Seen in Roblox on pieces built in memory, not yet on an import: a normal
+  map adds detail cleanly to a mesh whose own shading is already right (bevels and surface
+  detail on flat-faced, hard-edged shells), and glow is the colour texture, painted in its
+  glow colour, under a mask. Nothing of ours writes that mask yet. (An unsaved Roblox place,
+  2026-12-07; TOOLKIT, "Roblox facts" and "Not yet tested")
 - **Open.** Whether a normal map can carry a sculpted form on a much lighter smooth mesh in
   Roblox. Built in memory it came out blotchy; an import has not been tried. Until it has, a
   sculpted part is a moderately light mesh with no normal map. Phones and low settings are
@@ -167,16 +193,18 @@ A skull, icing, rock, creatures.
 
 ## Open questions
 
-1. How exaggerated should the cameras be? The pictures of C61 and the concept sheet of C62
-   show the degree for those ten; whether my versions reach it is the user's to say.
-2. Does the sci-fi pack's language carry over to a conventional camera, and can I tell when
-   it has? The single camera is the test. In the blind study my ratings followed the amount of
-   geometry and put the pack's props below our approved work, so whether a shell has the
-   pack's quality is the user's call until I have shown I can see it.
+1. Do the painted cameras want more vibrant colour? The user considered it and will decide
+   after seeing them in Roblox; nothing is changed before that. (C63) How exaggerated the
+   cameras should be is settled for these ten: C63 accepts their reference fidelity.
+2. Can I tell when a shell has the sci-fi pack's quality? In the blind study my ratings
+   followed the amount of geometry and put the pack's props below our approved work, and the
+   futuristic camera, made after the pack, needed a second version (C63, accepted by C64).
+   It is the user's call until I have shown I can see it.
 3. Which Roblox games, besides Pet Simulator, show the look wanted?
 4. Do the ten stands shown with the approved cameras count as approved? C40 named the cameras.
-5. Are the older approved assets (PC version 5, the chair, the first desk set) ever to be
-   redone? Not asked; they stand.
+5. When are the earlier equipment collections (PCs, desks and their equipment) revisited
+   with the painted workflow? C63 anticipates it and has not asked for it. Until asked, they
+   stand, and their approved versions are never edited: a painted version is built beside.
 
 ## No longer in force
 

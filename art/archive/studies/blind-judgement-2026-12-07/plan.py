@@ -14,7 +14,7 @@ import os
 import random
 import sys
 
-MAIN = "/Users/0mushy/JamNova"
+MAIN = os.environ.get("JAMNOVA_MAIN", os.path.expanduser("~/JamNova"))   # the main checkout, which holds the scenes
 SCENES = MAIN + "/assets/blender/"
 PACK = MAIN + "/assets/reference/packs/scifi-props/Sci-Fi_Props.blend"
 SETS = 3

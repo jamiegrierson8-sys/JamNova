@@ -1,5 +1,8 @@
 # Test report — 4 December 2026
 
+A snapshot of the environment and integration tests on that date; it has not been re-run since
+and says nothing of the modelling toolkit, whose tests are described in `art/TOOLKIT.md`, "Tests".
+
 Re-run any time with `bin/jamnova test` (integrations), `python3 scripts/check_luau.py` (Luau
 recipes) and `bin/jamnova doctor` (environment). Raw results are written to
 `docs/test-results/`.

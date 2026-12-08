@@ -14,15 +14,15 @@ Choose per component, from what the component is. One asset usually mixes severa
 | Designed shell | A body whose features belong to its surface: recesses, lips, slopes, raised pads, grooves, tapers, edges treated one by one. | `jamnova_surface` |
 | Subdivision with held edges | Smooth manufactured forms that keep chosen edges crisp. | `Surface.subdivide(hold=)`, `Surface.crease` |
 | Sculpted form | Forms whose surface flows: grips, padding, anything grown or worn. Dense, so it is a source, not an asset. | `jamnova_organic` |
-| Light mesh from a dense one | Turning a sculpt, or any heavy mesh, into something Roblox can carry, with the detail kept in a normal map. | `jamnova_bake`: `reduce`, `requad`, `wrap`, `bake` |
-| Painting an asset down | Hero assets (C62): the kit's parts become one mesh with one painted texture. See below. | `jamnova_paint`: `Painter` |
+| Light mesh from a dense one | Turning a sculpt, or any heavy mesh, into something Roblox can carry, with the detail kept in a normal map (for a sculpt that is unproven in Roblox: see "Not yet tested"). | `jamnova_bake`: `reduce`, `requad`, `wrap`, `bake` |
+| Painting an asset down | Hero assets (C62, the benchmark of C63): the kit's parts become one mesh with one painted texture. See below. | `jamnova_paint`: `Painter`, materials |
 | A texture built by hand | Anything `Painter` does not fit: a mesh with a dense version, a normal map, a glow mask. | `jamnova_bake`: `unwrap`, `bake`, `Canvas`, `material` |
 | The shared gradient atlas | Simple parts and whole families. One swatch per part, no unwrapping. | `jamnova_kit` (`tone`, `flat`, `write_atlas`) |
 
 They join up. A `Surface` becomes a kit piece with `Surface.piece()`, so a designed shell can
 carry seated kit hardware. A `Clay` takes kit solids and Surfaces as its starting volumes.
-`merge` makes several static parts one mesh; keep apart what moves, what is glass, and what
-Roblox must recolour or light on its own.
+`merge` makes several static parts one mesh; a part stays apart only where
+Roblox must treat it differently: it moves, is seen through, is recoloured, or is Neon.
 
 ## Painting an asset down
 
@@ -49,12 +49,20 @@ arithmetic on those facts. (C62; first used on `camera-tiers-v10`.)
 - **Shadow has a colour.** `occlude` takes the surface towards a darker, cooler version of
   itself, and a second pass with a tint and a `mask` puts grime in iron or verdigris in copper.
   `edges(wear=)` breaks the caught line up for worn metal; leave it at 0 for new plastic.
+  White needs more painted light than anything else, and a blue shadow side, or it is flat.
+- **Materials.** `jamnova_paint` carries the ones the cameras proved, each a call on a mask:
+  `wood`, `leather`, `brushed`, `turned`, `ribs`, `patina` (anything that gathers in hollows),
+  `seam` (a panel line with no geometry), and as light `gloss`, `streaks` (reflections round a
+  turned part) and `bounce` (warm light from below). They are starting points to tune by
+  looking. Something new is written in the asset's own file first and moved here once a
+  second asset wants it.
 - **Room in the texture.** `weights` gives a part more or less of it; pictures need about 2.5.
   Paint at 2048 and write 1024 (`out=`): Roblox carries 1024, and the reduction smooths it.
-- **Glow.** Roblox's Neon ignores textures, so geometry meant for Neon leaves as its own mesh
-  (`split`), in place, and carries no picture. Anything lit that carries a picture stays in the
-  main mesh and is painted lit; the game's light will still shade it. A glow mask for those
-  (see Roblox facts) is the way to make them glow with their pictures; `Painter` writes none yet.
+- **Glow.** What is lit is painted lit and stays in the one mesh; the game's light will still
+  shade it. Roblox's Neon ignores textures, so geometry agreed for Neon leaves as its own
+  mesh (`split`), in place, and carries no picture: of the ten cameras, only the radioactive
+  camera's pipe (C64). A glow mask (see Roblox facts) is the way to make painted parts glow
+  with their pictures; `Painter` writes none yet.
 - **Looking.** The viewer's studio light (`camera_tiers_v10.look`) shows a painted texture at
   about half its brightness; `light="FLAT"` shows it exactly as painted. Judge form in the
   first and colour in the second. Neither is Roblox's light.
@@ -64,6 +72,15 @@ arithmetic on those facts. (C62; first used on `camera-tiers-v10`.)
   than 28 degrees apart as edges: turned parts need 14 sides or more, or `edge_angle=`. A
   `lathe` profile that ends in front of the glass caps the lens. White marks go on after the
   shading, or the shadow's tint dims them.
+- **Another kind of asset** needs nothing new from the tools. `Painter`, the materials, the
+  order above and `finish` know nothing about cameras. What is camera-named is thin and is
+  the pattern to copy for a new collection: `builds/camera_tiers_v10.py` (build one asset's
+  parts, `finish` it, `export`, `look` in studio or flat light, line a collection up at one
+  scale), one `_tNN.py` per asset holding its geometry and its `paint(p)`, one `_tNN_art.py`
+  writing its swatches and pictures, and `camera_v10_artlib.py` for drawing (screens, glass,
+  lettering, bands; only its lens and marks are the cameras'). Assets of one collection can
+  be built side by side by separate agents on those shared modules; the ten cameras were.
+  Glass that must be seen through, and anything Roblox recolours, leave by `split` like glow.
 - **Limits.** Parts that pass through each other keep both surfaces up to where they meet:
   buried faces go, half-buried ones stay whole. Unwrapping by angle fills about a third of the
   texture on a camera of sixty parts. A face seen only through a gap narrower than the bake's
@@ -71,10 +88,8 @@ arithmetic on those facts. (C62; first used on `camera-tiers-v10`.)
 
 ## Working in steps
 
-A part that is clear in the head is still quickest written whole. A form that has to be found
-by looking is better found in steps, in the Blender that is open: make a move, look, correct
-that one place, try an alternative, go back. Which to use is a judgement for each component;
-nothing requires steps, or any number of looks or alternatives. (C58)
+When to write a part whole and when to find it in steps is in GUIDE, "Working". This is how
+steps are taken, in the Blender that is open. (C58)
 
     uv run pipeline/blender/live.py --session NAME --step "block out the body" --look step.py
 
@@ -119,7 +134,7 @@ nothing requires steps, or any number of looks or alternatives. (C58)
 - **`jamnova_paint.py`**: `Painter`, described under "Painting an asset down": `part`, `facing`,
   `on` choose texels; `fill`, `tint`, `add`, `vary`, `gradient`, `chip`, `decal` colour them;
   `occlude`, `light`, `edges`, `sheen`, `spill` light them; `finish` writes the texture and
-  returns the mesh, and any split meshes.
+  returns the mesh, and any split meshes. Beside it, the material painters listed there.
 - **`jamnova_workshop.py`**: the temporary scene the last three modules do their Blender work in.
   Nothing in the scene on screen is selected, activated, added or re-rendered.
 
@@ -136,7 +151,7 @@ nothing requires steps, or any number of looks or alternatives. (C58)
   detail flat, too large picks up the far side of thin parts. A mesh with no dense version can
   still bake occlusion and curvature from itself; its colour and glow are painted.
 - **What a normal map is asked to do.** Adding detail to a mesh whose own shading is already
-  right (flat faces, hard edges) is safe anywhere. Correcting a much lighter smooth mesh works
+  right (flat faces, hard edges) is the safe use. Correcting a much lighter smooth mesh works
   only if the renderer builds its tangents exactly as the bake did; `shading_error` without the
   map says how much correcting there is. In Roblox that second use is unproven: see below.
 - **Counts.** Triangles are read (`bake.triangles`, `Surface.triangles`, `Clay.check`), never
@@ -158,9 +173,17 @@ nothing requires steps, or any number of looks or alternatives. (C58)
 | `surface` | Every Surface operation, by measured volume, counts and shading; one housing that uses them together. |
 | `organic` | Fusing, each brush, symmetry, cuts, and a sculpted grip, by volume and position. |
 | `bake` | Reduction, quads, wrapping, UV quality, each bake (the normal map is decoded and compared with the dense form's true surface), `shading_error`, painting, glow, merging, export; that the scene on screen is left exactly as it was. |
-| `paint` | Painting down, on four boxes: which buried faces go, what each texel starts as and where it lies, where a projected picture lands, where shadow, caught edges and spilled light fall, the split mesh, the written texture, the export. |
+| `paint` | Painting down, on four boxes: which buried faces go, what each texel starts as and where it lies, where a projected picture lands, where shadow, caught edges and spilled light fall, the split mesh, the written texture, the export. Each material: that it changes what it is given and nothing else, and does what it says (grain along its axis, patina only in hollows, a seam's dark and light lines). |
 | `reproduce` | The kit's self-test, then every approved build script is run and each asset compared, point for point, with the export stored when it was approved. |
 | `session` | Surfaces and clay opened again and written back in place. Steps: failure without trace, undo, checkpoints, alternatives, a file changed outside a step, an edited journal. That a journal replayed in a clean Blender reproduces geometry, materials, images and object state, and that `verify` says so when it does not. Pictures, and that the scene on screen is left alone. |
+
+The painted cameras are not in `reproduce`: a rebuild takes about a minute each. They were
+rebuilt once from their scripts in a clean Blender on 8 December 2026 and matched their
+exports exactly, pictures, textures, geometry and normals. Repeat that by hand after a change
+to `jamnova_paint` or `jamnova_bake`: run each `camera_v10_tNN_art.py`, then `build`, `finish`
+and `export` from `camera_tiers_v10`, and compare with `scripts/check_glb.py`. The art scripts
+start from the third cameras' atlas (`assets/textures/camera-tiers-v3/`), which
+`camera_tiers_v3_atlas.py` writes.
 
 Run them after any change under `pipeline/blender/`. `reproduce` needs the stored exports,
 which are git-ignored and exist in the main checkout; it finds them from a worktree and writes
@@ -202,21 +225,24 @@ which uploads nothing and is not an import. Captures:
 - **A real import into Roblox.** Everything seen there was built in memory. Unknown: whether
   the importer keeps the tangents `export_glb` writes or makes its own (`prep` exports none);
   how Roblox compresses the maps; phones and low graphics settings; whether `prep` handles an
-  asset that carries its own maps.
+  asset with a normal or roughness map (it handles a painted colour texture: the ten cameras).
 - **A normal map carrying a sculpt on a much lighter smooth mesh, in Roblox.** Built in memory
   it failed: the lighter grips (1,400 to 4,000 triangles) and a smooth cube showed blotches and
   gradients with their maps that the same meshes do not show without. Roblox documents the
   basis `bake` uses, so this may belong to in-memory meshes only; an import will tell. Until
   then a sculpted part goes to Roblox as a moderately light mesh with no normal map: the test
   grip at 4,000 triangles kept the sculpt's form there, without its fine grain.
-- **Working in steps on a real asset.** Used live on one small test prop in a second Blender
-  (`art/references/renders/toolkit-tests/blender-session-*.jpg`). Whether it improves a hero
-  asset is not known until one is made with it. A session's state does not include curves,
+- **Working in steps on a real asset.** Used on one small test prop and on three reflex
+  camera shells (`art/references/renders/reflex-shells/`), which were rejected for their
+  design, not their making (C60). The painted cameras were written whole. So whether steps
+  improve a hero asset is still not shown. A session's state does not include curves,
   text, armatures, lights or the world; a file a step writes to disk is not taken back;
   Blender's own undo is outside it.
-- **Art.** Painting down has made ten cameras (`camera-tiers-v10`), awaiting judgement; the
-  other routes' test pieces are technical, and no hero asset has been made by them. Sculpting
-  by numbers is the least proven: it made a believable grip, and nothing more demanding.
+- **Art.** Painting down has made ten cameras (`camera-tiers-v10`), the user's benchmark
+  (C63, accepted C64), and nothing else yet: PCs, desks and other equipment are untried with
+  it. The other
+  routes' test pieces are technical, and no hero asset has been made by them. Sculpting by
+  numbers is the least proven: it made a believable grip, and nothing more demanding.
 - **A painted asset in Roblox.** The cameras' textures have been seen only in Blender. Lit
   parts are paint and will be shaded by the game's light; `Painter` writes no glow mask yet.
 - **Not built:** the Roblox form of glow (a one-channel mask, with the glow colour painted into

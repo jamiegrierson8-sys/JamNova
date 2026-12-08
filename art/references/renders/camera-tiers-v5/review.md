@@ -1,6 +1,6 @@
 # The ten cameras, fifth version — review
 
-Status: **awaiting verdict** · built 2026-12-07 · the targeted improvement pass asked for by C47 on
+Status: **no verdict of its own; treated as an unsuccessful experiment (art/REFERENCES.md)** · built 2026-12-07 · the targeted improvement pass asked for by C47 on
 the fourth collection (in full: `../camera-tiers-v4/feedback-2026-12-07.md`): "Overall, the camera
 collection is good, but I want a targeted improvement pass. Keep the successful designs broadly
 unchanged".

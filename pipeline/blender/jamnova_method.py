@@ -7,7 +7,7 @@ reusable modelling techniques and decision-making principles to address them. Do
 geometry, smoothing or bevel defaults." So nothing here is a default and nothing is applied to a whole asset: every
 answer is given for one component, and every figure is reported for one component.
 
-Two halves (the reasons are in `art/references/modelling-method/findings.md`):
+Two halves (the reasons are in `art/archive/studies/modelling-method/findings.md`):
 
     brief, Brief, card      the seven questions of C50 point 4, answered for a component that carries the asset,
                             before it is modelled; a full brief with a question left out is an error

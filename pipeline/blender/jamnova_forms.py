@@ -24,7 +24,7 @@ and exported exactly as a kit part is.
     subdivide, relax        Catmull-Clark with held (creased) edges; smoothing of chosen vertices only
     drape                   a poured or draped layer as one surface, its drips part of its hem
 
-Added for C49 (the skull and chocolate cameras, sixth version; also awaiting review). C49: "choose the appropriate
+Added for C49 (the skull and chocolate cameras, sixth version; no verdict of its own, see art/REFERENCES.md). C49: "choose the appropriate
 modelling technique for each individual form", so these serve looks first and are for the forms that gain from them:
 
     polar, rounded          a drawn outline as a silhouette: distance from a centre at any angle; corners eased
