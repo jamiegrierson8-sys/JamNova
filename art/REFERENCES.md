@@ -44,7 +44,8 @@ Match the reference to the job. A hero asset is not judged against an environmen
 Never edited. Exports (`assets/roblox-ready/<slug>/`) and scenes (`assets/blender/`) are
 git-ignored and exist on disk in the main checkout; the painted cameras' are in the
 experimental worktree, with `assets/blender/cameras.blend` holding all ten finished and
-`cameras-source.blend` their parts. Reviews and captures are in `references/renders/<folder>/`.
+`cameras-source.blend` their parts, and are backed up in the main checkout's
+`backups/2026-12-08-painted-cameras/`. Reviews and captures are in `references/renders/<folder>/`.
 
 | Asset | Approved | Built by | Why it works |
 |---|---|---|---|

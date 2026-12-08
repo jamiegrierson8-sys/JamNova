@@ -167,6 +167,7 @@ steps are taken, in the Blender that is open. (C58)
     python3 pipeline/blender/tests/run.py                  all six, in background Blender
     python3 pipeline/blender/tests/run.py surface bake     only these
     python3 pipeline/blender/tests/run.py --out DIR        also save each test's pieces
+    python3 pipeline/blender/tests/run.py cameras          the slow check of the painted cameras (below)
 
 | Test | Proves |
 |---|---|
@@ -176,14 +177,21 @@ steps are taken, in the Blender that is open. (C58)
 | `paint` | Painting down, on four boxes: which buried faces go, what each texel starts as and where it lies, where a projected picture lands, where shadow, caught edges and spilled light fall, the split mesh, the written texture, the export. Each material: that it changes what it is given and nothing else, and does what it says (grain along its axis, patina only in hollows, a seam's dark and light lines). |
 | `reproduce` | The kit's self-test, then every approved build script is run and each asset compared, point for point, with the export stored when it was approved. |
 | `session` | Surfaces and clay opened again and written back in place. Steps: failure without trace, undo, checkpoints, alternatives, a file changed outside a step, an edited journal. That a journal replayed in a clean Blender reproduces geometry, materials, images and object state, and that `verify` says so when it does not. Pictures, and that the scene on screen is left alone. |
+| `cameras` (slow; only when named) | The ten painted cameras, made again from their scripts, are the stored collection exactly: atlases, pictures, finished textures, geometry, normals, UVs, and one mesh each but for tier 9's pipe. |
 
-The painted cameras are not in `reproduce`: a rebuild takes about a minute each. They were
-rebuilt once from their scripts in a clean Blender on 8 December 2026 and matched their
-exports exactly, pictures, textures, geometry and normals. Repeat that by hand after a change
-to `jamnova_paint` or `jamnova_bake`: run each `camera_v10_tNN_art.py`, then `build`, `finish`
-and `export` from `camera_tiers_v10`, and compare with `scripts/check_glb.py`. The art scripts
-start from the third cameras' atlas (`assets/textures/camera-tiers-v3/`), which
-`camera_tiers_v3_atlas.py` writes.
+The painted cameras have a check of their own, `cameras`, kept out of the ordinary run because
+it takes about a minute a camera. It runs only when named, and is for after a change to
+`jamnova_paint`, `jamnova_bake`, the kit, or anything the cameras' scripts import:
+
+    python3 pipeline/blender/tests/run.py cameras                       all ten
+    JAMNOVA_CAMERAS_ONLY=9,10 python3 pipeline/blender/tests/run.py cameras
+
+It makes each camera again from its scripts alone (art script, build, paint, export) in a
+temporary folder and compares every picture and the finished texture pixel for pixel, and the
+export point for point, with what was stored when the collection was accepted. The stored
+collection is git-ignored: it is this checkout's `assets/`, or the folder named by
+`JAMNOVA_CAMERAS` (the backup, `<main checkout>/backups/2026-12-08-painted-cameras`). It needs
+`uv`, to run the art scripts with Pillow.
 
 Run them after any change under `pipeline/blender/`. `reproduce` needs the stored exports,
 which are git-ignored and exist in the main checkout; it finds them from a worktree and writes

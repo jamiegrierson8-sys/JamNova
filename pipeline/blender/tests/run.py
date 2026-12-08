@@ -3,6 +3,7 @@
 
     python3 pipeline/blender/tests/run.py                 every test_*.py here
     python3 pipeline/blender/tests/run.py surface bake    only these
+    python3 pipeline/blender/tests/run.py cameras         a slow_*.py check: run only when named
     python3 pipeline/blender/tests/run.py --out DIR       also save each test's pieces as .blend files in DIR
 
 Exit status is 0 only if every test passed. Set BLENDER to use another Blender.
@@ -28,6 +29,8 @@ def main(argv):
     failed = []
     for name in names:
         path = os.path.join(HERE, f"test_{name}.py")
+        if not os.path.exists(path):
+            path = os.path.join(HERE, f"slow_{name}.py")       # long checks are never part of the ordinary run
         if not os.path.exists(path):
             print(f"no such test: {name}")
             failed.append(name)

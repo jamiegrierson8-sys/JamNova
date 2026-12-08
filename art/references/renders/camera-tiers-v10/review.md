@@ -126,6 +126,10 @@ and blue.
 - Rebuilt from the scripts alone, in a clean Blender, into a scratch folder (2026-12-08): all
   96 pictures and swatch atlases, the ten finished textures, and every camera's geometry and
   normals came out identical to what is exported. The build scripts reproduce the collection.
+  That check is now a test, `python3 pipeline/blender/tests/run.py cameras` (TOOLKIT, "Tests").
+- Backed up outside the worktree on 2026-12-08: `<main checkout>/backups/2026-12-08-painted-cameras/`
+  (git-ignored) holds `cameras.blend`, `cameras-source.blend`, every texture and picture, the
+  raw and prepared exports, and a bundle of this branch.
 - Not done: an import into Roblox. Unknown until then: how Roblox compresses the textures,
   and how the painting reads under its light.
 
