@@ -109,7 +109,7 @@ def camera():
     house.seat("Badge", FM, 0.0, BADGE, c.t(GRAPHITE, 0.20, 0.50), depth=0.04, proud=0.012)
     add("Shoe", P_STEEL, bench.plate(UP, rect(-0.06, LY, 0.52, 0.50), 2.03, 2.072, 0.012),
         *[box(-0.30, 0.16, LY + s * 0.20 - 0.04, LY + s * 0.20 + 0.04, 2.065, 2.10, e=0.012) for s in (-1, 1)],
-        box(0.11, 0.16, LY - 0.17, LY + 0.17, 2.065, 2.10, e=0.012))
+        box(0.11, 0.152, LY - 0.17, LY + 0.17, 2.065, 2.092, e=0.012))     # the end stop: a little lower and shorter than the rails, so no two faces share a plane
     add("Eyecup", c.t(RUBBER, 0.20, 0.70), ring(FK, cutrect(-LY, 1.78, 0.78, 0.46, 0.10), cutrect(-LY, 1.78, 0.48, 0.24, 0.04), 0.44, 0.68))
     add("Finder", kit.flat(SKY, 0.3), prism(FK, rect(-LY, 1.78, 0.50, 0.26), 0.46, 0.53))
 
@@ -122,7 +122,7 @@ def camera():
         knob(UP, 0.33, -0.60, TOP, 0.06, 0.04, 10))
     mx, my = SMALL
     add("Dial", c.t(RUBBER, 0.35, 0.85), ribbed(UP, mx, my, 0.09, 10, TOP - 0.01, TOP + 0.085, depth=0.02, inner=0.05))
-    add("Dial_Top", P_KEY, lathe(UP, mx, my, [(0.068, TOP - 0.01), (0.068, TOP + 0.10), (0.058, TOP + 0.112), (0.0, TOP + 0.112)], sides=16))
+    add("Dial_Top", P_KEY, lathe(UP, mx, my, [(0.058, TOP + 0.02), (0.058, TOP + 0.10), (0.048, TOP + 0.112), (0.0, TOP + 0.112)], sides=16))
 
     # the lens: a broad ribbed zoom ring, one bright ring, a fine focus ring, a flared front; the glass is one dome, painted
     bt = lambda cell, lo, hi: kit.tone(cell, LZ - 0.86, LZ + 0.86, lo, hi, 0.0)                                 # noqa: E731

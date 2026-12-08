@@ -191,6 +191,21 @@ T.check("bounced light reaches only what faces down", (not under.any() or (m.col
 for o in [o for o in bpy.data.objects if o.name.startswith("PT_materials")]:
     bpy.data.objects.remove(o)
 
+T.section("a face that shows only a little is kept (C67)")
+# A lid let into a tray between walls: the tray's top shows only as the floor of a narrow seam
+# round the lid, the lid's underside not at all. A game draws nothing where a face is missing.
+SX = 5.0
+seam_parts = [part("PS_Tray", (2.0, 2.0, 0.5), (SX, 0.0, 0.25), 0), part("PS_Lid", (1.9, 1.9, 0.3), (SX, 0.0, 0.65), 1)] + [
+    part(f"PS_Wall{k}", (0.2, 2.4, 0.8) if dx else (2.4, 0.2, 0.8), (SX + dx * 1.1, dy * 1.1, 0.4), 2) for k, (dx, dy) in enumerate(((1, 0), (-1, 0), (0, 1), (0, -1)))]
+bpy.context.view_layer.update()
+q = paint.Painter(seam_parts, "PS_whole", image, size=256, scale=SCALE, margin=0.04)     # a wide margin packs these large pieces in seconds
+faces = [(f.center.z, f.normal.z, f.area) for f in q.ob.data.polygons]
+T.check("the floor of the seam stays whole, though nine tenths of it is covered",
+        any(abs(z - 0.5) < 1e-5 and n > 0.9 and abs(a - 4.0) < 1e-4 for z, n, a in faces), f"({q.culled} removed)")
+T.check("the lid's underside, which nothing sees, still goes", not any(abs(z - 0.5) < 1e-5 and n < -0.9 for z, n, a in faces) and q.culled >= 1, f"({q.culled} removed)")
+for o in seam_parts + [q.ob]:
+    bpy.data.objects.remove(o)
+
 T.section("the finished article")
 main, neon = p.finish(folder, "paint-test", out=256, split={"Neon": ["Lamp"]}, collection=COL)
 T.equal("one mesh, and the part split off as another", (main.name, neon.name), ("PT_whole", "PT_whole_Neon"))

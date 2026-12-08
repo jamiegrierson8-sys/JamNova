@@ -8,6 +8,7 @@
   jamnova fetch URL --provider P --slug S   download a generated model into assets/generated/
   jamnova prep INPUT --slug S [...]   clean, decimate, scale to studs, export FBX+GLB
   jamnova measure FILE|DIR|SLUG ...   bevels, detail density and construction, as ratios (art/archive/studies/MODELS.md)
+  jamnova inspect FILE|DIR|SLUG ...   what a game shows and Blender does not: surfaces in one plane, back faces in view, thin texture
   jamnova record SLUG --asset-id N    note the Roblox asset ID after an upload
   jamnova list                        show the asset registry
   jamnova test [--only NAME ...]      run the MCP smoke tests
@@ -345,22 +346,7 @@ def cmd_measure(args) -> int:
     """Measure models (references or our own exports) with pipeline/blender/measure_models.py."""
     if not BLENDER_BIN.exists():
         raise SystemExit(f"{BLENDER_APP} not found")
-    exts = (".fbx", ".glb", ".gltf", ".obj")
-    files = []
-    for item in args.targets:
-        path = Path(item).expanduser()
-        if path.is_dir():
-            files += sorted(f for f in path.iterdir() if f.suffix.lower() in exts)
-        elif path.exists() and path.suffix.lower() in exts:
-            files.append(path)
-        else:
-            slug = slugify(item)
-            src = PATHS["roblox_ready"] / slug / f"{slug}.glb"
-            if not src.exists():
-                raise SystemExit(f"nothing to measure at {item}")
-            files.append(src)
-    if not files:
-        raise SystemExit("no model files found")
+    files = model_files(args.targets)
     PATHS["logs"].mkdir(exist_ok=True)
     out = Path(args.out).expanduser().resolve() if args.out else PATHS["logs"] / "measure.json"
     cmd = [str(BLENDER_BIN), "-b", "--factory-startup", "--python-exit-code", "1",
@@ -402,6 +388,59 @@ def cmd_measure(args) -> int:
         print(f"  FAILED {name}: {why}")
     print(f"  full figures: {os.path.relpath(out, HOME) if str(out).startswith(str(HOME)) else out}")
     return 0
+
+
+def model_files(targets) -> list[Path]:
+    """Model files named directly, found in a folder, or belonging to a prepped slug."""
+    exts = (".fbx", ".glb", ".gltf", ".obj")
+    files = []
+    for item in targets:
+        path = Path(item).expanduser()
+        if path.is_dir():
+            files += sorted(f for f in path.iterdir() if f.suffix.lower() in exts)
+        elif path.exists() and path.suffix.lower() in exts:
+            files.append(path)
+        else:
+            slug = slugify(item)
+            src = PATHS["roblox_ready"] / slug / f"{slug}.glb"
+            if not src.exists():
+                raise SystemExit(f"no model at {item}")
+            files.append(src)
+    if not files:
+        raise SystemExit("no model files found")
+    return files
+
+
+def cmd_inspect(args) -> int:
+    """Inspect models with pipeline/blender/inspect_models.py (jamnova_inspect). Exit 1 if any has findings."""
+    if not BLENDER_BIN.exists():
+        raise SystemExit(f"{BLENDER_APP} not found")
+    files = model_files(args.targets)
+    PATHS["logs"].mkdir(exist_ok=True)
+    out = Path(args.out).expanduser().resolve() if args.out else PATHS["logs"] / "inspect.json"
+    cmd = [str(BLENDER_BIN), "-b", "--factory-startup", "--python-exit-code", "1",
+           "--python", str(HOME / "pipeline/blender/inspect_models.py"), "--", "--out", str(out)]
+    if args.pictures:
+        cmd += ["--pictures", str(Path(args.pictures).expanduser().resolve())]
+    for flag in ("texture", "above", "gap", "thin"):
+        if getattr(args, flag) is not None:
+            cmd += [f"--{flag}", str(getattr(args, flag))]
+    proc = subprocess.run(cmd + [str(f.resolve()) for f in files], capture_output=True, text=True, env=env_with_path())
+    if proc.returncode != 0 or not out.exists():
+        tail = "\n".join((proc.stdout + proc.stderr).splitlines()[-15:])
+        print(f"inspect FAILED (exit {proc.returncode})\n{tail}", file=sys.stderr)
+        return 1
+    shown, keep = [], False
+    for line in proc.stdout.splitlines():                     # each model's lines: its heading and what is indented under it
+        keep = line.startswith("[inspect] ") or (keep and line.startswith("  "))
+        if keep:
+            shown.append(line.removeprefix("[inspect] "))
+    print("\n".join(shown))
+    data = json.loads(out.read_text())
+    findings = sum(len(m["findings"]) for m in data["models"].values())
+    print(f"{len(data['models'])} models, {findings} findings" + (f", {len(data['failed'])} could not be read" if data["failed"] else "")
+          + f"; full figures: {os.path.relpath(out, HOME) if str(out).startswith(str(HOME)) else out}")
+    return 1 if findings or data["failed"] else 0
 
 
 def cmd_list(_args) -> int:
@@ -506,6 +545,15 @@ def main() -> int:
     p.add_argument("--out", help="where to write the full figures (JSON)")
     p.add_argument("--rows", type=int, default=40, help="print per-model rows when there are at most this many")
     p.set_defaults(fn=cmd_measure)
+    p = sub.add_parser("inspect", help="find what a game shows and Blender does not: surfaces in one plane, back faces in view, thin texture, loose pieces")
+    p.add_argument("targets", nargs="+")
+    p.add_argument("--pictures", help="folder for a one-sided sheet of each model (back faces red, findings dotted): what to look at")
+    p.add_argument("--texture", type=int, help="texture size in texels (default: the model's own, else 1024)")
+    p.add_argument("--above", type=float, help="look only from this far above the horizon (-1..1), for an asset never seen from below")
+    p.add_argument("--gap", type=float, help="how close parallel surfaces may lie, in the model's units (default 1/1500 of its size)")
+    p.add_argument("--thin", type=float, help="report pieces with less than this share of the typical texel density (default 0.5)")
+    p.add_argument("--out", help="where to write the full figures (JSON)")
+    p.set_defaults(fn=cmd_inspect)
     sub.add_parser("list").set_defaults(fn=cmd_list)
     p = sub.add_parser("record")
     p.add_argument("slug")

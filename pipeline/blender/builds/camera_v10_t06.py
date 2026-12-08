@@ -66,7 +66,7 @@ def camera():
     P_BLACK, P_RUB, P_CHROME = c.t(BLK, 0.20, 0.62), c.t(RUB, 0.15, 0.55), c.t(CHROME, 0.45, 1.0)
 
     # the shell: one side profile drawn across the camera; the film door seated in its back
-    profile = [(1.01, 0.58), (1.01, 0.66), (F, 0.95), (F, 1.92), (F - 0.08, TOPZ), (-0.12, TOPZ), (-1.06, 0.86), (-1.06, 0.58)]
+    profile = [(1.01, 0.59), (1.01, 0.66), (F, 0.95), (F, 1.92), (F - 0.08, TOPZ), (-0.12, TOPZ), (-1.06, 0.86), (-1.06, 0.59)]   # its underside clear of the name plate's pocket (0.58)
     shell = c.body("Shell", slab(profile, -W, W, e=0.05), P_CREAM)
     shell.seat("Door", FS, 0.0, rrect(0.0, 0.0, *DOOR), P_CREAM, depth=0.045, proud=0.02, width=0.018)
     add("Latch", P_CHROME, bench.plate(FS, cutrect(DOOR[0] / 2 - 0.05, 0.0, 0.15, 0.36, 0.03), 0.0, 0.06, 0.015))          # a slide latch on the door's edge
@@ -82,7 +82,7 @@ def camera():
         bar = dict(e=0.0, top=0.014, bottom=0.014)
         add("Base_Ribs", P_RIB, box(-0.99, BF - 0.10, -side - pr, -side + 0.01, z0, z0 + 0.06, **bar), box(-0.99, BF - 0.10, side - 0.01, side + pr, z0, z0 + 0.06, **bar),
             box(-1.03 - pr, -1.02, -side + 0.04, side - 0.04, z0, z0 + 0.06, **bar))
-    add("Base_Under", kit.flat(CHAR, 0.2), prism(UP, cutrect((BF - 1.03) / 2, 0.0, BF + 1.03 - 0.08, 2 * side - 0.08, 0.03), 0.0, 0.012))
+    add("Base_Under", kit.flat(CHAR, 0.2), prism(UP, cutrect((BF - 1.03) / 2, 0.0, BF + 1.03 - 0.078, 2 * side - 0.078, 0.006), 0.0, 0.012))   # a hair over the flat it replaces, corners and all
     add("Print", kit.flat(PAPER, 0.9), prism(PR, rect(*PRINT), -0.012, 0.012))
     add("Print_Back", kit.flat(PAPER, 0.6), prism(PR, rect(*PRINT), -0.014, -0.012))
     for fr in (FA, FF):                                                                                        # strap lugs
@@ -94,7 +94,7 @@ def camera():
     add("Lens_Ring", kit.tone(BLK, LZ - 0.5, LZ + 0.5, 0.15, 0.65, 0.0),
         lathe(FX, LY, LZ, [(RING + 0.04, F - 0.01), (RING + 0.04, F + 0.05), (RING, F + 0.085), (RING, F + 0.23), (RING - 0.035, F + 0.265),
                            (GLASS + 0.045, F + 0.265), (GLASS + 0.005, F + 0.20)], sides=32))
-    add("Lens_Grip", kit.tone(RUB, LZ - 0.5, LZ + 0.5, 0.10, 0.60, 0.0), ribbed(FX, LY, LZ, RING + 0.028, 28, F + 0.095, F + 0.215, depth=0.024, inner=0.06))
+    add("Lens_Grip", kit.tone(RUB, LZ - 0.5, LZ + 0.5, 0.10, 0.60, 0.0), ribbed(FX, LY, LZ, RING + 0.034, 28, F + 0.095, F + 0.215, depth=0.024, inner=0.06))
     add("Lens_Glass", kit.flat(BLK, 0.5), lathe(FX, LY, LZ, [(GLASS, F + 0.19), (GLASS, F + 0.215), (GLASS * 0.80, F + 0.25)], sides=32))
     add("Button_Ring", P_BLACK, lathe(FX, FY, 1.13, [(0.215, F - 0.01), (0.215, F + 0.045), (0.185, F + 0.07)], sides=20))
     add("Button", kit.flat(REDC, 0.7), knob(FX, FY, 1.13, F + 0.06, 0.145, 0.075, 20))

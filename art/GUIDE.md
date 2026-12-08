@@ -111,8 +111,11 @@ None of this is a procedure to complete. It is what has separated our good work 
   conventional cameras) I evaluate independently and present the finished asset. For an
   unfamiliar category or a major experiment I show an early design stage first. (C55; which
   categories count as established is my reading.)
-- **In the game.** Test copies may be imported into an isolated Roblox place, to see them as
-  players will. Existing games are never modified or published. (C55)
+- **In the game.** An asset going to Roblox is seen there before it is called finished: a
+  test copy in an isolated place, near and far and moving round it, after `inspect` and its
+  one-sided picture have been read (TOOLKIT, "What a game shows that Blender does not"). The
+  accepted cameras went in with slits, flicker and one soft texture that no picture in
+  Blender had shown. (C66, C67) Existing games are never modified or published. (C55)
 
 ## How knowledge is kept
 

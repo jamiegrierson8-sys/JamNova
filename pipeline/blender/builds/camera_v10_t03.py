@@ -96,7 +96,7 @@ def camera():
     house.seat("Flash", FL, 0.0, FLASH, c.t(BLACK, 0.4, 0.9), depth=0.05, proud=-0.012)
     add("Shoe", P_STEEL, bench.plate(UP, rect(-0.03, LY, 0.50, 0.50), 1.85, 1.892, 0.012),
         *[box(-0.26, 0.18, LY + s * 0.20 - 0.04, LY + s * 0.20 + 0.04, 1.885, 1.92, e=0.012) for s in (-1, 1)],
-        box(0.13, 0.18, LY - 0.17, LY + 0.17, 1.885, 1.92, e=0.012))
+        box(0.13, 0.172, LY - 0.17, LY + 0.17, 1.885, 1.912, e=0.012))     # the end stop: a little lower and shorter than the rails, so no two faces share a plane
     add("Eyecup", c.t(RUBBER, 0.20, 0.70), ring(FK, cutrect(-LY, 1.63, 0.70, 0.40, 0.09), cutrect(-LY, 1.63, 0.44, 0.22, 0.03), 0.38, 0.61))
     add("Finder", kit.flat(SKY, 0.3), prism(FK, rect(-LY, 1.63, 0.46, 0.24), 0.40, 0.50))
 

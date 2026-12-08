@@ -60,7 +60,7 @@ def camera():
     cap = lambda z0, z1: lathe(UP, TX, TY, [(TR + 0.01, z0), (TR + 0.07, z0 + 0.04), (TR + 0.07, z1 - 0.04), (TR + 0.01, z1)], sides=24)   # noqa: E731
     add("Tank_Caps", P_PLATE, cap(0.08, 0.40), cap(1.04, 1.32))
     add("Tank_Caps", P_PLATE_DK, lathe(UP, TX, TY, [(0.24, 0.02), (0.27, 0.05), (0.27, 0.10)], sides=24),
-        box(-0.18, 0.38, -1.01, -0.88, 0.36, 1.08, e=0.02))                                                    # the foot, and the spine it stands against
+        box(-0.18, 0.38, -1.01, -0.84, 0.36, 1.08, e=0.02))                                                    # the foot, and the spine it stands against (its sides run on into the body, past their bevel)
     add("Fluid", kit.tone(TOXIC, 0.40, 1.04, 0.30, 1.0, 0.0), lathe(UP, TX, TY, [(TR, 0.39), (TR, 1.05)], sides=24))
     for turn in (-148.0, -104.0, -60.0, -16.0, 28.0):
         rivets(radial(TX, TY, turn), TR + 0.07, [(0.0, 0.24), (0.0, 1.18)], r=0.048)
@@ -78,8 +78,8 @@ def camera():
     hump = c.body("Prism", kit.loft(UP, [(cutrect(0.06, LY, 1.12, 0.92, 0.10), 1.50), (cutrect(0.06, LY, 1.12, 0.92, 0.10), 1.62),
                                          (cutrect(-0.08, LY, 0.84, 0.60, 0.08), 2.08)]), P_HUMP)
     hump.seat("Lit", FW, 0.0, WIN, kit.tone(TOXIC, 1.6, 2.05, 0.45, 1.0, 0.0), depth=0.07, proud=-0.03)
-    add("Prism_Frame", P_PLATE, ring(FW, inset(WIN, -0.085), inset(WIN, -0.02), -0.01, 0.04))
-    rivets(FW, 0.04, [(-0.31, -0.19), (0.31, -0.19), (-0.24, 0.20), (0.24, 0.20)], r=0.038)
+    add("Prism_Frame", P_PLATE, ring(FW, inset(WIN, -0.085), inset(WIN, -0.02), 0.0, 0.04))
+    rivets(FW, 0.04, [(-0.31, -0.19), (0.31, -0.19), (-0.24, 0.20), (0.24, 0.20)], r=0.032)
     add("Prism_Frame", P_PLATE, bench.plate(UP, cutrect(-0.10, LY, 0.52, 0.40, 0.05), 2.07, 2.115, 0.015))   # the hatch on top
     rivets(UP, 2.115, [(-0.10 + sx * 0.19, LY + sy * 0.13) for sx in (-1, 1) for sy in (-1, 1)], r=0.032)
     add("Eyecup", c.t(RUBBER, 0.10, 0.50), ring(FK, cutrect(-LY, 1.80, 0.50, 0.36, 0.07), cutrect(-LY, 1.80, 0.30, 0.18, 0.025), 0.45, 0.60))
@@ -132,8 +132,9 @@ def paint(p):
 
     # colour first: what each surface is, before any light falls on it
     p.vary(iron & ~posts, 0.09, 0.32, warm=0.12)
-    rust = c10.jp.smooth(0.56, 0.78, c10.jp.noise(p.P, 0.42, 21))                                        # rust blooms here and there on the plate
-    p.tint(iron & ~posts, (1.0, 0.70, 0.46), 0.55 * rust)
+    bloom = 0.72 * c10.jp.noise(p.P, 0.42, 21) + 0.28 * c10.jp.noise(p.P, 0.085, 22)                       # rust blooms here and there on the plate:
+    rust = c10.jp.smooth(0.58, 0.69, bloom)                                                                    # patches with an edge to them, broken up finely (C67)
+    p.tint(iron & ~posts, (1.0, 0.70, 0.46), 0.52 * rust)
     p.vary(copper, 0.07, 0.18, seed=9)
     p.tint(copper, (1.0, 0.80, 0.62), 0.5)                                                                     # a redder, deeper copper
     p.decal(hazard & p.facing(FX.n), FX, -0.63, 0.74, 0.46, 0.76, art("stripes"))
@@ -142,14 +143,16 @@ def paint(p):
     p.chip(posts, bare, width=0.05, cell=0.08, seed=8, scatter=0.08)
 
     # then light and shadow
-    p.occlude(0.80, mask=~hazard)
+    p.occlude(0.75, mask=~hazard)
     p.occlude(0.40, mask=hazard)                                                                               # the striped plates sit in a recess: keep their colour
-    p.occlude(0.40, tint=(0.50, 0.33, 0.18), gamma=0.55, mask=iron)                                            # grime gathers in iron's hollows
+    p.occlude(0.28, tint=(0.50, 0.33, 0.18), gamma=0.75, mask=iron)                                            # grime gathers in iron's hollows (close in: not a halo round every rivet)
     p.occlude(0.22, tint=(0.35, 0.80, 0.62), gamma=0.5, mask=copper)                                           # and verdigris in copper's
     p.light(amount=0.22)
-    p.edges(0.040, 0.42, mask=iron & ~posts, wear=0.8, cell=0.2)                                               # worn, caught edges on the plate
-    p.edges(0.030, 0.60, mask=copper, colour=(1.0, 0.93, 0.80))
-    p.edges(0.028, 0.22, mask=~(iron | copper | lit))
+    studs = p.part("Rivets")                                                                                   # caught edges: a fine line, worn wider only here and there.
+    p.edges(0.024, 0.34, mask=iron & ~posts & ~studs, wear=0.5, cell=0.16)                                     # (C67: at 0.040 and worn everywhere, every plate read as outlined)
+    p.edges(0.016, 0.28, mask=studs)
+    p.edges(0.022, 0.45, mask=copper, colour=(1.0, 0.93, 0.80))
+    p.edges(0.024, 0.22, mask=~(iron | copper | lit))
 
     # what is lit is painted lit: no shadow falls on it
     p.colour[lit] = p.base[lit]

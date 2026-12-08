@@ -59,7 +59,7 @@ def camera():
     # the lens: three silver steps, a dark throat, a dome of glass
     add("Lens_Flange", bt(0.02, 0.40), lathe(FX, LY, LZ, step(0.55, 0.29, 0.385, 0.435, lip=0.05), sides=36, soft=True))
     add("Lens_Barrel", bt(0.10, 0.50), lathe(FX, LY, LZ, step(0.445, 0.36, 0.50, 0.355) + [(0.345, 0.488), (0.343, 0.38)], sides=36, soft=True))
-    add("Lens_Throat", kit.flat(DEEP, 0.35), lathe(FX, LY, LZ, [(0.349, 0.38), (0.349, 0.490), (GLASS_R, 0.428)], sides=36))
+    add("Lens_Throat", kit.flat(DEEP, 0.35), lathe(FX, LY, LZ, [(0.349, 0.38), (0.349, 0.470), (GLASS_R, 0.428)], sides=36))
     add("Lens_Glass", kit.flat(GLASS, 0.5), lathe(FX, LY, LZ, [(GLASS_R, 0.38), (GLASS_R, 0.424), (0.25, 0.452), (0.14, 0.472), (0.0, 0.48)], sides=24, soft=True))
 
     # the front: the flash, a silver bar; the grip nub on the end

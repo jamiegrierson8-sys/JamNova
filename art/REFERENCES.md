@@ -44,12 +44,13 @@ Match the reference to the job. A hero asset is not judged against an environmen
 Never edited. Exports (`assets/roblox-ready/<slug>/`) and scenes (`assets/blender/`) are
 git-ignored and exist on disk in the main checkout; the painted cameras' are in the
 experimental worktree, with `assets/blender/cameras.blend` holding all ten finished and
-`cameras-source.blend` their parts, and are backed up in the main checkout's
-`backups/2026-12-08-painted-cameras/`. Reviews and captures are in `references/renders/<folder>/`.
+`cameras-source.blend` their parts, and are backed up in the main checkout's `backups/`:
+`2026-12-08-painted-cameras/` as accepted in C64, `2026-12-08-painted-cameras-c67/` as
+corrected after Roblox. Reviews and captures are in `references/renders/<folder>/`.
 
 | Asset | Approved | Built by | Why it works |
 |---|---|---|---|
-| Ten painted cameras `camera-tier-NN-v10` | C63 "This is our new artistic benchmark"; C64 "extremely happy with the final camera collection" (tier 10 in its second version). Colours stay as they are until seen in Roblox | `camera_v10_tNN.py` and `_art.py`, on `camera_tiers_v10.py` and `jamnova_paint.py` | Each built after a picture, with its own construction; one mesh with one painted texture (the radioactive camera's pipe apart, for Neon); material told by painted light, edges and wear; displays and marks as pictures. Review in `references/renders/camera-tiers-v10/` |
+| Ten painted cameras `camera-tier-NN-v10` | C63 "This is our new artistic benchmark"; C64 "extremely happy with the final camera collection" (tier 10 in its second version). C67, seen in Roblox: "The artistic direction, colours, silhouettes and overall designs are approved"; slits, flicker and the radioactive camera's texture were corrected in a quality pass. C68, after the corrected import: "now considered artistically and technically approved" | `camera_v10_tNN.py` and `_art.py`, on `camera_tiers_v10.py` and `jamnova_paint.py` | Each built after a picture, with its own construction; one mesh with one painted texture (the radioactive camera's pipe apart, for Neon); material told by painted light, edges and wear; displays and marks as pictures. Review in `references/renders/camera-tiers-v10/` |
 | Benchmark PC `gaming-pc-hs-v3` | C33 "perfect… officially approved" | `gaming_pc_hs_v3.py` | A frame with cut corners and large openings; a rich, well-seated middle layer (fans, card, handle, side screen); crisp chamfers; value steps between neighbours |
 | PC `gaming-pc-hs-v2` | C32, refined into the benchmark | `gaming_pc_hs_v2.py` | The balance of angular structure and round working parts |
 | Nine PC tiers `pc-tier-NN-v2` | C36 | `pc_tiers_v2.py` | One chassis grammar; each tier adds light, openings and one silhouette idea |

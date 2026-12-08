@@ -100,7 +100,7 @@ def camera():
     add("Lever", P_STEEL, bench.plate(UP, [(0.12, 0.20), (0.33, 0.24), (0.33, 0.30), (0.12, 0.34)], BH - 0.01, BH + 0.04, 0.012))
     rivets(UP, BH + 0.04, [(0.17, 0.27)], r=0.04)
     px, pa, pb, pr = -0.04, -0.18, 0.20, 0.085
-    path = kit.fillet([(px, pa, BH - 0.02), (px, pa, 2.24), (px, pb, 2.24), (px, pb, BH - 0.02)], 0.19, steps=7)
+    path = kit.fillet([(px, pa, BH - 0.02), (px, pa, 2.24), (px, pb, 2.24), (px, pb, BH - 0.02)], 0.17, steps=7)
     add("Pipe", kit.tone(COPPER, BH, 2.35, 0.36, 0.64, 0.0), kit.pipe(path, pr, sides=14))
     for y in (pa, pb):
         add("Copper", P_COPPER, lathe(UP, px, y, [(0.135, BH - 0.01), (0.135, BH + 0.09), (0.11, BH + 0.12)], sides=14))
@@ -137,7 +137,7 @@ def camera():
         a = math.radians(turn)
         fr = Frame((0.0, ry, rz - rr + 0.03), (1, 0, 0), up=(0.0, math.sin(a), math.cos(a)))
         d0 = 0.012 - 0.04 * k
-        add("Keys", P_STEEL, ring(fr, ngon(0.0, -0.09, 0.09, 8), ngon(0.0, -0.09, 0.04, 8), d0, d0 + 0.028), prism(fr, blade, d0, d0 + 0.028))
+        add("Keys", P_STEEL, ring(fr, ngon(0.0, -0.09, 0.09, 8), ngon(0.0, -0.09, 0.04, 8), d0, d0 + 0.028), prism(fr, blade, d0 + 0.005, d0 + 0.023))   # the blade thinner than the bow
 
     # the back: a pressure gauge (its face a picture), the maker's plate, the eyepiece
     x, z, r = GAUGE

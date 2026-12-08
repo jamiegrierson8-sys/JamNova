@@ -46,6 +46,8 @@ from jamnova_surface import Surface  # noqa: E402,F401
 SCALE = ct.SCALE
 inset = kit.inset
 TEXTURES = os.path.join(ct.common.ROOT, "assets", "textures", "camera-tiers-v10")
+MARGIN = 0.0025     # between pieces of the unwrap, as a share of the texture: 5 texels where it is painted, 2.5 as delivered. These
+                    # cameras are many small parts, and at the painter's usual 0.004 the gaps took a tenth of the texture (C67)
 
 
 # --------------------------------------------------------------------------- a camera and its files
@@ -148,7 +150,7 @@ def finish(n, size=2048, out=1024, samples=32):
     finished objects, main mesh first; they live in collection JamNova_<slug>-final and the texture
     is written to assets/textures/camera-tiers-v10/<slug>.png."""
     mod = module(n)
-    p = jp.Painter(objects(n), f"CAM{n:02d}v10", atlas(n), size=size, scale=SCALE, weights=getattr(mod, "WEIGHTS", None), samples=samples)
+    p = jp.Painter(objects(n), f"CAM{n:02d}v10", atlas(n), size=size, scale=SCALE, weights=getattr(mod, "WEIGHTS", None), samples=samples, margin=MARGIN)
     mod.paint(p)
     done = p.finish(TEXTURES, slug(n), out=out, split=getattr(mod, "SPLIT", None), collection=f"JamNova_{slug(n)}-final")
     bpy.context.view_layer.update()

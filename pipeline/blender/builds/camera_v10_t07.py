@@ -89,7 +89,7 @@ def camera():
         add("Yoke", P_TEALD, bench.plate(fr, cheek, 0.29, 0.40, 0.03))
         add("Pivot", kit.tone(TEAL, 0.5, 1.2, 0.5, 0.95, 0.0), lathe(fr, 0.0, PIVOT, [(0.21, 0.39), (0.21, 0.445), (0.185, 0.47)], sides=20))
         add("Pivot_Cap", kit.flat(RIM, 0.85), lathe(fr, 0.0, PIVOT, [(0.115, 0.465), (0.115, 0.49), (0.095, 0.505)], sides=14))
-    add("Yoke", P_TEALD, box(-0.36, 0.36, -0.40, 0.40, AZ - 0.51, AZ - 0.43, e=0.0))
+    add("Yoke", P_TEALD, box(-0.36, 0.36, -0.36, 0.36, AZ - 0.51, AZ - 0.43, e=0.0))               # its ends inside the cheeks, not in the plane of their faces
     path = kit.fillet([(-0.84, 0.0, AZ - 0.44), (-0.84, 0.0, 0.46), (-0.26, 0.0, 0.46)], 0.27, steps=6)           # the cable, from body to drum
     add("Cable", P_JOINT, kit.pipe(path, 0.055, sides=8))
     add("Gland", P_BOLT, disc(UP, -0.84, 0.0, AZ - 0.54, AZ - 0.45, 0.095, 10))

@@ -81,10 +81,58 @@ arithmetic on those facts. (C62; first used on `camera-tiers-v10`.)
   lettering, bands; only its lens and marks are the cameras'). Assets of one collection can
   be built side by side by separate agents on those shared modules; the ten cameras were.
   Glass that must be seen through, and anything Roblox recolours, leave by `split` like glow.
-- **Limits.** Parts that pass through each other keep both surfaces up to where they meet:
-  buried faces go, half-buried ones stay whole. Unwrapping by angle fills about a third of the
-  texture on a camera of sixty parts. A face seen only through a gap narrower than the bake's
-  rays find could be removed; none has been yet. Look at the finished mesh, not the source.
+- **Limits.** Parts that pass through each other keep both surfaces up to where they meet. A
+  face is removed only if it cannot be seen at all, asked twice: no texel of it is lit, and no
+  ray from just inside its corners and edges gets out. One that shows as little as the floor
+  of a seam round a fitted plate stays whole. (Judged by its average light, as it first was,
+  such faces went, and Roblox showed the slits: C67.) Unwrapping by angle fills about half
+  the texture, and every piece costs a margin: the cameras run from 250 texels a stud (twelve
+  parts) to 130 (sixty), so an asset of many small parts is the one to watch for softness.
+  Look at the finished mesh, not the source.
+
+## What a game shows that Blender does not
+
+Blender draws both sides of every face and has depth precision to spare. Roblox draws one side
+and has neither. Three kinds of defect passed every picture and every check we had, and were
+first seen in Roblox on the accepted cameras (C67). `jamnova_inspect` measures them on any
+finished mesh, whatever the asset:
+
+    r = ji.inspect(objects, texture=1024); print(ji.text(r))      in a build
+    bin/jamnova inspect SLUG|FILE|DIR --pictures DIR                 on an export
+
+| Check | Finds | In Roblox it is |
+|---|---|---|
+| `overlaps` | Faces of different pieces that face the same way, lie parallel and are closer than 1/1500 of the asset's size. | Flicker (Z-fighting), at any distance when they share a plane. |
+| `exposed` | Back faces seen from outside, looking from 42 directions. | A hole: nothing is drawn there. |
+| `texels` | Texels per unit for each piece, and how much of the texture is used. | Softness, on the pieces given least. |
+| `floating` | Pieces that touch nothing. | Debris, or a part that missed its seat. |
+
+It reports figures and places, and `inspect` lists what exceeds the tolerances it is given.
+A finding is a place to look, never a verdict: an asset may want an open back, an underside
+may be given little texture on purpose (the instant camera's is), and tolerances are
+arguments, not law. What makes them:
+
+- **Faces in one plane** come from two parts authored to the same number: a bridge as wide as
+  the plates beside it, a pocket wall at the height of the shell's underside. Move one clear
+  or let it pass through; a few thousandths of the asset's size is enough.
+- **Holes** on a painted asset were all faces removed as buried that were not quite (above),
+  never normals. An edge that ends exactly on another part's surface, such as a bevel that
+  starts in the neighbour's plane, leaves a hairline: run the part on into its neighbour.
+- **Softness** is first too much painted on, then too little room. Caught edges and grime on
+  every one of ninety small parts read as outlines and as blur at 1024; narrower, fainter
+  lines made the radioactive camera clearer with the same texture. Check the density figure
+  before reaching for a larger texture.
+
+Numbers do not finish the job. The order of looking, for any asset going to Roblox:
+
+1. `inspect`, and read every finding.
+2. `ji.picture` (or `--pictures`): the asset drawn one side only, back faces red, findings
+   dotted. Look close (`centre=`, `radius=`) wherever parts fit into one another: lens
+   assemblies, seated plates, slots. A slit narrower than the sampling shows only here or with
+   more `views` and `resolution`.
+3. A test copy in the isolated Roblox place, from about 3 studs and about 40, moving round it:
+   flicker shows only in motion, and whether painted detail reads as texture or as noise is
+   judged only there. An asset is not finished before this.
 
 ## Working in steps
 
@@ -135,6 +183,9 @@ steps are taken, in the Blender that is open. (C58)
   `on` choose texels; `fill`, `tint`, `add`, `vary`, `gradient`, `chip`, `decal` colour them;
   `occlude`, `light`, `edges`, `sheen`, `spill` light them; `finish` writes the texture and
   returns the mesh, and any split meshes. Beside it, the material painters listed there.
+- **`jamnova_inspect.py`**: `inspect`, `overlaps`, `exposed`, `texels`, `floating`, `picture`,
+  `owners` (which source parts a place belongs to): "What a game shows that Blender does not".
+  It reads meshes and changes nothing. `inspect_models.py` runs it on files.
 - **`jamnova_workshop.py`**: the temporary scene the last three modules do their Blender work in.
   Nothing in the scene on screen is selected, activated, added or re-rendered.
 
@@ -164,7 +215,7 @@ steps are taken, in the Blender that is open. (C58)
 
 ## Tests
 
-    python3 pipeline/blender/tests/run.py                  all six, in background Blender
+    python3 pipeline/blender/tests/run.py                  all seven, in background Blender
     python3 pipeline/blender/tests/run.py surface bake     only these
     python3 pipeline/blender/tests/run.py --out DIR        also save each test's pieces
     python3 pipeline/blender/tests/run.py cameras          the slow check of the painted cameras (below)
@@ -174,10 +225,11 @@ steps are taken, in the Blender that is open. (C58)
 | `surface` | Every Surface operation, by measured volume, counts and shading; one housing that uses them together. |
 | `organic` | Fusing, each brush, symmetry, cuts, and a sculpted grip, by volume and position. |
 | `bake` | Reduction, quads, wrapping, UV quality, each bake (the normal map is decoded and compared with the dense form's true surface), `shading_error`, painting, glow, merging, export; that the scene on screen is left exactly as it was. |
-| `paint` | Painting down, on four boxes: which buried faces go, what each texel starts as and where it lies, where a projected picture lands, where shadow, caught edges and spilled light fall, the split mesh, the written texture, the export. Each material: that it changes what it is given and nothing else, and does what it says (grain along its axis, patina only in hollows, a seam's dark and light lines). |
+| `paint` | Painting down, on four boxes: which buried faces go (and that a face showing only down a seam stays whole), what each texel starts as and where it lies, where a projected picture lands, where shadow, caught edges and spilled light fall, the split mesh, the written texture, the export. Each material: that it changes what it is given and nothing else, and does what it says (grain along its axis, patina only in hollows, a seam's dark and light lines). |
+| `inspect` | Each defect made on purpose with boxes and found: tops in one plane or a hair apart (and not those clear of each other, crossing at an angle or back to back), an open box and a face turned inside out (and not a closed box), thin texture by the figure, a part in the air (and not one a hair off its seat); the one-sided picture shows an opening red. |
 | `reproduce` | The kit's self-test, then every approved build script is run and each asset compared, point for point, with the export stored when it was approved. |
 | `session` | Surfaces and clay opened again and written back in place. Steps: failure without trace, undo, checkpoints, alternatives, a file changed outside a step, an edited journal. That a journal replayed in a clean Blender reproduces geometry, materials, images and object state, and that `verify` says so when it does not. Pictures, and that the scene on screen is left alone. |
-| `cameras` (slow; only when named) | The ten painted cameras, made again from their scripts, are the stored collection exactly: atlases, pictures, finished textures, geometry, normals, UVs, and one mesh each but for tier 9's pipe. |
+| `cameras` (slow; only when named) | The ten painted cameras, made again from their scripts, are the stored collection exactly: atlases, pictures, finished textures, geometry, normals, UVs, and one mesh each but for tier 9's pipe. Each is then inspected and must show no defect. |
 
 The painted cameras have a check of their own, `cameras`, kept out of the ordinary run because
 it takes about a minute a camera. It runs only when named, and is for after a change to
@@ -188,10 +240,13 @@ it takes about a minute a camera. It runs only when named, and is for after a ch
 
 It makes each camera again from its scripts alone (art script, build, paint, export) in a
 temporary folder and compares every picture and the finished texture pixel for pixel, and the
-export point for point, with what was stored when the collection was accepted. The stored
-collection is git-ignored: it is this checkout's `assets/`, or the folder named by
-`JAMNOVA_CAMERAS` (the backup, `<main checkout>/backups/2026-12-08-painted-cameras`). It needs
-`uv`, to run the art scripts with Pillow.
+export point for point, with what is stored; then it inspects each and allows no finding
+but thin texture a camera's own script asked for. The stored collection is git-ignored: it
+is this checkout's `assets/`, or the folder named by `JAMNOVA_CAMERAS` (the backup,
+`<main checkout>/backups/2026-12-08-painted-cameras-c67`). The backup beside it without
+`-c67` is the collection as accepted before it was seen in Roblox; the scripts no longer
+make that one, on purpose. To store a collection again after a deliberate change:
+`builds/camera_v10_collect.py`. It needs `uv`, to run the art scripts with Pillow.
 
 Run them after any change under `pipeline/blender/`. `reproduce` needs the stored exports,
 which are git-ignored and exist in the main checkout; it finds them from a worktree and writes
@@ -200,16 +255,16 @@ nothing there. Once a worktree holds exports of its own, name the store:
 but not in normals: they were exported before the kit's normals last changed, on 5 December
 2026. The test records this and allows only that.
 
-Other checks: `scripts/check_glb.py <final> <raw>` on an export; `bin/jamnova prep`, `qa` and
-`measure` as described in `docs/WORKFLOW.md`. What `measure` and the kit's `audit` report is
+Other checks: `scripts/check_glb.py <final> <raw>` on an export; `bin/jamnova inspect` on an
+export (above); `bin/jamnova prep`, `qa` and `measure` as described in `docs/WORKFLOW.md`. What `measure` and the kit's `audit` report is
 evidence to look at, never a target.
 
 ## Roblox facts
 
-From Roblox's documentation, and from looking at the test pieces in an empty, unsaved place,
-both on 7 December 2026. The pieces were built there in memory (EditableMesh, EditableImage),
-which uploads nothing and is not an import. Captures:
-`art/references/renders/toolkit-tests/`.
+From Roblox's documentation and from test pieces built in memory in an empty, unsaved place
+(EditableMesh, EditableImage; 7 December 2026; captures in
+`art/references/renders/toolkit-tests/`), and from the real import of the ten painted cameras
+into a private test place the next day (C66), which the user then inspected (C67).
 
 - A mesh may have up to 20,000 triangles. `prep` reduces to 10,000 unless told otherwise.
 - One material and one UV set per mesh. A part that needs its own colour, transparency or
@@ -223,17 +278,25 @@ which uploads nothing and is not an import. Captures:
   nearly put out a screen painted dark blue. So the glowing area is painted in its glow colour
   in the colour texture; the mask is one channel, with one tint for the mesh. The place had no
   bloom, and glow there is a brighter surface with no halo.
-- Seen: a painted colour texture looks as painted.
+- Imported: a painted colour texture looks as painted. "The artistic quality translates very
+  well into Roblox." (C67)
+- Imported: a GLB in studs arrives as MeshParts at exactly its size, each object a MeshPart,
+  with the texture as its `TextureID`. Uploading a GLB makes a Model, a Mesh and an Image
+  asset. Neon ignores the texture; setting the material is all the pipe needed.
+- Roblox draws one side of a face. A missing face is a hole, and so is one facing inwards.
+- Measured: two faces in the same plane, facing the same way, flicker at any distance. The
+  same faces 0.0005 studs apart draw cleanly from 14 and from 40 studs.
 - Textures may be up to 4096 pixels; `prep` clamps to 1024 unless told otherwise.
 - A real import uploads the mesh and its images to the Roblox account for good. It needs the
   user's yes and an upload folder approved in Studio, and goes only into a separate place.
 
 ## Not yet tested
 
-- **A real import into Roblox.** Everything seen there was built in memory. Unknown: whether
-  the importer keeps the tangents `export_glb` writes or makes its own (`prep` exports none);
-  how Roblox compresses the maps; phones and low graphics settings; whether `prep` handles an
-  asset with a normal or roughness map (it handles a painted colour texture: the ten cameras).
+- **What an import does to anything but a colour texture.** The ten cameras are imported:
+  one mesh, one painted texture each. Unknown: whether the importer keeps the tangents
+  `export_glb` writes or makes its own (`prep` exports none); whether `prep` handles an asset
+  with a normal or roughness map; how the cameras look on phones and at low graphics settings,
+  where Roblox may carry a smaller texture.
 - **A normal map carrying a sculpt on a much lighter smooth mesh, in Roblox.** Built in memory
   it failed: the lighter grips (1,400 to 4,000 triangles) and a smooth cube showed blotches and
   gradients with their maps that the same meshes do not show without. Roblox documents the
@@ -251,8 +314,8 @@ which uploads nothing and is not an import. Captures:
   it. The other
   routes' test pieces are technical, and no hero asset has been made by them. Sculpting by
   numbers is the least proven: it made a believable grip, and nothing more demanding.
-- **A painted asset in Roblox.** The cameras' textures have been seen only in Blender. Lit
-  parts are paint and will be shaded by the game's light; `Painter` writes no glow mask yet.
+- **Glow on a painted asset.** Lit parts are paint and are shaded by the game's light;
+  `Painter` writes no glow mask yet.
 - **Not built:** the Roblox form of glow (a one-channel mask, with the glow colour painted into
   the colour texture); roughness and metalness maps (`material` takes one value for each);
   baking with a cage; levels of detail; rigging.

@@ -24,6 +24,7 @@ import os
 import bmesh
 import bpy
 import numpy as np
+from mathutils.bvhtree import BVHTree
 
 import jamnova_bake as bake
 from jamnova_workshop import Workshop
@@ -85,6 +86,29 @@ def noise(p, cell, seed=0):
                 w = (f[..., 0] if dx else 1 - f[..., 0]) * (f[..., 1] if dy else 1 - f[..., 1]) * (f[..., 2] if dz else 1 - f[..., 2])
                 out = out + w * table[(i[..., 0] + dx) % 32, (i[..., 1] + dy) % 32, (i[..., 2] + dz) % 32]
     return out
+
+
+_SKY = [(math.sqrt(1 - z * z) * math.cos(2.39996 * k), math.sqrt(1 - z * z) * math.sin(2.39996 * k), z)
+        for k, z in ((k, (k + 0.5) / 32) for k in range(32))]                     # 32 directions over a hemisphere
+
+
+def _shows(tree, face, lift):
+    """Whether any ray from just inside a face's corners and edges gets away without meeting
+    the mesh: the face can be seen from somewhere."""
+    n = face.normal
+    if n.length < 0.5:
+        return True                                        # no area to speak of: leave it be
+    t = n.orthogonal().normalized()
+    b = n.cross(t)
+    centre = face.calc_center_median()
+    for loop in face.loops:
+        corner, middle = loop.vert.co, (loop.vert.co + loop.link_loop_next.vert.co) / 2
+        for start in (corner.lerp(centre, 0.03), middle.lerp(centre, 0.03), corner.lerp(centre, 0.12), middle.lerp(centre, 0.12)):
+            origin = start + n * lift
+            for x, y, z in _SKY:
+                if tree.ray_cast(origin, t * x + b * y + n * z)[0] is None:
+                    return True
+    return False
 
 
 class Painter:
@@ -165,26 +189,36 @@ class Painter:
                 mesh.update()
 
     def _cull(self, samples):
-        """Remove faces no light reaches: those buried inside other parts. Returns how many.
-        Occlusion is baked with no limit of distance here, so a face shut inside a large hollow
-        counts as buried however far its walls are."""
-        size = 512
-        ao = bake.pixels(bake.bake(self.ob, None, size, maps=("ao",), samples=max(8, samples // 2), ao_distance=1.0e4)["ao"])[..., 0]
+        """Remove faces that cannot be seen: those buried inside other parts. Returns how many.
+        A face goes only if no light reaches any of it, asked twice. First by its texels:
+        occlusion is baked with no limit of distance, so a face shut inside a large hollow
+        counts as buried however far its walls are, and a face with one lit texel stays. Then
+        by rays cast from just inside its corners and edges, which find the sliver narrower
+        than a texel where a part runs into its neighbour. So a face that shows as little as
+        the floor of a seam round a fitted plate stays whole: a game draws nothing where a face
+        is missing, and the seam would be a slit to look through. (C67: judged by the face's
+        average light, such faces went, and the slits showed in Roblox.)"""
+        size, rays = 1024, max(8, samples // 2)
+        ao = bake.pixels(bake.bake(self.ob, None, size, maps=("ao",), samples=rays, ao_distance=1.0e4)["ao"])[..., 0]
         r = bake._Raster(self.ob.data, size)
         polys = r.polys[r.tri[r.mask]]
         count = len(self.ob.data.polygons)
-        total = np.bincount(polys, weights=ao[r.mask], minlength=count)
-        seen = np.bincount(polys, minlength=count)
-        dark = (seen >= 4) & (total / np.maximum(seen, 1) < 0.02)
+        lit = np.bincount(polys, weights=(ao[r.mask] > 0.5 / rays), minlength=count)      # texels that at least one ray left
+        dark = lit < 1
         if not dark.any():
             return 0
         bm = bmesh.new()
         bm.from_mesh(self.ob.data)
         bm.faces.ensure_lookup_table()
-        bmesh.ops.delete(bm, geom=[bm.faces[i] for i in np.nonzero(dark)[0]], context="FACES")
-        bm.to_mesh(self.ob.data)
+        tree = BVHTree.FromBMesh(bm)
+        lift = max(self.ob.dimensions[:]) * 1.0e-5                # start each ray a hair off the face
+        for i in np.nonzero(dark)[0]:
+            dark[i] = not _shows(tree, bm.faces[i], lift)
+        if dark.any():
+            bmesh.ops.delete(bm, geom=[bm.faces[i] for i in np.nonzero(dark)[0]], context="FACES")
+            bm.to_mesh(self.ob.data)
+            self.ob.data.update()
         bm.free()
-        self.ob.data.update()
         return int(dark.sum())
 
     def _edges(self, threshold):

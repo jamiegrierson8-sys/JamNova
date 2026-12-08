@@ -53,6 +53,12 @@ including the one that rebuilds the approved assets, are listed there.
 piece, raw corners, piece tiers, flat cuts). The figures are evidence to look at, never targets.
 It imports and reads only.
 
+**Inspect.** `bin/jamnova inspect FILE|DIR|SLUG [--pictures DIR]` finds what a game shows
+and a picture in Blender does not: faces of different parts in one plane (flicker), back
+faces in view (holes), thin texture, loose pieces. Findings are places to look, and
+`--pictures` writes the one-sided sheet to look at (`art/TOOLKIT.md`, "What a game shows that
+Blender does not"). It imports and reads only; it exits 1 when there are findings.
+
 **Review.** Open `assets/previews/<slug>.png`. Reject fused parts, holes, baked shadows or a
 melted silhouette here, where it costs nothing.
 

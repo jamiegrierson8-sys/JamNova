@@ -158,9 +158,11 @@ A skull, icing, rock, creatures.
 - **Principle.** A hero has its own unwrapped, painted texture: light and shadow, occlusion,
   caught edges, glass, marks, displays, and wear where the design is worn. The first camera
   painted this way after a picture was "a substantial improvement" and the direction for the
-  whole collection (C62); the collection of ten is "our new artistic benchmark" (C63) and
-  is accepted (C64). A normal map and baked detail remain available where they help.
-  (C55, C62, C63, C64; how: TOOLKIT, "Painting an asset down")
+  whole collection (C62); the collection of ten is "our new artistic benchmark" (C63), is
+  accepted (C64), imported "translates very well into Roblox" (C67), and is "artistically and
+  technically approved" (C68). A normal map and
+  baked detail remain available where they help.
+  (C55, C62, C63, C64, C67; how: TOOLKIT, "Painting an asset down")
 - **Convention.** Seen in Roblox on pieces built in memory, not yet on an import: a normal
   map adds detail cleanly to a mesh whose own shading is already right (bevels and surface
   detail on flat-faced, hard-edged shells), and glow is the colour texture, painted in its

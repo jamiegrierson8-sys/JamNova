@@ -1,4 +1,5 @@
-"""The painted cameras still build, and build the same (the approved collection of ten, C63, C64).
+"""The painted cameras still build, build the same, and show a game no defect (the collection of
+ten: C63, C64; corrected after it was seen in Roblox, C67).
 
     python3 pipeline/blender/tests/run.py cameras
     JAMNOVA_CAMERAS_ONLY=9,10 python3 pipeline/blender/tests/run.py cameras        only these tiers
@@ -11,7 +12,9 @@ Every camera is made again from its scripts alone, into a temporary folder: its 
 writes its swatch atlas and pictures, `camera_tiers_v10` builds its parts, paints them down and
 exports the result. Each piece is compared with what was stored when the collection was
 accepted: pictures and the finished texture pixel for pixel, the export point for point
-(positions, normals, UVs, objects, placement). Nothing stored is written to.
+(positions, normals, UVs, objects, placement). Nothing stored is written to. Each finished
+camera is then inspected (`jamnova_inspect`): no surfaces in one plane, no back faces in view, no
+loose pieces, and thin texture only where its own script gave a part under half the room.
 
 What was stored is git-ignored and exists only where the cameras were built:
 
@@ -34,6 +37,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import harness
+import jamnova_inspect as ji
 
 BLENDER_DIR = os.path.dirname(HERE)
 BUILDS = os.path.join(BLENDER_DIR, "builds")
@@ -110,6 +114,10 @@ for n in ONLY:
     T.equal(f"tier {n}: the export holds the same objects, points, normals and UVs", harness.compare(harness.read_glb(path), harness.read_glb(kept)), None)
     T.equal(f"tier {n}: the finished texture is as stored, pixel for pixel", same_picture(os.path.join(made, f"{slug}.png"), os.path.join(stored_textures, f"{slug}.png")), None)
     T.equal(f"tier {n}: one mesh" + (" and its pipe" if n == 9 else ""), sorted(o.name for o in obs), [f"CAM{n:02d}v10"] + ([f"CAM{n:02d}v10_Neon"] if n == 9 else []))
+    r = ji.inspect(obs, texture=1024)
+    asked = min(getattr(c10.module(n), "WEIGHTS", {}).values(), default=1.0) < 0.5
+    T.equal(f"tier {n}: inspected, it shows a game no defect", [f for f in r["findings"] if not (asked and f.startswith("thin texture"))], [])
+    T.check(f"tier {n}: within Roblox's 20,000 triangles a mesh", all(len(o.data.loop_triangles) <= 20000 for o in obs), f"({r['triangles']})")
 
 scratch.cleanup()
 T.done()
