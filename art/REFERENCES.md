@@ -19,6 +19,10 @@ third-party pack's licence allows. The reasoning behind the weights is in [GUIDE
    scene of its own (`pipeline/blender/ref_view.py`), look at the mesh and its wireframe as
    well as the picture, and close it again without saving.
 2. **The user's pictures for the asset in hand**: a brief's concept images, `references/user/`.
+   For the camera ladder of C61: five pictures in `references/restricted/camera-collection-c61/`
+   (other people's work, kept out of git; described in the C61 request file), and beside them
+   the concept sheet for tiers 1 to 4 sent with C62 (its licence is not known, so it is kept
+   there too; described in the C62 request file).
 3. **Our approved assets** (below): what the user has accepted. Successful examples, not the
    ceiling.
 4. **The Pet Simulator picture** (`references/user/investigation-2026-12-07/`): how a top
@@ -67,7 +71,8 @@ Kept exactly as judged, for comparison. Some are imported by approved scripts.
 | Test PC `gaming-pc-hs` | C31 right direction, overcorrected |
 | PCs, versions 1 to 3; the style studies of C20 to C22 | Superseded; set aside by C23 |
 | Reflex camera, three body shells (A Facet, B Shroud, C Deck) | C60: the approved camera preferred to all three; "generic low-poly props"; geometric novelty put before good design. Pictures and step files in `references/renders/reflex-shells/` |
-| Camera `camera-tier-04-v9`: the approved tier 4 camera with its grip, small hardware and seams remade (C60) | Awaiting the user's judgement. Built by `camera_tier_04_v9.py`; review in `references/renders/camera-tier-04-v9/` |
+| Camera `camera-tier-04-v9`: the approved tier 4 camera with its grip, small hardware and seams remade (C60) | C61 "a geometric improvement, but not a stylistic one". Built by `camera_tier_04_v9.py`; review in `references/renders/camera-tier-04-v9/` |
+| Cameras, tenth version: the painted collection of ten (`camera-tier-01-v10` to `camera-tier-10-v10`) | The first radioactive camera, unpainted: C62 "a substantial improvement". The collection, painted: C63 "This is our new artistic benchmark"; colours stay as they are until seen in Roblox; tier 10 alone to be redesigned ("does not currently feel sufficiently desirable compared with the radioactive camera"). Built by `camera_v10_tNN.py` on `camera_tiers_v10.py` and `jamnova_paint.py`; review in `references/renders/camera-tiers-v10/` |
 
 The full notes on each are in the [old index](archive/framework-until-2026-12-07/INDEX.md).
 

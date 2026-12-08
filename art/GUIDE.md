@@ -37,8 +37,16 @@ Direction comes from the user. Their words are kept in the
   what it does well. Static geometry may be merged; parts stay separate when they move, are
   glass, glow, are re-coloured or need another material. Neither a low nor a high mesh count is
   an aim. (C55)
-- **Cameras, for now,** are conventional photography and cinema equipment. Fantastical themes
-  wait until the quality is consistent. (C55)
+- **Cameras** are a ladder of ten, worst to best: disposable, compact, bridge, reflex,
+  camcorder, instant, security, steampunk, radioactive, futuristic. No stands yet. The
+  pictures the user supplies lead: their richness, character, proportions and colour order
+  are the target, and each camera has its own construction. (C61, C62)
+- **Hero assets are painted.** Light, shadow, occlusion, caught edges, glass, marks and
+  controlled wear go into a texture of the asset's own; the clean gradient atlas is the
+  starting colour, not the finish. Stylised, never photoreal, never noisy. A display's
+  contents are a picture in the texture, never modelled. A finished asset is one mesh with
+  one texture; geometry that must glow may be a second mesh. (C62; how: TOOLKIT, "Painting
+  an asset down")
 
 ## Working
 

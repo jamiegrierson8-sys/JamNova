@@ -435,10 +435,12 @@ def _read_image(path):
         bpy.data.images.remove(image)
 
 
-def _shots(objects, views, mode, size, centre, radius, scratch):
+def _shots(objects, views, mode, size, centre, radius, scratch, light="STUDIO"):
     """One picture per view of these objects alone, each (size, size, 3) with row 0 at the
     bottom, all from the same distance. They are rendered in a scene of their own, so nothing
-    in the scene on screen is selected, hidden or re-rendered, and it works with no window."""
+    in the scene on screen is selected, hidden or re-rendered, and it works with no window.
+    `light` "STUDIO" shades the form (and shows a painted texture about half as bright as it is);
+    "FLAT" shows colours exactly as painted, with no light of the viewer's."""
     if mode not in ("solid", "material", "wire"):
         raise ValueError('mode is "solid" (form alone, one grey), "material" (colours and textures) or "wire" (edges over the form)')
     scene = bpy.data.scenes.new("_jn_look")
@@ -469,7 +471,7 @@ def _shots(objects, views, mode, size, centre, radius, scratch):
         scene.view_settings.view_transform = "Standard"
         scene.display.render_aa = "8"
         shading = scene.display.shading
-        shading.light, shading.show_cavity, shading.cavity_type = "STUDIO", True, "BOTH"
+        shading.light, shading.show_cavity, shading.cavity_type = light, light != "FLAT", "BOTH"
         shading.show_shadows, shading.show_backface_culling = False, True     # a face turned inside out shows as a hole, as in Roblox
         shading.color_type = {"solid": "SINGLE", "material": "TEXTURE", "wire": "OBJECT"}[mode]
         shading.single_color = (0.8, 0.8, 0.8)

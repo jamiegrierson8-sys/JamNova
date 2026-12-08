@@ -2,7 +2,8 @@
 
 Asked for in C60 after three faceted body shells were rejected: "make a better version of the
 approved camera", keeping its proportions, silhouette, construction, hierarchy and restraint.
-Status: **awaiting the user's judgement.** The approved `camera-tier-04-v3` is untouched.
+Verdict (C61): **"It is a geometric improvement, but not a stylistic one."** The approved
+`camera-tier-04-v3` is untouched.
 
 Built by `pipeline/blender/builds/camera_tier_04_v9.py`, in the approved build's units, with
 its helpers, its atlas and its colours. Pictures here show approved above, new below, from the

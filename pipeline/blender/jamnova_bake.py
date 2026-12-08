@@ -519,12 +519,14 @@ def _pointiness_material():
     return mat
 
 
-def bake(low, high=None, size=1024, maps=("normal", "ao"), reach=None, samples=48, margin=None, folder=None, name=None):
+def bake(low, high=None, size=1024, maps=("normal", "ao"), reach=None, samples=48, margin=None, folder=None, name=None,
+         ao_distance=None):
     """Bake maps onto `low`'s UVs, from the dense form `high`, or from `low` itself when
     `high` is None (occlusion and curvature for a mesh that has no dense version).
 
     normal     the dense form's surface direction, as a tangent-space normal map
-    ao         occlusion: 1 in the open, darker in hollows and where parts meet
+    ao         occlusion: 1 in the open, darker in hollows and where parts meet. It looks half
+               the asset's size away unless `ao_distance` says otherwise
     curvature  0.5 on flat surface, lighter on edges that stick out, darker in creases: what
                hand-painted edge highlights and grime are painted from
     colour     the dense form's own base colour
@@ -556,7 +558,7 @@ def bake(low, high=None, size=1024, maps=("normal", "ao"), reach=None, samples=4
     tree.nodes.active = node
     curvature = _pointiness_material() if "curvature" in maps else None
     world = bpy.data.worlds.new("_jn_bake_world")
-    world.light_settings.distance = extent * 0.5
+    world.light_settings.distance = extent * 0.5 if ao_distance is None else ao_distance
 
     def materials(ob, wanted):
         ob.data.materials.clear()

@@ -124,15 +124,18 @@ A skull, icing, rock, creatures.
 - **Convention.** Neighbouring parts differ by a step in value, and a moving part, its centre
   and its housing differ from each other. (C32; the benchmark PC)
 - **Convention.** Screen content is painted on the display surface, not modelled. (C42)
-- **Preference.** Top tiers may leave what could really exist: said of desks (C44). Cameras
-  stay conventional for now (C55).
+- **Preference.** Top tiers may leave what could really exist: said of desks (C44), and now
+  asked of cameras: the upper six of the ladder are themed (C61, C62).
 
 ## Texture
 
 - **Convention.** The gradient atlas (one swatch per part, mapped by height) suits simple parts
   and whole families. All approved work uses it. (C25; the approved families)
-- **Principle.** A hero may have its own unwrapped, painted texture, a normal map, baked detail
-  and glow where they help. Which route an asset takes is decided for that asset. (C55)
+- **Principle.** A hero has its own unwrapped, painted texture: light and shadow, occlusion,
+  caught edges, glass, marks, displays, and wear where the design is worn. The first camera
+  painted this way after a picture was "a substantial improvement" and the direction for the
+  whole collection (C62). A normal map and baked detail remain available where they help.
+  (C55, C62; how: TOOLKIT, "Painting an asset down")
 - **Convention.** In Roblox a normal map is proven for adding detail to a mesh whose own
   shading is already right: bevels and surface detail on flat-faced, hard-edged shells. Glow is
   painted into the colour texture in its glow colour, under a mask. (Seen in an unsaved Roblox
@@ -164,7 +167,8 @@ A skull, icing, rock, creatures.
 
 ## Open questions
 
-1. How exaggerated should the cameras be? No picture yet shows the degree.
+1. How exaggerated should the cameras be? The pictures of C61 and the concept sheet of C62
+   show the degree for those ten; whether my versions reach it is the user's to say.
 2. Does the sci-fi pack's language carry over to a conventional camera, and can I tell when
    it has? The single camera is the test. In the blind study my ratings followed the amount of
    geometry and put the pack's props below our approved work, so whether a shell has the
