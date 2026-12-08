@@ -59,10 +59,16 @@ arithmetic on those facts. (C62; first used on `camera-tiers-v10`.)
 - **Room in the texture.** `weights` gives a part more or less of it; pictures need about 2.5.
   Paint at 2048 and write 1024 (`out=`): Roblox carries 1024, and the reduction smooths it.
 - **Glow.** What is lit is painted lit and stays in the one mesh; the game's light will still
-  shade it. Roblox's Neon ignores textures, so geometry agreed for Neon leaves as its own
-  mesh (`split`), in place, and carries no picture: of the ten cameras, only the radioactive
-  camera's pipe (C64). A glow mask (see Roblox facts) is the way to make painted parts glow
-  with their pictures; `Painter` writes none yet.
+  shade it. Geometry agreed for Neon leaves as its own mesh (`split`), in place, and carries
+  no picture: in Studio it is given Material Neon, a plain colour and no texture (see Roblox
+  facts). Of the ten cameras, only the radioactive camera's pipe (C64); on the PCs, the light
+  lines, fan rings and lit tubes. A glow mask (see Roblox facts) is the way to make painted
+  parts glow with their pictures; `Painter` writes none yet.
+- **Glass.** A part that will be see-through in the game is named in `clear=`: it hides
+  nothing while buried faces are found and casts no painted shadow, so what stands behind it
+  is whole and lit as if the pane were not there. It leaves by `split`, keeps its place in the
+  one texture (a dark tint, a few streaks of reflection: `pc_tiers_v3.glass`) and is given
+  Transparency in Studio. Draw it one-sided (`pc_tiers_v3.pane`, `sheet`).
 - **Looking.** The viewer's studio light (`camera_tiers_v10.look`) shows a painted texture at
   about half its brightness; `light="FLAT"` shows it exactly as painted. Judge form in the
   first and colour in the second. Neither is Roblox's light.
@@ -80,7 +86,16 @@ arithmetic on those facts. (C62; first used on `camera-tiers-v10`.)
   writing its swatches and pictures, and `camera_v10_artlib.py` for drawing (screens, glass,
   lettering, bands; only its lens and marks are the cameras'). Assets of one collection can
   be built side by side by separate agents on those shared modules; the ten cameras were.
-  Glass that must be seen through, and anything Roblox recolours, leave by `split` like glow.
+  The PCs were the second collection made this way (`builds/pc_tiers_v3.py`, `pc_v3_parts.py`
+  for what PCs share, `pc_v3_artlib.py`, `pc_v3_collect.py`): the tools gained only `clear=`.
+  Anything Roblox recolours leaves by `split` like glow and glass.
+  What made the PC run quick: three unlike tiers first as a checkpoint, taken as far as Studio,
+  so that the shared parts and the Roblox settings were settled before the other seven were
+  built side by side, each agent kept to its own two files. Pictures made at once by several
+  agents need a scratch folder each (`shots` has one per asset). The agents reported four
+  quirks in the shared modules, worked round and not looked into (C71: no further changes):
+  `K.rrect` tilts flat sides slightly, `K.lit` resets an unlit `FanDisc` to its base colour,
+  `Body.line` draws its strip 0.04 narrower than asked, `K.Frame` does not square `up`.
 - **Limits.** Parts that pass through each other keep both surfaces up to where they meet. A
   face is removed only if it cannot be seen at all, asked twice: no texel of it is lit, and no
   ray from just inside its corners and edges gets out. One that shows as little as the floor
@@ -225,7 +240,7 @@ steps are taken, in the Blender that is open. (C58)
 | `surface` | Every Surface operation, by measured volume, counts and shading; one housing that uses them together. |
 | `organic` | Fusing, each brush, symmetry, cuts, and a sculpted grip, by volume and position. |
 | `bake` | Reduction, quads, wrapping, UV quality, each bake (the normal map is decoded and compared with the dense form's true surface), `shading_error`, painting, glow, merging, export; that the scene on screen is left exactly as it was. |
-| `paint` | Painting down, on four boxes: which buried faces go (and that a face showing only down a seam stays whole), what each texel starts as and where it lies, where a projected picture lands, where shadow, caught edges and spilled light fall, the split mesh, the written texture, the export. Each material: that it changes what it is given and nothing else, and does what it says (grain along its axis, patina only in hollows, a seam's dark and light lines). |
+| `paint` | Painting down, on four boxes: which buried faces go (and that a face showing only down a seam stays whole), what each texel starts as and where it lies, where a projected picture lands, where shadow, caught edges and spilled light fall, that a part named as see-through hides and shadows nothing, the split mesh, the written texture, the export. Each material: that it changes what it is given and nothing else, and does what it says (grain along its axis, patina only in hollows, a seam's dark and light lines). |
 | `inspect` | Each defect made on purpose with boxes and found: tops in one plane or a hair apart (and not those clear of each other, crossing at an angle or back to back), an open box and a face turned inside out (and not a closed box), thin texture by the figure, a part in the air (and not one a hair off its seat); the one-sided picture shows an opening red. |
 | `reproduce` | The kit's self-test, then every approved build script is run and each asset compared, point for point, with the export stored when it was approved. |
 | `session` | Surfaces and clay opened again and written back in place. Steps: failure without trace, undo, checkpoints, alternatives, a file changed outside a step, an edited journal. That a journal replayed in a clean Blender reproduces geometry, materials, images and object state, and that `verify` says so when it does not. Pictures, and that the scene on screen is left alone. |
@@ -282,7 +297,11 @@ into a private test place the next day (C66), which the user then inspected (C67
   well into Roblox." (C67)
 - Imported: a GLB in studs arrives as MeshParts at exactly its size, each object a MeshPart,
   with the texture as its `TextureID`. Uploading a GLB makes a Model, a Mesh and an Image
-  asset. Neon ignores the texture; setting the material is all the pipe needed.
+  asset.
+- Tried (tier 5 PC, C70): a Neon MeshPart that keeps its texture shows the texture and looks
+  no different from plastic; with the texture removed and a plain colour it glows. A textured
+  MeshPart given Transparency keeps its painting, faded with it (SmoothPlastic; Glass looks
+  whiter): a painted pane at 0.7 reads as glass with what is behind it clear.
 - Roblox draws one side of a face. A missing face is a hole, and so is one facing inwards.
 - Measured: two faces in the same plane, facing the same way, flicker at any distance. The
   same faces 0.0005 studs apart draw cleanly from 14 and from 40 studs.
@@ -310,8 +329,8 @@ into a private test place the next day (C66), which the user then inspected (C67
   text, armatures, lights or the world; a file a step writes to disk is not taken back;
   Blender's own undo is outside it.
 - **Art.** Painting down has made ten cameras (`camera-tiers-v10`), the user's benchmark
-  (C63, accepted C64), and nothing else yet: PCs, desks and other equipment are untried with
-  it. The other
+  (C63, accepted C64), and ten PCs (`pc-tiers-v3`, approved C71).
+  Desks and other equipment are untried with it. The other
   routes' test pieces are technical, and no hero asset has been made by them. Sculpting by
   numbers is the least proven: it made a believable grip, and nothing more demanding.
 - **Glow on a painted asset.** Lit parts are paint and are shaded by the game's light;

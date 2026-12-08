@@ -206,6 +206,27 @@ T.check("the lid's underside, which nothing sees, still goes", not any(abs(z - 0
 for o in seam_parts + [q.ob]:
     bpy.data.objects.remove(o)
 
+T.section("a see-through part hides nothing (C69)")
+# A block inside a closed case. An ordinary case buries it; a case named as clear (a pane of
+# glass in the game) leaves it whole, casts no painted shadow on it, and is itself left alone.
+GX = -6.0
+glass_parts = [part("PG_Thing", (0.6, 0.6, 0.6), (GX, 0.0, 1.0), 1), part("PG_Glass", (2.0, 2.0, 2.0), (GX, 0.0, 1.0), 3)]
+bpy.context.view_layer.update()
+shut = paint.Painter(glass_parts, "PG_shut", image, size=256, scale=SCALE, margin=0.04)
+T.equal("inside an ordinary case the block is removed", (shut.culled, len(shut.ob.data.polygons)), (6, 6))
+bpy.data.objects.remove(shut.ob)
+g = paint.Painter(glass_parts, "PG_clear", image, size=256, scale=SCALE, margin=0.04, clear=["Glass"])
+T.equal("inside a clear one nothing is removed", (g.culled, len(g.ob.data.polygons)), (0, 12))
+thing, pane = g.part("Thing"), g.part("Glass")
+T.check("the clear case casts no shadow on what is inside it", g.ao[thing].mean() > 0.9, f"({g.ao[thing].mean()})")
+T.check("and takes none itself", np.allclose(g.ao[pane], 1.0))
+T.near("it is its own size again once the painter is made: 4 high", float(g.P[pane][:, 2].max() - g.P[pane][:, 2].min()), 4.0, 0.05)
+inner, shell = g.finish(folder, "paint-clear-test", out=128, split={"GlassPane": ["Glass"]}, collection=COL)
+zs = [v.co.z for v in shell.data.vertices]
+T.equal("split off, the case is whole and where it stood", (shell.name, len(shell.data.polygons), round(max(zs) - min(zs), 4)), ("PG_clear_GlassPane", 6, 2.0))
+for o in glass_parts + [inner, shell]:
+    bpy.data.objects.remove(o)
+
 T.section("the finished article")
 main, neon = p.finish(folder, "paint-test", out=256, split={"Neon": ["Lamp"]}, collection=COL)
 T.equal("one mesh, and the part split off as another", (main.name, neon.name), ("PT_whole", "PT_whole_Neon"))

@@ -17,6 +17,7 @@ picture is placed with the same drawing planes and numbers that placed the geome
 
 It stands on `jamnova_bake` (join, unwrap, bake, Canvas, export) and adds no bake of its own.
 """
+import contextlib
 import fnmatch
 import math
 import os
@@ -113,11 +114,15 @@ def _shows(tree, face, lift):
 
 class Painter:
     def __init__(self, parts, name, swatches, size=1024, scale=1.0, weights=None, angle=66.0, margin=0.004, samples=32,
-                 cull=True, edge_angle=28.0):
+                 cull=True, edge_angle=28.0, clear=()):
         """`parts` are the kit's objects; `swatches` the image their UVs point into. `weights`
-        gives parts more (or less) room in the texture: {"Screen*": 2.5, "Rivets": 0.6}."""
+        gives parts more (or less) room in the texture: {"Screen*": 2.5, "Rivets": 0.6}.
+        `clear` names parts that will be see-through in the game (a pane of glass, given its
+        own mesh by `finish(split=...)`): they hide nothing and cast no painted shadow, so what
+        lies behind them is kept and is lit as if they were not there."""
         self.name, self.size, self.scale = name, size, scale
         self.names = [ob.name.split("_", 1)[1] if "_" in ob.name else ob.name for ob in parts]
+        self._clear = [i for i, n in enumerate(self.names) if any(fnmatch.fnmatch(n, c) for c in clear)]
         for old in [o for o in bpy.data.objects if o.name == name or o.name.startswith(name + "_") and o.get("jn_painted")]:
             if old not in parts:
                 bpy.data.objects.remove(old, do_unlink=True)
@@ -130,9 +135,12 @@ class Painter:
         self.culled = 0
         if cull:
             self._unwrap(weights, angle, margin)
-            self.culled = self._cull(samples)
+            with self._unseen():
+                buried = self._buried(samples)
+            self.culled = self._remove(buried)
         self.report = self._unwrap(weights, angle, margin)
-        self.ao = bake.pixels(bake.bake(whole, None, size, maps=("ao",), samples=samples)["ao"])[..., 0].astype(np.float64)
+        with self._unseen():
+            self.ao = bake.pixels(bake.bake(whole, None, size, maps=("ao",), samples=samples)["ao"])[..., 0].astype(np.float64)
         cv = self.canvas = bake.Canvas(whole, size)
         r = cv._raster
         self.mask = cv.mask
@@ -140,6 +148,7 @@ class Painter:
         self.poly = np.where(r.mask, r.polys[tri], -1)
         source = self._source()
         self.id = np.where(r.mask, source[np.maximum(self.poly, 0)], -1)
+        self.ao[np.isin(self.id, self._clear)] = 1.0
         self.P = cv.position.astype(np.float64) / scale
         self.N = cv.normal.astype(np.float64)
         uv = np.empty(len(mesh.loops) * 2, dtype=np.float32)
@@ -156,17 +165,45 @@ class Painter:
         mesh.attributes[bake._SOURCE].data.foreach_get("value", out)
         return out
 
+    def _of_vertex(self):
+        """The part each vertex came from."""
+        mesh = self.ob.data
+        loops = np.empty(len(mesh.loops), dtype=np.int32)
+        mesh.loops.foreach_get("vertex_index", loops)
+        totals = np.empty(len(mesh.polygons), dtype=np.int32)
+        mesh.polygons.foreach_get("loop_total", totals)
+        of_vertex = np.zeros(len(mesh.vertices), dtype=np.int32)
+        of_vertex[loops] = np.repeat(self._source(), totals)
+        return of_vertex
+
+    @contextlib.contextmanager
+    def _unseen(self):
+        """While this lasts the `clear` parts are shrunk to specks where they stand, so they
+        stop no ray; the mesh keeps its faces, its unwrap and its size."""
+        mesh = self.ob.data
+        if not self._clear:
+            yield
+            return
+        kept = bake._positions(mesh)
+        co, of_vertex = kept.copy(), self._of_vertex()
+        for i in self._clear:
+            mine = of_vertex == i
+            if mine.any():
+                centre = co[mine].mean(axis=0)
+                co[mine] = centre + (co[mine] - centre) * 1.0e-4
+        mesh.vertices.foreach_set("co", co.astype(np.float32).ravel())
+        mesh.update()
+        try:
+            yield
+        finally:
+            mesh.vertices.foreach_set("co", kept.astype(np.float32).ravel())
+            mesh.update()
+
     def _unwrap(self, weights, angle, margin):
         mesh = self.ob.data
         kept = None
         if weights:
-            source = self._source()
-            loops = np.empty(len(mesh.loops), dtype=np.int32)
-            mesh.loops.foreach_get("vertex_index", loops)
-            totals = np.empty(len(mesh.polygons), dtype=np.int32)
-            mesh.polygons.foreach_get("loop_total", totals)
-            of_vertex = np.zeros(len(mesh.vertices), dtype=np.int32)
-            of_vertex[loops] = np.repeat(source, totals)
+            of_vertex = self._of_vertex()
             co = bake._positions(mesh)
             kept = co.copy()
             for i, name in enumerate(self.names):
@@ -188,9 +225,9 @@ class Painter:
                 mesh.vertices.foreach_set("co", kept.astype(np.float32).ravel())
                 mesh.update()
 
-    def _cull(self, samples):
-        """Remove faces that cannot be seen: those buried inside other parts. Returns how many.
-        A face goes only if no light reaches any of it, asked twice. First by its texels:
+    def _buried(self, samples):
+        """The faces that cannot be seen: those buried inside other parts (one flag per face).
+        A face counts only if no light reaches any of it, asked twice. First by its texels:
         occlusion is baked with no limit of distance, so a face shut inside a large hollow
         counts as buried however far its walls are, and a face with one lit texel stays. Then
         by rays cast from just inside its corners and edges, which find the sliver narrower
@@ -205,8 +242,9 @@ class Painter:
         count = len(self.ob.data.polygons)
         lit = np.bincount(polys, weights=(ao[r.mask] > 0.5 / rays), minlength=count)      # texels that at least one ray left
         dark = lit < 1
+        dark[np.isin(self._source(), self._clear)] = False
         if not dark.any():
-            return 0
+            return dark
         bm = bmesh.new()
         bm.from_mesh(self.ob.data)
         bm.faces.ensure_lookup_table()
@@ -214,10 +252,19 @@ class Painter:
         lift = max(self.ob.dimensions[:]) * 1.0e-5                # start each ray a hair off the face
         for i in np.nonzero(dark)[0]:
             dark[i] = not _shows(tree, bm.faces[i], lift)
-        if dark.any():
-            bmesh.ops.delete(bm, geom=[bm.faces[i] for i in np.nonzero(dark)[0]], context="FACES")
-            bm.to_mesh(self.ob.data)
-            self.ob.data.update()
+        bm.free()
+        return dark
+
+    def _remove(self, dark):
+        """Delete the flagged faces. Returns how many."""
+        if not dark.any():
+            return 0
+        bm = bmesh.new()
+        bm.from_mesh(self.ob.data)
+        bm.faces.ensure_lookup_table()
+        bmesh.ops.delete(bm, geom=[bm.faces[i] for i in np.nonzero(dark)[0]], context="FACES")
+        bm.to_mesh(self.ob.data)
+        self.ob.data.update()
         bm.free()
         return int(dark.sum())
 
