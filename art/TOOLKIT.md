@@ -96,6 +96,29 @@ arithmetic on those facts. (C62; first used on `camera-tiers-v10`.)
   quirks in the shared modules, worked round and not looked into (C71: no further changes):
   `K.rrect` tilts flat sides slightly, `K.lit` resets an unlit `FanDisc` to its base colour,
   `Body.line` draws its strip 0.04 narrower than asked, `K.Frame` does not square `up`.
+  The desks were the third, approved in C73 (`builds/desk_tiers_v3.py`, `desk_v3_parts.py` for the monitor,
+  keyboard, mouse and mat they share, `desk_v3_artlib.py`, `desk_v3_collect.py`; C72), and the
+  first asset too large for one texture: a setup is 6 to 15 studs across. Each is finished as
+  two painted meshes with a 1024 texture each, the furniture and the equipment (parts named
+  `G_...`). `finish` runs the Painter twice over the whole setup, the other half given a
+  weight of 0.04 and dropped by `split`, so that contact shadows and the removal of hidden
+  faces still see everything. What that run taught about a large asset:
+  texture, not triangles, is what runs out (the largest desks are at 25 to 45 texels a stud
+  typical, with tops, screens and keys held at 60 to 100 by `WEIGHTS`), and a face that shows
+  any sliver is kept whole, so the underside of a top or the back of a wall can take a quarter
+  of a texture. Make such a surface a part of its own with a low weight, or cut it back until
+  its buried middle goes. The inspection's gap is 1/1500 of the asset's size, so on a 15 stud
+  desk a plate less than 0.011 proud of what it sits on counts as in its plane: the shared
+  parts stand 0.016 off. `jp.brushed` and `jp.leather` draw cells of 0.03 studs, which turn to
+  blotches below about 60 texels a stud. Wood at furniture scale wants far calmer grain than a
+  camera's (`D.wood`), and painted edge highlights are kept faint (`D.shade`: C72 found the
+  PCs' occasionally too prominent). A desk that means pieces to float (embers; what hangs on
+  a pane, once the pane is taken away) says how many (`FLOATING`, `FLOATING_BARE`).
+  The run itself: tier 1 first as far as Studio, then nine builders at once, each given the
+  brief kept in `references/renders/desk-tiers-v3/builders-brief.md` and working with
+  `builds/desk_v3_run.py` (one desk: parts, a fast or full paint, pictures, inspection); then
+  all ten seen side by side at one scale, the weak one sent back, and only then
+  `desk_v3_collect.py`, `prep`, the upload and Studio.
 - **Limits.** Parts that pass through each other keep both surfaces up to where they meet. A
   face is removed only if it cannot be seen at all, asked twice: no texel of it is lit, and no
   ray from just inside its corners and edges gets out. One that shows as little as the floor
@@ -297,11 +320,16 @@ into a private test place the next day (C66), which the user then inspected (C67
   well into Roblox." (C67)
 - Imported: a GLB in studs arrives as MeshParts at exactly its size, each object a MeshPart,
   with the texture as its `TextureID`. Uploading a GLB makes a Model, a Mesh and an Image
-  asset.
+  asset. A GLB of two painted meshes with a texture each (the desks, C72) arrives as two
+  MeshParts, each with its own `TextureID`.
 - Tried (tier 5 PC, C70): a Neon MeshPart that keeps its texture shows the texture and looks
   no different from plastic; with the texture removed and a plain colour it glows. A textured
   MeshPart given Transparency keeps its painting, faded with it (SmoothPlastic; Glass looks
   whiter): a painted pane at 0.7 reads as glass with what is behind it clear.
+  Seen once (tier 10 desk, C72): a Neon mesh whose texture was removed in the same script that
+  had just inserted it drew nearly black, as if the texture were still bound. Setting the
+  texture again, waiting and removing it put it right. Look at every glowing mesh after
+  setting it.
 - Roblox draws one side of a face. A missing face is a hole, and so is one facing inwards.
 - Measured: two faces in the same plane, facing the same way, flicker at any distance. The
   same faces 0.0005 studs apart draw cleanly from 14 and from 40 studs.

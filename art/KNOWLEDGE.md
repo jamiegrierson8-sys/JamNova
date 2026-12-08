@@ -205,8 +205,8 @@ A skull, icing, rock, creatures.
 3. Which Roblox games, besides Pet Simulator, show the look wanted?
 4. Do the ten stands shown with the approved cameras count as approved? C40 named the cameras.
 5. The earlier equipment collections are being revisited with the painted workflow: the PCs
-   are done (`pc-tier-NN-v3`, approved C71) and the desks are next (C71). The earlier approved
-   versions are never edited: a painted version is built beside.
+   are done (`pc-tier-NN-v3`, approved C71) and so are the desks (`desk-tier-NN-v3`, approved
+   C73). The earlier approved versions are never edited: a painted version is built beside.
 
 ## No longer in force
 
