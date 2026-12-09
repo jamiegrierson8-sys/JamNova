@@ -1,12 +1,13 @@
 """Build, paint and picture single assets of the creator-house run while working on them.
 
-    Blender -b --factory-startup --python pipeline/blender/builds/props_run.py -- oven_t01 [more ...] [--source] [--fast] [--open] [--inspect] [--studio] [--export]
+    Blender -b --factory-startup --python pipeline/blender/builds/props_run.py -- oven_t01 [more ...] [--source] [--fast] [--open] [--cut] [--inspect] [--studio] [--export] [--with]
 
 --source pictures the unpainted parts in studio light and stops; --fast paints at half size with
 8 samples (speckle and stair-steps in a fast picture are not paint faults); --open adds a sheet
 with moving parts in their open pose; --studio adds a sheet in studio light; --inspect prints
 `jamnova_inspect`'s report and writes the one-sided picture; --export writes the raw GLB and the
-manifest. Pictures go to assets/generated/props-run/<slug>*.png (git-ignored).
+manifest; --cut adds a cuttable's sheets (whole, pieces in place, pieces apart); --with adds a sheet
+of the asset beside the approved assets it is used with (the module's `WITH`). Pictures go to assets/generated/props-run/<slug>*.png (git-ignored).
 """
 import os
 import sys
@@ -58,3 +59,5 @@ for name in [a for a in args if not a.startswith("--")]:
             print("one-sided picture:", e, flush=True)
     if "--export" in flags or "--inspect" in flags:
         print(H.export(mod), flush=True)
+    if "--with" in flags:                                       # last: it brings other assets into the scene
+        H.look_with(mod, f"{out}-with.png")

@@ -1,0 +1,117 @@
+# Creator house: the brief every parallel builder works to
+
+One builder makes ONE asset (or one small set) in its own files, on shared modules that were
+proven first. The lead (the main session) designs the collection, starts the builders, judges
+all their work side by side, sends weak work back, and does everything that touches Git or
+Roblox. This file is the standing part of a builder's brief; the builder's own message names
+its asset and its design.
+
+## Rules
+
+- Work only in `$JAMNOVA/.claude/worktrees/creator-house` (cd there in every
+  command). Create and edit ONLY your own files, named in your message (usually
+  `pipeline/blender/builds/<name>.py` and `<name>_art.py`). Never edit a shared module
+  (`props_v1.py`, `props_run.py`, `props_artlib.py`, `soft_v1.py`, `cut_v1.py`, anything
+  `desk_*`, `pc_*`, `camera_*`, `jamnova_*`), another builder's files, tests, documents or
+  memory. If a shared module is wrong or lacks something, work round it in your own file and
+  say so in your report.
+- No git command that changes anything. No Roblox, no uploads, no sub-agents. Background
+  Blender only (`-b --factory-startup`); never the user's own Blender.
+- No real maker's names, logos or interfaces. No photorealism, no noise, no indiscriminate wear.
+- Other builders share the machine: iterate with `--source` and `--fast`; one full run at the end.
+
+## Read first
+
+1. `art/production/creator-house/STANDARDS.md`: the sizes, axes and interfaces of your family.
+2. `pipeline/blender/builds/props_v1.py`, its opening comment: what a module declares.
+3. The worked example of your family, both files: `chair_t01.py` (furniture, a cushion,
+   `WITH`), `food_apple.py` (a cuttable), and for richer work the desk and PC of your tier
+   (`desk_v3_tNN.py`, `pc_v3_tNN.py`, read only): they show the helpers in use, glowing parts,
+   screens and pictures, and they are the look you are matching.
+4. `art/GUIDE.md` for how work is judged, `art/TOOLKIT.md` for the helpers by name.
+5. Upholstery in earnest (bucket seats, bolsters, piping, stitches): `soft_v1.py`, and how the
+   two gaming chairs used it: `/private/tmp/claude-501/s/472963489923/scratchpad/opus_chair_v4.py`
+   (read only; a reference, not a module).
+
+## Commands (from the worktree root)
+
+- Art (swatch atlas and pictures): `cd pipeline/blender/builds && uv run -q <name>_art.py`
+- Build: `/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python pipeline/blender/builds/props_run.py -- <name> [flags] 2>&1 | grep -v "^Info\|render  \|^Read\|^Blender \|^$\|INFO\|Draco\|Saved:" | tail -20`
+  - `--source` the unpainted parts in studio light, then stop (seconds: use it to get the form right)
+  - `--fast` painted at half size
+  - `--open` a sheet with moving parts open; `--cut` a cuttable's sheets; `--studio` a sheet in studio light
+  - `--with` a sheet beside the approved assets it is used with (module-level `WITH`, `VIEWS_WITH`)
+  - `--inspect` the inspection and the export (GLB and manifest)
+- Pictures: `assets/generated/props-run/<slug>*.png`. LOOK at them (Read tool) at every stage.
+
+## What a module looks like
+
+```python
+import sys
+import props_v1 as H
+from props_v1 import UP, FA, FF, FX, FK, Frame, box, chamfer, jp, kit, lathe, prism, rect, ring, soft, v1
+MOD = sys.modules[__name__]
+FAMILY, SLUG, PREFIX, HEIGHT = "chairs", "chair-tier-04-v1", "CHAIR04", 5.4
+X0, X1 = H.X[0], H.X[1]            # free atlas cells, coloured in your _art.py; shared cells: H.BLACK GRAPHITE GUNMETAL STEEL ALU WHITE RUBBER DARK GOLD PINE OAK WALNUT BEIGE FELT
+def make():
+    c = H.Asset(MOD)
+    c.add("Group", c.t(H.STEEL, 0.35, 0.90), solid, another_solid)      # c.t: a cell, toned by height
+    c.soft("Cushion", paint, soft.cushion(...))                          # a Surface (upholstery)
+    return c.done()
+def paint(p, c): ...
+```
+
+Solids (all in studs, z up): `box(x0, x1, y0, y1, z0, z1, c=plan corner cut, e=edge fold)`,
+`prism(frame, outline, d0, d1)`, `kit.loft(frame, [(outline, d), ...])` (equal point counts),
+`lathe(frame, cx, cy, [(radius, d), ...], sides=, soft=)`, `ring(frame, outer, inner, d0, d1)`
+(a plate with a hole; pair the outlines with `H.by_angle(outline, n)`), `v1.rod(a, b, r, sides=)`,
+`v1.tube`, `chamfer(bm, width=)`, outlines `rect(cx, cy, w, h)`, `kit.rrect(cx, cy, w, h, r, segs)`,
+`kit.ngon(cx, cy, r, sides)`, `H.cutrect`. Frames: `UP` p(x, y, z); `FA` p(x, z, depth to -Y);
+`FF` p(-x, z, depth to +Y); `FX` p(y, z, depth to +X); `FK` p(-y, z, depth to -X);
+`Frame(origin, normal, up=)` for any other plane. `H.Body` (`c.body(...)`) cuts seats and
+slots into a solid (`.seat`, `.line`), as the desks and cameras do.
+
+Painting (`p` is a `jamnova_paint.Painter`; every texel knows its place `p.P`, normal `p.N`,
+part): masks `H.part(p, "Name*", ...)`, `p.facing(dir, cos)`; material `H.wood`, `jp.leather`,
+`jp.brushed`, `jp.seam`, `jp.ribs`, `jp.noise`, `p.vary`, `soft.weave`, `soft.twill`,
+`soft.hide`, `soft.stitches`; direct colour `p.colour[mask] = rgb array`; pictures
+`c.picture(stage, group, frame, cx, cy, w, h, "name")` laid by `H.jobs(p, c, "colour" | "lit")`;
+then light and shadow ONCE with `H.shade(p, occlusion=0.75, light=0.22, edge=0.10)` (edges faint;
+a little more on metal with `p.edges(width, amount, mask=)`); then what is lit:
+`lit = H.lit(p); p.colour[lit] = p.base[lit]; H.jobs(p, c, "lit")` and its light spilt on what is
+near with `p.spill(source_mask, rgb, radius=, amount=, onto=mask)`. Order matters: colour,
+then shade, then lit and spill.
+
+Names: `Neon<K>*` leaves as its own mesh for Roblox's Neon material (declare
+`NEON = {"A": (r, g, b)}`; keep neon parts simple, they carry no texture); `*Glass*` leaves as
+glass (`GLASS = 0.5`); `Lit*`, `Screen*` stay in the mesh, painted lit; `MOVING` entries leave
+as their own meshes with a hinge or a shift (see `props_v1`); `ATTACH` points go to the manifest.
+
+## Standards every asset meets
+
+- Parts that touch overlap by about 0.01; no two faces share a plane. The inspection must
+  report **0 pairs of surfaces in one plane, 0 back faces, 0 pieces touching nothing** (a part
+  meant to float is declared with `FLOATING = n` and named in your report).
+- Under 20,000 triangles a mesh, and no more than the asset needs: a chair or stand 3,000 to
+  12,000; an appliance 4,000 to 14,000. Spend them on the silhouette and on what is looked at.
+- Texture 1024 (the default) unless your message says otherwise; at least about 60 texels a
+  stud on what is looked at (the inspection prints it); give faces, screens and fabric room
+  with `WEIGHTS`.
+- A pane seen from both sides needs two faces. A thin sheet is a thin prism, never one face.
+- It must read at a glance from 30 studs: a clear silhouette, two or three materials told
+  apart by value and colour, one idea a player remembers. Then reward a close look.
+
+## Judge your own work before you report
+
+Look at your pictures as the user would (the questions in `art/GUIDE.md`): silhouette,
+identity, material definition, colour, how desirable it is FOR ITS TIER, how it sits beside
+the approved asset it goes with (`--with`). Is it better than "technically correct"? The user
+asked for "fewer exceptional, commercially usable assets" over a rushed backlog, and to be
+surprised. Improve what is weak, then run once in full with `--inspect --with` (plus `--open`
+or `--cut` where they apply).
+
+## Report (your final message, plain text, short)
+
+Triangles per finished mesh; the inspection lines; NEON, GLASS, MOVING and ATTACH values;
+typical texel density; the design in two sentences; what you changed after judging your
+pictures; what you still think is weakest; anything wrong or missing in the shared modules.

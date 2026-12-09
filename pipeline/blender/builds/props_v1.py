@@ -131,6 +131,31 @@ class Asset(v1.Thing):
         self.job(stage, lay)
 
 
+def by_angle(outline, n, centre=(0.0, 0.0), start=-math.pi):
+    """A closed outline resampled as n points by angle about `centre` (the furthest crossing of each
+    ray). Two outlines resampled alike pair point for point, which is what `ring` wants: a hole of
+    any star-shaped form (a heart, a keyhole, a star) in a plate of any other."""
+    cx, cy = centre
+    pts = [(x - cx, y - cy) for x, y in outline]
+    out = []
+    for k in range(n):
+        a = start + 2 * math.pi * k / n
+        dx, dy = math.cos(a), math.sin(a)
+        best = None
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
+            ex, ey = x1 - x0, y1 - y0
+            den = dx * ey - dy * ex
+            if abs(den) < 1e-12:
+                continue
+            t = (x0 * ey - y0 * ex) / den
+            u = (x0 * dy - y0 * dx) / den
+            if t > 0 and -1e-9 <= u <= 1 + 1e-9 and (best is None or t > best):
+                best = t
+        assert best is not None, "the centre is not inside the outline"
+        out.append((cx + dx * best, cy + dy * best))
+    return out
+
+
 def lit(p):
     """The texels painted as light: what leaves as Neon, and what stays but glows."""
     return part(p, "Neon*", "Lit*", "Screen*", "FanDisc*")
@@ -250,6 +275,10 @@ def finish(mod, size=None, out=None, samples=32):
     _home(p, posed)
     made = p.finish(folder(mod), mod.SLUG, out=out, split=_split(mod, p.names), collection=f"JamNova_{mod.SLUG}-final")
     bpy.context.view_layer.update()
+    knife = getattr(mod, "CUT", None)
+    if knife is not None:                                   # a cuttable: the pieces shade as the whole does
+        got = final(mod)
+        knife.match_normals(next(o for o in got if o.name == mod.PREFIX), [o for o in got if o.name.startswith(mod.PREFIX + "_P")])
     return made
 
 
@@ -377,6 +406,44 @@ def look(mod, path, views=None, per_row=3, **kw):
     mod = module(mod)
     views = views or getattr(mod, "VIEWS", VIEWS)
     got = shots(mod, views, scratch=os.path.dirname(path), **kw)
+    rows = [got[i:i + per_row] for i in range(0, len(got), per_row)]
+    return jses._sheet(rows, [[v[0] for v in views[i:i + per_row]] for i in range(0, len(views), per_row)], path)
+
+
+def company(mod):
+    """Bring in the approved assets this one is used with (module-level `WITH`), where they would
+    stand: `WITH = [dict(slug="desk-tier-01-v3", at=(0, 2.6, 0), yaw=0)]`, or `attach="Camera"` in
+    place of `at` to stand it on one of the asset's own attach points. They are read from
+    assets/roblox-ready (the exports the game uses) and are for pictures only. Returns the objects."""
+    mod = module(mod)
+    out = []
+    for entry in getattr(mod, "WITH", []) or []:
+        path = os.path.join(ROOT, "assets", "roblox-ready", entry["slug"], entry["slug"] + ".glb")
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=path)
+        new = [o for o in bpy.data.objects if o not in before]
+        at_ = entry.get("at") or mod.ATTACH[entry["attach"]]["at"]
+        yaw = entry.get("yaw", mod.ATTACH[entry["attach"]].get("yaw", 0.0) if "attach" in entry else 0.0)
+        m = Matrix.Translation(Vector(at_)) @ Matrix.Rotation(math.radians(yaw), 4, "Z")
+        for o in new:
+            if o.parent is None:
+                o.matrix_world = m @ o.matrix_world
+        out += [o for o in new if o.type == "MESH"]
+    bpy.context.view_layer.update()
+    return out
+
+
+def look_with(mod, path, views=None, size=640, per_row=3):
+    """The finished asset in company (`company`), as one sheet."""
+    import jamnova_session as jses
+    mod = module(mod)
+    obs = final(mod) + company(mod)
+    views = views or getattr(mod, "VIEWS_WITH", None) or getattr(mod, "VIEWS", VIEWS)
+    pts = np.array([o.matrix_world @ Vector(c) for o in obs for c in o.bound_box])
+    lo, hi = pts.min(axis=0), pts.max(axis=0)
+    scratch = os.path.join(os.path.dirname(path), f"_shots_{mod.SLUG}_with")
+    os.makedirs(scratch, exist_ok=True)
+    got = jses._shots(obs, [d for _, d in views], "material", size, (lo + hi) / 2, float(np.linalg.norm(hi - lo)) / 2 * 0.92, scratch, light="FLAT")
     rows = [got[i:i + per_row] for i in range(0, len(got), per_row)]
     return jses._sheet(rows, [[v[0] for v in views[i:i + per_row]] for i in range(0, len(views), per_row)], path)
 

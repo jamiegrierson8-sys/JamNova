@@ -118,6 +118,20 @@ def _piece(bm, faces, swatch):
     return kit.Piece(verts, out, swatch, sharp, True)
 
 
+def _bary(p, a, b, c):
+    """Weights of triangle a, b, c at the point of it nearest p (clamped to the triangle)."""
+    v0, v1, v2 = b - a, c - a, p - a
+    d00, d01, d11, d20, d21 = v0.dot(v0), v0.dot(v1), v1.dot(v1), v2.dot(v0), v2.dot(v1)
+    den = d00 * d11 - d01 * d01
+    if abs(den) < 1e-18:
+        return (1.0, 0.0, 0.0)
+    v = (d11 * d20 - d01 * d21) / den
+    w = (d00 * d21 - d01 * d20) / den
+    u, v, w = max(0.0, 1 - v - w), max(0.0, v), max(0.0, w)
+    t = u + v + w
+    return (u / t, v / t, w / t)
+
+
 class Cut:
     def __init__(self, regions, strip=0.012):
         """`regions`: one list of half-spaces [(point, normal towards the kept side), ...] per piece, in
@@ -136,6 +150,40 @@ class Cut:
                     seen.add(key)
                     out.append((co, tuple(d)))
         return out
+
+    def match_normals(self, whole, pieces, reach=None):
+        """Give the pieces' outside the WHOLE's shading: every corner of a piece that is not on a cut
+        face takes the normal the whole has at that point. Cut apart from the whole, a piece would
+        otherwise shade its last row of faces alone, and a faint line would show at every cut."""
+        mesh = whole.data
+        mesh.calc_loop_triangles()
+        co = [whole.matrix_world @ v.co for v in mesh.vertices]
+        normals = [Vector(c.vector) for c in mesh.corner_normals]
+        tris = [(tuple(t.vertices), tuple(t.loops)) for t in mesh.loop_triangles]
+        tree = BVHTree.FromPolygons(co, [t[0] for t in tris])
+        planes = [(Vector(c), Vector(n).normalized()) for c, n in self.planes()]
+        for ob in pieces:
+            m = ob.data
+            own = [Vector(c.vector) for c in m.corner_normals]
+            out = [tuple(n) for n in own]
+            for poly in m.polygons:
+                centre, fn = ob.matrix_world @ poly.center, poly.normal
+                if any(abs((centre - c).dot(n)) < 1e-4 and abs(fn.dot(n)) > 0.999 for c, n in planes):
+                    continue                                                    # a cut face keeps its own flat shading
+                for li in poly.loop_indices:
+                    p = ob.matrix_world @ m.vertices[m.loops[li].vertex_index].co
+                    if reach is not None and min(abs((p - c).dot(n)) for c, n in planes) > reach:
+                        continue
+                    hit, _, index, dist = tree.find_nearest(p + (centre - p) * 0.04)     # a little inside its own face: the whole has that face too
+                    if hit is None or dist > 0.02:
+                        continue
+                    (a, b, c3), (la, lb, lc) = tris[index]
+                    w = _bary(p, co[a], co[b], co[c3])
+                    n = normals[la] * w[0] + normals[lb] * w[1] + normals[lc] * w[2]
+                    if n.length > 1e-6 and n.normalized().dot(own[li]) > 0.5:
+                        out[li] = tuple(n.normalized())
+            m.normals_split_custom_set(out)
+            m.update()
 
     def _scored(self, solid):
         bm = _bm(solid)
