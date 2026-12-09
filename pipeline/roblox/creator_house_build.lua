@@ -370,6 +370,8 @@ function Builder:core(house)
 	self:place(g, "Room_Hook", onFront(-4.1, 4.5))
 	self:place(g, "Room_Clock", facing(V(20, FLOOR + 11.3, 0), NX), "above the kitchen side's doorway")
 	for i, x in ipairs({ -14.5, 14.5 }) do self:place(g, "Room_Curtains_F" .. i, onFront(x, 4)) end
+	self:place(g, "Room_Cabinet", facing(V(-14.6, FLOOR, 16.1), NZ), "storage, its back to the back wall")
+	self:place(g, "Room_Awards", onBack(13.6, 6.8), "creator awards")
 	-- (no curtains on the back wall: the shelf and the posters hang between the desk and its windows)
 	return g
 end
@@ -498,6 +500,12 @@ function Builder:wing(house, side)
 		self:place(g, "Counter_Drawers2", leg(8.4))
 		self:place(g, "Counter_End2", leg(5.75))
 		self:place(g, "Island", facing(V(X(44), FLOOR, 1), NZ), "island, 8.0 x 3.6, long side along X")
+		self:place(g, "Room_KitchenRug", facing(V(X(46), FLOOR, -10.5), NZ), "round rug under the dining table")
+		self:place(g, "Room_DiningTable", facing(V(X(46), FLOOR + 0.12, -10.5), NZ), "dining table, 7 x 4, long side along X")
+		for i, d in ipairs({ 44.2, 47.8 }) do
+			self:place(g, "Room_DiningChair_" .. i, facing(V(X(d), FLOOR + 0.12, -7.6), NZ))
+			self:place(g, "Room_DiningChair_" .. (i + 2), facing(V(X(d), FLOOR + 0.12, -13.4), PZ))
+		end
 		self:place(g, "CameraStand", facing(V(X(31), FLOOR, -9), (V(X(44), 0, 1) - V(X(31), 0, -9)).Unit) * CFrame.Angles(0, -math.pi / 2, 0),
 			"camera stand: the camera looks at the island")
 	else
@@ -521,6 +529,12 @@ function Builder:wing(house, side)
 		self:place(g, "Room_VlogShelf", onEnd(0, 5.2), "between the end wall's windows")
 		self:place(g, "Room_WallArt", facing(V(X(41), FLOOR + 5, -17), PZ), "between the front windows")
 		self:place(g, "Room_Headphones", facing(V(X(58), FLOOR + 3.6, -17), PZ), "front wall, by the corner")
+		self:place(g, "Room_VlogRug", facing(V(X(37), FLOOR, -11), NZ), "second seating group, in the front half")
+		self:place(g, "Room_Armchair_1", facing(V(X(31.6), FLOOR + 0.12, -11), out))
+		self:place(g, "Room_Armchair_2", facing(V(X(42.4), FLOOR + 0.12, -11), -out))
+		self:place(g, "Room_SideTable", facing(V(X(37), FLOOR + 0.12, -14.6), PZ))
+		self:place(g, "Room_Pouf", facing(V(X(37), FLOOR + 0.12, -9.2), NZ))
+		self:place(g, "Room_VlogLamp", facing(V(X(26.5), FLOOR, -14.6), PZ))
 	end
 	return g
 end
