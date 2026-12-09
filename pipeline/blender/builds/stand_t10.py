@@ -1,20 +1,20 @@
 """Camera stand tier 10 (C77): the anti-gravity gimbal for the futuristic camera.
 
 Nothing holds the camera up. A low white disc on the floor carries a ring of blue light and an
-eight-sided hub with a blue eye, the camera's own; from the eye a thin column of light rises and
-gives out in mid air. Above it three slim white hoops hang round an empty middle, each at its own
-tilt, a line of light along each one's inner edge; the two outer hoops share an axle that is
+eight-sided hub with a blue eye, the camera's own; from the eye a thin column of light rises through
+three widening halos and gives out in mid air. Above it three slim white hoops hang round an empty middle, each at its own
+tilt, a line of light along each one's inner edge; all three turn on one axle that is
 only light. In the middle floats a small cradle plate, cut at the corners like the camera's
 shell, with a line of light round its edge and a glow under it.
 
 What matters, in order: the three hoops round the floating camera (the silhouette: an armillary,
-6.8 studs tall); the light (ring, column, hoop edges, axle), spilt on white ceramic; the base and
+6.5 studs tall); the light (ring, column, hoop edges, axle), spilt on white ceramic; the base and
 cradle, in the camera's manner: white shell over blue slate, eight-sided housings, yellow frames.
 
 The camera looks along +X and sits on the plate; its bottom centre is ATTACH["Camera"]. Every hoop
 crosses the camera's front well above or below its lens. The stand does not include the camera.
-Floating by design: the three hoops and the cradle (the two outer hoops are joined by the axle of
-light, so they count as one piece; see FLOATING).
+Floating by design, five pieces (FLOATING): the three hoops, joined only by their axle of light; the
+cradle; and the three halos of light round the column.
 """
 import math
 import sys
@@ -26,10 +26,10 @@ import props_v1 as H
 from props_v1 import UP, Frame, chamfer, jp, kit, lathe, prism, ring, v1
 
 MOD = sys.modules[__name__]
-FAMILY, SLUG, PREFIX, HEIGHT = "stands", "camera-stand-10-v1", "STAND10", 6.9
+FAMILY, SLUG, PREFIX, HEIGHT = "stands", "camera-stand-10-v1", "STAND10", 6.6
 SHELL, SLATE, SKY, YELLOW, DEEP = (H.X[i] for i in range(5))
-NEON = {"A": (0.20, 0.82, 1.0)}
-AT = 3.90                                                        # the cradle's top: the camera's bottom
+NEON = {"A": (50, 210, 255)}                                     # 0 to 255, as the approved desks and PCs write theirs
+AT = 3.66                                                        # the cradle's top: the camera's bottom
 ZC = AT + 0.72                                                   # the middle of the camera: the hoops' centre
 CEN = (0.0, 0.0, ZC)
 BAND, WIDE = 0.10, 0.22                                          # a hoop's section: radial, axial
@@ -45,9 +45,9 @@ def _hoop(name, r, tilt, yaw, sides, nodes):
 
 
 HOOPS = [_hoop("A", 2.09, 0.0, 0.0, 56, (0.0, 180.0)),           # upright, across the camera
-         _hoop("B", 1.88, 48.0, 0.0, 52, (0.0, 180.0)),          # leaning back: it passes under the lens in front
-         _hoop("C", 1.67, -40.0, 18.0, 48, (0.0, 180.0))]        # leaning forward and turned: it passes over the camera in front
-FLOATING = 3                                                     # hoops A and B with their axle of light; hoop C; the cradle
+         _hoop("B", 1.88, -42.0, 0.0, 52, (0.0, 180.0)),         # leaning forward: it passes over the camera in front, under it behind
+         _hoop("C", 1.67, 52.0, 0.0, 48, (0.0, 180.0))]          # leaning back: it passes under the lens in front, over the camera behind
+FLOATING = 5                                                     # the three hoops on their one axle of light; the cradle; three halos
 ATTACH = {"Camera": dict(at=(0.0, 0.0, AT), yaw=0.0, note="the camera's bottom centre; it looks along +X")}
 WITH = [dict(slug="camera-tier-10-v10", attach="Camera")]
 WEIGHTS = {"Hoop*": 1.0, "Base": 1.0, "Hub": 1.1, "Plate": 1.1, "Lit_Eye": 1.6, "Under": 0.5}
@@ -86,10 +86,10 @@ def make():
         a = 22.5 + 45 * k
         add("Pads", slate, chamfer(prism(UP, arcband(1.56, 1.70, a - 5, a + 5, 2), 0.32, 0.352), width=0.01))
 
-    # the column of light: thin, with three pulses on their way up, giving out below the hoops
-    add("NeonA_Column", kit.flat(SKY, 0.95), lathe(UP, 0, 0, [(0.055, 0.45), (0.04, 1.75), (0.0, 2.15)], sides=8))
-    for z, r in ((0.86, 0.24), (1.26, 0.17), (1.62, 0.11)):
-        add("NeonA_Pulse", kit.flat(SKY, 0.95), lathe(UP, 0, 0, [(0.02, z - 0.012), (r, z - 0.012), (r, z + 0.012), (0.02, z + 0.012)], sides=16))
+    # the column of light: thin, giving out below the hoops
+    add("NeonA_Column", kit.flat(SKY, 0.95), lathe(UP, 0, 0, [(0.055, 0.45), (0.04, 1.55), (0.0, 1.92)], sides=8))
+    for z, r in ((0.84, 0.30), (1.27, 0.48), (1.74, 0.70)):         # three halos widening as they rise: the field that holds the hoops up
+        add("NeonA_Halo", kit.flat(SKY, 0.95), ring(UP, kit.ngon(0, 0, r, 24), kit.ngon(0, 0, r - 0.05, 24), z - 0.018, z + 0.018))
 
     # the hoops: slim white bands, a line of light along the inner edge, slate couplings with yellow frames
     for h in HOOPS:
@@ -98,13 +98,13 @@ def make():
         add(f"Hoop{name}", white, chamfer(ring(fr, kit.ngon(0, 0, r1, n), kit.ngon(0, 0, r0, n), -WIDE / 2, WIDE / 2), width=0.022))
         add(f"NeonA_Hoop{name}", kit.flat(SKY, 0.95), ring(fr, kit.ngon(0, 0, r0 + 0.012, n), kit.ngon(0, 0, r0 - 0.014, n), -0.035, 0.035))
         for a in h["nodes"]:
-            add(f"Node{name}", slate, chamfer(prism(fr, arcband(r0 - 0.022, r1 + 0.032, a - 5.5, a + 5.5, 3), -WIDE / 2 - 0.035, WIDE / 2 + 0.035), width=0.018))
+            add(f"Node{name}", slate, chamfer(prism(fr, arcband(r0 - 0.046, r1 + 0.034, a - 5.5, a + 5.5, 3), -WIDE / 2 - 0.035, WIDE / 2 + 0.035), width=0.018))
             for s in (-1, 1):
-                add(f"Frame{name}", yellow, prism(fr, arcband(r0 - 0.008, r1 + 0.012, a + s * 7.2 - 0.9, a + s * 7.2 + 0.9, 1), -WIDE / 2 - 0.012, WIDE / 2 + 0.012))
+                add(f"Frame{name}", yellow, prism(fr, arcband(r0 - 0.030, r1 + 0.016, a + s * 7.2 - 0.9, a + s * 7.2 + 0.9, 1), -WIDE / 2 - 0.012, WIDE / 2 + 0.012))
         for a in (90.0, 270.0):                                      # a small slate inlay at the top and the foot
             add(f"Inlay{name}", slate, prism(fr, arcband(r1 - 0.03, r1 + 0.012, a - 9, a + 9, 4), -0.05, 0.05))
-    for s in (-1, 1):                                                # the axle of light through the outer two hoops' couplings
-        add("NeonA_Axle", kit.flat(SKY, 0.95), v1.rod((0.0, s * 1.80, ZC), (0.0, s * 2.165, ZC), 0.03, sides=8))
+    for s in (-1, 1):                                                # the one axle of light all three hoops turn on, through their couplings
+        add("NeonA_Axle", kit.flat(SKY, 0.95), v1.rod((0.0, s * 1.50, ZC), (0.0, s * 2.26, ZC), 0.032, sides=8))
 
     # the cradle: a plate cut at its corners, slate under it, a line of light round its edge, a glow beneath
     add("Plate", white, chamfer(prism(UP, H.cutrect(0, 0, 1.30, 1.90, 0.24), AT - 0.09, AT), width=0.02))
@@ -135,7 +135,7 @@ def paint(p, c):
             continue
         px, py, _ = p.plane(fr)
         a = np.arctan2(py, px)
-        jp.seam(p, mask, ((a / (2 * np.pi) * 6 + 0.25) % 1.0 - 0.5) * (2 * np.pi * h["r"] / 6), 0.0, width=0.010, depth=0.28)
+        jp.seam(p, mask, ((a / (2 * np.pi) * 6 + 0.25) % 1.0 - 0.5) * (2 * np.pi * h["r"] / 6), 0.0, width=0.016, depth=0.26)
     H.jobs(p, c, "colour")
 
     H.shade(p, occlusion=0.65, light=0.20, edge=0.12)
@@ -155,6 +155,6 @@ def paint(p, c):
     sky = (0.30, 0.82, 1.0)
     p.spill(H.part(p, "NeonA_Hoop?"), sky, radius=0.20, amount=0.55, onto=rest & H.part(p, "Hoop?", "Node?", "Inlay?", "Frame?"), points=900)
     p.spill(H.part(p, "NeonA_BaseRing"), sky, radius=0.55, amount=0.60, onto=rest & H.part(p, "Base", "Floor", "Hub", "Frames"), points=500)
-    p.spill(H.part(p, "NeonA_Column", "NeonA_Pulse", "Lit_Eye"), sky, radius=0.60, amount=0.45, onto=rest & H.part(p, "Hub", "Well", "Floor"), points=300)
+    p.spill(H.part(p, "NeonA_Column", "NeonA_Halo", "Lit_Eye"), sky, radius=0.60, amount=0.45, onto=rest & H.part(p, "Hub", "Well", "Floor"), points=300)
     p.spill(H.part(p, "NeonA_PlateEdge", "NeonA_Glow"), sky, radius=0.30, amount=0.55, onto=rest & H.part(p, "Plate", "Under", "Frames"), points=400)
     p.spill(H.part(p, "NeonA_Axle"), sky, radius=0.25, amount=0.5, onto=rest & H.part(p, "Node?", "Hoop?"), points=200)

@@ -42,19 +42,21 @@ VIEWS = [("front right", (1.0, -0.8, 0.45)), ("back left", (-0.9, 0.9, 0.5)), ("
 VIEWS_WITH = VIEWS
 
 
-def circle(cx, cy, cz, r, n, x, lap=14.0, tilt=0.0):
-    """A ring of cable hanging in the plane x = const: points round it, lapped a little past the start."""
+def coil(x0, top, r, turns, pitch, n=18):
+    """Cable wound in loops that hang from `top`: one helix along -X, so no loop lies on another."""
     out = []
-    for k in range(n + 1):
-        a = math.radians(90 + (360 + lap) * k / n)
-        out.append((x + tilt * math.sin(a) * r, cy + r * math.cos(a), cz + r * math.sin(a)))
+    for k in range(int(n * turns) + 1):
+        t = k / n
+        a = math.radians(78 + 360 * t)
+        rr = r + 0.022 * math.sin(2.3 * t + 0.6)
+        out.append((x0 - pitch * t, rr * math.cos(a) + 0.015 * math.sin(4.1 * t), top - rr + rr * math.sin(a)))
     return out
 
 
 def make():
     c = H.Asset(MOD)
     add = c.add
-    galv, galv_d, galv_l = c.t(GALV, 0.40, 0.88), c.t(GALV, 0.22, 0.62), c.t(GALV, 0.55, 1.0)
+    galv, galv_d, galv_l = c.t(GALV, 0.36, 0.76), c.t(GALV, 0.22, 0.60), c.t(GALV, 0.50, 0.88)
     black = c.t(H.BLACK, 0.45, 0.90)
     grey = c.t(BOXGREY, 0.45, 0.92)
     teal = c.t(TEAL, 0.45, 0.90)
@@ -72,8 +74,8 @@ def make():
     add("Pole", galv, lathe(UP, PX, 0, [(PR, SLAB + 0.03), (PR, AZ - 0.07), (PR + 0.035, AZ - 0.07), (PR + 0.035, AZ - 0.02), (PR - 0.03, AZ + 0.01), (0.0, AZ + 0.01)], sides=14))
     add("Socket", galv_d, lathe(UP, PX, 0, [(PR + 0.07, SLAB + 0.05), (PR + 0.07, SLAB + 0.27), (PR + 0.025, SLAB + 0.31), (PR - 0.02, SLAB + 0.31)], sides=14))
     fin = [(-0.40, SLAB + 0.05), (0.40, SLAB + 0.05), (0.40, SLAB + 0.10), (PR + 0.01, SLAB + 0.50), (-PR - 0.01, SLAB + 0.50), (-0.40, SLAB + 0.10)]
-    for nx, ny in ((0.7071, 0.7071), (0.7071, -0.7071)):
-        add("Gussets", galv, prism(Frame((PX, 0.0, 0.0), (nx, ny, 0.0)), fin, -0.022, 0.022))
+    add("Gussets", galv, prism(Frame((PX, 0.0, 0.0), (0.7071, 0.7071, 0.0)), fin, -0.022, 0.022))
+    add("Gussets", galv, prism(Frame((PX, 0.0, 0.0), (0.7071, -0.7071, 0.0)), [(u, v - 0.012) for u, v in fin], -0.022, 0.022))
 
     # the warning plate, clamped to the pole with two bands
     zc, w, h = SIGN
@@ -117,8 +119,8 @@ def make():
         for z in (AZ - 0.27, AZ - 0.15):
             add("Rivets", galv_l, v1.rod((PX - 0.10, sy * 0.19, z), (PX - 0.10, sy * 0.226, z), 0.036, sides=6))
     add("Arm", galv, chamfer(box(PX + 0.10, PLX + 0.20, -0.085, 0.085, AZ - 0.285, AZ - 0.115, e=0.0), width=0.015))
-    add("Brace", galv, chamfer(prism(FA, [(PX + 0.08, 3.44), (PLX - 0.06, AZ - 0.27), (PLX + 0.12, AZ - 0.27), (PX + 0.08, 3.67)], -0.036, 0.036), width=0.01))
-    add("Mount", galv, lathe(UP, PLX, 0, [(0.0, AZ - 0.128), (0.36, AZ - 0.128), (0.50, AZ - 0.085), (0.50, AZ - 0.02), (0.475, AZ), (0.0, AZ)], sides=24))
+    add("Brace", galv, chamfer(prism(FA, [(PX + 0.08, 3.44), (PLX + 0.12, AZ - 0.27), (PLX - 0.08, AZ - 0.27), (PX + 0.08, 3.66)], -0.036, 0.036), width=0.01))
+    add("Mount", kit.flat(GALV, 0.56), lathe(UP, PLX, 0, [(0.0, AZ - 0.128), (0.36, AZ - 0.128), (0.50, AZ - 0.085), (0.50, AZ - 0.02), (0.475, AZ), (0.0, AZ)], sides=24))
     for k in range(6):                                                   # the heads of the bolts that come up through the plate, round its rim
         a = math.radians(30 + 60 * k)
         add("Rivets", galv_d, v1.rod((PLX + 0.41 * math.cos(a), 0.41 * math.sin(a), AZ - 0.095), (PLX + 0.41 * math.cos(a), 0.41 * math.sin(a), AZ - 0.152), 0.036, sides=6))
@@ -133,10 +135,9 @@ def make():
 
     # spare cable: three loops on a hook behind the pole, held with a teal tie
     hz = 2.40
-    add("Hook", galv_d, v1.rod((PX - 0.10, 0.0, hz), (PX - 0.42, 0.0, hz), 0.032, sides=6), v1.rod((PX - 0.42, 0.0, hz - 0.02), (PX - 0.42, 0.0, hz + 0.13), 0.032, sides=6))
-    for x, r, cy, tilt in ((PX - 0.20, 0.42, 0.0, 0.05), (PX - 0.275, 0.445, 0.02, -0.04), (PX - 0.35, 0.41, -0.02, 0.03)):
-        add("Coil", black, H.common.soft(kit.pipe(circle(0.0, cy, hz - r + 0.015, r, 18, x, tilt=tilt), 0.036, sides=6)))
-    add("Tie", teal, chamfer(box(PX - 0.40, PX - 0.15, -0.04, 0.04, 1.505, 1.645, e=0.0), width=0.012))
+    add("Hook", galv_d, v1.rod((PX - 0.10, 0.0, hz), (PX - 0.50, 0.0, hz), 0.032, sides=6), v1.rod((PX - 0.50, 0.0, hz - 0.02), (PX - 0.50, 0.0, hz + 0.14), 0.032, sides=6))
+    add("Coil", black, H.common.soft(kit.pipe(coil(PX - 0.19, hz + 0.045, 0.42, 3.12, 0.082), 0.036, sides=6)))
+    add("Tie", teal, chamfer(box(PX - 0.475, PX - 0.165, -0.04, 0.04, hz + 0.045 - 0.905, hz + 0.045 - 0.785, e=0.0), width=0.012))
     return c.done()
 
 
@@ -228,7 +229,7 @@ def paint(p, c):
         col[(rr > 0.425) & (rr < 0.452)] = np.array([0.10, 0.10, 0.12])                # the gasket round the camera's foot
         col[rr < 0.055] = np.array([0.08, 0.08, 0.10])                                 # the hole the cable comes up through
         da = np.abs(((aa - math.radians(30)) % math.radians(60)) - math.radians(30))
-        col[np.hypot(rr - 0.32, rr * np.sin(da) * 0 + 0.32 * da) < 0.026] = np.array([0.12, 0.12, 0.14])   # six tapped holes
+        col[np.hypot(rr - 0.32, 0.32 * da) < 0.026] = np.array([0.12, 0.12, 0.14])   # six tapped holes
         p.colour[top] = np.clip(col, 0, 1)
     H.jobs(p, c, "colour")
 

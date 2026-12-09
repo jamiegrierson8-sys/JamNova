@@ -31,20 +31,20 @@ F0, F1, FW, FD = 4.80, 5.85, 2.80, 1.90                         # the freezer bo
 SHELVES = (1.55, 2.50, 3.45)
 BINS = (0.95, 2.15, 3.35)
 HINGE_X = HW
-PAPER = (0.42, 3.22, 0.66, 0.82, 6.0)                           # the drawing: x, z, width, height, tilt
+PAPER = (0.42, 3.20, 0.84, 1.05, 6.0)                           # the drawing: x, z, width, height, tilt
 MOVING = {"Door": dict(parts=["Door*"], at=(HINGE_X, -D, 0.0), axis=(0, 0, 1), open=95, range=(0, 100), note="the fridge door; hinged on the right"),
           "Freezer": dict(parts=["Freezer*"], at=(HINGE_X, -D, 0.0), axis=(0, 0, 1), open=95, range=(0, 100), note="the freezer door; hinged on the right")}
-ATTACH = {**{f"Shelf{i + 1}": dict(at=(0.0, -1.15, z + 0.035), yaw=0.0, note="on a wire shelf; 2.8 wide, 1.5 deep, 0.9 clear") for i, z in enumerate(SHELVES)},
-          "Crisper": dict(at=(0.0, -1.15, 1.47), yaw=0.0, note="on the salad drawer's cover"),
-          **{f"Door{i + 1}": dict(at=(0.0, -2.08, z + 0.05), yaw=0.0, note="in a bin of FRIDGE01_Door (given with the door shut; it moves with the door)") for i, z in enumerate(BINS)},
+ATTACH = {**{f"Shelf{i + 1}": dict(at=(0.0, -1.11, z + 0.035), yaw=0.0, note="on a wire shelf; 2.8 wide, 1.45 deep, 0.9 clear") for i, z in enumerate(SHELVES)},
+          "Crisper": dict(at=(0.0, -1.11, 1.47), yaw=0.0, note="on the salad drawer's cover"),
+          **{f"Door{i + 1}": dict(at=(0.0, -2.12, z + 0.05), yaw=0.0, note="in a bin of FRIDGE01_Door (given with the door shut; it moves with the door)") for i, z in enumerate(BINS)},
           "Freezer": dict(at=(0.3, -1.3, F0 + 0.02), yaw=0.0, note="on the freezer box's floor")}
-WEIGHTS = {"Body": 1.0, "Door": 1.1, "Freezer": 1.1, "Door_Paper": 2.2, "Door_Magnet": 1.6, "Freezer_Badge": 1.5, "Shelf": 0.45, "Door_Rail": 0.5, "Feet": 0.4, "Ledge": 0.4}
+WEIGHTS = {"Body": 0.95, "Door": 1.2, "Freezer": 1.2, "Door_Liner": 0.7, "Freezer_Liner": 0.7, "Door_Bin": 0.7, "Cover": 0.5, "Control": 0.7, "Crisper": 0.8, "Door_Paper": 2.2, "Door_Magnet": 1.6, "Freezer_Badge": 1.5, "Shelf": 0.45, "Door_Rail": 0.5, "Feet": 0.4, "Ledge": 0.4, "Freezer_Strip": 0.6}
 INFO = dict(tier=1, name="Hand-me-down fridge", category="fridge", slot="4.0 x 2.9; 6.2 tall",
             notes="FRIDGE01_Door and FRIDGE01_Freezer turn about the vertical axis at their right edge (0 to 100 degrees). Inside 2.9 wide, 2.05 deep; three shelves.")
 VIEWS = [("front left", (-0.7, -1.0, 0.4)), ("front right", (0.8, -1.0, 0.3)), ("side", (1.0, -0.2, 0.25)), ("above", (-0.3, -0.7, 1.2))]
 
 
-def shoulders(hw, z0, z1, rt, rb, n=5):
+def shoulders(hw, z0, z1, rt, rb, n=8):
     """A front outline with small bottom corners and big round shoulders, counter-clockwise."""
     out = []
     for cx, cz, r, a0 in ((-hw + rb, z0 + rb, rb, 180), (hw - rb, z0 + rb, rb, 270), (hw - rt, z1 - rt, rt, 0), (-hw + rt, z1 - rt, rt, 90)):
@@ -90,24 +90,21 @@ def make():
     for sx in (-1, 1):
         for y in (-D + 0.30, -0.30):
             add("Feet", black, lathe(UP, sx * (HW - 0.34), y, [(0.14, 0.0), (0.18, 0.05), (0.18, FOOT + 0.02)], sides=10))
-    for z in (0.34, SPLIT0 - 0.02, TOPZ - 0.62):                         # hinge knuckles down the right edge
-        add("Hinge", chrome, lathe(UP, HW + 0.015, -D - 0.06, [(0.075, z), (0.075, z + 0.22), (0.0, z + 0.22)], sides=8))
-        add("Hinge", chrome, box(HW - 0.10, HW + 0.03, -D - 0.10, -D + 0.16, z + 0.03, z + 0.19, e=0.0))
 
     # inside the fridge: wire shelves on ledges, a salad drawer under its cover, a control box with the lamp
-    wire, hx, y0, y1 = c.t(H.STEEL, 0.45, 1.0), CW / 2, -D + 0.48, -D + CD - 0.03
+    wire, hx, y0, y1 = c.t(H.STEEL, 0.45, 1.0), CW / 2, -D + 0.56, -D + CD - 0.03
     for z in SHELVES:
         for sx in (-1, 1):
             add("Ledge", white, box(sx * hx - 0.07, sx * hx + 0.012, y0 - 0.02, y1, z - 0.085, z - 0.02, e=0.0))
         for y in (y0, y1 - 0.03):
-            add("Shelf", wire, v1.rod((-hx + 0.01, y, z), (hx - 0.01, y, z), 0.034, sides=6))
-        for i in range(9):
-            x = -hx + 0.14 + i * (2 * hx - 0.28) / 8
-            add("Shelf", wire, v1.rod((x, y0, z - 0.012), (x, y1 - 0.03, z - 0.012), 0.022, sides=6))
+            add("Shelf", wire, v1.rod((-hx + 0.01, y, z), (hx - 0.01, y, z), 0.034, sides=8))
+        for i in range(13):
+            x = -hx + 0.14 + i * (2 * hx - 0.28) / 12
+            add("Shelf", wire, v1.rod((x, y0, z), (x, y1 - 0.03, z), 0.02, sides=6))
     crisp = c.t(CRISPER, 0.40, 0.92)
-    add("Crisper", crisp, chamfer(box(-hx + 0.06, hx - 0.06, -D + 0.44, y1 - 0.02, C0 - 0.01, 1.36, e=0.0), width=0.03))
-    add("Crisper", crisp, chamfer(box(-0.62, 0.62, -D + 0.37, -D + 0.46, 1.15, 1.24, e=0.0), width=0.015))
-    add("Cover", white, box(-hx - 0.012, hx + 0.012, -D + 0.42, y1 + 0.04, 1.40, 1.45, e=0.0))
+    add("Crisper", crisp, chamfer(box(-hx + 0.06, hx - 0.06, -D + 0.58, y1 - 0.02, C0 - 0.01, 1.36, e=0.0), width=0.03))
+    add("Crisper", crisp, chamfer(box(-0.62, 0.62, -D + 0.51, -D + 0.60, 1.15, 1.24, e=0.0), width=0.015))
+    add("Cover", white, box(-hx - 0.012, hx + 0.012, -D + 0.54, y1 + 0.04, 1.40, 1.45, e=0.0))
     add("Control", white, chamfer(box(0.42, 1.30, -D + 0.20, -D + 0.80, C1 - 0.20, C1 + 0.012, e=0.0), width=0.02))
     add("Dial", c.t(H.GRAPHITE, 0.3, 0.7), lathe(FA, 0.66, C1 - 0.10, [(0.065, D - 0.21), (0.065, D - 0.16), (0.0, D - 0.16)], sides=10))
     add("Lit_Bulb", kit.flat(BULB, 0.95), lathe(Frame((1.02, -D + 0.52, C1 - 0.195), (0, 0, -1)), 0, 0, [(0.11, -0.01), (0.11, 0.035), (0.07, 0.085), (0.0, 0.09)], sides=10))
@@ -121,17 +118,22 @@ def make():
     add("Door", cream, pillow(main, d0, DD))
     add("Door_Liner", white, chamfer(prism(FA, kit.rrect(0, (C0 + C1) / 2, CW - 0.14, C1 - C0 - 0.16, 0.08, 2), D - 0.12, D + 0.01), width=0.02))
     for z in BINS:
-        add("Door_Bin", white, box(-1.30, 1.30, -D + 0.10, -D + 0.50, z, z + 0.05, e=0.0))
+        add("Door_Bin", white, box(-1.30, 1.30, -D + 0.10, -D + 0.46, z, z + 0.05, e=0.0))
         for sx in (-1, 1):
-            add("Door_Bin", white, box(sx * 1.30 - 0.03, sx * 1.30 + 0.03, -D + 0.10, -D + 0.50, z + 0.01, z + 0.34, e=0.0))
-        add("Door_Rail", chrome, v1.rod((-1.30, -D + 0.47, z + 0.30), (1.30, -D + 0.47, z + 0.30), 0.028, sides=6))
-    add("Door_Butter", c.t(ICE, 0.50, 0.95), chamfer(box(-1.24, -0.30, -D + 0.10, -D + 0.46, 3.84, 4.18, e=0.0), width=0.03))
-    add("Door_ButterKnob", chrome, box(-0.84, -0.70, -D + 0.45, -D + 0.50, 3.98, 4.04, e=0.0))
-    # its handle: a chrome lever on a plate, on the left
+            add("Door_Bin", white, box(sx * 1.30 - 0.03, sx * 1.30 + 0.03, -D + 0.108, -D + 0.452, z + 0.01, z + 0.34, e=0.0))
+        add("Door_Rail", chrome, v1.rod((-1.30, -D + 0.42, z + 0.30), (1.30, -D + 0.42, z + 0.30), 0.028, sides=6))
+    add("Door_Butter", c.t(ICE, 0.50, 0.95), chamfer(box(-1.24, -0.30, -D + 0.10, -D + 0.42, 3.84, 4.18, e=0.0), width=0.03))
+    add("Door_ButterKnob", chrome, box(-0.84, -0.70, -D + 0.41, -D + 0.46, 3.98, 4.04, e=0.0))
+    # hinge barrels on the doors' right edge. They belong to the doors and stand clear of the body both shut and
+    # open: the asset is trimmed of hidden faces in its open pose, so a barrel that the body buried only when the
+    # door is open would come out holed when it is shut.
+    for group, z in (("Door_Hinge", 0.42), ("Door_Hinge", 4.18), ("Freezer_Hinge", 5.26)):
+        add(group, chrome, lathe(UP, HW + 0.015, -D - 0.08, [(0.0, z), (0.075, z), (0.075, z + 0.24), (0.0, z + 0.24)], sides=10))
+    # its handle: a chrome rod on a plate, on the left
     add("Door_Handle", chrome, chamfer(box(-1.50, -1.20, -DD - 0.02, -DD + 0.02, 2.86, 4.02, e=0.0), width=0.015))
-    for z in (2.98, 3.90):
-        add("Door_Handle", chrome, box(-1.40, -1.30, -DD - 0.16, -DD - 0.01, z - 0.05, z + 0.05, e=0.0))
-    add("Door_Handle", chrome, chamfer(box(-1.42, -1.28, -DD - 0.21, -DD - 0.13, 2.90, 3.98, e=0.0), width=0.03))
+    for z in (3.00, 3.88):
+        add("Door_Handle", chrome, lathe(FA, -1.35, z, [(0.06, DD + 0.008), (0.045, DD + 0.17), (0.0, DD + 0.17)], sides=8))
+    add("Door_Handle", chrome, v1.rod((-1.35, -DD - 0.17, 2.86), (-1.35, -DD - 0.17, 4.02), 0.07, sides=10))
     # what is stuck to it: three magnets and a drawing under the heart
     px, pz, pw, ph, tilt = PAPER
     add("Door_Paper", c.t(H.WHITE, 0.6, 1.0), prism(FA, turned(px, pz, pw, ph, tilt), DD - 0.005, DD + 0.012))
@@ -145,9 +147,10 @@ def make():
     top = shoulders(HW - 0.02, SPLIT1, TOPZ - 0.06, 0.48, 0.10)
     add("Freezer", cream, pillow(top, d0, DD))
     add("Freezer_Liner", white, chamfer(prism(FA, kit.rrect(0, (F0 + F1) / 2, FW - 0.14, F1 - F0 - 0.14, 0.08, 2), D - 0.10, D + 0.01), width=0.02))
-    for x in (-1.36, -0.72):
-        add("Freezer_Handle", chrome, box(x - 0.05, x + 0.05, -DD - 0.15, -DD - 0.01, 4.86, 4.96, e=0.0))
-    add("Freezer_Handle", chrome, chamfer(box(-1.46, -0.62, -DD - 0.20, -DD - 0.12, 4.84, 4.98, e=0.0), width=0.03))
+    for x in (-1.32, -0.76):
+        add("Freezer_Handle", chrome, lathe(FA, x, 5.06, [(0.055, DD - 0.006), (0.042, DD + 0.16), (0.0, DD + 0.16)], sides=8))
+    add("Freezer_Handle", chrome, v1.rod((-1.46, -DD - 0.16, 5.06), (-0.62, -DD - 0.16, 5.06), 0.065, sides=10))
+    add("Freezer_Strip", chrome, chamfer(box(-1.57, 1.57, -DD - 0.03, -DD + 0.02, 4.71, 4.79, e=0.0), width=0.012))
     add("Freezer_Badge", chrome, chamfer(prism(FA, H.cutrect(0.62, 5.42, 1.10, 0.24, 0.10), DD - 0.005, DD + 0.035), width=0.012))
     add("Freezer_BadgeRed", c.t(RED, 0.45, 0.95), prism(FA, [(0.20, 5.38), (1.04, 5.38), (0.98, 5.46), (0.26, 5.46)], DD + 0.02, DD + 0.048))
     add("Freezer_Badge", chrome, chamfer(prism(FA, [(0.50, 5.52), (0.62, 5.60), (0.74, 5.52), (0.62, 5.72)], DD - 0.005, DD + 0.035), width=0.01))
@@ -167,13 +170,21 @@ def paint(p, c):
 
     # enamel: cream, a little warmer low down; the seal on the back of each door; one rust bloom at the door's foot
     p.vary(enamel, 0.025, 1.1, seed=3, warm=0.06)
-    seal = doors & p.facing((0, 1, 0), 0.8)
-    p.fill(seal, (0.46, 0.46, 0.48))
-    rust = doors & ~seal & (((x + 1.36) / 0.22) ** 2 + ((z - 0.40) / 0.08) ** 2 + 0.7 * jp.noise(p.P, 0.05, 4) < 1.0)
+    back = doors & p.facing((0, 1, 0), 0.8)                              # the seal: a grey band round each liner
+    near = lambda w, z0, z1: (np.abs(x) < w / 2 + 0.13) & (z > z0 - 0.13) & (z < z1 + 0.13)
+    seal = back & ((H.part(p, "Door") & near(CW, C0, C1)) | (H.part(p, "Freezer") & near(FW, F0, F1)))
+    p.fill(seal, (0.50, 0.50, 0.52))
+    rim = doors & ~back & (y > -DD + 0.05)                               # a door's edge falls into shadow where it meets the body
+    if rim.any():
+        k = np.clip((y[rim] + DD - 0.05) / (DD - D - 0.05), 0, 1)
+        p.colour[rim] = p.colour[rim] * (1 - 0.42 * k)[:, None]
+    gap = body & front & (np.abs(z - (SPLIT0 + SPLIT1) / 2) < 0.09)       # and the body between the two doors
+    p.tint(gap, (0.50, 0.44, 0.34), 0.55)
+    rust = doors & ~back & (((x + 1.36) / 0.22) ** 2 + ((z - 0.40) / 0.08) ** 2 + 0.7 * jp.noise(p.P, 0.05, 4) < 1.0)
     p.tint(rust, (0.62, 0.36, 0.16), 0.55)
     # the liner: clean white, a breath of blue towards the back
     p.vary(liner, 0.015, 0.8, seed=5)
-    p.tint(fridge, (0.86, 0.92, 0.98), 0.25)
+    p.tint(fridge, (0.88, 0.93, 0.98), 0.18)
     # the freezer box: frost, thickest round its mouth and in the corners
     if freezer.any():
         P = p.P[freezer]
@@ -194,15 +205,21 @@ def paint(p, c):
         p.colour[ice] = col
     crisp = H.part(p, "Crisper")                                         # the salad drawer: a paler band where its rim is thick
     p.tint(crisp & (z > 1.26), (1.0, 1.0, 1.0), 0.45)
-    chrome = H.part(p, "Shelf", "Door_Rail", "Door_Handle", "Freezer_Handle", "Freezer_Badge", "Hinge", "Door_ButterKnob")
-    jp.brushed(p, H.part(p, "Door_Handle", "Freezer_Handle", "Freezer_Badge", "Hinge"), axis=2, amount=0.08)
+    chrome = H.part(p, "Shelf", "Door_Rail", "Door_Handle", "Freezer_Handle", "Freezer_Badge", "Freezer_Strip", "Door_Hinge", "Freezer_Hinge", "Door_ButterKnob")
+    bright = H.part(p, "Door_Handle", "Freezer_Handle", "Freezer_Badge", "Freezer_Strip", "Door_Hinge", "Freezer_Hinge")
+    if bright.any():                                                     # chrome is painted by what it mirrors: sky above, the room below
+        n = p.N[bright]
+        t = np.clip(0.50 + 0.55 * n[:, 2] - 0.20 * np.abs(n[:, 0]) + 0.12 * (-n[:, 1]), 0, 1)
+        t = np.where(np.abs(n[:, 2] + 0.15) < 0.22, t * 0.55, t)          # the dark line of the horizon
+        lo, hi = np.array([0.30, 0.33, 0.38]), np.array([0.97, 0.98, 1.0])
+        p.colour[bright] = lo[None, :] + (hi - lo)[None, :] * t[:, None]
     H.jobs(p, c, "colour")
 
-    H.shade(p, occlusion=0.68, light=0.20, edge=0.12)
+    H.shade(p, occlusion=0.68, light=0.14, edge=0.12)
     p.edges(0.02, 0.30, mask=chrome)
 
     lit = H.lit(p)
     p.colour[lit] = p.base[lit]
     H.jobs(p, c, "lit")
     rest = ~lit
-    p.spill(H.part(p, "Lit_Bulb"), (1.0, 0.86, 0.60), radius=3.6, amount=0.45, onto=rest & (fridge | H.part(p, "Shelf", "Ledge", "Cover", "Control", "Crisper", "Dial")), points=300)
+    p.spill(H.part(p, "Lit_Bulb"), (1.0, 0.86, 0.60), radius=3.6, amount=0.60, onto=rest & (fridge | H.part(p, "Shelf", "Ledge", "Cover", "Control", "Crisper", "Dial")), points=300)

@@ -139,8 +139,8 @@ def make():
     # the cord between the two front legs, and three prints pegged to it
     cord = c.t(CORD, 0.40, 0.90)
     pts = [at_height(300.0, CORDZ), (0.56, -CORDY, CORDZ - SAG), (0.56, CORDY, CORDZ - SAG), at_height(60.0, CORDZ)]
-    for a, b in zip(pts, pts[1:]):
-        add("Cord", cord, v1.rod(a, b, 0.022, sides=6))
+    for k, (a, b) in enumerate(zip(pts, pts[1:])):                        # the level run a little thinner, so no facets share a plane at the bends
+        add("Cord", cord, v1.rod(a, b, 0.018 if k == 1 else 0.022, sides=6))
     for deg in (60.0, 300.0):                                             # two turns round each leg
         fr = leg(deg)
         dd = (ZT - CORDZ) / ZT * LEN
@@ -199,7 +199,7 @@ def paint(p, c):
     top = H.part(p, "Platform") & (nz > 0.7)                              # a cork pad where the camera sits
     px, py = np.abs(p.P[..., 0] + 0.02), np.abs(p.P[..., 1])
     pad = top & (np.maximum(px - 0.52, 0) ** 2 + np.maximum(py - 0.58, 0) ** 2 < 0.10 ** 2)
-    p.fill(pad, (0.74, 0.56, 0.36))
+    p.fill(pad, (0.72, 0.58, 0.42))
     p.vary(pad, 0.06, 0.5, seed=9, warm=0.04)
     crown = H.part(p, "Crown")
     for k, rgb in enumerate(STRIPE):                                     # the camera's stripe, round the crown
@@ -216,12 +216,12 @@ def paint(p, c):
     brass = H.part(p, "Brass*")
     if brass.any():                                                      # polished: bright where it looks up, a darker flank
         k = np.clip(0.5 + 0.5 * nz[brass], 0, 1)
-        p.colour[brass] = np.clip(p.colour[brass] * (0.74 + 0.36 * k)[:, None], 0, 1)
+        p.colour[brass] = np.clip(p.colour[brass] * (0.80 + 0.22 * k)[:, None], 0, 1)
     jp.ribs(p, H.part(p, "Brass_Knob", "Brass_Screw") & (np.abs(nz) < 0.6) & (z > 3.9), axis=0, pitch=0.035, colour=(0.42, 0.28, 0.08), amount=0.45)
     pictures(p, H.part(p, "Photos"))
     H.jobs(p, c, "colour")
 
     H.shade(p, occlusion=0.75, light=0.22, edge=0.10)
     p.edges(0.016, 0.34, mask=brass)
-    jp.gloss(p, brass, (0.35, -0.40, 0.85), power=9.0, amount=0.40)
+    jp.gloss(p, brass, (0.35, -0.40, 0.85), power=12.0, amount=0.22)
     jp.gloss(p, H.part(p, "Crown"), (0.35, -0.40, 0.85), power=18.0, amount=0.12, colour=(1.0, 1.0, 1.0))

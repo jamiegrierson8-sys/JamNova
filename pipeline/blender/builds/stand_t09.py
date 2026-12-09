@@ -38,7 +38,7 @@ BEACON = (0.52, 0.66)
 LEAK = math.radians(-44)                                         # where round the barrel the leak runs down
 ATTACH = {"Camera": dict(at=(0.0, 0.0, CAM), yaw=0.0, note="the camera's bottom centre; it looks along +X")}
 WITH = [dict(slug="camera-tier-09-v10", attach="Camera")]
-WEIGHTS = {"Barrel": 1.25, "Lid": 1.0, "Gauge": 1.8, "Links": 1.0, "Cradle": 0.9, "Foot": 0.5, "Lit_Beacon": 1.2, "NeonA_Hose": 0.3, "NeonA_Seam": 0.3, "NeonA_Puddle": 0.3, "GlassHose": 0.5}
+WEIGHTS = {"Barrel": 1.25, "Lid": 1.0, "Gauge": 1.8, "Links": 1.0, "Cradle": 0.9, "Foot": 0.5, "Lit_Beacon": 1.2, "NeonA_Hose": 0.15, "NeonA_Seam": 0.15, "NeonA_Puddle": 0.15, "GlassHose": 0.5}
 INFO = dict(tier=9, name="Hazard rig", category="camera stand", camera="camera-tier-09-v10",
             notes="A leaking waste barrel with a two-link clamp arm; the camera sits in the clawed cradle. STAND09_NeonGlowA is the fluid in the hose, the lid's seam and the puddle; STAND09_GlassPane is the hose's sleeve.")
 VIEWS = [("front right", (1.0, -0.8, 0.45)), ("back left", (-0.9, 0.9, 0.5)), ("side", (0.1, -1.0, 0.25)), ("above", (0.6, -0.5, 1.2))]
@@ -76,7 +76,7 @@ def make():
         prof += [(R, z - 0.07), (R + 0.055, z - 0.03), (R + 0.055, z + 0.03), (R, z + 0.07)]
     prof += [(R, RIM - 0.12), (R + 0.06, RIM - 0.08), (R + 0.06, RIM - 0.01), (R - 0.03, RIM), (R - 0.10, RIM - 0.04), (0.0, RIM - 0.04)]
     add("Barrel", haz, lathe(UP, 0, 0, prof, sides=28))
-    add("NeonA_Seam", neon, lathe(UP, 0, 0, [(R - 0.07, RIM - 0.05), (R - 0.07, LID + 0.01), (0.0, LID + 0.01)], sides=28))
+    add("NeonA_Seam", neon, lathe(UP, 0, 0, [(R - 0.07, RIM - 0.05), (R - 0.07, LID + 0.01)], sides=28))                # a band only: its ends are inside the rim and the lid
     add("Lid", haz, lathe(UP, 0, 0, [(R + 0.02, LID), (R + 0.09, LID + 0.02), (R + 0.09, LID + 0.09), (R + 0.01, LID + 0.12), (R - 0.14, LID + 0.10), (R - 0.22, LIDTOP), (0.0, LIDTOP + 0.03)], sides=28))
     for k in range(8):                                                   # the lid's bolts: long ones, down through lugs on the rim
         a = math.radians(22.5 + 45 * k)
