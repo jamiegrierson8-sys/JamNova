@@ -5,7 +5,8 @@
 -- Every group of the house that has placement points gets a Furnishings folder, so parking a group
 -- (House.setStage) parks its equipment with it. What a tier does not have yet is simply left out.
 -- The sources are the installed assets: workspace.CreatorHouse.<Family> and the approved desks, PCs
--- and cameras, which are only cloned, never changed.
+-- and cameras, which are only cloned, never changed. A kitchen is then dressed: kitchenware and an
+-- apple stand on the attach points of its counters, island and oven.
 return function(house, tier)
 	local root = workspace.CreatorHouse
 	local t = string.format("%02d", tier)
@@ -69,6 +70,28 @@ return function(house, tier)
 				end
 			end
 			F.Parent = group
+			-- kitchenware and a food on the attach points of what now stands here
+			local function piece(n)
+				for _, set in ipairs(root:FindFirstChild("Kitchenware") and root.Kitchenware:GetChildren() or {}) do
+					if set:FindFirstChild(n) then return set[n] end
+				end
+			end
+			local function on(host, point, src, turn, shift)
+				local at = host and host:FindFirstChild(point, true)
+				if not (at and at:IsA("Attachment") and src) then return nil end
+				return put(src, at.WorldCFrame * CFrame.new(shift or Vector3.zero) * CFrame.Angles(0, math.rad(turn or 0), 0), "Ware_" .. src.Name)
+			end
+			local board = on(F:FindFirstChild("Counter_Prep"), "Board", piece("Board"))
+			on(board, "On_Board", from("Foods", "food-apple-v1"))
+			on(F:FindFirstChild("Counter_Prep"), "Board", piece("Knife"), -20, Vector3.new(1.9, 0, 0.2))
+			on(F:FindFirstChild("Counter_Sink"), "Drainer", piece("PlateStack"))
+			on(F:FindFirstChild("Counter_Straight"), "Work", piece("Kettle"), 25, Vector3.new(0.9, 0, 0.5))
+			on(F:FindFirstChild("Counter_Straight"), "Work", piece("Toaster"), 0, Vector3.new(-1.1, 0, 0.5))
+			on(F:FindFirstChild("Island"), "Work1", piece("Bowl"))
+			on(F:FindFirstChild("Island"), "Work2", piece("Scales"))
+			local pan = on(F:FindFirstChild("Oven"), "Pan3", piece("Saucepan"), 140)
+			on(pan, "Lid", piece("Lid"))
+			on(F:FindFirstChild("Oven"), "Pan2", piece("FryingPan"), -35)
 		end
 	end
 	return placed
