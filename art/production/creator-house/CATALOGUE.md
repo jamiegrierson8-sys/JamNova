@@ -6,7 +6,7 @@ origin; in its Roblox Model, (x, y, z) here is (-x, z, y) and the front faces th
 `mesh | texture` on the personal account; every asset is installed in the private test place under
 `Workspace.CreatorHouse.<Family>.<slug>`.
 
-Uploaded batches: creator-house-proto-1 = 134463038646503, creator-house-chairs-1 = 94379829643001, creator-house-stands-1 = 80252780350028, creator-house-kit-1 = 72799042379293, creator-house-kitchen-1 = 79389866543552, creator-house-rooms-1 = 103456785903193, creator-house-kitchen-2 = 105138970963652, creator-house-kitchenware-1 = 85772450197578, creator-house-foods-1 = 119921987582376, creator-house-rooms-2 = 100570151705829.
+Uploaded batches: creator-house-proto-1 = 134463038646503, creator-house-chairs-1 = 94379829643001, creator-house-stands-1 = 80252780350028, creator-house-kit-1 = 72799042379293, creator-house-kitchen-1 = 79389866543552, creator-house-rooms-1 = 103456785903193, creator-house-kitchen-2 = 105138970963652, creator-house-kitchenware-1 = 85772450197578, creator-house-foods-1 = 119921987582376, creator-house-rooms-2 = 100570151705829, creator-house-kitchen-3 = 88254769882859, creator-house-kitchen-4 = 86387488712690.
 
 ## Chairs
 
@@ -390,6 +390,134 @@ Uploaded batches: creator-house-proto-1 = 134463038646503, creator-house-chairs-
 | Pan3 | (-0.8, -0.88, 3.23) | 0 | on a cooking zone of the hob |
 | Pan4 | (0.8, -0.88, 3.23) | 0 | on a cooking zone of the hob |
 
+### oven-tier-05-v1 — Creator's range and copper hood
+
+- tier 5; size 3.86 x 2.85 x 8; 3812 triangles; texture 1024; in Roblox
+- slot: 4.0 x 2.6; hob at 3.20; hood from 6.0 to 8.0
+- notes: OVEN05_Door turns about the x axis at its bottom edge (0 to 84 degrees). The cavity is 3.0 wide, 2.2 deep, 1.42 high. The hood (3.84 wide, 1.9 deep) hangs on the tiled back; pans on the back burners have 2.7 clear under it.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| OVEN05 | main | 3313 |  | 127046642082299 \| 118079203411548 |
+| OVEN05_Door | moving | 499 | hinge at (0, -2.66, 1.04) about (1, 0, 0), 0 to 84 degrees | 80780122602859 \| 118079203411548 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Tray | (0, -1.45, 1.53) | 0 | a tray's middle, on the rack |
+| Tray2 | (0, -1.45, 2.11) | 0 | a second tray, slid onto the upper runners |
+| Food | (0, -1.45, 1.56) | 0 | food standing on the rack |
+| Pan1 | (-0.88, -1.92, 3.305) | 0 | on a burner's grate |
+| Pan2 | (0.88, -1.92, 3.305) | 0 | on a burner's grate |
+| Pan3 | (-0.88, -0.9, 3.305) | 0 | on a burner's grate |
+| Pan4 | (0.88, -0.9, 3.305) | 0 | on a burner's grate |
+
+### oven-tier-06-v1 — Chef's six-burner range
+
+- tier 6; size 3.96 x 2.841 x 6.3; 5401 triangles; texture 1024; in Roblox
+- slot: 4.0 x 2.6; grates at 3.20; shelf at 5.45, 6.3 with its pots
+- notes: OVEN06_Door turns about the x axis at its bottom edge (0 to 84 degrees). The cavity is 3.0 wide, 2.2 deep, 1.52 high, with racks at three heights. Six burners: Pan1 to Pan4 are the four corner burners (front left, front right, back left, back right, as the other tiers), Pan5 and Pan6 the middle pair. The salamander's underside is 1.4 above the grates.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| OVEN06 | main | 4837 |  | 120371622163741 \| 136426169371339 |
+| OVEN06_Door | moving | 564 | hinge at (0, -2.65, 0.94) about (1, 0, 0), 0 to 84 degrees | 76479273918869 \| 136426169371339 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Tray | (0, -1.45, 1.51) | 0 | a tray's middle, on the middle rack |
+| Tray2 | (0, -1.45, 2.05) | 0 | a second tray, on the upper rack |
+| Food | (0, -1.45, 1.54) | 0 | food standing on the middle rack |
+| Pan1 | (-1.26, -1.92, 3.205) | 0 | on a burner's grate |
+| Pan2 | (1.26, -1.92, 3.205) | 0 | on a burner's grate |
+| Pan3 | (-1.26, -0.84, 3.205) | 0 | on a burner's grate |
+| Pan4 | (1.26, -0.84, 3.205) | 0 | on a burner's grate |
+| Pan5 | (0, -1.92, 3.205) | 0 | on a burner's grate (a middle burner) |
+| Pan6 | (0, -0.84, 3.205) | 0 | on a burner's grate (a middle burner) |
+
+### oven-tier-07-v1 — Cast-iron range cooker
+
+- tier 7; size 3.98 x 2.863 x 7.264; 5816 triangles; texture 1024; in Roblox
+- slot: 4.0 x 2.6; hob at 3.20; shelf at 5.0, flue to 7.2
+- notes: OVEN07_Door turns about the vertical axis at its right edge (0 to 95 degrees). The oven is 2.62 wide, 2.2 deep, 1.72 high, its middle 0.5 right of the cooker's.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| OVEN07 | main | 5094 |  | 96337288445198 \| 90964228365130 |
+| OVEN07_Door | moving | 722 | hinge at (1.87, -2.66, 0) about (0, 0, 1), 0 to 95 degrees | 97188176565559 \| 90964228365130 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Tray | (0.5, -1.45, 1.23) | 0 | a tray's middle, on the rack |
+| Tray2 | (0.5, -1.45, 1.89) | 0 | a second tray, slid onto the upper runners |
+| Food | (0.5, -1.45, 1.26) | 0 | food standing on the rack |
+| Pan1 | (-0.8, -1.92, 3.26) | 0 | on a cast plate |
+| Pan2 | (0.8, -1.92, 3.26) | 0 | on a cast plate |
+| Pan3 | (-0.8, -0.92, 3.26) | 0 | on a cast plate |
+| Pan4 | (0.8, -0.92, 3.26) | 0 | on a cast plate |
+
+### oven-tier-08-v1 — Double oven tower
+
+- tier 8; size 4 x 2.78 x 7; 4514 triangles; texture 1024; in Roblox
+- slot: 4.0 x 2.6; hob at 3.20; the upper oven's block from 4.50 to 7.05
+- notes: OVEN08_Door (the lower oven) turns about the x axis at its bottom edge (0 to 84 degrees). The cavity is 3.0 wide, 2.2 deep, 1.48 high. Four cooking zones on the hob; the two at the back lie under the upper block (1.3 clear). The upper oven does not open.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| OVEN08 | main | 4200 |  | 85262658104017 \| 117892707151736 |
+| OVEN08_Door | moving | 314 | hinge at (0, -2.54, 0.88) about (1, 0, 0), 0 to 84 degrees | 81677983370889 \| 117892707151736 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Tray | (0, -1.35, 1.53) | 0 | a tray's middle, on the rack of the lower oven |
+| Food | (0, -1.35, 1.56) | 0 | food standing on the rack |
+| Pan1 | (-0.8, -1.72, 3.23) | 0 | on a cooking zone of the hob |
+| Pan2 | (0.8, -1.72, 3.23) | 0 | on a cooking zone of the hob |
+| Pan3 | (-0.8, -0.88, 3.23) | 0 | on a cooking zone of the hob |
+| Pan4 | (0.8, -0.88, 3.23) | 0 | on a cooking zone of the hob |
+
+### oven-tier-09-v1 — Pod oven with a floating glass hob
+
+- tier 9; size 3.92 x 2.816 x 4.53; 2865 triangles; texture 1024; in Roblox
+- slot: 4.0 x 2.6; hob at 3.20; read-out to 4.52
+- notes: OVEN09_Door turns about the x axis at its bottom edge (0 to 84 degrees). The chamber is 3.0 wide, 2.2 deep, 1.22 high. OVEN09_NeonGlowA is the band of light under the hob, the four rings and the line under the pod; OVEN09_GlassPane is the read-out.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| OVEN09 | main | 1170 |  | 73365627215064 \| 105565392509947 |
+| OVEN09_Door | moving | 930 | hinge at (0, -2.66, 0.59) about (1, 0, 0), 0 to 84 degrees | 92429674886619 \| 105565392509947 |
+| OVEN09_GlassPane | glass | 12 | transparency 0.35 | 117294515476455 \| 105565392509947 |
+| OVEN09_NeonGlowA | neon | 753 | Neon, colour (60, 228, 250) | 87216831021290 \| none |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Tray | (0, -1.45, 1.25) | 0 | a tray's middle, on the rack |
+| Food | (0, -1.45, 1.28) | 0 | food standing on the rack |
+| Pan1 | (-0.92, -1.86, 3.22) | 0 | on a ring of the glass hob |
+| Pan2 | (0.92, -1.86, 3.22) | 0 | on a ring of the glass hob |
+| Pan3 | (-0.92, -0.86, 3.22) | 0 | on a ring of the glass hob |
+| Pan4 | (0.92, -0.86, 3.22) | 0 | on a ring of the glass hob |
+
+### oven-tier-10-v1 — Captive-sun oven
+
+- tier 10; size 3.86 x 2.805 x 7.03; 6777 triangles; texture 1024; in Roblox
+- slot: 4.0 x 2.6; hob at 3.20; armillary to 6.9
+- notes: OVEN10_Door (a round porthole) turns about the vertical axis at its right edge (0 to 100 degrees). The chamber is 2.7 wide, 2.1 deep, 2.41 high behind a round opening 2.36 across. OVEN10_NeonGlowA is the star in the chamber, the cores of the four rings and the armillary's sun.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| OVEN10 | main | 4675 |  | 86394143319112 \| 79025448456218 |
+| OVEN10_Door | moving | 1733 | hinge at (1.49, -2.59, 0) about (0, 0, 1), 0 to 100 degrees | 99831267601921 \| 79025448456218 |
+| OVEN10_NeonGlowA | neon | 369 | Neon, colour (255, 190, 80) | 112017944908214 \| none |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Tray | (0, -1.32, 1.45) | 0 | a tray's middle, on the rack |
+| Food | (0, -1.32, 1.48) | 0 | food standing on the rack |
+| Pan1 | (-0.9, -1.98, 3.24) | 0 | on an orbit ring |
+| Pan2 | (0.9, -1.98, 3.24) | 0 | on an orbit ring |
+| Pan3 | (-0.9, -1.06, 3.24) | 0 | on an orbit ring |
+| Pan4 | (0.9, -1.06, 3.24) | 0 | on an orbit ring |
+
 ## Fridges
 
 ### fridge-tier-01-v1 — Hand-me-down fridge
@@ -482,6 +610,148 @@ Uploaded batches: creator-house-proto-1 = 134463038646503, creator-house-chairs-
 | Door2 | (0, -2.16, 4.9) | 0 | in a bin of FRIDGE04_Door (given with the door shut; it moves with the door) |
 | Door3 | (0, -2.16, 6) | 0 | in a bin of FRIDGE04_Door (given with the door shut; it moves with the door) |
 | Freezer | (0.45, -1.3, 1.412) | 0 | on the freezer's shelf; 0.8 clear |
+
+### fridge-tier-05-v1 — Creator's French-door fridge
+
+- tier 5; size 3.84 x 2.8 x 8.361; 2256 triangles; texture 1024; in Roblox
+- slot: 4.0 x 2.9; 7.6 tall (8.3 with what stands on it)
+- notes: FRIDGE05_Door (right) and FRIDGE05_Freezer (lower) turn about the vertical axis at their right edge, FRIDGE05_DoorL (left, with the screen) at its left edge about the axis pointing down, each 0 to 100 degrees. Inside 3.2 wide, 2.05 deep; three glass shelves and the glass over the salad drawers. Door1 to Door3 are bins of the right-hand door.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| FRIDGE05 | main | 754 |  | 90564577171705 \| 129876846924062 |
+| FRIDGE05_DoorL | moving | 752 | hinge at (-1.83, -2.44, 0) about (0, 0, -1), 0 to 100 degrees | 126662639655563 \| 129876846924062 |
+| FRIDGE05_Door | moving | 474 | hinge at (1.83, -2.44, 0) about (0, 0, 1), 0 to 100 degrees | 82444570958947 \| 129876846924062 |
+| FRIDGE05_Freezer | moving | 276 | hinge at (1.83, -2.44, 0) about (0, 0, 1), 0 to 100 degrees | 86116541824191 \| 129876846924062 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Shelf1 | (0, -1.16, 4.462) | 0 | on a glass shelf; 3.1 wide, 1.5 deep, 0.9 clear |
+| Shelf2 | (0, -1.16, 5.412) | 0 | on a glass shelf; 3.1 wide, 1.5 deep, 0.9 clear |
+| Shelf3 | (0, -1.16, 6.362) | 0 | on a glass shelf; 3.1 wide, 1.5 deep, 0.9 clear |
+| Crisper | (0, -1.16, 3.512) | 0 | on the glass over the salad drawers; 0.9 clear |
+| Door1 | (0.86, -2.16, 3.8) | 0 | in a bin of FRIDGE05_Door, the right-hand door (given with the door shut; it moves with the door) |
+| Door2 | (0.86, -2.16, 4.9) | 0 | in a bin of FRIDGE05_Door, the right-hand door (given with the door shut; it moves with the door) |
+| Door3 | (0.86, -2.16, 6) | 0 | in a bin of FRIDGE05_Door, the right-hand door (given with the door shut; it moves with the door) |
+| Freezer | (0.45, -1.3, 1.412) | 0 | on the freezer's shelf; 0.8 clear |
+
+### fridge-tier-06-v1 — Chef's glass-door reach-in
+
+- tier 6; size 3.72 x 2.792 x 7.946; 1974 triangles; texture 1024; in Roblox
+- slot: 4.0 x 2.9; 7.95 tall
+- notes: FRIDGE06_Door (the upper door's steel frame and wire racks), FRIDGE06_DoorGlass (its glass, see-through, the same hinge) and FRIDGE06_Freezer (the lower door) turn about the vertical axis at their right edge (0 to 100 degrees); turn Door and DoorGlass together. Inside 3.2 wide, 2.05 deep; three wire shelves and the shelf over the crates. The read-out shows 3 (fridge) and -18 (freezer).
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| FRIDGE06 | main | 1220 |  | 136798435087317 \| 130126546354324 |
+| FRIDGE06_Door | moving | 506 | hinge at (1.84, -2.44, 0) about (0, 0, 1), 0 to 100 degrees | 139312526348858 \| 130126546354324 |
+| FRIDGE06_Freezer | moving | 236 | hinge at (1.84, -2.44, 0) about (0, 0, 1), 0 to 100 degrees | 108826952597638 \| 130126546354324 |
+| FRIDGE06_DoorGlass | moving | 12 | hinge at (1.84, -2.44, 0) about (0, 0, 1), 0 to 100 degrees transparency 0.7 | 82668728399975 \| 130126546354324 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Shelf1 | (0, -1.16, 4.372) | 0 | on a wire shelf; 3.1 wide, 1.5 deep, 0.9 clear |
+| Shelf2 | (0, -1.16, 5.312) | 0 | on a wire shelf; 3.1 wide, 1.5 deep, 0.9 clear |
+| Shelf3 | (0, -1.16, 6.252) | 0 | on a wire shelf; 3.1 wide, 1.5 deep, 0.9 clear |
+| Crisper | (0, -1.16, 3.432) | 0 | on the shelf over the crates; 0.9 clear |
+| Door1 | (0, -2.19, 3.3) | 0 | in a wire rack of FRIDGE06_Door (given with the door shut; it moves with the door) |
+| Door2 | (0, -2.19, 4.5) | 0 | in a wire rack of FRIDGE06_Door (given with the door shut; it moves with the door) |
+| Door3 | (0, -2.19, 5.7) | 0 | in a wire rack of FRIDGE06_Door (given with the door shut; it moves with the door) |
+| Freezer | (0.45, -1.3, 1.632) | 0 | on the freezer's shelf; 0.8 clear |
+
+### fridge-tier-07-v1 — Larder fridge with a wine rack
+
+- tier 7; size 3.96 x 2.84 x 8.415; 4574 triangles; texture 1024; in Roblox
+- slot: 4.0 x 2.9; 7.8 tall (8.4 with its hamper)
+- notes: FRIDGE07_Door turns about the vertical axis at its right edge (0 to 100 degrees). Inside 3.2 wide, 2.05 deep; three glass shelves, the glass over the drawers and an ice box at the top. The wine rack under the door is fixed behind one pane (FRIDGE07_GlassPane).
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| FRIDGE07 | main | 3511 |  | 104493653465509 \| 103440467549729 |
+| FRIDGE07_Door | moving | 1051 | hinge at (1.84, -2.44, 0) about (0, 0, 1), 0 to 100 degrees | 113216339348481 \| 103440467549729 |
+| FRIDGE07_GlassPane | glass | 12 | transparency 0.62 | 121660604237787 \| 103440467549729 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Shelf1 | (0, -1.16, 3.632) | 0 | on a glass shelf; 3.1 wide, 1.5 deep, 0.9 clear |
+| Shelf2 | (0, -1.16, 4.572) | 0 | on a glass shelf; 3.1 wide, 1.5 deep, 0.9 clear |
+| Shelf3 | (0, -1.16, 5.512) | 0 | on a glass shelf; 3.1 wide, 1.5 deep, 0.9 clear |
+| Crisper | (0, -1.16, 2.692) | 0 | on the glass over the drawers; 0.9 clear |
+| Door1 | (0, -2.16, 3) | 0 | in a bin of FRIDGE07_Door (given with the door shut; it moves with the door) |
+| Door2 | (0, -2.16, 4.1) | 0 | in a bin of FRIDGE07_Door (given with the door shut; it moves with the door) |
+| Door3 | (0, -2.16, 5.2) | 0 | in a bin of FRIDGE07_Door (given with the door shut; it moves with the door) |
+| Freezer | (0.45, -1.3, 6.452) | 0 | in the ice box at the top; 0.8 clear |
+
+### fridge-tier-08-v1 — Bronze-glass column fridge
+
+- tier 8; size 3.9 x 2.82 x 7.9; 3978 triangles; texture 1024; in Roblox
+- slot: 4.0 x 2.9; 7.9 tall
+- notes: FRIDGE08_Door (the gold frame, upper) and FRIDGE08_DoorGlass (its see-through bronze pane) turn together about the vertical axis at their right edge (0 to 100 degrees): move the pane with the door. FRIDGE08_Freezer (lower, fluted walnut) is the champagne cellar's door, hinged the same way. Inside 3.2 wide, 2.05 deep; three glass shelves and the glass over the drawers.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| FRIDGE08 | main | 2579 |  | 131347960029344 \| 123155953168269 |
+| FRIDGE08_Door | moving | 799 | hinge at (1.82, -2.44, 0) about (0, 0, 1), 0 to 100 degrees | 88909950297631 \| 123155953168269 |
+| FRIDGE08_Freezer | moving | 540 | hinge at (1.82, -2.44, 0) about (0, 0, 1), 0 to 100 degrees | 101213533459656 \| 123155953168269 |
+| FRIDGE08_DoorGlass | moving | 60 | hinge at (1.82, -2.44, 0) about (0, 0, 1), 0 to 100 degrees transparency 0.55 | 83147802304915 \| 123155953168269 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Shelf1 | (0, -1.16, 4.462) | 0 | on a glass shelf; 3.1 wide, 1.5 deep, 0.9 clear |
+| Shelf2 | (0, -1.16, 5.412) | 0 | on a glass shelf; 3.1 wide, 1.5 deep, 0.9 clear |
+| Shelf3 | (0, -1.16, 6.362) | 0 | on a glass shelf; 3.1 wide, 1.5 deep, 0.9 clear |
+| Crisper | (0, -1.16, 3.512) | 0 | on the glass over the drawers; 0.9 clear |
+| Door1 | (0, -2.16, 3.8) | 0 | in a gold bin of FRIDGE08_Door (given with the door shut; it moves with the door) |
+| Door2 | (0, -2.16, 4.9) | 0 | in a gold bin of FRIDGE08_Door (given with the door shut; it moves with the door) |
+| Door3 | (0, -2.16, 6) | 0 | in a gold bin of FRIDGE08_Door (given with the door shut; it moves with the door) |
+| Freezer | (0.55, -1.3, 1.412) | 0 | on the cellar's glass shelf, right of the ice; 0.8 clear |
+
+### fridge-tier-09-v1 — Cryo capsule fridge
+
+- tier 9; size 3.7 x 2.785 x 8.3; 3507 triangles; texture 1024; in Roblox
+- slot: 4.0 x 2.9; 8.30 tall
+- notes: FRIDGE09_Door (the hoop and its bins) and FRIDGE09_GlassDoor (its see-through canopy) turn together about the vertical axis at x = 1.62 (0 to 95 degrees). Inside 2.9 wide, 2.0 deep: the glass over two drawers, three frosted shelves, a cryo box in the head.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| FRIDGE09 | main | 1865 |  | 138950022228550 \| 70649892992755 |
+| FRIDGE09_Door | moving | 1106 | hinge at (1.62, -2.47, 0) about (0, 0, 1), 0 to 95 degrees | 71801797169024 \| 70649892992755 |
+| FRIDGE09_GlassDoor | moving | 428 | hinge at (1.62, -2.47, 0) about (0, 0, 1), 0 to 95 degrees transparency 0.5 | 109751842829044 \| 70649892992755 |
+| FRIDGE09_NeonGlowA | neon | 108 | Neon, colour (60, 228, 250) | 94811349517306 \| none |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Shelf1 | (0, -1.16, 2.962) | 0 | on a frosted shelf; 2.8 wide, 1.4 deep, 0.9 clear |
+| Shelf2 | (0, -1.16, 3.962) | 0 | on a frosted shelf; 2.8 wide, 1.4 deep, 0.9 clear |
+| Shelf3 | (0, -1.16, 4.962) | 0 | on a frosted shelf; 2.8 wide, 1.4 deep, 0.9 clear |
+| Crisper | (0, -1.16, 1.962) | 0 | on the glass over the drawers; 0.9 clear |
+| Door1 | (0, -2.22, 2.25) | 0 | in a bin of FRIDGE09_Door (given with the door shut; it moves with the door) |
+| Door2 | (0, -2.22, 3.35) | 0 | in a bin of FRIDGE09_Door (given with the door shut; it moves with the door) |
+| Door3 | (0, -2.22, 4.45) | 0 | in a bin of FRIDGE09_Door (given with the door shut; it moves with the door) |
+| Freezer | (0.3, -1.3, 5.962) | 0 | in the cryo box in the head; 0.75 clear |
+
+### fridge-tier-10-v1 — Nebula vault fridge
+
+- tier 10; size 3.77 x 2.865 x 8.46; 4369 triangles; texture 1024; in Roblox
+- slot: 4.0 x 2.9; 7.85 tall (8.4 with its star)
+- notes: FRIDGE10_Door turns about the vertical axis at its right edge (0 to 100 degrees). Inside 3.1 wide, 2.0 deep: three glass shelves, the glass over the salad drawers, and the freezer's shelf at the bottom. FRIDGE10_NeonGlowA is the crescent lamp on the back wall.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| FRIDGE10 | main | 1168 |  | 82003288998625 \| 131151781185135 |
+| FRIDGE10_Door | moving | 3153 | hinge at (1.83, -2.4, 0) about (0, 0, 1), 0 to 100 degrees | 100343793186036 \| 131151781185135 |
+| FRIDGE10_NeonGlowA | neon | 48 | Neon, colour (196, 230, 255) | 85174196379221 \| none |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Shelf1 | (0, -1.2, 3.982) | 0 | on a glass shelf; 3.0 wide, 1.45 deep, 0.9 clear |
+| Shelf2 | (0, -1.2, 5.032) | 0 | on a glass shelf; 3.0 wide, 1.45 deep, 0.9 clear |
+| Shelf3 | (0, -1.2, 6.082) | 0 | on a glass shelf; 3.0 wide, 1.45 deep, 0.9 clear |
+| Crisper | (0, -1.2, 2.932) | 0 | on the glass over the salad drawers; 0.95 clear |
+| Door1 | (0, -2.12, 3.25) | 0 | in a bin of FRIDGE10_Door (given with the door shut; it moves with the door) |
+| Door2 | (0, -2.12, 4.45) | 0 | in a bin of FRIDGE10_Door (given with the door shut; it moves with the door) |
+| Door3 | (0, -2.12, 5.65) | 0 | in a bin of FRIDGE10_Door (given with the door shut; it moves with the door) |
+| Freezer | (0, -1.2, 1.262) | 0 | on the freezer's shelf, under the frosted pane; 0.8 clear |
 
 ## Counter collections and islands
 
@@ -641,6 +911,244 @@ Uploaded batches: creator-house-proto-1 = 134463038646503, creator-house-chairs-
 | Work1 | (-2.4, 0, 3.2) | 0 | the work place left of the bowl; 3.0 x 3.2 clear |
 | Work2 | (2.4, 0, 3.2) | 0 | the work place right of the bowl; 3.0 x 3.2 clear |
 | Shelf | (0, -0.8, 1.62) | 0 | the shelf in the open niche; 1.4 wide, 1.4 deep, 1.2 clear |
+
+### counter-tier-05-v1 — Creator's kitchen units
+
+- tier 5; size 36.879 x 2.783 x 6.404; 4043 triangles; texture 1024; in Roblox
+- slot: modules 4.0 x 2.6 (corner 2.6 x 2.6, end 1.3 x 2.6); worktop at 3.20; tiles and a lit ledge to 4.50
+- notes: Six modules, each its own mesh with its own placement point. The corner's two open sides face -Y and +X (a wall on its left). Every module carries its strip of light under the ledge (painted lit). The main mesh COUNTER05 is a wall piece, a clapperboard recipe slate 2.4 x 1.9, drawn 5 studs to the left of the origin with its middle 5.0 above the floor.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| COUNTER05 | main | 110 |  | 79580453572485 \| 132437918797865 |
+| COUNTER05_Corner | module | 90 | module, placement point (22.7, 0, 0) | 137109970511218 \| 132437918797865 |
+| COUNTER05_Drawers | module | 684 | module, placement point (6, 0, 0) | 90133378897763 \| 132437918797865 |
+| COUNTER05_End | module | 715 | module, placement point (30, 0, 0) | 71898245054878 \| 132437918797865 |
+| COUNTER05_Prep | module | 723 | module, placement point (18, 0, 0) | 93328776892946 \| 132437918797865 |
+| COUNTER05_Sink | module | 915 | module, placement point (12, 0, 0) | 131655259859707 \| 132437918797865 |
+| COUNTER05_Straight | module | 806 | module, placement point (0, 0, 0) | 88522953544163 \| 132437918797865 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Board | (18, -1.06, 3.216) | 0 | COUNTER05_Prep: a chopping board (2.6 x 1.7), on the walnut block |
+| Bowl | (11.28, -1.43, 2.4) | 0 | COUNTER05_Sink: the bowl's floor (1.95 x 1.85 inside) |
+| Drainer | (13.15, -1.35, 3.2) | 0 | COUNTER05_Sink: the routed drainer (1.4 x 1.7) |
+| Work | (0, -1.35, 3.2) | 0 | COUNTER05_Straight: the middle of its worktop |
+
+### island-tier-05-v1 — Creator's island and overhead rig
+
+- tier 5; size 7.9 x 3.545 x 6.45; 2858 triangles; texture 1024; in Roblox
+- slot: 8.0 x 3.6; top at 3.20; the rig reaches 6.45
+- notes: Finished all round; the top overhangs 0.8 at the back for stools. The rig's pole stands at the middle of the back edge and its ring light (painted lit) hangs 2.5 above the middle of the top; Work1 and Work2 are clear of it.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| ISLAND05 | main | 2858 |  | 116172810559165 \| 79487848830674 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Work1 | (-2.4, 0, 3.2) | 0 | the left half of the top (2.6 x 3.3 clear) |
+| Work2 | (2.4, 0, 3.2) | 0 | the right half of the top (2.6 x 3.3 clear) |
+| Shelf | (0.52, -0.7, 1.632) | 0 | the free half of the middle shelf; 1.1 wide, 1.2 clear |
+
+### counter-tier-06-v1 — Chef's steel tables
+
+- tier 6; size 37.35 x 2.793 x 6.34; 5687 triangles; texture 1024; in Roblox
+- slot: modules 4.0 x 2.6 (corner 2.6 x 2.6, end 1.3 x 2.6); worktop at 3.20
+- notes: Six modules, each its own mesh with its own placement point. The corner's two open sides face -Y and +X (a wall on its left). The sink's pre-rinse tap rises to 5.55. The prep counter's read-out shows 4. The main mesh COUNTER06 is a wall rack (a steel shelf over a magnet strip of knives), 3.4 wide, from 4.0 to 6.4 above the floor, drawn 5 studs to the left of the origin.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| COUNTER06 | main | 1222 |  | 122011947796966 \| 114944811832350 |
+| COUNTER06_Corner | module | 62 | module, placement point (22.7, 0, 0) | 95504054803778 \| 114944811832350 |
+| COUNTER06_Drawers | module | 314 | module, placement point (6, 0, 0) | 73363776281023 \| 114944811832350 |
+| COUNTER06_End | module | 1580 | module, placement point (30, 0, 0) | 87554411274603 \| 114944811832350 |
+| COUNTER06_Prep | module | 701 | module, placement point (18, 0, 0) | 89366470145238 \| 114944811832350 |
+| COUNTER06_Sink | module | 1102 | module, placement point (12, 0, 0) | 114947980513117 \| 114944811832350 |
+| COUNTER06_Straight | module | 706 | module, placement point (0, 0, 0) | 137772236953780 \| 114944811832350 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Board | (18, -1.62, 3.216) | 0 | COUNTER06_Prep: a chopping board (2.6 x 1.7), on the maple board |
+| Bowl | (11.28, -1.28, 2.2) | 0 | COUNTER06_Sink: the bowl's floor (1.95 x 1.65 inside, 1.0 deep) |
+| Drainer | (13.15, -1.35, 3.2) | 0 | COUNTER06_Sink: the ribbed drainer (1.4 x 1.7) |
+| Work | (0, -1.35, 3.2) | 0 | COUNTER06_Straight: the middle of its worktop |
+| Rack | (-3.75, -0.42, 5.55) | 0 | COUNTER06 (the wall rack): the free end of its shelf |
+
+### island-tier-06-v1 — Chef's pass with heat lamps
+
+- tier 6; size 7.93 x 3.5 x 5.95; 4311 triangles; texture 1024; in Roblox
+- slot: 8.0 x 3.6; top at 3.20; the lamp rail to 5.95
+- notes: 7.93 x 3.5, finished all round: three enamel drawers to -Y (they do not open), open shelves either side, the pass to +Y. A goalpost at y = 0.45 carries four heat lamps (painted lit; their rims at 4.74, the bulbs to 4.63) and the order tickets. Work1 is on a maple board 0.012 proud of the steel.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| ISLAND06 | main | 4311 |  | 88133281843413 \| 74179550610718 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Work1 | (-2.4, 0, 3.212) | 0 | the left work place, on the maple board (2.7 x 2.4); 2.9 x 3.2 clear, 1.4 under the lamps |
+| Work2 | (2.4, 0, 3.2) | 0 | the right work place, on steel; 2.9 x 3.2 clear, 1.4 under the lamps |
+| Shelf | (2.75, 0, 1.92) | 0 | the upper right shelf's free end; 1.7 wide, 3.0 deep, 0.9 clear |
+
+### counter-tier-07-v1 — Artisan kitchen units
+
+- tier 7; size 37 x 2.71 x 6.433; 6530 triangles; texture 1024; in Roblox
+- slot: modules 4.0 x 2.6 (corner 2.6 x 2.6, end 1.3 x 2.6); worktop at 3.20
+- notes: Six modules, each its own mesh with its own placement point. The corner's two open sides face -Y and +X (a wall on its left). The sink's ceramic apron stands 0.13 proud of the doors. The main mesh COUNTER07 is a wall shelf with hanging copper pans, 2.7 wide, drawn 5 studs to the left of the origin, its shelf 5.7 above the floor and its pans hanging down to 4.4.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| COUNTER07 | main | 1342 |  | 126306109312838 \| 102656911485830 |
+| COUNTER07_Corner | module | 572 | module, placement point (22.7, 0, 0) | 74905112699225 \| 102656911485830 |
+| COUNTER07_Drawers | module | 690 | module, placement point (6, 0, 0) | 107609163612979 \| 102656911485830 |
+| COUNTER07_End | module | 966 | module, placement point (30, 0, 0) | 140154987917232 \| 102656911485830 |
+| COUNTER07_Prep | module | 816 | module, placement point (18, 0, 0) | 108530675138803 \| 102656911485830 |
+| COUNTER07_Sink | module | 1286 | module, placement point (12, 0, 0) | 116913364062506 \| 102656911485830 |
+| COUNTER07_Straight | module | 858 | module, placement point (0, 0, 0) | 81840989699212 \| 102656911485830 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Board | (18, -1.06, 3.216) | 0 | COUNTER07_Prep: a chopping board (2.6 x 1.7), on the walnut block |
+| Bowl | (11.27, -1.66, 2.4) | 0 | COUNTER07_Sink: the bowl's floor (1.96 x 1.70 inside) |
+| Drainer | (13.2, -1.35, 3.2) | 0 | COUNTER07_Sink: the drainer fluted into the marble (1.4 x 1.7) |
+| Work | (0, -1.35, 3.2) | 0 | COUNTER07_Straight: the middle of its worktop |
+
+### island-tier-07-v1 — Marble baker's table
+
+- tier 7; size 7.9 x 3.5 x 3.65; 4657 triangles; texture 1024; in Roblox
+- slot: 8.0 x 3.6; top at 3.20
+- notes: 7.9 x 3.5, finished all round, open under the frame: four turned legs and a slatted shelf at 0.90. The drawers face -Y and do not open. A cloth hangs on the brass rail of the +X end.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| ISLAND07 | main | 4657 |  | 91938530295910 \| 136057135551478 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Work1 | (-2.4, 0, 3.2) | 0 | the work place left of the bowl; 3.0 x 3.2 clear |
+| Work2 | (2.4, 0, 3.2) | 0 | the work place right of the bowl; 3.0 x 3.2 clear |
+| Shelf | (-0.2, 0, 0.9) | 0 | on the slatted shelf between the basket and the sack; 1.4 wide, 2.2 deep, 1.5 clear |
+
+### counter-tier-08-v1 — Penthouse kitchen units
+
+- tier 8; size 36.862 x 2.632 x 6.65; 6133 triangles; texture 1024; in Roblox
+- slot: modules 4.0 x 2.6 (corner 2.6 x 2.6, end 1.3 x 2.6); worktop at 3.20
+- notes: Six modules, each its own mesh with its own placement point. The corner's two open sides face -Y and +X (a wall on its left). The End's marble runs down both its ends to the floor, so either end may stand free. The main mesh COUNTER08 is a wall piece, a gold arch with a back-lit bar (2.4 wide, from 4.30 to 6.65): hang it above a unit.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| COUNTER08 | main | 1066 |  | 127504643585860 \| 85802652205796 |
+| COUNTER08_Corner | module | 420 | module, placement point (22.7, 0, 0) | 138560229885260 \| 85802652205796 |
+| COUNTER08_Drawers | module | 518 | module, placement point (6, 0, 0) | 116356194953428 \| 85802652205796 |
+| COUNTER08_End | module | 668 | module, placement point (30, 0, 0) | 136254244857433 \| 85802652205796 |
+| COUNTER08_Prep | module | 626 | module, placement point (18, 0, 0) | 94280894244301 \| 85802652205796 |
+| COUNTER08_Sink | module | 1067 | module, placement point (12, 0, 0) | 140120411884723 \| 85802652205796 |
+| COUNTER08_Straight | module | 1768 | module, placement point (0, 0, 0) | 129655997776953 \| 85802652205796 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Board | (18, -1.06, 3.23) | 0 | COUNTER08_Prep: a chopping board (2.6 x 1.7), on the white marble slab |
+| Bowl | (11.28, -1.28, 2.4) | 0 | COUNTER08_Sink: the bowl's floor (1.95 x 1.65 inside) |
+| Drainer | (13.15, -1.35, 3.2) | 0 | COUNTER08_Sink: the drainer of inlaid gold lines (1.2 x 1.7) |
+| Work | (0, -1.45, 3.2) | 0 | COUNTER08_Straight: the free front of its worktop (4.0 x 1.9) |
+
+### island-tier-08-v1 — Waterfall marble island
+
+- tier 8; size 7.9 x 3.5 x 4.836; 2227 triangles; texture 1024; in Roblox
+- slot: 8.0 x 3.6; top at 3.20
+- notes: 7.9 x 3.5, finished all round: the marble top runs down both ends to the floor. Fluted fronts and a lit recess to -Y (nothing opens); a bar 1.2 deep to +Y with a gold foot rail. An orchid stands in the middle of the top (to 4.7).
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| ISLAND08 | main | 2227 |  | 100906895925422 \| 134929031616060 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Work1 | (-2.4, 0, 3.2) | 0 | the work place left of the orchid; 3.0 x 3.2 clear |
+| Work2 | (2.4, 0, 3.2) | 0 | the work place right of the orchid; 3.0 x 3.2 clear |
+| Shelf | (0, -0.8, 1.62) | 0 | the gold shelf in the lit recess; 1.4 wide, 1.2 deep, 1.0 clear |
+
+### counter-tier-09-v1 — Laboratory kitchen units
+
+- tier 9; size 36.91 x 2.6 x 5.76; 2512 triangles; texture 1024; in Roblox
+- slot: modules 4.0 x 2.6 (corner 2.6 x 2.6, end 1.3 x 2.6); worktop at 3.20
+- notes: Six modules, each its own mesh with its own placement point. The corner's two open sides face -Y and +X (a wall on its left). All light is painted: there is no Neon and no glass mesh. The main mesh COUNTER09 is a recipe screen for the wall, 2.5 x 1.5, drawn 5 studs to the left of the origin with its middle 5.0 above the floor.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| COUNTER09 | main | 258 |  | 106467865466976 \| 78335303961160 |
+| COUNTER09_Corner | module | 58 | module, placement point (22.7, 0, 0) | 81833431591412 \| 78335303961160 |
+| COUNTER09_Drawers | module | 178 | module, placement point (6, 0, 0) | 71134290438512 \| 78335303961160 |
+| COUNTER09_End | module | 642 | module, placement point (30, 0, 0) | 73084544381476 \| 78335303961160 |
+| COUNTER09_Prep | module | 320 | module, placement point (18, 0, 0) | 103896082629816 \| 78335303961160 |
+| COUNTER09_Sink | module | 834 | module, placement point (12, 0, 0) | 94705184647179 \| 78335303961160 |
+| COUNTER09_Straight | module | 222 | module, placement point (0, 0, 0) | 101696261069576 \| 78335303961160 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Board | (18, -1.06, 3.216) | 0 | COUNTER09_Prep: a chopping board (2.6 x 1.7), on the weighing plate |
+| Bowl | (11.28, -1.28, 2.4) | 0 | COUNTER09_Sink: the basin's floor (1.95 x 1.65 inside) |
+| Drainer | (13.15, -1.35, 3.212) | 0 | COUNTER09_Sink: the slotted drying plate (1.3 x 1.7) |
+| Work | (0, -1.35, 3.2) | 0 | COUNTER09_Straight: the middle of its worktop |
+
+### island-tier-09-v1 — Hovering laboratory island
+
+- tier 9; size 7.9 x 3.5 x 3.675; 3251 triangles; texture 1024; in Roblox
+- slot: 8.0 x 3.6; top at 3.20
+- notes: 7.9 x 3.5, finished all round. ISLAND09_NeonGlowA is the plate of light under the slab, the rod of the core and the line under each pylon. Nothing opens.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| ISLAND09 | main | 2961 |  | 103259297275974 \| 101731126543656 |
+| ISLAND09_NeonGlowA | neon | 290 | Neon, colour (60, 228, 250) | 111330799063220 \| none |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Work1 | (-2.4, 0, 3.208) | 0 | the work place left of the pod; 2.6 x 2.4 clear |
+| Work2 | (2.4, 0, 3.208) | 0 | the work place right of the pod; 2.6 x 2.4 clear |
+| Shelf | (-1.45, 0, 1.05) | 0 | the floating shelf, left of the core; 1.6 wide, 1.5 deep, 1.6 clear |
+
+### counter-tier-10-v1 — Cosmic kitchen units
+
+- tier 10; size 36.7 x 2.765 x 6.05; 5029 triangles; texture 1024; in Roblox
+- slot: modules 4.0 x 2.6 (corner 2.6 x 2.6, end 1.3 x 2.6); worktop at 3.20
+- notes: Six modules, each its own mesh with its own placement point. The corner's two open sides face -Y and +X (a wall on its left). The gold constellation crosses every join 1.60 above the floor. COUNTER10_NeonGlowA is the star jars on the end shelves. The main mesh COUNTER10 is a wall clock (a gold sunburst, a dial of moon phases), 2.1 across, drawn 5 studs to the left of the origin with its middle 5.0 above the floor.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| COUNTER10 | main | 484 |  | 112848100951683 \| 125567922083152 |
+| COUNTER10_Corner | module | 58 | module, placement point (22.7, 0, 0) | 131297912432903 \| 125567922083152 |
+| COUNTER10_Drawers | module | 638 | module, placement point (6, 0, 0) | 138915797402544 \| 125567922083152 |
+| COUNTER10_End | module | 936 | module, placement point (30, 0, 0) | 111128517139923 \| 125567922083152 |
+| COUNTER10_NeonGlowA | neon | 134 | Neon, colour (255, 190, 80) | 95795150554682 \| none |
+| COUNTER10_Prep | module | 822 | module, placement point (18, 0, 0) | 71506280787755 \| 125567922083152 |
+| COUNTER10_Sink | module | 1489 | module, placement point (12, 0, 0) | 109112659041862 \| 125567922083152 |
+| COUNTER10_Straight | module | 468 | module, placement point (0, 0, 0) | 75776782193896 \| 125567922083152 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Board | (18, -1.06, 3.216) | 0 | COUNTER10_Prep: a chopping board (2.6 x 1.7), on the moonstone |
+| Bowl | (11.28, -1.28, 2.4) | 0 | COUNTER10_Sink: the bowl's floor (round, 1.65 across inside) |
+| Drainer | (13.15, -1.35, 3.2) | 0 | COUNTER10_Sink: the rays beside the bowl (1.4 x 1.7) |
+| Work | (0, -1.35, 3.2) | 0 | COUNTER10_Straight: the middle of its worktop |
+
+### island-tier-10-v1 — Meteorite island
+
+- tier 10; size 7.899 x 3.5 x 3.2; 2333 triangles; texture 1024; in Roblox
+- slot: 8.0 x 3.6; top at 3.20
+- notes: 7.9 x 3.5, finished all round: a slab of meteorite hanging over a star in a gold claw (three shards hang beside it), on a landing stone 6.9 x 3.0. Nothing opens. ISLAND10_NeonGlowA is the star under the slab.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| ISLAND10 | main | 2125 |  | 99443637186576 \| 133638596013214 |
+| ISLAND10_NeonGlowA | neon | 208 | Neon, colour (255, 190, 80) | 116474275241821 \| none |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Work1 | (-2.4, 0, 3.2) | 0 | the work place on the left, drawn as an orbit; 2.6 x 3.0 clear |
+| Work2 | (2.4, 0, 3.2) | 0 | the work place on the right, drawn as an orbit; 2.6 x 3.0 clear |
+| Shelf | (-2.15, 0, 0.18) | 0 | on the landing stone under the slab, in the gold circle left of the core; 1.4 wide, 1.4 deep, 1.5 clear |
 
 ## Choppable foods
 
@@ -870,6 +1378,48 @@ Uploaded batches: creator-house-proto-1 = 134463038646503, creator-house-chairs-
 | Grip_Jug | (48, -0.68, 0.51) | 180 | KWAREA_Jug: the handle; the spout is at +Y |
 | In_Jug | (48, 0, 0.085) | 0 | KWAREA_Jug: the jug's floor (0.6 across, 0.8 deep) |
 | On_Scales | (52, 0.32, 0.8) | 0 | KWAREA_Scales: the middle of the weighing pan (1.0 across inside) |
+
+## Baking
+
+### baking-ingredients-v1 — Baking: ingredients and mixtures
+
+- size 20.41 x 5.399 x 1.591; 6276 triangles; texture 1024; **not yet in Roblox**
+- notes: Thirteen modules and the main mesh (one egg), each its own mesh with its placement point under the middle of its base. Sizes (w x d x h): Egg 0.56 x 0.40 x 0.40; EggCracked 1.25 x 0.75 x 0.35; EggBox 1.5 x 1.0 x 0.64 (1.27 with its open lid, 1.3 deep); Butter 1.6 x 1.2 x 0.42; Chocolate 1.52 x 0.73 x 0.17 (its sleeve reaches 0.022 below the placement point); ChocChips 0.94 across x 0.64; FlourPile 1.5 across x 0.32 (the heap 1.2); Flour 1.2 x 0.82 x 1.49; Sugar 1.03 x 0.73 x 1.53 with its scoop; Milk 0.62 x 0.62 x 1.47; DoughBall 1.0 across x 0.64; CookieDough 0.66 across x 0.52; BatterFill 1.41 across x 0.58; DoughFill 1.3 across x 0.72 (both shaped to the inside of KWAREA_Bowl).
+- gameplay: Egg, EggCracked, Flour, Sugar, Butter, Milk, Chocolate, ChocChips (ingredients, held: Grip_*); DoughBall, CookieDough (mixtures, held or put down); BatterFill, DoughFill (shown inside the mixing bowl: their placement point on KWAREA In_Bowl); FlourPile (on the worktop: On_FlourPile).
+- decorative: EggBox (its six eggs and open lid are fixed); the scoop in the sugar is fixed.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| BAKEA | main | 304 |  |  |
+| BAKEA_BatterFill | module | 340 | module, placement point (16.5, 4, 0) |  |
+| BAKEA_DoughBall | module | 358 | module, placement point (10.5, 4, 0) |  |
+| BAKEA_EggBox | module | 704 | module, placement point (6, 0, 0) |  |
+| BAKEA_Butter | module | 169 | module, placement point (9, 0, 0) |  |
+| BAKEA_ChocChips | module | 788 | module, placement point (15, 0, 0) |  |
+| BAKEA_Chocolate | module | 400 | module, placement point (12, 0, 0) |  |
+| BAKEA_CookieDough | module | 542 | module, placement point (13.5, 4, 0) |  |
+| BAKEA_EggCracked | module | 644 | module, placement point (3, 0, 0) |  |
+| BAKEA_DoughFill | module | 427 | module, placement point (19.5, 4, 0) |  |
+| BAKEA_Milk | module | 206 | module, placement point (7.5, 4, 0) |  |
+| BAKEA_FlourPile | module | 392 | module, placement point (18, 0, 0) |  |
+| BAKEA_Flour | module | 540 | module, placement point (1.5, 4, 0) |  |
+| BAKEA_Sugar | module | 462 | module, placement point (4.5, 4, 0) |  |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Grip_Egg | (0, 0, 0.2) | 0 | BAKEA (main mesh): the middle of the egg (0.56 long along x, 0.40 across) |
+| Grip_Flour | (1.5, 4, 0.7) | 0 | BAKEA_Flour: the middle of the sack (1.14 x 0.74, 1.49 tall); its label faces -Y |
+| Grip_Sugar | (4.5, 4, 0.48) | 0 | BAKEA_Sugar: the middle of the bag (1.0 x 0.7, 0.94 tall; the scoop reaches 1.53); its label faces -Y |
+| Grip_EggBox | (6, 0, 0.15) | 0 | BAKEA_EggBox: the middle of the tray (1.5 x 1.0 x 0.30; the open lid stands behind, to 1.27) |
+| Grip_Butter | (8.84, 0.2, 0.22) | 0 | BAKEA_Butter: the middle of the block (0.92 x 0.54 x 0.41) |
+| Grip_Milk | (7.5, 4, 0.6) | 0 | BAKEA_Milk: the middle of the carton (0.62 square, 1.47 tall); its mark faces -Y |
+| Grip_Chocolate | (12.38, 0, 0.09) | 0 | BAKEA_Chocolate: the middle of the wrapped half (the bar lies along x, bare squares at -x) |
+| Grip_ChocChips | (15, 0, 0.22) | 0 | BAKEA_ChocChips: the middle of the bowl (0.94 across, 0.44 tall; chips to 0.64) |
+| Grip_DoughBall | (10.5, 4, 0.32) | 0 | BAKEA_DoughBall: the middle of the ball (1.0 across, 0.64 tall) |
+| Grip_CookieDough | (13.5, 4, 0.26) | 0 | BAKEA_CookieDough: the middle of the ball (0.66 across, 0.52 tall) |
+| On_BatterFill | (16.5, 4, 0.58) | 0 | BAKEA_BatterFill: the top of the batter (1.4 across), where a whisk or spoon stands; the module's own placement point goes on KWAREA_Bowl's In_Bowl |
+| On_DoughFill | (19.5, 4, 0.72) | 0 | BAKEA_DoughFill: the top of the dough; the module's own placement point goes on KWAREA_Bowl's In_Bowl |
+| On_FlourPile | (18, 0, 0.32) | 0 | BAKEA_FlourPile: the top of the heap (1.2 across, its dusting 1.5), where dough is put down |
 
 ## Furnishings
 

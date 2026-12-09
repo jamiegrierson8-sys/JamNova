@@ -59,7 +59,7 @@ LO, HI = np.array([0.33, 0.34, 0.36]), np.array([0.93, 0.94, 0.95])
 def grip(x, y, z0, z1):
     """An upright steel bar on two posts with a thick sleeve round its middle; returns (bar pieces, sleeve)."""
     bar = [v1.rod((x, y - 0.13, z0), (x, y - 0.13, z1), 0.042, sides=10)] + \
-          [box(x - 0.04, x + 0.04, y - 0.13, y + 0.01, pz - 0.04, pz + 0.04, e=0.0) for pz in (z0 + 0.14, z1 - 0.14)]
+          [box(x - 0.03, x + 0.03, y - 0.13, y + 0.01, pz - 0.05, pz + 0.05, e=0.0) for pz in (z0 + 0.14, z1 - 0.14)]
     return bar, v1.rod((x, y - 0.13, z0 + 0.34), (x, y - 0.13, z1 - 0.34), 0.062, sides=12)
 
 
@@ -99,7 +99,7 @@ def make():
         for sx in (-1, 1):
             add("Ledge", liner, box(sx * hx - 0.06, sx * hx + 0.012, y0 + 0.04, y1, z - 0.11, z - 0.04, e=0.0))
         add(name, steel2, box(-hx + 0.015, hx - 0.015, y0, y1 + 0.03, z - 0.05, z, e=0.0))
-        add(name + "Lip", steel, v1.rod((-hx + 0.02, y0, z - 0.012), (hx - 0.02, y0, z - 0.012), 0.032, sides=6))
+        add(name + "Lip", steel, v1.rod((-hx - 0.006, y0, z - 0.012), (hx + 0.006, y0, z - 0.012), 0.032, sides=6))
     for sx in (-1, 1):
         add("Crate", pane, chamfer(box(sx * 0.80 - 0.74, sx * 0.80 + 0.74, y0 + 0.04, y1 - 0.04, C0 - 0.01, COVER - 0.10, e=0.0), width=0.035))
         add("Lit_Strip", kit.flat(LED, 0.95), box(sx * hx - 0.035, sx * hx + 0.012, -D + 0.22, -D + 0.30, COVER + 0.20, C1 - 0.20, e=0.0))
@@ -121,8 +121,8 @@ def make():
     for z in RACKS:
         add("Door_Rack", steel2, box(-1.435, 1.435, -D + 0.085, -D + 0.44, z, z + 0.035, e=0.0))
         for sx in (-1, 1):
-            a, b = sorted((sx * 1.40, sx * 1.435))
-            add("Door_Rack", steel2, box(a, b, -D + 0.09, -D + 0.435, z + 0.01, z + 0.36, e=0.0))
+            a, b = sorted((sx * 1.40, sx * 1.45))
+            add("Door_Rack", steel2, box(a, b, -D + 0.10, -D + 0.425, z + 0.01, z + 0.385, e=0.0))
         for dz_ in (0.20, 0.34):
             add("Door_Rack", steel2, v1.rod((-1.42, -D + 0.42, z + dz_), (1.42, -D + 0.42, z + dz_), 0.022, sides=6))
     bar, sleeve = grip(-HW + 0.17, -DD, 3.95, 5.95)
@@ -143,7 +143,7 @@ def steel(p, mask, grain=0, lift=0.0):
     if not mask.any():
         return
     n = p.N[mask]
-    t = 0.50 + 0.26 * np.clip(n[:, 2], 0, 1) - 0.34 * np.clip(-n[:, 2], 0, 1) - 0.12 * np.abs(n[:, 0]) + lift
+    t = 0.50 + 0.12 * np.clip(n[:, 2], 0, 1) - 0.34 * np.clip(-n[:, 2], 0, 1) - 0.12 * np.abs(n[:, 0]) + lift
     p.colour[mask] = LO[None, :] + (HI - LO)[None, :] * np.clip(t, 0, 1)[:, None]
     jp.brushed(p, mask, axis=grain, amount=0.014)
 
@@ -154,6 +154,14 @@ def sheen(p, mask, coord, a, b, bands=((0.22, 0.13, 0.13), (0.72, 0.10, 0.10), (
         return
     u = (coord[mask] - a) / (b - a)
     k = sum(amt * np.exp(-((u - m) / w) ** 2) for m, w, amt in bands)
+    p.colour[mask] = np.clip(p.colour[mask] * (1 + k)[:, None], 0, 1)
+
+
+def glint(p, mask, s, bars):
+    """Crisp reflections on a steel top: bars across s (one number per texel), each (middle, half width, amount), their edges sharp."""
+    if not mask.any():
+        return
+    k = sum(amt * np.clip((hw - np.abs(s[mask] - m)) / 0.025, 0, 1) for m, hw, amt in bars)
     p.colour[mask] = np.clip(p.colour[mask] * (1 + k)[:, None], 0, 1)
 
 
@@ -196,6 +204,7 @@ def paint(p, c):
     for name in ("Freezer", "Hood", "Door"):
         sheen(p, H.part(p, name) & fwd, x, -HW, HW, bands=((0.20, 0.12, 0.14), (0.70, 0.09, 0.10), (0.44, 0.07, -0.12), (0.90, 0.05, -0.08)))
     sheen(p, body & (np.abs(p.N[..., 0]) > 0.8), y, -D, 0.0, bands=((0.30, 0.20, 0.12), (0.72, 0.10, -0.09)))
+    glint(p, body & up & (z > TOPZ - 0.01), x + 0.6 * y, ((-0.90, 0.20, 0.15), (-0.50, 0.045, 0.12), (0.60, 0.25, -0.09)))
     lowf = H.part(p, "Freezer") & fwd                                      # the freezer door: a pressed panel
     if lowf.any():
         d = np.minimum(np.minimum(x[lowf] + HW - 0.02, HW - 0.02 - x[lowf]), np.minimum(z[lowf] - LOW[0], LOW[1] - z[lowf]))

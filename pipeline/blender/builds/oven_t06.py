@@ -103,7 +103,7 @@ def make():
         for sx in (-1, 1):
             a, b = sorted((cx + sx * 0.51, cx + sx * 0.58))
             add("Grate", iron, box(a, b, GY0, GY1, g0, g1, e=0.0))
-        for y in (GY0 + 0.035, GMID, GY1 - 0.035):
+        for y in (GY0 + 0.05, GMID, GY1 - 0.05):
             add("Grate", iron, box(cx - 0.52, cx + 0.52, y - 0.035, y + 0.035, g0 + 0.04, g2, e=0.0))
         for by, (ya, yb) in zip(ROWS, ((GY0 + 0.06, GMID - 0.025), (GMID + 0.025, GY1 - 0.06))):
             for sx in (-1, 1):
@@ -122,7 +122,7 @@ def make():
     add("Bezel", steel2, H.ring(FA, kit.rrect(0, KZ, 0.90, 0.38, 0.06, 2), kit.rrect(0, KZ, 0.72, 0.23, 0.03, 2), PF - 0.01, PF + 0.03))
 
     # the back: a steel riser, two cheeks, and between them the salamander with its glowing mouth; a shelf over all
-    add("Riser", steel, box(-HW + 0.008, HW - 0.008, -0.13, -0.006, DECK - 0.01, SHELF - 0.05, e=0.0))
+    add("Riser", steel, box(-HW + 0.008, HW - 0.008, -0.13, -0.02, DECK - 0.01, SHELF - 0.05, e=0.0))
     for sx in (-1, 1):
         a, b = sorted((sx * (HW - 0.09), sx * (HW - 0.002)))
         add("Cheek", steel, prism(FX, [(-1.06, 4.55), (-0.12, 3.92), (-0.12, SHELF - 0.05), (-1.06, SHELF - 0.05)], a, b))
@@ -195,7 +195,7 @@ def steel(p, mask, grain=0, lift=0.0):
     if not mask.any():
         return
     n = p.N[mask]
-    t = 0.50 + 0.26 * np.clip(n[:, 2], 0, 1) - 0.34 * np.clip(-n[:, 2], 0, 1) - 0.12 * np.abs(n[:, 0]) + lift
+    t = 0.50 + 0.12 * np.clip(n[:, 2], 0, 1) - 0.34 * np.clip(-n[:, 2], 0, 1) - 0.12 * np.abs(n[:, 0]) + lift
     p.colour[mask] = LO[None, :] + (HI - LO)[None, :] * np.clip(t, 0, 1)[:, None]
     jp.brushed(p, mask, axis=grain, amount=0.014)
 

@@ -9,7 +9,9 @@
   "creator-house-kitchen-2": "105138970963652",
   "creator-house-kitchenware-1": "85772450197578",
   "creator-house-foods-1": "119921987582376",
-  "creator-house-rooms-2": "100570151705829"
+  "creator-house-rooms-2": "100570151705829",
+  "creator-house-kitchen-3": "88254769882859",
+  "creator-house-kitchen-4": "86387488712690"
  },
  "assets": [
   {
@@ -2061,6 +2063,962 @@
    }
   },
   {
+   "slug": "oven-tier-05-v1",
+   "family": "ovens",
+   "info": {
+    "tier": 5,
+    "name": "Creator's range and copper hood",
+    "category": "oven",
+    "slot": "4.0 x 2.6; hob at 3.20; hood from 6.0 to 8.0",
+    "notes": "OVEN05_Door turns about the x axis at its bottom edge (0 to 84 degrees). The cavity is 3.0 wide, 2.2 deep, 1.42 high. The hood (3.84 wide, 1.9 deep) hangs on the tiled back; pans on the back burners have 2.7 clear under it."
+   },
+   "size": [
+    3.86,
+    2.85,
+    8.0
+   ],
+   "triangles": 3812,
+   "meshes": [
+    {
+     "name": "OVEN05",
+     "triangles": 3313,
+     "min": [
+      -1.93,
+      -2.814,
+      0.0
+     ],
+     "max": [
+      1.93,
+      0.0,
+      8.0
+     ],
+     "centre": [
+      0.0,
+      -1.407,
+      4.0
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "127046642082299",
+      "texture": "118079203411548"
+     }
+    },
+    {
+     "name": "OVEN05_Door",
+     "triangles": 499,
+     "min": [
+      -1.75,
+      -2.85,
+      1.02
+     ],
+     "max": [
+      1.75,
+      -2.544,
+      2.58
+     ],
+     "centre": [
+      0.0,
+      -2.697,
+      1.8
+     ],
+     "role": "moving",
+     "hinge": [
+      0.0,
+      -2.66,
+      1.04
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "range": [
+      0,
+      84
+     ],
+     "note": "drops forward and down",
+     "roblox": {
+      "mesh": "80780122602859",
+      "texture": "118079203411548"
+     }
+    }
+   ],
+   "attach": {
+    "Tray": {
+     "at": [
+      0.0,
+      -1.4500000000000002,
+      1.53
+     ],
+     "yaw": 0.0,
+     "note": "a tray's middle, on the rack"
+    },
+    "Tray2": {
+     "at": [
+      0.0,
+      -1.4500000000000002,
+      2.11
+     ],
+     "yaw": 0.0,
+     "note": "a second tray, slid onto the upper runners"
+    },
+    "Food": {
+     "at": [
+      0.0,
+      -1.4500000000000002,
+      1.56
+     ],
+     "yaw": 0.0,
+     "note": "food standing on the rack"
+    },
+    "Pan1": {
+     "at": [
+      -0.88,
+      -1.92,
+      3.305
+     ],
+     "yaw": 0.0,
+     "note": "on a burner's grate"
+    },
+    "Pan2": {
+     "at": [
+      0.88,
+      -1.92,
+      3.305
+     ],
+     "yaw": 0.0,
+     "note": "on a burner's grate"
+    },
+    "Pan3": {
+     "at": [
+      -0.88,
+      -0.9,
+      3.305
+     ],
+     "yaw": 0.0,
+     "note": "on a burner's grate"
+    },
+    "Pan4": {
+     "at": [
+      0.88,
+      -0.9,
+      3.305
+     ],
+     "yaw": 0.0,
+     "note": "on a burner's grate"
+    }
+   }
+  },
+  {
+   "slug": "oven-tier-06-v1",
+   "family": "ovens",
+   "info": {
+    "tier": 6,
+    "name": "Chef's six-burner range",
+    "category": "oven",
+    "slot": "4.0 x 2.6; grates at 3.20; shelf at 5.45, 6.3 with its pots",
+    "notes": "OVEN06_Door turns about the x axis at its bottom edge (0 to 84 degrees). The cavity is 3.0 wide, 2.2 deep, 1.52 high, with racks at three heights. Six burners: Pan1 to Pan4 are the four corner burners (front left, front right, back left, back right, as the other tiers), Pan5 and Pan6 the middle pair. The salamander's underside is 1.4 above the grates."
+   },
+   "size": [
+    3.96,
+    2.841,
+    6.3
+   ],
+   "triangles": 5401,
+   "meshes": [
+    {
+     "name": "OVEN06",
+     "triangles": 4837,
+     "min": [
+      -1.98,
+      -2.84,
+      0.0
+     ],
+     "max": [
+      1.98,
+      0.0,
+      6.3
+     ],
+     "centre": [
+      0.0,
+      -1.42,
+      3.15
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "120371622163741",
+      "texture": "136426169371339"
+     }
+    },
+    {
+     "name": "OVEN06_Door",
+     "triangles": 564,
+     "min": [
+      -1.81,
+      -2.841,
+      0.95
+     ],
+     "max": [
+      1.81,
+      -2.544,
+      2.61
+     ],
+     "centre": [
+      0.0,
+      -2.6925,
+      1.78
+     ],
+     "role": "moving",
+     "hinge": [
+      0.0,
+      -2.65,
+      0.94
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "range": [
+      0,
+      84
+     ],
+     "note": "drops forward and down",
+     "roblox": {
+      "mesh": "76479273918869",
+      "texture": "136426169371339"
+     }
+    }
+   ],
+   "attach": {
+    "Tray": {
+     "at": [
+      0.0,
+      -1.4500000000000002,
+      1.51
+     ],
+     "yaw": 0.0,
+     "note": "a tray's middle, on the middle rack"
+    },
+    "Tray2": {
+     "at": [
+      0.0,
+      -1.4500000000000002,
+      2.05
+     ],
+     "yaw": 0.0,
+     "note": "a second tray, on the upper rack"
+    },
+    "Food": {
+     "at": [
+      0.0,
+      -1.4500000000000002,
+      1.54
+     ],
+     "yaw": 0.0,
+     "note": "food standing on the middle rack"
+    },
+    "Pan1": {
+     "at": [
+      -1.26,
+      -1.92,
+      3.205
+     ],
+     "yaw": 0.0,
+     "note": "on a burner's grate"
+    },
+    "Pan2": {
+     "at": [
+      1.26,
+      -1.92,
+      3.205
+     ],
+     "yaw": 0.0,
+     "note": "on a burner's grate"
+    },
+    "Pan3": {
+     "at": [
+      -1.26,
+      -0.84,
+      3.205
+     ],
+     "yaw": 0.0,
+     "note": "on a burner's grate"
+    },
+    "Pan4": {
+     "at": [
+      1.26,
+      -0.84,
+      3.205
+     ],
+     "yaw": 0.0,
+     "note": "on a burner's grate"
+    },
+    "Pan5": {
+     "at": [
+      0.0,
+      -1.92,
+      3.205
+     ],
+     "yaw": 0.0,
+     "note": "on a burner's grate (a middle burner)"
+    },
+    "Pan6": {
+     "at": [
+      0.0,
+      -0.84,
+      3.205
+     ],
+     "yaw": 0.0,
+     "note": "on a burner's grate (a middle burner)"
+    }
+   }
+  },
+  {
+   "slug": "oven-tier-07-v1",
+   "family": "ovens",
+   "info": {
+    "tier": 7,
+    "name": "Cast-iron range cooker",
+    "category": "oven",
+    "slot": "4.0 x 2.6; hob at 3.20; shelf at 5.0, flue to 7.2",
+    "notes": "OVEN07_Door turns about the vertical axis at its right edge (0 to 95 degrees). The oven is 2.62 wide, 2.2 deep, 1.72 high, its middle 0.5 right of the cooker's."
+   },
+   "size": [
+    3.98,
+    2.863,
+    7.2637
+   ],
+   "triangles": 5816,
+   "meshes": [
+    {
+     "name": "OVEN07",
+     "triangles": 5094,
+     "min": [
+      -1.99,
+      -2.86,
+      0.0
+     ],
+     "max": [
+      1.99,
+      0.0,
+      7.2637
+     ],
+     "centre": [
+      0.0,
+      -1.43,
+      3.6319
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "96337288445198",
+      "texture": "90964228365130"
+     }
+    },
+    {
+     "name": "OVEN07_Door",
+     "triangles": 722,
+     "min": [
+      -0.87,
+      -2.863,
+      0.48
+     ],
+     "max": [
+      1.915,
+      -2.544,
+      2.62
+     ],
+     "centre": [
+      0.5225,
+      -2.7035,
+      1.55
+     ],
+     "role": "moving",
+     "hinge": [
+      1.87,
+      -2.66,
+      0.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      0,
+      95
+     ],
+     "note": "the oven door; side-hung on the right",
+     "roblox": {
+      "mesh": "97188176565559",
+      "texture": "90964228365130"
+     }
+    }
+   ],
+   "attach": {
+    "Tray": {
+     "at": [
+      0.5,
+      -1.4500000000000002,
+      1.23
+     ],
+     "yaw": 0.0,
+     "note": "a tray's middle, on the rack"
+    },
+    "Tray2": {
+     "at": [
+      0.5,
+      -1.4500000000000002,
+      1.8900000000000001
+     ],
+     "yaw": 0.0,
+     "note": "a second tray, slid onto the upper runners"
+    },
+    "Food": {
+     "at": [
+      0.5,
+      -1.4500000000000002,
+      1.26
+     ],
+     "yaw": 0.0,
+     "note": "food standing on the rack"
+    },
+    "Pan1": {
+     "at": [
+      -0.8,
+      -1.92,
+      3.2600000000000002
+     ],
+     "yaw": 0.0,
+     "note": "on a cast plate"
+    },
+    "Pan2": {
+     "at": [
+      0.8,
+      -1.92,
+      3.2600000000000002
+     ],
+     "yaw": 0.0,
+     "note": "on a cast plate"
+    },
+    "Pan3": {
+     "at": [
+      -0.8,
+      -0.92,
+      3.2600000000000002
+     ],
+     "yaw": 0.0,
+     "note": "on a cast plate"
+    },
+    "Pan4": {
+     "at": [
+      0.8,
+      -0.92,
+      3.2600000000000002
+     ],
+     "yaw": 0.0,
+     "note": "on a cast plate"
+    }
+   }
+  },
+  {
+   "slug": "oven-tier-08-v1",
+   "family": "ovens",
+   "info": {
+    "tier": 8,
+    "name": "Double oven tower",
+    "category": "oven",
+    "slot": "4.0 x 2.6; hob at 3.20; the upper oven's block from 4.50 to 7.05",
+    "notes": "OVEN08_Door (the lower oven) turns about the x axis at its bottom edge (0 to 84 degrees). The cavity is 3.0 wide, 2.2 deep, 1.48 high. Four cooking zones on the hob; the two at the back lie under the upper block (1.3 clear). The upper oven does not open."
+   },
+   "size": [
+    4.0,
+    2.78,
+    7.0
+   ],
+   "triangles": 4514,
+   "meshes": [
+    {
+     "name": "OVEN08",
+     "triangles": 4200,
+     "min": [
+      -2.0,
+      -2.712,
+      0.0
+     ],
+     "max": [
+      2.0,
+      0.0,
+      7.0
+     ],
+     "centre": [
+      0.0,
+      -1.356,
+      3.5
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "85262658104017",
+      "texture": "117892707151736"
+     }
+    },
+    {
+     "name": "OVEN08_Door",
+     "triangles": 314,
+     "min": [
+      -1.95,
+      -2.78,
+      0.88
+     ],
+     "max": [
+      1.95,
+      -2.444,
+      2.48
+     ],
+     "centre": [
+      0.0,
+      -2.612,
+      1.68
+     ],
+     "role": "moving",
+     "hinge": [
+      0.0,
+      -2.54,
+      0.88
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "range": [
+      0,
+      84
+     ],
+     "note": "the lower oven's door: drops forward and down",
+     "roblox": {
+      "mesh": "81677983370889",
+      "texture": "117892707151736"
+     }
+    }
+   ],
+   "attach": {
+    "Tray": {
+     "at": [
+      0.0,
+      -1.35,
+      1.53
+     ],
+     "yaw": 0.0,
+     "note": "a tray's middle, on the rack of the lower oven"
+    },
+    "Food": {
+     "at": [
+      0.0,
+      -1.35,
+      1.56
+     ],
+     "yaw": 0.0,
+     "note": "food standing on the rack"
+    },
+    "Pan1": {
+     "at": [
+      -0.8,
+      -1.72,
+      3.23
+     ],
+     "yaw": 0.0,
+     "note": "on a cooking zone of the hob"
+    },
+    "Pan2": {
+     "at": [
+      0.8,
+      -1.72,
+      3.23
+     ],
+     "yaw": 0.0,
+     "note": "on a cooking zone of the hob"
+    },
+    "Pan3": {
+     "at": [
+      -0.8,
+      -0.88,
+      3.23
+     ],
+     "yaw": 0.0,
+     "note": "on a cooking zone of the hob"
+    },
+    "Pan4": {
+     "at": [
+      0.8,
+      -0.88,
+      3.23
+     ],
+     "yaw": 0.0,
+     "note": "on a cooking zone of the hob"
+    }
+   }
+  },
+  {
+   "slug": "oven-tier-09-v1",
+   "family": "ovens",
+   "info": {
+    "tier": 9,
+    "name": "Pod oven with a floating glass hob",
+    "category": "oven",
+    "slot": "4.0 x 2.6; hob at 3.20; read-out to 4.52",
+    "notes": "OVEN09_Door turns about the x axis at its bottom edge (0 to 84 degrees). The chamber is 3.0 wide, 2.2 deep, 1.22 high. OVEN09_NeonGlowA is the band of light under the hob, the four rings and the line under the pod; OVEN09_GlassPane is the read-out."
+   },
+   "size": [
+    3.92,
+    2.816,
+    4.53
+   ],
+   "triangles": 2865,
+   "meshes": [
+    {
+     "name": "OVEN09",
+     "triangles": 1170,
+     "min": [
+      -1.96,
+      -2.61,
+      0.0
+     ],
+     "max": [
+      1.96,
+      0.0,
+      4.53
+     ],
+     "centre": [
+      0.0,
+      -1.305,
+      2.265
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "73365627215064",
+      "texture": "105565392509947"
+     }
+    },
+    {
+     "name": "OVEN09_Door",
+     "triangles": 930,
+     "min": [
+      -1.68,
+      -2.816,
+      0.55
+     ],
+     "max": [
+      1.68,
+      -2.544,
+      2.45
+     ],
+     "centre": [
+      0.0,
+      -2.68,
+      1.5
+     ],
+     "role": "moving",
+     "hinge": [
+      0.0,
+      -2.66,
+      0.5900000000000001
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "range": [
+      0,
+      84
+     ],
+     "note": "drops forward and down",
+     "roblox": {
+      "mesh": "92429674886619",
+      "texture": "105565392509947"
+     }
+    },
+    {
+     "name": "OVEN09_GlassPane",
+     "triangles": 12,
+     "min": [
+      -1.1,
+      -0.22,
+      3.5
+     ],
+     "max": [
+      1.1,
+      -0.19,
+      4.5
+     ],
+     "centre": [
+      0.0,
+      -0.205,
+      4.0
+     ],
+     "role": "glass",
+     "transparency": 0.35,
+     "roblox": {
+      "mesh": "117294515476455",
+      "texture": "105565392509947"
+     }
+    },
+    {
+     "name": "OVEN09_NeonGlowA",
+     "triangles": 753,
+     "min": [
+      -1.75,
+      -2.43,
+      0.225
+     ],
+     "max": [
+      1.75,
+      -0.03,
+      3.212
+     ],
+     "centre": [
+      0.0,
+      -1.23,
+      1.7185
+     ],
+     "role": "neon",
+     "colour": [
+      60,
+      228,
+      250
+     ],
+     "roblox": {
+      "mesh": "87216831021290",
+      "texture": ""
+     }
+    }
+   ],
+   "attach": {
+    "Tray": {
+     "at": [
+      0.0,
+      -1.4500000000000002,
+      1.25
+     ],
+     "yaw": 0.0,
+     "note": "a tray's middle, on the rack"
+    },
+    "Food": {
+     "at": [
+      0.0,
+      -1.4500000000000002,
+      1.28
+     ],
+     "yaw": 0.0,
+     "note": "food standing on the rack"
+    },
+    "Pan1": {
+     "at": [
+      -0.92,
+      -1.86,
+      3.22
+     ],
+     "yaw": 0.0,
+     "note": "on a ring of the glass hob"
+    },
+    "Pan2": {
+     "at": [
+      0.92,
+      -1.86,
+      3.22
+     ],
+     "yaw": 0.0,
+     "note": "on a ring of the glass hob"
+    },
+    "Pan3": {
+     "at": [
+      -0.92,
+      -0.86,
+      3.22
+     ],
+     "yaw": 0.0,
+     "note": "on a ring of the glass hob"
+    },
+    "Pan4": {
+     "at": [
+      0.92,
+      -0.86,
+      3.22
+     ],
+     "yaw": 0.0,
+     "note": "on a ring of the glass hob"
+    }
+   }
+  },
+  {
+   "slug": "oven-tier-10-v1",
+   "family": "ovens",
+   "info": {
+    "tier": 10,
+    "name": "Captive-sun oven",
+    "category": "oven",
+    "slot": "4.0 x 2.6; hob at 3.20; armillary to 6.9",
+    "notes": "OVEN10_Door (a round porthole) turns about the vertical axis at its right edge (0 to 100 degrees). The chamber is 2.7 wide, 2.1 deep, 2.41 high behind a round opening 2.36 across. OVEN10_NeonGlowA is the star in the chamber, the cores of the four rings and the armillary's sun."
+   },
+   "size": [
+    3.86,
+    2.805,
+    7.03
+   ],
+   "triangles": 6777,
+   "meshes": [
+    {
+     "name": "OVEN10",
+     "triangles": 4675,
+     "min": [
+      -1.93,
+      -2.6471,
+      0.0
+     ],
+     "max": [
+      1.93,
+      0.0,
+      7.03
+     ],
+     "centre": [
+      0.0,
+      -1.3235,
+      3.515
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "86394143319112",
+      "texture": "79025448456218"
+     }
+    },
+    {
+     "name": "OVEN10_Door",
+     "triangles": 1733,
+     "min": [
+      -1.36,
+      -2.805,
+      0.3
+     ],
+     "max": [
+      1.56,
+      -2.44,
+      3.02
+     ],
+     "centre": [
+      0.1,
+      -2.6225,
+      1.66
+     ],
+     "role": "moving",
+     "hinge": [
+      1.49,
+      -2.59,
+      0.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      0,
+      100
+     ],
+     "note": "the porthole; hinged on the right, swings out",
+     "roblox": {
+      "mesh": "99831267601921",
+      "texture": "79025448456218"
+     }
+    },
+    {
+     "name": "OVEN10_NeonGlowA",
+     "triangles": 369,
+     "min": [
+      -1.025,
+      -2.105,
+      1.82
+     ],
+     "max": [
+      1.025,
+      -0.26,
+      5.66
+     ],
+     "centre": [
+      0.0,
+      -1.1825,
+      3.74
+     ],
+     "role": "neon",
+     "colour": [
+      255,
+      190,
+      80
+     ],
+     "roblox": {
+      "mesh": "112017944908214",
+      "texture": ""
+     }
+    }
+   ],
+   "attach": {
+    "Tray": {
+     "at": [
+      0.0,
+      -1.3199999999999998,
+      1.45
+     ],
+     "yaw": 0.0,
+     "note": "a tray's middle, on the rack"
+    },
+    "Food": {
+     "at": [
+      0.0,
+      -1.3199999999999998,
+      1.48
+     ],
+     "yaw": 0.0,
+     "note": "food standing on the rack"
+    },
+    "Pan1": {
+     "at": [
+      -0.9,
+      -1.98,
+      3.24
+     ],
+     "yaw": 0.0,
+     "note": "on an orbit ring"
+    },
+    "Pan2": {
+     "at": [
+      0.9,
+      -1.98,
+      3.24
+     ],
+     "yaw": 0.0,
+     "note": "on an orbit ring"
+    },
+    "Pan3": {
+     "at": [
+      -0.9,
+      -1.06,
+      3.24
+     ],
+     "yaw": 0.0,
+     "note": "on an orbit ring"
+    },
+    "Pan4": {
+     "at": [
+      0.9,
+      -1.06,
+      3.24
+     ],
+     "yaw": 0.0,
+     "note": "on an orbit ring"
+    }
+   }
+  },
+  {
    "slug": "fridge-tier-01-v1",
    "family": "fridges",
    "info": {
@@ -2798,6 +3756,1301 @@
      ],
      "yaw": 0.0,
      "note": "on the freezer's shelf; 0.8 clear"
+    }
+   }
+  },
+  {
+   "slug": "fridge-tier-05-v1",
+   "family": "fridges",
+   "info": {
+    "tier": 5,
+    "name": "Creator's French-door fridge",
+    "category": "fridge",
+    "slot": "4.0 x 2.9; 7.6 tall (8.3 with what stands on it)",
+    "notes": "FRIDGE05_Door (right) and FRIDGE05_Freezer (lower) turn about the vertical axis at their right edge, FRIDGE05_DoorL (left, with the screen) at its left edge about the axis pointing down, each 0 to 100 degrees. Inside 3.2 wide, 2.05 deep; three glass shelves and the glass over the salad drawers. Door1 to Door3 are bins of the right-hand door."
+   },
+   "size": [
+    3.84,
+    2.8,
+    8.3605
+   ],
+   "triangles": 2256,
+   "meshes": [
+    {
+     "name": "FRIDGE05",
+     "triangles": 754,
+     "min": [
+      -1.92,
+      -2.44,
+      0.0
+     ],
+     "max": [
+      1.92,
+      0.0,
+      8.3605
+     ],
+     "centre": [
+      0.0,
+      -1.22,
+      4.1803
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "90564577171705",
+      "texture": "129876846924062"
+     }
+    },
+    {
+     "name": "FRIDGE05_DoorL",
+     "triangles": 752,
+     "min": [
+      -1.83,
+      -2.8,
+      2.46
+     ],
+     "max": [
+      -0.02,
+      -1.97,
+      7.56
+     ],
+     "centre": [
+      -0.925,
+      -2.385,
+      5.01
+     ],
+     "role": "moving",
+     "hinge": [
+      -1.83,
+      -2.44,
+      0.0
+     ],
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "range": [
+      0,
+      100
+     ],
+     "note": "the left-hand fridge door, with the screen; hinged on the left",
+     "roblox": {
+      "mesh": "126662639655563",
+      "texture": "129876846924062"
+     }
+    },
+    {
+     "name": "FRIDGE05_Door",
+     "triangles": 474,
+     "min": [
+      0.02,
+      -2.8,
+      2.46
+     ],
+     "max": [
+      1.83,
+      -1.97,
+      7.56
+     ],
+     "centre": [
+      0.925,
+      -2.385,
+      5.01
+     ],
+     "role": "moving",
+     "hinge": [
+      1.83,
+      -2.44,
+      0.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      0,
+      100
+     ],
+     "note": "the right-hand fridge door; hinged on the right",
+     "roblox": {
+      "mesh": "82444570958947",
+      "texture": "129876846924062"
+     }
+    },
+    {
+     "name": "FRIDGE05_Freezer",
+     "triangles": 276,
+     "min": [
+      -1.83,
+      -2.8,
+      0.44
+     ],
+     "max": [
+      1.83,
+      -2.34,
+      2.4
+     ],
+     "centre": [
+      0.0,
+      -2.57,
+      1.42
+     ],
+     "role": "moving",
+     "hinge": [
+      1.83,
+      -2.44,
+      0.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      0,
+      100
+     ],
+     "note": "the freezer door (the lower one); hinged on the right",
+     "roblox": {
+      "mesh": "86116541824191",
+      "texture": "129876846924062"
+     }
+    }
+   ],
+   "attach": {
+    "Shelf1": {
+     "at": [
+      0.0,
+      -1.16,
+      4.462
+     ],
+     "yaw": 0.0,
+     "note": "on a glass shelf; 3.1 wide, 1.5 deep, 0.9 clear"
+    },
+    "Shelf2": {
+     "at": [
+      0.0,
+      -1.16,
+      5.412
+     ],
+     "yaw": 0.0,
+     "note": "on a glass shelf; 3.1 wide, 1.5 deep, 0.9 clear"
+    },
+    "Shelf3": {
+     "at": [
+      0.0,
+      -1.16,
+      6.361999999999999
+     ],
+     "yaw": 0.0,
+     "note": "on a glass shelf; 3.1 wide, 1.5 deep, 0.9 clear"
+    },
+    "Crisper": {
+     "at": [
+      0.0,
+      -1.16,
+      3.512
+     ],
+     "yaw": 0.0,
+     "note": "on the glass over the salad drawers; 0.9 clear"
+    },
+    "Door1": {
+     "at": [
+      0.86,
+      -2.16,
+      3.8
+     ],
+     "yaw": 0.0,
+     "note": "in a bin of FRIDGE05_Door, the right-hand door (given with the door shut; it moves with the door)"
+    },
+    "Door2": {
+     "at": [
+      0.86,
+      -2.16,
+      4.8999999999999995
+     ],
+     "yaw": 0.0,
+     "note": "in a bin of FRIDGE05_Door, the right-hand door (given with the door shut; it moves with the door)"
+    },
+    "Door3": {
+     "at": [
+      0.86,
+      -2.16,
+      6.0
+     ],
+     "yaw": 0.0,
+     "note": "in a bin of FRIDGE05_Door, the right-hand door (given with the door shut; it moves with the door)"
+    },
+    "Freezer": {
+     "at": [
+      0.45,
+      -1.3,
+      1.412
+     ],
+     "yaw": 0.0,
+     "note": "on the freezer's shelf; 0.8 clear"
+    }
+   }
+  },
+  {
+   "slug": "fridge-tier-06-v1",
+   "family": "fridges",
+   "info": {
+    "tier": 6,
+    "name": "Chef's glass-door reach-in",
+    "category": "fridge",
+    "slot": "4.0 x 2.9; 7.95 tall",
+    "notes": "FRIDGE06_Door (the upper door's steel frame and wire racks), FRIDGE06_DoorGlass (its glass, see-through, the same hinge) and FRIDGE06_Freezer (the lower door) turn about the vertical axis at their right edge (0 to 100 degrees); turn Door and DoorGlass together. Inside 3.2 wide, 2.05 deep; three wire shelves and the shelf over the crates. The read-out shows 3 (fridge) and -18 (freezer)."
+   },
+   "size": [
+    3.72,
+    2.792,
+    7.9457
+   ],
+   "triangles": 1974,
+   "meshes": [
+    {
+     "name": "FRIDGE06",
+     "triangles": 1220,
+     "min": [
+      -1.86,
+      -2.63,
+      0.0043
+     ],
+     "max": [
+      1.86,
+      0.0,
+      7.95
+     ],
+     "centre": [
+      0.0,
+      -1.315,
+      3.9771
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "136798435087317",
+      "texture": "130126546354324"
+     }
+    },
+    {
+     "name": "FRIDGE06_Door",
+     "triangles": 506,
+     "min": [
+      -1.84,
+      -2.792,
+      2.72
+     ],
+     "max": [
+      1.84,
+      -1.998,
+      7.22
+     ],
+     "centre": [
+      0.0,
+      -2.395,
+      4.97
+     ],
+     "role": "moving",
+     "hinge": [
+      1.84,
+      -2.44,
+      0.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      0,
+      100
+     ],
+     "note": "the fridge door's steel frame, with its wire racks; hinged on the right",
+     "roblox": {
+      "mesh": "139312526348858",
+      "texture": "130126546354324"
+     }
+    },
+    {
+     "name": "FRIDGE06_Freezer",
+     "triangles": 236,
+     "min": [
+      -1.84,
+      -2.792,
+      0.62
+     ],
+     "max": [
+      1.84,
+      -2.34,
+      2.66
+     ],
+     "centre": [
+      0.0,
+      -2.566,
+      1.64
+     ],
+     "role": "moving",
+     "hinge": [
+      1.84,
+      -2.44,
+      0.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      0,
+      100
+     ],
+     "note": "the freezer door (the lower one); hinged on the right",
+     "roblox": {
+      "mesh": "108826952597638",
+      "texture": "130126546354324"
+     }
+    },
+    {
+     "name": "FRIDGE06_DoorGlass",
+     "triangles": 12,
+     "min": [
+      -1.56,
+      -2.55,
+      3.0
+     ],
+     "max": [
+      1.56,
+      -2.515,
+      6.94
+     ],
+     "centre": [
+      0.0,
+      -2.5325,
+      4.97
+     ],
+     "role": "moving",
+     "hinge": [
+      1.84,
+      -2.44,
+      0.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      0,
+      100
+     ],
+     "note": "the fridge door's glass: it turns with FRIDGE06_Door (same hinge)",
+     "transparency": 0.7,
+     "roblox": {
+      "mesh": "82668728399975",
+      "texture": "130126546354324"
+     }
+    }
+   ],
+   "attach": {
+    "Shelf1": {
+     "at": [
+      0.0,
+      -1.16,
+      4.372
+     ],
+     "yaw": 0.0,
+     "note": "on a wire shelf; 3.1 wide, 1.5 deep, 0.9 clear"
+    },
+    "Shelf2": {
+     "at": [
+      0.0,
+      -1.16,
+      5.311999999999999
+     ],
+     "yaw": 0.0,
+     "note": "on a wire shelf; 3.1 wide, 1.5 deep, 0.9 clear"
+    },
+    "Shelf3": {
+     "at": [
+      0.0,
+      -1.16,
+      6.252
+     ],
+     "yaw": 0.0,
+     "note": "on a wire shelf; 3.1 wide, 1.5 deep, 0.9 clear"
+    },
+    "Crisper": {
+     "at": [
+      0.0,
+      -1.16,
+      3.432
+     ],
+     "yaw": 0.0,
+     "note": "on the shelf over the crates; 0.9 clear"
+    },
+    "Door1": {
+     "at": [
+      0.0,
+      -2.19,
+      3.3
+     ],
+     "yaw": 0.0,
+     "note": "in a wire rack of FRIDGE06_Door (given with the door shut; it moves with the door)"
+    },
+    "Door2": {
+     "at": [
+      0.0,
+      -2.19,
+      4.5
+     ],
+     "yaw": 0.0,
+     "note": "in a wire rack of FRIDGE06_Door (given with the door shut; it moves with the door)"
+    },
+    "Door3": {
+     "at": [
+      0.0,
+      -2.19,
+      5.7
+     ],
+     "yaw": 0.0,
+     "note": "in a wire rack of FRIDGE06_Door (given with the door shut; it moves with the door)"
+    },
+    "Freezer": {
+     "at": [
+      0.45,
+      -1.3,
+      1.6320000000000001
+     ],
+     "yaw": 0.0,
+     "note": "on the freezer's shelf; 0.8 clear"
+    }
+   }
+  },
+  {
+   "slug": "fridge-tier-07-v1",
+   "family": "fridges",
+   "info": {
+    "tier": 7,
+    "name": "Larder fridge with a wine rack",
+    "category": "fridge",
+    "slot": "4.0 x 2.9; 7.8 tall (8.4 with its hamper)",
+    "notes": "FRIDGE07_Door turns about the vertical axis at its right edge (0 to 100 degrees). Inside 3.2 wide, 2.05 deep; three glass shelves, the glass over the drawers and an ice box at the top. The wine rack under the door is fixed behind one pane (FRIDGE07_GlassPane)."
+   },
+   "size": [
+    3.96,
+    2.84,
+    8.415
+   ],
+   "triangles": 4574,
+   "meshes": [
+    {
+     "name": "FRIDGE07",
+     "triangles": 3511,
+     "min": [
+      -1.98,
+      -2.71,
+      0.0
+     ],
+     "max": [
+      1.98,
+      0.0,
+      8.415
+     ],
+     "centre": [
+      0.0,
+      -1.355,
+      4.2075
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "104493653465509",
+      "texture": "103440467549729"
+     }
+    },
+    {
+     "name": "FRIDGE07_Door",
+     "triangles": 1051,
+     "min": [
+      -1.81,
+      -2.84,
+      1.68
+     ],
+     "max": [
+      1.835,
+      -1.974,
+      7.44
+     ],
+     "centre": [
+      0.0125,
+      -2.407,
+      4.56
+     ],
+     "role": "moving",
+     "hinge": [
+      1.84,
+      -2.44,
+      0.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      0,
+      100
+     ],
+     "note": "the door; hinged on the right",
+     "roblox": {
+      "mesh": "113216339348481",
+      "texture": "103440467549729"
+     }
+    },
+    {
+     "name": "FRIDGE07_GlassPane",
+     "triangles": 12,
+     "min": [
+      -1.59,
+      -2.495,
+      0.53
+     ],
+     "max": [
+      1.59,
+      -2.475,
+      1.47
+     ],
+     "centre": [
+      0.0,
+      -2.485,
+      1.0
+     ],
+     "role": "glass",
+     "transparency": 0.62,
+     "roblox": {
+      "mesh": "121660604237787",
+      "texture": "103440467549729"
+     }
+    }
+   ],
+   "attach": {
+    "Shelf1": {
+     "at": [
+      0.0,
+      -1.16,
+      3.632
+     ],
+     "yaw": 0.0,
+     "note": "on a glass shelf; 3.1 wide, 1.5 deep, 0.9 clear"
+    },
+    "Shelf2": {
+     "at": [
+      0.0,
+      -1.16,
+      4.571999999999999
+     ],
+     "yaw": 0.0,
+     "note": "on a glass shelf; 3.1 wide, 1.5 deep, 0.9 clear"
+    },
+    "Shelf3": {
+     "at": [
+      0.0,
+      -1.16,
+      5.512
+     ],
+     "yaw": 0.0,
+     "note": "on a glass shelf; 3.1 wide, 1.5 deep, 0.9 clear"
+    },
+    "Crisper": {
+     "at": [
+      0.0,
+      -1.16,
+      2.692
+     ],
+     "yaw": 0.0,
+     "note": "on the glass over the drawers; 0.9 clear"
+    },
+    "Door1": {
+     "at": [
+      0.0,
+      -2.16,
+      3.0
+     ],
+     "yaw": 0.0,
+     "note": "in a bin of FRIDGE07_Door (given with the door shut; it moves with the door)"
+    },
+    "Door2": {
+     "at": [
+      0.0,
+      -2.16,
+      4.1
+     ],
+     "yaw": 0.0,
+     "note": "in a bin of FRIDGE07_Door (given with the door shut; it moves with the door)"
+    },
+    "Door3": {
+     "at": [
+      0.0,
+      -2.16,
+      5.2
+     ],
+     "yaw": 0.0,
+     "note": "in a bin of FRIDGE07_Door (given with the door shut; it moves with the door)"
+    },
+    "Freezer": {
+     "at": [
+      0.45,
+      -1.3,
+      6.452
+     ],
+     "yaw": 0.0,
+     "note": "in the ice box at the top; 0.8 clear"
+    }
+   }
+  },
+  {
+   "slug": "fridge-tier-08-v1",
+   "family": "fridges",
+   "info": {
+    "tier": 8,
+    "name": "Bronze-glass column fridge",
+    "category": "fridge",
+    "slot": "4.0 x 2.9; 7.9 tall",
+    "notes": "FRIDGE08_Door (the gold frame, upper) and FRIDGE08_DoorGlass (its see-through bronze pane) turn together about the vertical axis at their right edge (0 to 100 degrees): move the pane with the door. FRIDGE08_Freezer (lower, fluted walnut) is the champagne cellar's door, hinged the same way. Inside 3.2 wide, 2.05 deep; three glass shelves and the glass over the drawers."
+   },
+   "size": [
+    3.9,
+    2.82,
+    7.9
+   ],
+   "triangles": 3978,
+   "meshes": [
+    {
+     "name": "FRIDGE08",
+     "triangles": 2579,
+     "min": [
+      -1.95,
+      -2.66,
+      0.0
+     ],
+     "max": [
+      1.95,
+      0.0,
+      7.9
+     ],
+     "centre": [
+      0.0,
+      -1.33,
+      3.95
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "131347960029344",
+      "texture": "123155953168269"
+     }
+    },
+    {
+     "name": "FRIDGE08_Door",
+     "triangles": 799,
+     "min": [
+      -1.82,
+      -2.82,
+      2.46
+     ],
+     "max": [
+      1.82,
+      -1.96,
+      7.5
+     ],
+     "centre": [
+      0.0,
+      -2.39,
+      4.98
+     ],
+     "role": "moving",
+     "hinge": [
+      1.82,
+      -2.44,
+      0.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      0,
+      100
+     ],
+     "note": "the fridge door's gold frame, handle and bins; hinged on the right",
+     "roblox": {
+      "mesh": "88909950297631",
+      "texture": "123155953168269"
+     }
+    },
+    {
+     "name": "FRIDGE08_Freezer",
+     "triangles": 540,
+     "min": [
+      -1.832,
+      -2.79,
+      0.44
+     ],
+     "max": [
+      1.832,
+      -2.34,
+      2.4
+     ],
+     "centre": [
+      0.0,
+      -2.565,
+      1.42
+     ],
+     "role": "moving",
+     "hinge": [
+      1.82,
+      -2.44,
+      0.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      0,
+      100
+     ],
+     "note": "the champagne cellar's door (the lower one); hinged on the right",
+     "roblox": {
+      "mesh": "101213533459656",
+      "texture": "123155953168269"
+     }
+    },
+    {
+     "name": "FRIDGE08_DoorGlass",
+     "triangles": 60,
+     "min": [
+      -1.515,
+      -2.54,
+      2.765
+     ],
+     "max": [
+      1.515,
+      -2.49,
+      7.195
+     ],
+     "centre": [
+      0.0,
+      -2.515,
+      4.98
+     ],
+     "role": "moving",
+     "hinge": [
+      1.82,
+      -2.44,
+      0.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      0,
+      100
+     ],
+     "note": "the fridge door's bronze glass: it turns with FRIDGE08_Door (same hinge)",
+     "transparency": 0.55,
+     "roblox": {
+      "mesh": "83147802304915",
+      "texture": "123155953168269"
+     }
+    }
+   ],
+   "attach": {
+    "Shelf1": {
+     "at": [
+      0.0,
+      -1.16,
+      4.462
+     ],
+     "yaw": 0.0,
+     "note": "on a glass shelf; 3.1 wide, 1.5 deep, 0.9 clear"
+    },
+    "Shelf2": {
+     "at": [
+      0.0,
+      -1.16,
+      5.412
+     ],
+     "yaw": 0.0,
+     "note": "on a glass shelf; 3.1 wide, 1.5 deep, 0.9 clear"
+    },
+    "Shelf3": {
+     "at": [
+      0.0,
+      -1.16,
+      6.361999999999999
+     ],
+     "yaw": 0.0,
+     "note": "on a glass shelf; 3.1 wide, 1.5 deep, 0.9 clear"
+    },
+    "Crisper": {
+     "at": [
+      0.0,
+      -1.16,
+      3.512
+     ],
+     "yaw": 0.0,
+     "note": "on the glass over the drawers; 0.9 clear"
+    },
+    "Door1": {
+     "at": [
+      0.0,
+      -2.16,
+      3.8
+     ],
+     "yaw": 0.0,
+     "note": "in a gold bin of FRIDGE08_Door (given with the door shut; it moves with the door)"
+    },
+    "Door2": {
+     "at": [
+      0.0,
+      -2.16,
+      4.8999999999999995
+     ],
+     "yaw": 0.0,
+     "note": "in a gold bin of FRIDGE08_Door (given with the door shut; it moves with the door)"
+    },
+    "Door3": {
+     "at": [
+      0.0,
+      -2.16,
+      6.0
+     ],
+     "yaw": 0.0,
+     "note": "in a gold bin of FRIDGE08_Door (given with the door shut; it moves with the door)"
+    },
+    "Freezer": {
+     "at": [
+      0.55,
+      -1.3,
+      1.412
+     ],
+     "yaw": 0.0,
+     "note": "on the cellar's glass shelf, right of the ice; 0.8 clear"
+    }
+   }
+  },
+  {
+   "slug": "fridge-tier-09-v1",
+   "family": "fridges",
+   "info": {
+    "tier": 9,
+    "name": "Cryo capsule fridge",
+    "category": "fridge",
+    "slot": "4.0 x 2.9; 8.30 tall",
+    "notes": "FRIDGE09_Door (the hoop and its bins) and FRIDGE09_GlassDoor (its see-through canopy) turn together about the vertical axis at x = 1.62 (0 to 95 degrees). Inside 2.9 wide, 2.0 deep: the glass over two drawers, three frosted shelves, a cryo box in the head."
+   },
+   "size": [
+    3.7,
+    2.785,
+    8.3
+   ],
+   "triangles": 3507,
+   "meshes": [
+    {
+     "name": "FRIDGE09",
+     "triangles": 1865,
+     "min": [
+      -1.85,
+      -2.46,
+      0.0
+     ],
+     "max": [
+      1.85,
+      0.0,
+      8.3
+     ],
+     "centre": [
+      0.0,
+      -1.23,
+      4.15
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "138950022228550",
+      "texture": "70649892992755"
+     }
+    },
+    {
+     "name": "FRIDGE09_Door",
+     "triangles": 1106,
+     "min": [
+      -1.7,
+      -2.698,
+      0.78
+     ],
+     "max": [
+      1.7,
+      -2.01,
+      7.02
+     ],
+     "centre": [
+      0.0,
+      -2.354,
+      3.9
+     ],
+     "role": "moving",
+     "hinge": [
+      1.62,
+      -2.4699999999999998,
+      0.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      0,
+      95
+     ],
+     "note": "the door's white hoop with its bins; hinged on the right",
+     "roblox": {
+      "mesh": "71801797169024",
+      "texture": "70649892992755"
+     }
+    },
+    {
+     "name": "FRIDGE09_GlassDoor",
+     "triangles": 428,
+     "min": [
+      -1.3966,
+      -2.785,
+      1.0832
+     ],
+     "max": [
+      1.3966,
+      -2.49,
+      6.7168
+     ],
+     "centre": [
+      0.0,
+      -2.6375,
+      3.9
+     ],
+     "role": "moving",
+     "hinge": [
+      1.62,
+      -2.4699999999999998,
+      0.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      0,
+      95
+     ],
+     "note": "the door's glass canopy: it turns with FRIDGE09_Door, on the same hinge",
+     "transparency": 0.5,
+     "roblox": {
+      "mesh": "109751842829044",
+      "texture": "70649892992755"
+     }
+    },
+    {
+     "name": "FRIDGE09_NeonGlowA",
+     "triangles": 108,
+     "min": [
+      -1.4523,
+      -2.1891,
+      0.215
+     ],
+     "max": [
+      1.4523,
+      -0.258,
+      0.32
+     ],
+     "centre": [
+      0.0,
+      -1.2235,
+      0.2675
+     ],
+     "role": "neon",
+     "colour": [
+      60,
+      228,
+      250
+     ],
+     "roblox": {
+      "mesh": "94811349517306",
+      "texture": ""
+     }
+    }
+   ],
+   "attach": {
+    "Shelf1": {
+     "at": [
+      0.0,
+      -1.16,
+      2.962
+     ],
+     "yaw": 0.0,
+     "note": "on a frosted shelf; 2.8 wide, 1.4 deep, 0.9 clear"
+    },
+    "Shelf2": {
+     "at": [
+      0.0,
+      -1.16,
+      3.962
+     ],
+     "yaw": 0.0,
+     "note": "on a frosted shelf; 2.8 wide, 1.4 deep, 0.9 clear"
+    },
+    "Shelf3": {
+     "at": [
+      0.0,
+      -1.16,
+      4.962
+     ],
+     "yaw": 0.0,
+     "note": "on a frosted shelf; 2.8 wide, 1.4 deep, 0.9 clear"
+    },
+    "Crisper": {
+     "at": [
+      0.0,
+      -1.16,
+      1.962
+     ],
+     "yaw": 0.0,
+     "note": "on the glass over the drawers; 0.9 clear"
+    },
+    "Door1": {
+     "at": [
+      0.0,
+      -2.2199999999999998,
+      2.25
+     ],
+     "yaw": 0.0,
+     "note": "in a bin of FRIDGE09_Door (given with the door shut; it moves with the door)"
+    },
+    "Door2": {
+     "at": [
+      0.0,
+      -2.2199999999999998,
+      3.3499999999999996
+     ],
+     "yaw": 0.0,
+     "note": "in a bin of FRIDGE09_Door (given with the door shut; it moves with the door)"
+    },
+    "Door3": {
+     "at": [
+      0.0,
+      -2.2199999999999998,
+      4.45
+     ],
+     "yaw": 0.0,
+     "note": "in a bin of FRIDGE09_Door (given with the door shut; it moves with the door)"
+    },
+    "Freezer": {
+     "at": [
+      0.3,
+      -1.3,
+      5.962
+     ],
+     "yaw": 0.0,
+     "note": "in the cryo box in the head; 0.75 clear"
+    }
+   }
+  },
+  {
+   "slug": "fridge-tier-10-v1",
+   "family": "fridges",
+   "info": {
+    "tier": 10,
+    "name": "Nebula vault fridge",
+    "category": "fridge",
+    "slot": "4.0 x 2.9; 7.85 tall (8.4 with its star)",
+    "notes": "FRIDGE10_Door turns about the vertical axis at its right edge (0 to 100 degrees). Inside 3.1 wide, 2.0 deep: three glass shelves, the glass over the salad drawers, and the freezer's shelf at the bottom. FRIDGE10_NeonGlowA is the crescent lamp on the back wall."
+   },
+   "size": [
+    3.77,
+    2.865,
+    8.46
+   ],
+   "triangles": 4369,
+   "meshes": [
+    {
+     "name": "FRIDGE10",
+     "triangles": 1168,
+     "min": [
+      -1.885,
+      -2.4,
+      0.0
+     ],
+     "max": [
+      1.885,
+      0.0,
+      8.46
+     ],
+     "centre": [
+      0.0,
+      -1.2,
+      4.23
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "82003288998625",
+      "texture": "131151781185135"
+     }
+    },
+    {
+     "name": "FRIDGE10_Door",
+     "triangles": 3153,
+     "min": [
+      -1.83,
+      -2.865,
+      0.44
+     ],
+     "max": [
+      1.865,
+      -1.912,
+      7.83
+     ],
+     "centre": [
+      0.0175,
+      -2.3885,
+      4.135
+     ],
+     "role": "moving",
+     "hinge": [
+      1.83,
+      -2.4,
+      0.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      0,
+      100
+     ],
+     "note": "the one door; hinged on the right",
+     "roblox": {
+      "mesh": "100343793186036",
+      "texture": "131151781185135"
+     }
+    },
+    {
+     "name": "FRIDGE10_NeonGlowA",
+     "triangles": 48,
+     "min": [
+      -0.3593,
+      -0.445,
+      6.205
+     ],
+     "max": [
+      0.2675,
+      -0.388,
+      6.9215
+     ],
+     "centre": [
+      -0.0459,
+      -0.4165,
+      6.5633
+     ],
+     "role": "neon",
+     "colour": [
+      196,
+      230,
+      255
+     ],
+     "roblox": {
+      "mesh": "85174196379221",
+      "texture": ""
+     }
+    }
+   ],
+   "attach": {
+    "Shelf1": {
+     "at": [
+      0.0,
+      -1.2,
+      3.982
+     ],
+     "yaw": 0.0,
+     "note": "on a glass shelf; 3.0 wide, 1.45 deep, 0.9 clear"
+    },
+    "Shelf2": {
+     "at": [
+      0.0,
+      -1.2,
+      5.031999999999999
+     ],
+     "yaw": 0.0,
+     "note": "on a glass shelf; 3.0 wide, 1.45 deep, 0.9 clear"
+    },
+    "Shelf3": {
+     "at": [
+      0.0,
+      -1.2,
+      6.082
+     ],
+     "yaw": 0.0,
+     "note": "on a glass shelf; 3.0 wide, 1.45 deep, 0.9 clear"
+    },
+    "Crisper": {
+     "at": [
+      0.0,
+      -1.2,
+      2.932
+     ],
+     "yaw": 0.0,
+     "note": "on the glass over the salad drawers; 0.95 clear"
+    },
+    "Door1": {
+     "at": [
+      0.0,
+      -2.12,
+      3.25
+     ],
+     "yaw": 0.0,
+     "note": "in a bin of FRIDGE10_Door (given with the door shut; it moves with the door)"
+    },
+    "Door2": {
+     "at": [
+      0.0,
+      -2.12,
+      4.45
+     ],
+     "yaw": 0.0,
+     "note": "in a bin of FRIDGE10_Door (given with the door shut; it moves with the door)"
+    },
+    "Door3": {
+     "at": [
+      0.0,
+      -2.12,
+      5.6499999999999995
+     ],
+     "yaw": 0.0,
+     "note": "in a bin of FRIDGE10_Door (given with the door shut; it moves with the door)"
+    },
+    "Freezer": {
+     "at": [
+      0.0,
+      -1.2,
+      1.262
+     ],
+     "yaw": 0.0,
+     "note": "on the freezer's shelf, under the frosted pane; 0.8 clear"
     }
    }
   },
@@ -4115,6 +6368,2064 @@
      ],
      "yaw": 0.0,
      "note": "the shelf in the open niche; 1.4 wide, 1.4 deep, 1.2 clear"
+    }
+   }
+  },
+  {
+   "slug": "counter-tier-05-v1",
+   "family": "counters",
+   "info": {
+    "tier": 5,
+    "name": "Creator's kitchen units",
+    "category": "counters",
+    "slot": "modules 4.0 x 2.6 (corner 2.6 x 2.6, end 1.3 x 2.6); worktop at 3.20; tiles and a lit ledge to 4.50",
+    "notes": "Six modules, each its own mesh with its own placement point. The corner's two open sides face -Y and +X (a wall on its left). Every module carries its strip of light under the ledge (painted lit). The main mesh COUNTER05 is a wall piece, a clapperboard recipe slate 2.4 x 1.9, drawn 5 studs to the left of the origin with its middle 5.0 above the floor."
+   },
+   "size": [
+    36.8794,
+    2.7829,
+    6.4036
+   ],
+   "triangles": 4043,
+   "meshes": [
+    {
+     "name": "COUNTER05",
+     "triangles": 110,
+     "min": [
+      -6.2294,
+      -0.17,
+      4.14
+     ],
+     "max": [
+      -3.8,
+      0.0,
+      6.4036
+     ],
+     "centre": [
+      -5.0147,
+      -0.085,
+      5.2718
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "79580453572485",
+      "texture": "132437918797865"
+     }
+    },
+    {
+     "name": "COUNTER05_Corner",
+     "triangles": 90,
+     "min": [
+      22.7,
+      -2.6,
+      0.0
+     ],
+     "max": [
+      25.3,
+      0.0,
+      4.5
+     ],
+     "centre": [
+      24.0,
+      -1.3,
+      2.25
+     ],
+     "role": "module",
+     "place": [
+      22.7,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "137109970511218",
+      "texture": "132437918797865"
+     }
+    },
+    {
+     "name": "COUNTER05_Drawers",
+     "triangles": 684,
+     "min": [
+      4.0,
+      -2.71,
+      0.0
+     ],
+     "max": [
+      8.0,
+      0.0429,
+      5.06
+     ],
+     "centre": [
+      6.0,
+      -1.3335,
+      2.53
+     ],
+     "role": "module",
+     "place": [
+      6.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "90133378897763",
+      "texture": "132437918797865"
+     }
+    },
+    {
+     "name": "COUNTER05_End",
+     "triangles": 715,
+     "min": [
+      29.35,
+      -2.66,
+      0.0
+     ],
+     "max": [
+      30.65,
+      0.0,
+      4.5
+     ],
+     "centre": [
+      30.0,
+      -1.33,
+      2.25
+     ],
+     "role": "module",
+     "place": [
+      30.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "71898245054878",
+      "texture": "132437918797865"
+     }
+    },
+    {
+     "name": "COUNTER05_Prep",
+     "triangles": 723,
+     "min": [
+      16.0,
+      -2.74,
+      0.0
+     ],
+     "max": [
+      20.0,
+      0.0,
+      5.12
+     ],
+     "centre": [
+      18.0,
+      -1.37,
+      2.56
+     ],
+     "role": "module",
+     "place": [
+      18.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "93328776892946",
+      "texture": "132437918797865"
+     }
+    },
+    {
+     "name": "COUNTER05_Sink",
+     "triangles": 915,
+     "min": [
+      10.0,
+      -2.74,
+      0.0
+     ],
+     "max": [
+      14.0,
+      0.0,
+      4.5
+     ],
+     "centre": [
+      12.0,
+      -1.37,
+      2.25
+     ],
+     "role": "module",
+     "place": [
+      12.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "131655259859707",
+      "texture": "132437918797865"
+     }
+    },
+    {
+     "name": "COUNTER05_Straight",
+     "triangles": 806,
+     "min": [
+      -2.0,
+      -2.74,
+      0.0
+     ],
+     "max": [
+      2.0,
+      0.0,
+      5.14
+     ],
+     "centre": [
+      0.0,
+      -1.37,
+      2.57
+     ],
+     "role": "module",
+     "place": [
+      0.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "88522953544163",
+      "texture": "132437918797865"
+     }
+    }
+   ],
+   "attach": {
+    "Board": {
+     "at": [
+      18.0,
+      -1.06,
+      3.216
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER05_Prep: a chopping board (2.6 x 1.7), on the walnut block"
+    },
+    "Bowl": {
+     "at": [
+      11.28,
+      -1.43,
+      2.4
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER05_Sink: the bowl's floor (1.95 x 1.85 inside)"
+    },
+    "Drainer": {
+     "at": [
+      13.15,
+      -1.35,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER05_Sink: the routed drainer (1.4 x 1.7)"
+    },
+    "Work": {
+     "at": [
+      0.0,
+      -1.35,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER05_Straight: the middle of its worktop"
+    }
+   }
+  },
+  {
+   "slug": "island-tier-05-v1",
+   "family": "counters",
+   "info": {
+    "tier": 5,
+    "name": "Creator's island and overhead rig",
+    "category": "island",
+    "slot": "8.0 x 3.6; top at 3.20; the rig reaches 6.45",
+    "notes": "Finished all round; the top overhangs 0.8 at the back for stools. The rig's pole stands at the middle of the back edge and its ring light (painted lit) hangs 2.5 above the middle of the top; Work1 and Work2 are clear of it."
+   },
+   "size": [
+    7.9,
+    3.545,
+    6.45
+   ],
+   "triangles": 2858,
+   "meshes": [
+    {
+     "name": "ISLAND05",
+     "triangles": 2858,
+     "min": [
+      -3.95,
+      -1.75,
+      0.0
+     ],
+     "max": [
+      3.95,
+      1.795,
+      6.45
+     ],
+     "centre": [
+      0.0,
+      0.0225,
+      3.225
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "116172810559165",
+      "texture": "79487848830674"
+     }
+    }
+   ],
+   "attach": {
+    "Work1": {
+     "at": [
+      -2.4,
+      0.0,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "the left half of the top (2.6 x 3.3 clear)"
+    },
+    "Work2": {
+     "at": [
+      2.4,
+      0.0,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "the right half of the top (2.6 x 3.3 clear)"
+    },
+    "Shelf": {
+     "at": [
+      0.52,
+      -0.7,
+      1.6320000000000001
+     ],
+     "yaw": 0.0,
+     "note": "the free half of the middle shelf; 1.1 wide, 1.2 clear"
+    }
+   }
+  },
+  {
+   "slug": "counter-tier-06-v1",
+   "family": "counters",
+   "info": {
+    "tier": 6,
+    "name": "Chef's steel tables",
+    "category": "counters",
+    "slot": "modules 4.0 x 2.6 (corner 2.6 x 2.6, end 1.3 x 2.6); worktop at 3.20",
+    "notes": "Six modules, each its own mesh with its own placement point. The corner's two open sides face -Y and +X (a wall on its left). The sink's pre-rinse tap rises to 5.55. The prep counter's read-out shows 4. The main mesh COUNTER06 is a wall rack (a steel shelf over a magnet strip of knives), 3.4 wide, from 4.0 to 6.4 above the floor, drawn 5 studs to the left of the origin."
+   },
+   "size": [
+    37.35,
+    2.7927,
+    6.34
+   ],
+   "triangles": 5687,
+   "meshes": [
+    {
+     "name": "COUNTER06",
+     "triangles": 1222,
+     "min": [
+      -6.7,
+      -0.9127,
+      4.1
+     ],
+     "max": [
+      -3.3,
+      0.0327,
+      6.34
+     ],
+     "centre": [
+      -5.0,
+      -0.44,
+      5.22
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "122011947796966",
+      "texture": "114944811832350"
+     }
+    },
+    {
+     "name": "COUNTER06_Corner",
+     "triangles": 62,
+     "min": [
+      22.7,
+      -2.6,
+      0.0
+     ],
+     "max": [
+      25.3,
+      0.0,
+      4.02
+     ],
+     "centre": [
+      24.0,
+      -1.3,
+      2.01
+     ],
+     "role": "module",
+     "place": [
+      22.7,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "95504054803778",
+      "texture": "114944811832350"
+     }
+    },
+    {
+     "name": "COUNTER06_Drawers",
+     "triangles": 314,
+     "min": [
+      4.0,
+      -2.66,
+      0.0
+     ],
+     "max": [
+      8.0,
+      0.0,
+      4.02
+     ],
+     "centre": [
+      6.0,
+      -1.33,
+      2.01
+     ],
+     "role": "module",
+     "place": [
+      6.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "73363776281023",
+      "texture": "114944811832350"
+     }
+    },
+    {
+     "name": "COUNTER06_End",
+     "triangles": 1580,
+     "min": [
+      29.35,
+      -2.66,
+      0.0
+     ],
+     "max": [
+      30.65,
+      0.0,
+      4.02
+     ],
+     "centre": [
+      30.0,
+      -1.33,
+      2.01
+     ],
+     "role": "module",
+     "place": [
+      30.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "87554411274603",
+      "texture": "114944811832350"
+     }
+    },
+    {
+     "name": "COUNTER06_Prep",
+     "triangles": 701,
+     "min": [
+      16.0,
+      -2.76,
+      0.0
+     ],
+     "max": [
+      20.0,
+      0.0,
+      4.02
+     ],
+     "centre": [
+      18.0,
+      -1.38,
+      2.01
+     ],
+     "role": "module",
+     "place": [
+      18.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "89366470145238",
+      "texture": "114944811832350"
+     }
+    },
+    {
+     "name": "COUNTER06_Sink",
+     "triangles": 1102,
+     "min": [
+      10.0,
+      -2.66,
+      0.0
+     ],
+     "max": [
+      14.0,
+      0.0,
+      5.5835
+     ],
+     "centre": [
+      12.0,
+      -1.33,
+      2.7917
+     ],
+     "role": "module",
+     "place": [
+      12.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "114947980513117",
+      "texture": "114944811832350"
+     }
+    },
+    {
+     "name": "COUNTER06_Straight",
+     "triangles": 706,
+     "min": [
+      -2.0,
+      -2.66,
+      0.0
+     ],
+     "max": [
+      2.0,
+      0.0,
+      4.02
+     ],
+     "centre": [
+      0.0,
+      -1.33,
+      2.01
+     ],
+     "role": "module",
+     "place": [
+      0.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "137772236953780",
+      "texture": "114944811832350"
+     }
+    }
+   ],
+   "attach": {
+    "Board": {
+     "at": [
+      18.0,
+      -1.62,
+      3.216
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER06_Prep: a chopping board (2.6 x 1.7), on the maple board"
+    },
+    "Bowl": {
+     "at": [
+      11.28,
+      -1.28,
+      2.2
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER06_Sink: the bowl's floor (1.95 x 1.65 inside, 1.0 deep)"
+    },
+    "Drainer": {
+     "at": [
+      13.15,
+      -1.35,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER06_Sink: the ribbed drainer (1.4 x 1.7)"
+    },
+    "Work": {
+     "at": [
+      0.0,
+      -1.35,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER06_Straight: the middle of its worktop"
+    },
+    "Rack": {
+     "at": [
+      -3.75,
+      -0.42,
+      5.55
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER06 (the wall rack): the free end of its shelf"
+    }
+   }
+  },
+  {
+   "slug": "island-tier-06-v1",
+   "family": "counters",
+   "info": {
+    "tier": 6,
+    "name": "Chef's pass with heat lamps",
+    "category": "island",
+    "slot": "8.0 x 3.6; top at 3.20; the lamp rail to 5.95",
+    "notes": "7.93 x 3.5, finished all round: three enamel drawers to -Y (they do not open), open shelves either side, the pass to +Y. A goalpost at y = 0.45 carries four heat lamps (painted lit; their rims at 4.74, the bulbs to 4.63) and the order tickets. Work1 is on a maple board 0.012 proud of the steel."
+   },
+   "size": [
+    7.93,
+    3.5,
+    5.95
+   ],
+   "triangles": 4311,
+   "meshes": [
+    {
+     "name": "ISLAND06",
+     "triangles": 4311,
+     "min": [
+      -3.965,
+      -1.75,
+      0.0
+     ],
+     "max": [
+      3.965,
+      1.75,
+      5.95
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      2.975
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "88133281843413",
+      "texture": "74179550610718"
+     }
+    }
+   ],
+   "attach": {
+    "Work1": {
+     "at": [
+      -2.4,
+      0.0,
+      3.212
+     ],
+     "yaw": 0.0,
+     "note": "the left work place, on the maple board (2.7 x 2.4); 2.9 x 3.2 clear, 1.4 under the lamps"
+    },
+    "Work2": {
+     "at": [
+      2.4,
+      0.0,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "the right work place, on steel; 2.9 x 3.2 clear, 1.4 under the lamps"
+    },
+    "Shelf": {
+     "at": [
+      2.75,
+      0.0,
+      1.92
+     ],
+     "yaw": 0.0,
+     "note": "the upper right shelf's free end; 1.7 wide, 3.0 deep, 0.9 clear"
+    }
+   }
+  },
+  {
+   "slug": "counter-tier-07-v1",
+   "family": "counters",
+   "info": {
+    "tier": 7,
+    "name": "Artisan kitchen units",
+    "category": "counters",
+    "slot": "modules 4.0 x 2.6 (corner 2.6 x 2.6, end 1.3 x 2.6); worktop at 3.20",
+    "notes": "Six modules, each its own mesh with its own placement point. The corner's two open sides face -Y and +X (a wall on its left). The sink's ceramic apron stands 0.13 proud of the doors. The main mesh COUNTER07 is a wall shelf with hanging copper pans, 2.7 wide, drawn 5 studs to the left of the origin, its shelf 5.7 above the floor and its pans hanging down to 4.4."
+   },
+   "size": [
+    37.0,
+    2.71,
+    6.4326
+   ],
+   "triangles": 6530,
+   "meshes": [
+    {
+     "name": "COUNTER07",
+     "triangles": 1342,
+     "min": [
+      -6.35,
+      -0.62,
+      4.4655
+     ],
+     "max": [
+      -3.65,
+      0.0,
+      6.4326
+     ],
+     "centre": [
+      -5.0,
+      -0.31,
+      5.449
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "126306109312838",
+      "texture": "102656911485830"
+     }
+    },
+    {
+     "name": "COUNTER07_Corner",
+     "triangles": 572,
+     "min": [
+      22.7,
+      -2.6,
+      0.0
+     ],
+     "max": [
+      25.3,
+      0.0,
+      4.819
+     ],
+     "centre": [
+      24.0,
+      -1.3,
+      2.4095
+     ],
+     "role": "module",
+     "place": [
+      22.7,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "74905112699225",
+      "texture": "102656911485830"
+     }
+    },
+    {
+     "name": "COUNTER07_Drawers",
+     "triangles": 690,
+     "min": [
+      4.0,
+      -2.678,
+      0.0
+     ],
+     "max": [
+      8.0,
+      0.0,
+      4.18
+     ],
+     "centre": [
+      6.0,
+      -1.339,
+      2.09
+     ],
+     "role": "module",
+     "place": [
+      6.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "107609163612979",
+      "texture": "102656911485830"
+     }
+    },
+    {
+     "name": "COUNTER07_End",
+     "triangles": 966,
+     "min": [
+      29.35,
+      -2.66,
+      0.0
+     ],
+     "max": [
+      30.65,
+      0.0,
+      4.18
+     ],
+     "centre": [
+      30.0,
+      -1.33,
+      2.09
+     ],
+     "role": "module",
+     "place": [
+      30.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "140154987917232",
+      "texture": "102656911485830"
+     }
+    },
+    {
+     "name": "COUNTER07_Prep",
+     "triangles": 816,
+     "min": [
+      16.0,
+      -2.71,
+      0.0
+     ],
+     "max": [
+      20.0,
+      0.0,
+      4.18
+     ],
+     "centre": [
+      18.0,
+      -1.355,
+      2.09
+     ],
+     "role": "module",
+     "place": [
+      18.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "108530675138803",
+      "texture": "102656911485830"
+     }
+    },
+    {
+     "name": "COUNTER07_Sink",
+     "triangles": 1286,
+     "min": [
+      10.0,
+      -2.71,
+      0.0
+     ],
+     "max": [
+      14.0,
+      0.0,
+      4.34
+     ],
+     "centre": [
+      12.0,
+      -1.355,
+      2.17
+     ],
+     "role": "module",
+     "place": [
+      12.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "116913364062506",
+      "texture": "102656911485830"
+     }
+    },
+    {
+     "name": "COUNTER07_Straight",
+     "triangles": 858,
+     "min": [
+      -2.0,
+      -2.71,
+      0.0
+     ],
+     "max": [
+      2.0,
+      0.0,
+      4.18
+     ],
+     "centre": [
+      0.0,
+      -1.355,
+      2.09
+     ],
+     "role": "module",
+     "place": [
+      0.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "81840989699212",
+      "texture": "102656911485830"
+     }
+    }
+   ],
+   "attach": {
+    "Board": {
+     "at": [
+      18.0,
+      -1.06,
+      3.216
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER07_Prep: a chopping board (2.6 x 1.7), on the walnut block"
+    },
+    "Bowl": {
+     "at": [
+      11.27,
+      -1.6600000000000001,
+      2.4
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER07_Sink: the bowl's floor (1.96 x 1.70 inside)"
+    },
+    "Drainer": {
+     "at": [
+      13.2,
+      -1.35,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER07_Sink: the drainer fluted into the marble (1.4 x 1.7)"
+    },
+    "Work": {
+     "at": [
+      0.0,
+      -1.35,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER07_Straight: the middle of its worktop"
+    }
+   }
+  },
+  {
+   "slug": "island-tier-07-v1",
+   "family": "counters",
+   "info": {
+    "tier": 7,
+    "name": "Marble baker's table",
+    "category": "island",
+    "slot": "8.0 x 3.6; top at 3.20",
+    "notes": "7.9 x 3.5, finished all round, open under the frame: four turned legs and a slatted shelf at 0.90. The drawers face -Y and do not open. A cloth hangs on the brass rail of the +X end."
+   },
+   "size": [
+    7.9,
+    3.5,
+    3.65
+   ],
+   "triangles": 4657,
+   "meshes": [
+    {
+     "name": "ISLAND07",
+     "triangles": 4657,
+     "min": [
+      -3.95,
+      -1.75,
+      0.0
+     ],
+     "max": [
+      3.95,
+      1.75,
+      3.65
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      1.825
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "91938530295910",
+      "texture": "136057135551478"
+     }
+    }
+   ],
+   "attach": {
+    "Work1": {
+     "at": [
+      -2.4,
+      0.0,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "the work place left of the bowl; 3.0 x 3.2 clear"
+    },
+    "Work2": {
+     "at": [
+      2.4,
+      0.0,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "the work place right of the bowl; 3.0 x 3.2 clear"
+    },
+    "Shelf": {
+     "at": [
+      -0.2,
+      0.0,
+      0.9
+     ],
+     "yaw": 0.0,
+     "note": "on the slatted shelf between the basket and the sack; 1.4 wide, 2.2 deep, 1.5 clear"
+    }
+   }
+  },
+  {
+   "slug": "counter-tier-08-v1",
+   "family": "counters",
+   "info": {
+    "tier": 8,
+    "name": "Penthouse kitchen units",
+    "category": "counters",
+    "slot": "modules 4.0 x 2.6 (corner 2.6 x 2.6, end 1.3 x 2.6); worktop at 3.20",
+    "notes": "Six modules, each its own mesh with its own placement point. The corner's two open sides face -Y and +X (a wall on its left). The End's marble runs down both its ends to the floor, so either end may stand free. The main mesh COUNTER08 is a wall piece, a gold arch with a back-lit bar (2.4 wide, from 4.30 to 6.65): hang it above a unit."
+   },
+   "size": [
+    36.862,
+    2.632,
+    6.65
+   ],
+   "triangles": 6133,
+   "meshes": [
+    {
+     "name": "COUNTER08",
+     "triangles": 1066,
+     "min": [
+      -6.2,
+      -0.37,
+      4.3
+     ],
+     "max": [
+      -3.8,
+      0.0,
+      6.65
+     ],
+     "centre": [
+      -5.0,
+      -0.185,
+      5.475
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "127504643585860",
+      "texture": "85802652205796"
+     }
+    },
+    {
+     "name": "COUNTER08_Corner",
+     "triangles": 420,
+     "min": [
+      22.7,
+      -2.6,
+      0.0
+     ],
+     "max": [
+      25.3,
+      0.0,
+      4.5508
+     ],
+     "centre": [
+      24.0,
+      -1.3,
+      2.2754
+     ],
+     "role": "module",
+     "place": [
+      22.7,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "138560229885260",
+      "texture": "85802652205796"
+     }
+    },
+    {
+     "name": "COUNTER08_Drawers",
+     "triangles": 518,
+     "min": [
+      4.0,
+      -2.62,
+      0.0
+     ],
+     "max": [
+      8.0,
+      0.0,
+      4.255
+     ],
+     "centre": [
+      6.0,
+      -1.31,
+      2.1275
+     ],
+     "role": "module",
+     "place": [
+      6.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "116356194953428",
+      "texture": "85802652205796"
+     }
+    },
+    {
+     "name": "COUNTER08_End",
+     "triangles": 668,
+     "min": [
+      29.338,
+      -2.632,
+      0.0
+     ],
+     "max": [
+      30.662,
+      0.0,
+      4.255
+     ],
+     "centre": [
+      30.0,
+      -1.316,
+      2.1275
+     ],
+     "role": "module",
+     "place": [
+      30.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "136254244857433",
+      "texture": "85802652205796"
+     }
+    },
+    {
+     "name": "COUNTER08_Prep",
+     "triangles": 626,
+     "min": [
+      16.0,
+      -2.62,
+      0.0
+     ],
+     "max": [
+      20.0,
+      0.0,
+      4.255
+     ],
+     "centre": [
+      18.0,
+      -1.31,
+      2.1275
+     ],
+     "role": "module",
+     "place": [
+      18.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "94280894244301",
+      "texture": "85802652205796"
+     }
+    },
+    {
+     "name": "COUNTER08_Sink",
+     "triangles": 1067,
+     "min": [
+      10.0,
+      -2.62,
+      0.0
+     ],
+     "max": [
+      14.0,
+      0.0,
+      4.6903
+     ],
+     "centre": [
+      12.0,
+      -1.31,
+      2.3452
+     ],
+     "role": "module",
+     "place": [
+      12.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "140120411884723",
+      "texture": "85802652205796"
+     }
+    },
+    {
+     "name": "COUNTER08_Straight",
+     "triangles": 1768,
+     "min": [
+      -2.0,
+      -2.62,
+      0.0
+     ],
+     "max": [
+      2.0,
+      0.0,
+      4.255
+     ],
+     "centre": [
+      0.0,
+      -1.31,
+      2.1275
+     ],
+     "role": "module",
+     "place": [
+      0.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "129655997776953",
+      "texture": "85802652205796"
+     }
+    }
+   ],
+   "attach": {
+    "Board": {
+     "at": [
+      18.0,
+      -1.06,
+      3.23
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER08_Prep: a chopping board (2.6 x 1.7), on the white marble slab"
+    },
+    "Bowl": {
+     "at": [
+      11.28,
+      -1.28,
+      2.4
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER08_Sink: the bowl's floor (1.95 x 1.65 inside)"
+    },
+    "Drainer": {
+     "at": [
+      13.15,
+      -1.35,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER08_Sink: the drainer of inlaid gold lines (1.2 x 1.7)"
+    },
+    "Work": {
+     "at": [
+      0.0,
+      -1.45,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER08_Straight: the free front of its worktop (4.0 x 1.9)"
+    }
+   }
+  },
+  {
+   "slug": "island-tier-08-v1",
+   "family": "counters",
+   "info": {
+    "tier": 8,
+    "name": "Waterfall marble island",
+    "category": "island",
+    "slot": "8.0 x 3.6; top at 3.20",
+    "notes": "7.9 x 3.5, finished all round: the marble top runs down both ends to the floor. Fluted fronts and a lit recess to -Y (nothing opens); a bar 1.2 deep to +Y with a gold foot rail. An orchid stands in the middle of the top (to 4.7)."
+   },
+   "size": [
+    7.9,
+    3.5,
+    4.8358
+   ],
+   "triangles": 2227,
+   "meshes": [
+    {
+     "name": "ISLAND08",
+     "triangles": 2227,
+     "min": [
+      -3.95,
+      -1.75,
+      0.0
+     ],
+     "max": [
+      3.95,
+      1.75,
+      4.8358
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      2.4179
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "100906895925422",
+      "texture": "134929031616060"
+     }
+    }
+   ],
+   "attach": {
+    "Work1": {
+     "at": [
+      -2.4,
+      0.0,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "the work place left of the orchid; 3.0 x 3.2 clear"
+    },
+    "Work2": {
+     "at": [
+      2.4,
+      0.0,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "the work place right of the orchid; 3.0 x 3.2 clear"
+    },
+    "Shelf": {
+     "at": [
+      0.0,
+      -0.8,
+      1.62
+     ],
+     "yaw": 0.0,
+     "note": "the gold shelf in the lit recess; 1.4 wide, 1.2 deep, 1.0 clear"
+    }
+   }
+  },
+  {
+   "slug": "counter-tier-09-v1",
+   "family": "counters",
+   "info": {
+    "tier": 9,
+    "name": "Laboratory kitchen units",
+    "category": "counters",
+    "slot": "modules 4.0 x 2.6 (corner 2.6 x 2.6, end 1.3 x 2.6); worktop at 3.20",
+    "notes": "Six modules, each its own mesh with its own placement point. The corner's two open sides face -Y and +X (a wall on its left). All light is painted: there is no Neon and no glass mesh. The main mesh COUNTER09 is a recipe screen for the wall, 2.5 x 1.5, drawn 5 studs to the left of the origin with its middle 5.0 above the floor."
+   },
+   "size": [
+    36.91,
+    2.6,
+    5.76
+   ],
+   "triangles": 2512,
+   "meshes": [
+    {
+     "name": "COUNTER09",
+     "triangles": 258,
+     "min": [
+      -6.26,
+      -0.115,
+      4.24
+     ],
+     "max": [
+      -3.74,
+      0.0,
+      5.76
+     ],
+     "centre": [
+      -5.0,
+      -0.0575,
+      5.0
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "106467865466976",
+      "texture": "78335303961160"
+     }
+    },
+    {
+     "name": "COUNTER09_Corner",
+     "triangles": 58,
+     "min": [
+      22.7,
+      -2.6,
+      0.0
+     ],
+     "max": [
+      25.3,
+      0.0,
+      3.95
+     ],
+     "centre": [
+      24.0,
+      -1.3,
+      1.975
+     ],
+     "role": "module",
+     "place": [
+      22.7,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "81833431591412",
+      "texture": "78335303961160"
+     }
+    },
+    {
+     "name": "COUNTER09_Drawers",
+     "triangles": 178,
+     "min": [
+      4.0,
+      -2.6,
+      0.0
+     ],
+     "max": [
+      8.0,
+      0.0,
+      3.95
+     ],
+     "centre": [
+      6.0,
+      -1.3,
+      1.975
+     ],
+     "role": "module",
+     "place": [
+      6.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "71134290438512",
+      "texture": "78335303961160"
+     }
+    },
+    {
+     "name": "COUNTER09_End",
+     "triangles": 642,
+     "min": [
+      29.35,
+      -2.6,
+      0.0
+     ],
+     "max": [
+      30.65,
+      0.0,
+      3.95
+     ],
+     "centre": [
+      30.0,
+      -1.3,
+      1.975
+     ],
+     "role": "module",
+     "place": [
+      30.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "73084544381476",
+      "texture": "78335303961160"
+     }
+    },
+    {
+     "name": "COUNTER09_Prep",
+     "triangles": 320,
+     "min": [
+      16.0,
+      -2.6,
+      0.0
+     ],
+     "max": [
+      20.0,
+      0.0,
+      3.95
+     ],
+     "centre": [
+      18.0,
+      -1.3,
+      1.975
+     ],
+     "role": "module",
+     "place": [
+      18.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "103896082629816",
+      "texture": "78335303961160"
+     }
+    },
+    {
+     "name": "COUNTER09_Sink",
+     "triangles": 834,
+     "min": [
+      10.0,
+      -2.6,
+      0.0
+     ],
+     "max": [
+      14.0,
+      0.0,
+      4.0534
+     ],
+     "centre": [
+      12.0,
+      -1.3,
+      2.0267
+     ],
+     "role": "module",
+     "place": [
+      12.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "94705184647179",
+      "texture": "78335303961160"
+     }
+    },
+    {
+     "name": "COUNTER09_Straight",
+     "triangles": 222,
+     "min": [
+      -2.0,
+      -2.6,
+      0.0
+     ],
+     "max": [
+      2.0,
+      0.0,
+      3.95
+     ],
+     "centre": [
+      0.0,
+      -1.3,
+      1.975
+     ],
+     "role": "module",
+     "place": [
+      0.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "101696261069576",
+      "texture": "78335303961160"
+     }
+    }
+   ],
+   "attach": {
+    "Board": {
+     "at": [
+      18.0,
+      -1.06,
+      3.216
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER09_Prep: a chopping board (2.6 x 1.7), on the weighing plate"
+    },
+    "Bowl": {
+     "at": [
+      11.28,
+      -1.28,
+      2.4
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER09_Sink: the basin's floor (1.95 x 1.65 inside)"
+    },
+    "Drainer": {
+     "at": [
+      13.15,
+      -1.35,
+      3.212
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER09_Sink: the slotted drying plate (1.3 x 1.7)"
+    },
+    "Work": {
+     "at": [
+      0.0,
+      -1.35,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER09_Straight: the middle of its worktop"
+    }
+   }
+  },
+  {
+   "slug": "island-tier-09-v1",
+   "family": "counters",
+   "info": {
+    "tier": 9,
+    "name": "Hovering laboratory island",
+    "category": "island",
+    "slot": "8.0 x 3.6; top at 3.20",
+    "notes": "7.9 x 3.5, finished all round. ISLAND09_NeonGlowA is the plate of light under the slab, the rod of the core and the line under each pylon. Nothing opens."
+   },
+   "size": [
+    7.9,
+    3.5,
+    3.675
+   ],
+   "triangles": 3251,
+   "meshes": [
+    {
+     "name": "ISLAND09",
+     "triangles": 2961,
+     "min": [
+      -3.95,
+      -1.75,
+      0.0
+     ],
+     "max": [
+      3.95,
+      1.75,
+      3.675
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      1.8375
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "103259297275974",
+      "texture": "101731126543656"
+     }
+    },
+    {
+     "name": "ISLAND09_NeonGlowA",
+     "triangles": 290,
+     "min": [
+      -3.81,
+      -1.61,
+      0.035
+     ],
+     "max": [
+      3.81,
+      1.61,
+      2.915
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      1.475
+     ],
+     "role": "neon",
+     "colour": [
+      60,
+      228,
+      250
+     ],
+     "roblox": {
+      "mesh": "111330799063220",
+      "texture": ""
+     }
+    }
+   ],
+   "attach": {
+    "Work1": {
+     "at": [
+      -2.4,
+      0.0,
+      3.208
+     ],
+     "yaw": 0.0,
+     "note": "the work place left of the pod; 2.6 x 2.4 clear"
+    },
+    "Work2": {
+     "at": [
+      2.4,
+      0.0,
+      3.208
+     ],
+     "yaw": 0.0,
+     "note": "the work place right of the pod; 2.6 x 2.4 clear"
+    },
+    "Shelf": {
+     "at": [
+      -1.45,
+      0.0,
+      1.05
+     ],
+     "yaw": 0.0,
+     "note": "the floating shelf, left of the core; 1.6 wide, 1.5 deep, 1.6 clear"
+    }
+   }
+  },
+  {
+   "slug": "counter-tier-10-v1",
+   "family": "counters",
+   "info": {
+    "tier": 10,
+    "name": "Cosmic kitchen units",
+    "category": "counters",
+    "slot": "modules 4.0 x 2.6 (corner 2.6 x 2.6, end 1.3 x 2.6); worktop at 3.20",
+    "notes": "Six modules, each its own mesh with its own placement point. The corner's two open sides face -Y and +X (a wall on its left). The gold constellation crosses every join 1.60 above the floor. COUNTER10_NeonGlowA is the star jars on the end shelves. The main mesh COUNTER10 is a wall clock (a gold sunburst, a dial of moon phases), 2.1 across, drawn 5 studs to the left of the origin with its middle 5.0 above the floor."
+   },
+   "size": [
+    36.7,
+    2.765,
+    6.05
+   ],
+   "triangles": 5029,
+   "meshes": [
+    {
+     "name": "COUNTER10",
+     "triangles": 484,
+     "min": [
+      -6.05,
+      -0.195,
+      3.8
+     ],
+     "max": [
+      -3.95,
+      0.0205,
+      6.05
+     ],
+     "centre": [
+      -5.0,
+      -0.0873,
+      4.925
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "112848100951683",
+      "texture": "125567922083152"
+     }
+    },
+    {
+     "name": "COUNTER10_Corner",
+     "triangles": 58,
+     "min": [
+      22.7,
+      -2.6,
+      0.0
+     ],
+     "max": [
+      25.3,
+      0.0,
+      3.9
+     ],
+     "centre": [
+      24.0,
+      -1.3,
+      1.95
+     ],
+     "role": "module",
+     "place": [
+      22.7,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "131297912432903",
+      "texture": "125567922083152"
+     }
+    },
+    {
+     "name": "COUNTER10_Drawers",
+     "triangles": 638,
+     "min": [
+      4.0,
+      -2.705,
+      0.0
+     ],
+     "max": [
+      8.0,
+      0.0,
+      3.9
+     ],
+     "centre": [
+      6.0,
+      -1.3525,
+      1.95
+     ],
+     "role": "module",
+     "place": [
+      6.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "138915797402544",
+      "texture": "125567922083152"
+     }
+    },
+    {
+     "name": "COUNTER10_End",
+     "triangles": 936,
+     "min": [
+      29.35,
+      -2.66,
+      0.0
+     ],
+     "max": [
+      30.65,
+      0.0,
+      3.9
+     ],
+     "centre": [
+      30.0,
+      -1.33,
+      1.95
+     ],
+     "role": "module",
+     "place": [
+      30.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "111128517139923",
+      "texture": "125567922083152"
+     }
+    },
+    {
+     "name": "COUNTER10_NeonGlowA",
+     "triangles": 134,
+     "min": [
+      29.5,
+      -2.38,
+      0.48
+     ],
+     "max": [
+      30.46,
+      -1.9268,
+      2.664
+     ],
+     "centre": [
+      29.98,
+      -2.1534,
+      1.572
+     ],
+     "role": "neon",
+     "colour": [
+      255,
+      190,
+      80
+     ],
+     "roblox": {
+      "mesh": "95795150554682",
+      "texture": ""
+     }
+    },
+    {
+     "name": "COUNTER10_Prep",
+     "triangles": 822,
+     "min": [
+      16.0,
+      -2.705,
+      0.0
+     ],
+     "max": [
+      20.0,
+      0.0,
+      3.9
+     ],
+     "centre": [
+      18.0,
+      -1.3525,
+      1.95
+     ],
+     "role": "module",
+     "place": [
+      18.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "71506280787755",
+      "texture": "125567922083152"
+     }
+    },
+    {
+     "name": "COUNTER10_Sink",
+     "triangles": 1489,
+     "min": [
+      10.0,
+      -2.66,
+      0.0
+     ],
+     "max": [
+      14.0,
+      0.06,
+      4.0864
+     ],
+     "centre": [
+      12.0,
+      -1.3,
+      2.0432
+     ],
+     "role": "module",
+     "place": [
+      12.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "109112659041862",
+      "texture": "125567922083152"
+     }
+    },
+    {
+     "name": "COUNTER10_Straight",
+     "triangles": 468,
+     "min": [
+      -2.0,
+      -2.66,
+      0.0
+     ],
+     "max": [
+      2.0,
+      0.0,
+      3.9
+     ],
+     "centre": [
+      0.0,
+      -1.33,
+      1.95
+     ],
+     "role": "module",
+     "place": [
+      0.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "75776782193896",
+      "texture": "125567922083152"
+     }
+    }
+   ],
+   "attach": {
+    "Board": {
+     "at": [
+      18.0,
+      -1.06,
+      3.216
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER10_Prep: a chopping board (2.6 x 1.7), on the moonstone"
+    },
+    "Bowl": {
+     "at": [
+      11.28,
+      -1.28,
+      2.4
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER10_Sink: the bowl's floor (round, 1.65 across inside)"
+    },
+    "Drainer": {
+     "at": [
+      13.15,
+      -1.35,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER10_Sink: the rays beside the bowl (1.4 x 1.7)"
+    },
+    "Work": {
+     "at": [
+      0.0,
+      -1.35,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER10_Straight: the middle of its worktop"
+    }
+   }
+  },
+  {
+   "slug": "island-tier-10-v1",
+   "family": "counters",
+   "info": {
+    "tier": 10,
+    "name": "Meteorite island",
+    "category": "island",
+    "slot": "8.0 x 3.6; top at 3.20",
+    "notes": "7.9 x 3.5, finished all round: a slab of meteorite hanging over a star in a gold claw (three shards hang beside it), on a landing stone 6.9 x 3.0. Nothing opens. ISLAND10_NeonGlowA is the star under the slab."
+   },
+   "size": [
+    7.8995,
+    3.5,
+    3.2
+   ],
+   "triangles": 2333,
+   "meshes": [
+    {
+     "name": "ISLAND10",
+     "triangles": 2125,
+     "min": [
+      -3.9498,
+      -1.75,
+      0.0
+     ],
+     "max": [
+      3.9498,
+      1.75,
+      3.2
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      1.6
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "99443637186576",
+      "texture": "133638596013214"
+     }
+    },
+    {
+     "name": "ISLAND10_NeonGlowA",
+     "triangles": 208,
+     "min": [
+      -0.5,
+      -0.5,
+      0.6381
+     ],
+     "max": [
+      0.5,
+      0.5,
+      1.6
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      1.119
+     ],
+     "role": "neon",
+     "colour": [
+      255,
+      190,
+      80
+     ],
+     "roblox": {
+      "mesh": "116474275241821",
+      "texture": ""
+     }
+    }
+   ],
+   "attach": {
+    "Work1": {
+     "at": [
+      -2.4,
+      0.0,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "the work place on the left, drawn as an orbit; 2.6 x 3.0 clear"
+    },
+    "Work2": {
+     "at": [
+      2.4,
+      0.0,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "the work place on the right, drawn as an orbit; 2.6 x 3.0 clear"
+    },
+    "Shelf": {
+     "at": [
+      -2.15,
+      0.0,
+      0.18
+     ],
+     "yaw": 0.0,
+     "note": "on the landing stone under the slab, in the gold circle left of the core; 1.4 wide, 1.4 deep, 1.5 clear"
     }
    }
   },
@@ -7552,6 +11863,503 @@
      ],
      "yaw": 0.0,
      "note": "KWAREA_Scales: the middle of the weighing pan (1.0 across inside)"
+    }
+   }
+  },
+  {
+   "slug": "baking-ingredients-v1",
+   "family": "baking",
+   "info": {
+    "name": "Baking: ingredients and mixtures",
+    "category": "baking",
+    "notes": "Thirteen modules and the main mesh (one egg), each its own mesh with its placement point under the middle of its base. Sizes (w x d x h): Egg 0.56 x 0.40 x 0.40; EggCracked 1.25 x 0.75 x 0.35; EggBox 1.5 x 1.0 x 0.64 (1.27 with its open lid, 1.3 deep); Butter 1.6 x 1.2 x 0.42; Chocolate 1.52 x 0.73 x 0.17 (its sleeve reaches 0.022 below the placement point); ChocChips 0.94 across x 0.64; FlourPile 1.5 across x 0.32 (the heap 1.2); Flour 1.2 x 0.82 x 1.49; Sugar 1.03 x 0.73 x 1.53 with its scoop; Milk 0.62 x 0.62 x 1.47; DoughBall 1.0 across x 0.64; CookieDough 0.66 across x 0.52; BatterFill 1.41 across x 0.58; DoughFill 1.3 across x 0.72 (both shaped to the inside of KWAREA_Bowl).",
+    "gameplay": "Egg, EggCracked, Flour, Sugar, Butter, Milk, Chocolate, ChocChips (ingredients, held: Grip_*); DoughBall, CookieDough (mixtures, held or put down); BatterFill, DoughFill (shown inside the mixing bowl: their placement point on KWAREA In_Bowl); FlourPile (on the worktop: On_FlourPile).",
+    "decorative": "EggBox (its six eggs and open lid are fixed); the scoop in the sugar is fixed."
+   },
+   "size": [
+    20.4098,
+    5.3985,
+    1.5913
+   ],
+   "triangles": 6276,
+   "meshes": [
+    {
+     "name": "BAKEA",
+     "triangles": 304,
+     "min": [
+      -0.28,
+      -0.2043,
+      -0.0043
+     ],
+     "max": [
+      0.28,
+      0.2043,
+      0.4043
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      0.2
+     ],
+     "role": "main",
+     "roblox": null
+    },
+    {
+     "name": "BAKEA_BatterFill",
+     "triangles": 340,
+     "min": [
+      15.795,
+      3.295,
+      0.0
+     ],
+     "max": [
+      17.205,
+      4.705,
+      0.58
+     ],
+     "centre": [
+      16.5,
+      4.0,
+      0.29
+     ],
+     "role": "module",
+     "place": [
+      16.5,
+      4.0,
+      0.0
+     ],
+     "roblox": null
+    },
+    {
+     "name": "BAKEA_DoughBall",
+     "triangles": 358,
+     "min": [
+      10.0138,
+      3.4855,
+      0.0
+     ],
+     "max": [
+      11.0138,
+      4.4747,
+      0.685
+     ],
+     "centre": [
+      10.5138,
+      3.9801,
+      0.3425
+     ],
+     "role": "module",
+     "place": [
+      10.5,
+      4.0,
+      0.0
+     ],
+     "roblox": null
+    },
+    {
+     "name": "BAKEA_EggBox",
+     "triangles": 704,
+     "min": [
+      5.25,
+      -0.5,
+      0.0
+     ],
+     "max": [
+      6.75,
+      0.9666,
+      1.2698
+     ],
+     "centre": [
+      6.0,
+      0.2333,
+      0.6349
+     ],
+     "role": "module",
+     "place": [
+      6.0,
+      0.0,
+      0.0
+     ],
+     "roblox": null
+    },
+    {
+     "name": "BAKEA_Butter",
+     "triangles": 169,
+     "min": [
+      8.1232,
+      -0.55,
+      0.0
+     ],
+     "max": [
+      9.75,
+      0.6505,
+      0.42
+     ],
+     "centre": [
+      8.9366,
+      0.0503,
+      0.21
+     ],
+     "role": "module",
+     "place": [
+      9.0,
+      0.0,
+      0.0
+     ],
+     "roblox": null
+    },
+    {
+     "name": "BAKEA_ChocChips",
+     "triangles": 788,
+     "min": [
+      14.53,
+      -0.4629,
+      0.0
+     ],
+     "max": [
+      15.47,
+      0.4629,
+      0.64
+     ],
+     "centre": [
+      15.0,
+      0.0,
+      0.32
+     ],
+     "role": "module",
+     "place": [
+      15.0,
+      0.0,
+      0.0
+     ],
+     "roblox": null
+    },
+    {
+     "name": "BAKEA_Chocolate",
+     "triangles": 400,
+     "min": [
+      11.26,
+      -0.365,
+      -0.022
+     ],
+     "max": [
+      12.78,
+      0.365,
+      0.17
+     ],
+     "centre": [
+      12.02,
+      0.0,
+      0.074
+     ],
+     "role": "module",
+     "place": [
+      12.0,
+      0.0,
+      0.0
+     ],
+     "roblox": null
+    },
+    {
+     "name": "BAKEA_CookieDough",
+     "triangles": 542,
+     "min": [
+      13.121,
+      3.6433,
+      -0.0061
+     ],
+     "max": [
+      13.8744,
+      4.3712,
+      0.5615
+     ],
+     "centre": [
+      13.4977,
+      4.0073,
+      0.2777
+     ],
+     "role": "module",
+     "place": [
+      13.5,
+      4.0,
+      0.0
+     ],
+     "roblox": null
+    },
+    {
+     "name": "BAKEA_EggCracked",
+     "triangles": 644,
+     "min": [
+      2.2277,
+      -0.393,
+      0.0
+     ],
+     "max": [
+      3.8092,
+      0.2696,
+      0.4127
+     ],
+     "centre": [
+      3.0184,
+      -0.0617,
+      0.2064
+     ],
+     "role": "module",
+     "place": [
+      3.0,
+      0.0,
+      0.0
+     ],
+     "roblox": null
+    },
+    {
+     "name": "BAKEA_DoughFill",
+     "triangles": 427,
+     "min": [
+      18.8464,
+      3.3632,
+      0.0
+     ],
+     "max": [
+      20.1298,
+      4.6432,
+      0.715
+     ],
+     "centre": [
+      19.4881,
+      4.0032,
+      0.3575
+     ],
+     "role": "module",
+     "place": [
+      19.5,
+      4.0,
+      0.0
+     ],
+     "roblox": null
+    },
+    {
+     "name": "BAKEA_Milk",
+     "triangles": 206,
+     "min": [
+      7.19,
+      3.69,
+      0.0
+     ],
+     "max": [
+      7.81,
+      4.31,
+      1.47
+     ],
+     "centre": [
+      7.5,
+      4.0,
+      0.735
+     ],
+     "role": "module",
+     "place": [
+      7.5,
+      4.0,
+      0.0
+     ],
+     "roblox": null
+    },
+    {
+     "name": "BAKEA_FlourPile",
+     "triangles": 392,
+     "min": [
+      17.3339,
+      -0.6935,
+      0.0
+     ],
+     "max": [
+      18.7397,
+      0.5877,
+      0.3239
+     ],
+     "centre": [
+      18.0368,
+      -0.0529,
+      0.1619
+     ],
+     "role": "module",
+     "place": [
+      18.0,
+      0.0,
+      0.0
+     ],
+     "roblox": null
+    },
+    {
+     "name": "BAKEA_Flour",
+     "triangles": 540,
+     "min": [
+      0.91,
+      3.6,
+      0.0
+     ],
+     "max": [
+      2.09,
+      4.4,
+      1.495
+     ],
+     "centre": [
+      1.5,
+      4.0,
+      0.7475
+     ],
+     "role": "module",
+     "place": [
+      1.5,
+      4.0,
+      0.0
+     ],
+     "roblox": null
+    },
+    {
+     "name": "BAKEA_Sugar",
+     "triangles": 462,
+     "min": [
+      3.985,
+      3.635,
+      0.0
+     ],
+     "max": [
+      5.015,
+      4.365,
+      1.5693
+     ],
+     "centre": [
+      4.5,
+      4.0,
+      0.7847
+     ],
+     "role": "module",
+     "place": [
+      4.5,
+      4.0,
+      0.0
+     ],
+     "roblox": null
+    }
+   ],
+   "attach": {
+    "Grip_Egg": {
+     "at": [
+      0.0,
+      0.0,
+      0.2
+     ],
+     "yaw": 0.0,
+     "note": "BAKEA (main mesh): the middle of the egg (0.56 long along x, 0.40 across)"
+    },
+    "Grip_Flour": {
+     "at": [
+      1.5,
+      4.0,
+      0.7
+     ],
+     "yaw": 0.0,
+     "note": "BAKEA_Flour: the middle of the sack (1.14 x 0.74, 1.49 tall); its label faces -Y"
+    },
+    "Grip_Sugar": {
+     "at": [
+      4.5,
+      4.0,
+      0.48
+     ],
+     "yaw": 0.0,
+     "note": "BAKEA_Sugar: the middle of the bag (1.0 x 0.7, 0.94 tall; the scoop reaches 1.53); its label faces -Y"
+    },
+    "Grip_EggBox": {
+     "at": [
+      6.0,
+      0.0,
+      0.15
+     ],
+     "yaw": 0.0,
+     "note": "BAKEA_EggBox: the middle of the tray (1.5 x 1.0 x 0.30; the open lid stands behind, to 1.27)"
+    },
+    "Grip_Butter": {
+     "at": [
+      8.84,
+      0.2,
+      0.22
+     ],
+     "yaw": 0.0,
+     "note": "BAKEA_Butter: the middle of the block (0.92 x 0.54 x 0.41)"
+    },
+    "Grip_Milk": {
+     "at": [
+      7.5,
+      4.0,
+      0.6
+     ],
+     "yaw": 0.0,
+     "note": "BAKEA_Milk: the middle of the carton (0.62 square, 1.47 tall); its mark faces -Y"
+    },
+    "Grip_Chocolate": {
+     "at": [
+      12.38,
+      0.0,
+      0.09
+     ],
+     "yaw": 0.0,
+     "note": "BAKEA_Chocolate: the middle of the wrapped half (the bar lies along x, bare squares at -x)"
+    },
+    "Grip_ChocChips": {
+     "at": [
+      15.0,
+      0.0,
+      0.22
+     ],
+     "yaw": 0.0,
+     "note": "BAKEA_ChocChips: the middle of the bowl (0.94 across, 0.44 tall; chips to 0.64)"
+    },
+    "Grip_DoughBall": {
+     "at": [
+      10.5,
+      4.0,
+      0.32
+     ],
+     "yaw": 0.0,
+     "note": "BAKEA_DoughBall: the middle of the ball (1.0 across, 0.64 tall)"
+    },
+    "Grip_CookieDough": {
+     "at": [
+      13.5,
+      4.0,
+      0.26
+     ],
+     "yaw": 0.0,
+     "note": "BAKEA_CookieDough: the middle of the ball (0.66 across, 0.52 tall)"
+    },
+    "On_BatterFill": {
+     "at": [
+      16.5,
+      4.0,
+      0.58
+     ],
+     "yaw": 0.0,
+     "note": "BAKEA_BatterFill: the top of the batter (1.4 across), where a whisk or spoon stands; the module's own placement point goes on KWAREA_Bowl's In_Bowl"
+    },
+    "On_DoughFill": {
+     "at": [
+      19.5,
+      4.0,
+      0.72
+     ],
+     "yaw": 0.0,
+     "note": "BAKEA_DoughFill: the top of the dough; the module's own placement point goes on KWAREA_Bowl's In_Bowl"
+    },
+    "On_FlourPile": {
+     "at": [
+      18.0,
+      0.0,
+      0.32
+     ],
+     "yaw": 0.0,
+     "note": "BAKEA_FlourPile: the top of the heap (1.2 across, its dusting 1.5), where dough is put down"
     }
    }
   },

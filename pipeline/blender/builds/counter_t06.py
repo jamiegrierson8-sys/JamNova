@@ -110,8 +110,8 @@ def make():
     c.fronts, c.walls = [], []
 
     def upstand(L, x0, x1, n):
-        add(f"{L}_Upstand", tile, box(x0, x1, -0.144, -0.09, TOP, WALL, e=0.0))
-        add(f"{L}_UpstandBack", tile, box(x0, x1, -0.09, -0.03, TOP, WALL, e=0.0))      # the wall side: its own part, with little texture
+        add(f"{L}_Upstand", tile, box(x0 + 0.012, x1 - 0.012, -0.144, -0.09, TOP, WALL, e=0.0))             # a hair short of the table's ends: no face shares their plane
+        add(f"{L}_UpstandBack", tile, box(x0 + 0.024, x1 - 0.024, -0.09, -0.03, TOP, WALL - 0.02, e=0.0))      # the wall side: its own part, with little texture
         c.walls.append((f"{L}_Upstand", 0, x0, (x1 - x0) / n))
 
     def legs(L, x0, x1, top):
@@ -195,7 +195,7 @@ def make():
     for sx in (-1, 1):                                                   # two lever valves at its foot
         add("Sink_Tap", steel, v1.rod((tx, ty, TOP + 0.26), (tx + sx * 0.24, ty, TOP + 0.26), 0.04, sides=8))
         add("Sink_Lever", steel2, v1.rod((tx + sx * 0.24, ty, TOP + 0.26), (tx + sx * 0.30, ty - 0.26, TOP + 0.34), 0.03, sides=6))
-    add("Sink_Tap", steel, v1.rod((tx, ty, 4.95), (tx, -0.025, 4.95), 0.03, sides=6))                           # a stay back to the wall
+    add("Sink_Tap", steel, v1.rod((tx, ty, 4.95), (tx, -0.045, 4.95), 0.03, sides=6))                           # a stay back to the wall
     add("Sink_Tap", steel, lathe(Frame((tx, -0.07, 4.95), (0, 1, 0)), 0, 0, [(0.0, 0.0), (0.09, 0.0), (0.09, 0.045), (0.0, 0.045)], sides=10))
     yc, zc, r = ty - 0.38, 5.16, 0.38                                    # the gooseneck
     arc = [(yc + r * math.cos(math.radians(a)), zc + r * math.sin(math.radians(a))) for a in range(0, 181, 30)]
@@ -203,14 +203,14 @@ def make():
         add("Sink_Tap", steel, v1.rod((tx, ya, za), (tx, yb, zb), 0.045, sides=8))
     hy = ty - 2 * r
     add("Sink_Hose", steel2, v1.rod((tx, hy, 5.17), (tx, hy, 4.42), 0.075, sides=10))                           # the spring
-    add("Sink_Spray", c.t(IRON, 0.30, 0.80), v1.rod((tx, hy, 4.44), (tx, hy - 0.05, 4.08), 0.075, sides=10))    # the grip
+    add("Sink_Spray", c.t(IRON, 0.30, 0.80), v1.rod((tx, hy, 4.44), (tx, hy - 0.05, 4.08), 0.088, sides=10))    # the grip
     add("Sink_Nozzle", steel, lathe(Frame((tx, hy - 0.047, 4.10), (0, -0.14, -1)), 0, 0, [(0.0, 0.0), (0.06, 0.0), (0.11, 0.14), (0.11, 0.17), (0.0, 0.17)], sides=12))
     add("Sink_Lever", steel2, box(tx - 0.02, tx + 0.02, hy - 0.20, hy - 0.06, 4.20, 4.40, e=0.0))
     add("Sink_Tap", steel, v1.rod((tx, ty, 4.62), (tx, hy + 0.04, 4.62), 0.025, sides=6))                       # the hook the hose hangs in
     z = SHELF - 0.01
     add("Sink_Bucket", orange, lathe(UP, cx + 1.15, -1.25, [(0.0, z), (0.34, z), (0.45, z + 0.72), (0.47, z + 0.74), (0.47, z + 0.78), (0.41, z + 0.78), (0.32, z + 0.07), (0.0, z + 0.07)], sides=16))
     add("Sink_Bottle", tile, lathe(UP, cx + 0.32, -1.85, [(0.0, z), (0.15, z), (0.15, z + 0.42), (0.06, z + 0.52), (0.06, z + 0.60), (0.0, z + 0.60)], sides=10))
-    add("Sink_BottleTop", orange, box(cx + 0.32 - 0.05, cx + 0.32 + 0.05, -2.05, -1.79, z + 0.58, z + 0.70, e=0.0))
+    add("Sink_BottleTop", orange, box(cx + 0.32 - 0.04, cx + 0.32 + 0.04, -2.05, -1.77, z + 0.58, z + 0.70, e=0.0))
 
     # Prep: a refrigerated prep counter. A maple board let into the top, a cold rail of six tubs behind it; a vent and a read-out over two doors
     cx = X["Prep"]
@@ -239,10 +239,10 @@ def make():
     add("Corner_Plinth", iron, box(x0 + 0.05, x1 - 0.26, -2.34, -0.05, 0.0, LEGZ + 0.01, e=0.0))
     add("Corner_Carcass", steel, box(x0, x1, -2.6, 0.0, LEGZ, UNDER, e=0.0))
     add("Corner_Top", steel, box(x0, x1, -2.6, 0.0, UNDER, TOP, e=0.0))
-    add("Corner_Upstand", tile, box(x0, x1, -0.144, -0.09, TOP, WALL, e=0.0))
-    add("Corner_UpstandBack", tile, box(x0, x1, -0.09, -0.03, TOP, WALL, e=0.0))
-    add("Corner_UpstandL", tile, box(x0 + 0.09, x0 + 0.144, -2.6, -0.144, TOP, WALL, e=0.0))
-    add("Corner_UpstandLBack", tile, box(x0 + 0.03, x0 + 0.09, -2.6, -0.144, TOP, WALL, e=0.0))
+    add("Corner_Upstand", tile, box(x0, x1 - 0.012, -0.144, -0.09, TOP, WALL, e=0.0))
+    add("Corner_UpstandBack", tile, box(x0, x1 - 0.024, -0.09, -0.03, TOP, WALL - 0.02, e=0.0))
+    add("Corner_UpstandL", tile, box(x0 + 0.09, x0 + 0.144, -2.6 + 0.012, -0.144, TOP, WALL, e=0.0))
+    add("Corner_UpstandLBack", tile, box(x0 + 0.03, x0 + 0.09, -2.6 + 0.024, -0.144, TOP, WALL - 0.02, e=0.0))
     c.walls += [("Corner_Upstand", 0, x0, 2.6 / 6), ("Corner_UpstandL", 1, -2.6, 2.6 / 6)]
 
     # End: an open rack; a pot below, a stack of plates, folded towels and two squeeze bottles
@@ -290,7 +290,7 @@ def steel(p, mask, grain=0, lift=0.0):
     if not mask.any():
         return
     n = p.N[mask]
-    t = 0.50 + 0.26 * np.clip(n[:, 2], 0, 1) - 0.34 * np.clip(-n[:, 2], 0, 1) - 0.12 * np.abs(n[:, 0]) + lift
+    t = 0.50 + 0.12 * np.clip(n[:, 2], 0, 1) - 0.34 * np.clip(-n[:, 2], 0, 1) - 0.12 * np.abs(n[:, 0]) + lift
     p.colour[mask] = LO[None, :] + (HI - LO)[None, :] * np.clip(t, 0, 1)[:, None]
     jp.brushed(p, mask, axis=grain, amount=0.014)
 
@@ -300,6 +300,14 @@ def sheen(p, mask, u, bands=((0.22, 0.13, 0.13), (0.72, 0.10, 0.10), (0.46, 0.07
     if not mask.any():
         return
     k = sum(amt * np.exp(-((u[mask] - m) / w) ** 2) for m, w, amt in bands)
+    p.colour[mask] = np.clip(p.colour[mask] * (1 + k)[:, None], 0, 1)
+
+
+def glint(p, mask, s, bars):
+    """Crisp reflections on a steel top: bars across s (one number per texel), each (middle, half width, amount), their edges sharp."""
+    if not mask.any():
+        return
+    k = sum(amt * np.clip((hw - np.abs(s[mask] - m)) / 0.025, 0, 1) for m, hw, amt in bars)
     p.colour[mask] = np.clip(p.colour[mask] * (1 + k)[:, None], 0, 1)
 
 
@@ -340,7 +348,8 @@ def paint(p, c):
     sheen(p, H.part(p, "*_Door", "Corner_Carcass") & fwd, ux, bands=((0.20, 0.12, 0.14), (0.68, 0.10, 0.10), (0.44, 0.07, -0.12), (0.90, 0.05, -0.08)))
     tops = H.part(p, "*_Top*") & up
     sheen(p, tops, np.clip((y - NOSE) / -NOSE, 0, 1), bands=((0.20, 0.16, 0.07), (0.62, 0.14, -0.10), (0.92, 0.08, -0.06)))
-    sheen(p, tops, ux, bands=((0.30, 0.10, 0.06), (0.75, 0.06, 0.05)))
+    ul = x - (np.floor(cell) * 6.0 - 2.0)
+    glint(p, tops & (z > TOP - 0.01), ul + 0.6 * y, ((0.70, 0.20, 0.16), (1.12, 0.045, 0.12), (2.60, 0.28, -0.09), (3.30, 0.06, 0.12)))
     for name, (px, py) in (("Straight_Pot", (X["Straight"] + 0.28, -1.25)), ("End_Pot", (X["End"], -1.30)), ("RackBowls", (RACK[0] - 1.10, -0.44))):
         m = H.part(p, name)
         if m.any():                                                      # a round pot: a bright streak down it and a dark one beside it

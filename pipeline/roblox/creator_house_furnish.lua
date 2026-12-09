@@ -33,9 +33,9 @@ return function(house, tier)
 		[5] = { RGB(226, 216, 198), "oak", RGB(196, 176, 150) },      -- creator: warm white, oak boards
 		[6] = { RGB(214, 218, 220), "tiles", RGB(186, 190, 198) },    -- chef: cool white, grey tiles
 		[7] = { RGB(222, 210, 186), "oak", RGB(150, 128, 104) },      -- artisan: cream, dark boards
-		[8] = { RGB(176, 166, 152), "tiles", RGB(84, 82, 88) },       -- luxury: greige, dark tiles
-		[9] = { RGB(214, 224, 232), "tiles", RGB(226, 232, 240) },    -- laboratory: ice white, pale tiles
-		[10] = { RGB(52, 58, 112), "tiles", RGB(70, 74, 110) },       -- cosmic: night blue
+		[8] = { RGB(176, 166, 152), "oak", RGB(96, 78, 66) },       -- luxury: greige, dark tiles
+		[9] = { RGB(214, 224, 232), "plaster", RGB(200, 208, 220) },    -- laboratory: ice white, pale tiles
+		[10] = { RGB(52, 58, 112), "plaster", RGB(44, 48, 92) },       -- cosmic: night blue
 	}
 	local House = require(game.ServerStorage.CreatorHouseTools.House:Clone())
 	local function finish(group)

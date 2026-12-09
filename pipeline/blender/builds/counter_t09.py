@@ -103,8 +103,8 @@ def make():
             add(f"{L}_Carcass", shell, carcass(x0, x1))
         if top:
             add(f"{L}_Top", graph, slab(x0, x1))
-        add(f"{L}_Upstand", ice, box(x0, x1, -0.13, -0.08, TOP, WALL, e=0.0))
-        add(f"{L}_UpstandBack", ice, box(x0, x1, -0.08, -0.03, TOP, WALL, e=0.0))       # the wall side: its own part, with little texture
+        add(f"{L}_Upstand", ice, box(x0 + 0.012, x1 - 0.012, -0.13, -0.08, TOP, WALL, e=0.0))            # a fine joint between one module's panel and the next
+        add(f"{L}_UpstandBack", ice, box(x0 + 0.012, x1 - 0.012, -0.08, -0.03, TOP, WALL, e=0.0))       # the wall side: its own part, with little texture
         return x0, x1
 
     def front(L, x0, x1, z0, z1, mark):
@@ -162,16 +162,16 @@ def make():
     add("Corner_Plinth", dark, box(x0 + 0.05, x1 - 0.30, KICK, -0.05, 0.0, 0.37, e=0.0))
     add("Corner_Carcass", shell, box(x0, x1, -2.6, 0.0, 0.34, SLAB, e=0.0))
     add("Corner_Top", graph, box(x0, x1, -2.6, 0.0, SLAB, TOP, e=0.0))
-    add("Corner_Upstand", ice, box(x0, x1, -0.13, -0.08, TOP, WALL, e=0.0))
-    add("Corner_UpstandBack", ice, box(x0, x1, -0.08, -0.03, TOP, WALL, e=0.0))
-    add("Corner_UpstandL", ice, box(x0 + 0.08, x0 + 0.13, -2.6, -0.13, TOP, WALL, e=0.0))
-    add("Corner_UpstandLBack", ice, box(x0 + 0.03, x0 + 0.08, -2.6, -0.13, TOP, WALL, e=0.0))
+    add("Corner_Upstand", ice, box(x0, x1 - 0.012, -0.13, -0.08, TOP, WALL, e=0.0))
+    add("Corner_UpstandBack", ice, box(x0, x1 - 0.012, -0.08, -0.03, TOP, WALL, e=0.0))
+    add("Corner_UpstandL", ice, box(x0 + 0.08, x0 + 0.13, -2.588, -0.13, TOP, WALL, e=0.0))
+    add("Corner_UpstandLBack", ice, box(x0 + 0.03, x0 + 0.08, -2.588, -0.13, TOP, WALL, e=0.0))
 
     # End: an open sample rack, lit from its roof: canisters below, specimen jars, a rack of tubes
     cx = X["End"]
     x0, x1 = shell_("End", cx, 1.3, body=False)
     body = c.body("End_Carcass", carcass(x0, x1), shell, floor=liner)
-    body.pocket(FA, -FACE, kit.rrect(cx, 1.60, 1.10, 2.20, 0.10, 3), depth=2.20)
+    body.pocket(FA, -FACE, [(cx - 0.55, 0.50), (cx + 0.55, 0.50), (cx + 0.55, 2.70), (cx - 0.55, 2.70)], depth=2.20)
     for z in (1.25, 2.00):
         add("End_Shelf", shell, box(cx - 0.60, cx + 0.60, FACE + 0.04, -0.26, z, z + 0.05, e=0.0))
     add("End_Glow", glow, box(cx - 0.50, cx + 0.50, FACE + 0.30, FACE + 0.42, 2.66, 2.72, e=0.0))

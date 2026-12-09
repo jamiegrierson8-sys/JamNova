@@ -152,7 +152,7 @@ def steel(p, mask, grain=0, lift=0.0):
     if not mask.any():
         return
     n = p.N[mask]
-    t = 0.50 + 0.26 * np.clip(n[:, 2], 0, 1) - 0.34 * np.clip(-n[:, 2], 0, 1) - 0.12 * np.abs(n[:, 0]) + lift
+    t = 0.50 + 0.12 * np.clip(n[:, 2], 0, 1) - 0.34 * np.clip(-n[:, 2], 0, 1) - 0.12 * np.abs(n[:, 0]) + lift
     p.colour[mask] = LO[None, :] + (HI - LO)[None, :] * np.clip(t, 0, 1)[:, None]
     jp.brushed(p, mask, axis=grain, amount=0.014)
 
@@ -162,6 +162,14 @@ def sheen(p, mask, u, bands=((0.22, 0.13, 0.13), (0.72, 0.10, 0.10), (0.46, 0.07
     if not mask.any():
         return
     k = sum(amt * np.exp(-((u[mask] - m) / w) ** 2) for m, w, amt in bands)
+    p.colour[mask] = np.clip(p.colour[mask] * (1 + k)[:, None], 0, 1)
+
+
+def glint(p, mask, s, bars):
+    """Crisp reflections on a steel top: bars across s (one number per texel), each (middle, half width, amount), their edges sharp."""
+    if not mask.any():
+        return
+    k = sum(amt * np.clip((hw - np.abs(s[mask] - m)) / 0.025, 0, 1) for m, hw, amt in bars)
     p.colour[mask] = np.clip(p.colour[mask] * (1 + k)[:, None], 0, 1)
 
 
@@ -185,7 +193,7 @@ def paint(p, c):
     steel(p, metal)
     top = H.part(p, "Top") & up
     sheen(p, top, np.clip((y + HY) / (2 * HY), 0, 1), bands=((0.16, 0.12, 0.08), (0.52, 0.16, -0.11), (0.90, 0.07, 0.06)))
-    sheen(p, top, np.clip((x + HX) / (2 * HX), 0, 1), bands=((0.10, 0.035, 0.08), (0.40, 0.03, 0.07), (0.62, 0.05, -0.07), (0.86, 0.03, 0.08)))
+    glint(p, top, x + 0.6 * y, ((-3.55, 0.10, 0.12), (-0.55, 0.20, 0.15), (-0.12, 0.045, 0.12), (1.50, 0.30, -0.09), (2.70, 0.16, 0.14), (3.05, 0.04, 0.12)))
     if top.any():                                                         # a pressed line round the top, as a pass's marine edge
         d = np.minimum(HX - np.abs(x[top]), HY - np.abs(y[top]))
         groove, lip = np.exp(-((d - 0.15) / 0.014) ** 2), np.exp(-((d - 0.115) / 0.014) ** 2)
@@ -276,4 +284,13 @@ def paint(p, c):
     H.jobs(p, c, "lit")
     rest = ~lit
     p.spill(bulb, (1.0, 0.62, 0.22), radius=0.75, amount=0.95, onto=rest & shade & down, points=200)
-    p.spill(bulb, (1.0, 0.66, 0.28), radius=2.3, amount=0.50, onto=rest & (H.part(p, "Top", "Board", "TopPlates", "Bell") | (slips & (z < 5.45))), points=300)
+    p.spill(bulb, (1.0, 0.62, 0.24), radius=2.3, amount=0.62, onto=rest & (H.part(p, "Top", "Board", "TopPlates", "Bell") | (slips & (z < 5.45))), points=300)
+    pool = rest & H.part(p, "Top", "Board") & up                          # the pools, painted outright: one under each lamp
+    if pool.any():
+        k = np.zeros(int(pool.sum()))
+        for lx in LAMPS:
+            k = np.maximum(k, np.exp(-(np.hypot(x[pool] - lx, y[pool] - RAILY) / 0.64) ** 2))
+        col = p.colour[pool]
+        warm = np.clip(col * 0.42 + np.array([0.70, 0.50, 0.26])[None, :], 0, 1)
+        p.colour[pool] = col + (warm - col) * (0.62 * k)[:, None]
+    p.tint(rest & shade & ~down & (z < RIM + 0.05), (1.0, 0.84, 0.46), 0.55)   # each shade's rim catches its own light

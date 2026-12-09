@@ -127,10 +127,10 @@ def make():
     add("Door", shell, chamfer(H.ring(FA, lo, li, d0, d1), width=0.03))
     add("Door_Glow", cyan, H.ring(FA, loz(IW + 0.012, IH + 0.012, IR + 0.006), loz(IW - 0.11, IH - 0.11, IR - 0.055), d1 - 0.035, d1 + 0.02))
     for z in BINS:
-        add("Door_Bin", frost, box(-IW / 2 - 0.03, IW / 2 + 0.03, -D - 0.02, -D + 0.44, z, z + 0.045, e=0.0))
-        add("Door_Bin", frost, box(-IW / 2 - 0.02, IW / 2 + 0.02, -D + 0.40, -D + 0.445, z + 0.01, z + 0.24, e=0.0))
+        add("Door_Bin", frost, box(-IW / 2 + 0.005, IW / 2 - 0.005, -D - 0.03, -D + 0.42, z, z + 0.045, e=0.0))
+        add("Door_Bin", frost, box(-IW / 2 + 0.02, IW / 2 - 0.02, -D + 0.39, -D + 0.435, z + 0.015, z + 0.24, e=0.0))
         for sx in (-1, 1):
-            add("Door_Bin", frost, box(sx * (IW / 2) - 0.035, sx * (IW / 2) + 0.035, -D - 0.015, -D + 0.435, z + 0.012, z + 0.26, e=0.0))
+            add("Door_Bin", frost, box(sx * (IW / 2) - 0.035, sx * (IW / 2) + 0.035, -D - 0.015, -D + 0.45, z + 0.03, z + 0.26, e=0.0))
     gx = -(DW + IW) / 4
     add("Door_Status", kit.flat(GRAPH, 0.25), chamfer(box(gx - 0.085, gx + 0.085, -d1 - 0.014, -d1 + 0.01, 4.55, 5.75, e=0.0), width=0.008))
     for pz in (3.14, 4.16):
