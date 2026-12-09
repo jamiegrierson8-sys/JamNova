@@ -330,6 +330,11 @@ into a private test place the next day (C66), which the user then inspected (C67
   had just inserted it drew nearly black, as if the texture were still bound. Setting the
   texture again, waiting and removing it put it right. Look at every glowing mesh after
   setting it.
+- Tried (gaming chair, C74): a painted multicoloured light can glow in its own colours. The
+  light mesh keeps its texture; a SurfaceAppearance on it takes the texture as `ColorMap` and
+  a glow mask in the same layout (uploaded as a Decal; use the image ID its child operation
+  names) as `EmissiveMaskContent`. Strength 1.5 brightened the rainbow dots; at 3 blues washed
+  towards cyan. Shown on one asset only.
 - Roblox draws one side of a face. A missing face is a hole, and so is one facing inwards.
 - Measured: two faces in the same plane, facing the same way, flicker at any distance. The
   same faces 0.0005 studs apart draw cleanly from 14 and from 40 studs.

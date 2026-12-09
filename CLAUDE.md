@@ -4,6 +4,8 @@ AI-assisted Roblox game development: model, generate, clean and import 3D assets
 stylised environments in Roblox Studio. This file orients an agent working here; humans should
 start at `README.md`.
 
+This worktree is the `experiment/opus-production` branch: read `HANDOVER.md` first.
+
 ## Art
 
 The working art framework is four short documents. The first two are part of these instructions:

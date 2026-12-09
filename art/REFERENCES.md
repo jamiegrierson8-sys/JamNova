@@ -67,6 +67,13 @@ backed up in `2026-12-08-painted-pcs/`; the painted desks' likewise (`desks.blen
 The first desk set ("Desk V2", `desk_set.py`) was the baseline from C23 to C33, and its texturing
 was liked (C25).
 
+## Awaiting a verdict
+
+| Work | State |
+|---|---|
+| Gaming chair `gaming-chair-v4` (C76, on the Opus branch `experiment/opus-production`) | The refinement pass on v3: the back's front is one moulding (no shoulder joins), padded quilted inserts with welts, cords and stitching, richer leather and fabric; same lights, glow and identity. Built by `chair_v4.py` and `chair_v4_art.py`; five meshes sharing one texture, 47,808 triangles. In the private test place beside v3 in front of desk tier 6 (saved, version 22). Not approved: review, numbers, asset IDs, the shoulder comparison and weaknesses in `references/renders/gaming-chair-v4/`; its new capabilities are documented there and not moved into the kit |
+| Gaming chair `gaming-chair-v3` (C74, on the Opus branch `experiment/opus-production`) | Built by `chair_v3.py` and `chair_v3_art.py` on the desk and paint kit; one painted mesh and a painted LED mesh that glows through a SurfaceAppearance emissive mask. In the private test place in front of desk tier 6 (saved, version 20, C75). Judged in C76 ("promising", short of hero quality, shoulder artefacts); kept unchanged beside v4 for comparison: `references/renders/gaming-chair-v3/` |
+
 ## Judged and kept, not approved
 
 Kept exactly as judged, for comparison. Some are imported by approved scripts.
