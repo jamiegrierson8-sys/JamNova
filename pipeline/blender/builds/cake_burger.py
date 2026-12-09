@@ -22,7 +22,7 @@ MOD = sys.modules[__name__]
 FAMILY, SLUG, PREFIX, HEIGHT = "cakes", "cake-burger-v1", "CAKEBURGER", 0.98
 TEXTURE, PAINT = 512, 1024
 BUN, SPONGE = H.X[0], H.X[1]
-CUT = cut.Cut(cut.slabs((0, 0, 0), (1, 0, 0), [0.001]))
+CUT = cut.Cut(cut.slabs((0, 0, 0), (1, 0, 0), [0.0]))         # through the axis and two of the lathe's 28 edges: off them, slivers form at the poles
 MOVING = CUT.moving(size=1.4, direction=(0.0, -1.0, 0.0), gap=1.0, first=1.2)
 WEIGHTS = {"P?_Cut": 1.5}
 INFO = dict(name="Real or Cake: hamburger", category="real or cake, cuttable", cut=CUT.info(),
@@ -52,12 +52,12 @@ def cake(P, depth, sponge, fills, skin, icing=0.028, coat=0.022, coat_rgb=(1.0, 
     for zc, _, _ in fills:
         index += z > zc
     col = np.asarray(sponge, dtype=float)[index % len(sponge)]
-    col = col * (0.90 + 0.18 * jp.noise(P, 0.05, seed + 1))[:, None]            # the crumb: soft patches, then open pores
-    pore = np.clip((jp.noise(P, 0.016, seed + 2) - 0.66) / 0.10, 0, 1)
-    col = col * (1 - 0.26 * pore)[:, None]
+    col = col * (0.93 + 0.12 * jp.noise(P, 0.05, seed + 1))[:, None]            # the crumb: soft patches, then open pores
+    pore = np.clip((jp.noise(P, 0.022, seed + 2) - 0.68) / 0.10, 0, 1)
+    col = col * (1 - 0.17 * pore)[:, None]
     if sprinkles:
         for i, rgb in enumerate(((0.95, 0.20, 0.35), (0.20, 0.55, 0.95), (0.25, 0.78, 0.35), (1.0, 0.62, 0.10), (0.62, 0.30, 0.85))):
-            col = mix(col, rgb, np.clip((jp.noise(P, 0.022, seed + 20 + i) - 0.80) / 0.03, 0, 1))
+            col = mix(col, rgb, np.clip((jp.noise(P, 0.026, seed + 20 + i) - 0.875) / 0.02, 0, 1))
     for zc, half, rgb in fills:
         k = np.clip((half - np.abs(z - zc)) / 0.006, 0, 1)
         fill = np.asarray(rgb, dtype=float)[None, :] * (1.0 + 0.10 * np.clip((z - zc) / half, -1, 1))[:, None]

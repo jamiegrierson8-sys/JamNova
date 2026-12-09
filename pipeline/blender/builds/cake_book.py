@@ -28,7 +28,7 @@ INFO = dict(name="Book (real or cake)", category="real or cake, choppable", cut=
 VIEWS = [("whole and halves", (-0.5, -1.3, 0.8)), ("from the right", (1.2, -0.9, 0.7)), ("from above", (0.0, -0.4, 1.6))]
 L, W, T, B = 1.5, 1.1, 0.35, 0.034                      # length (x), width (y), thickness, a board's thickness
 RED, DARK, GOLD, PAPER = np.array([0.74, 0.09, 0.13]), np.array([0.45, 0.04, 0.09]), np.array([0.98, 0.78, 0.30]), np.array([0.97, 0.93, 0.82])
-BANDS = [(0.145, (0.98, 0.80, 0.42), "sponge"), (0.172, (0.84, 0.07, 0.13), "fill"), (0.212, (1.0, 0.97, 0.90), "fill"), (9.0, (0.98, 0.80, 0.42), "sponge")]
+BANDS = [(0.136, (0.98, 0.80, 0.42), "sponge"), (0.176, (0.84, 0.07, 0.13), "fill"), (0.220, (1.0, 0.97, 0.90), "fill"), (9.0, (0.98, 0.80, 0.42), "sponge")]
 
 
 def make():

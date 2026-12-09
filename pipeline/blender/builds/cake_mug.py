@@ -46,7 +46,7 @@ def cake(P, depth, bands, skin, skin_t=0.024, coat_t=0.014, coat=(1.0, 0.96, 0.8
         rgb = np.asarray(rgb, dtype=float)
         if kind == "sponge":
             c = rgb[None, :] * (0.94 + 0.12 * big)[:, None]
-            c = S.mix(c, rgb * 0.68, 0.85 * S.smooth(0.64, 0.76, pores))                 # air holes
+            c = S.mix(c, rgb * 0.72, 0.75 * S.smooth(0.66, 0.78, pores))                 # air holes
             c = S.mix(c, np.minimum(rgb * 1.18 + 0.04, 1), 0.5 * S.smooth(0.36, 0.20, pores))
             edge = np.exp(-((h - lo) / 0.010) ** 2) + np.exp(-((top - h) / 0.010) ** 2)
             c = c * (1 - 0.10 * np.clip(edge, 0, 1))[:, None]                             # a little darker against the filling
@@ -86,7 +86,9 @@ def handle():
 def make():
     CUT.trees = []
     c = H.Asset(MOD)
-    CUT.add(c, "Body", c.t(GLAZE, 0.35, 0.95), lathe(UP, 0, 0, PROFILE, sides=32), kit.flat(SPONGE, 0.6))
+    body = lathe(UP, 0, 0, PROFILE, sides=32, soft=True)                   # round everywhere but the foot and the coffee's edge
+    kit.crease(body, lambda e: all(v.co.z < 0.04 or (abs(v.co.z - 1.0) < 1e-6 and v.co.xy.length < 0.39) for v in e.verts) and abs(e.verts[0].co.z - e.verts[1].co.z) < 1e-6)
+    CUT.add(c, "Body", c.t(GLAZE, 0.35, 0.95), body, kit.flat(SPONGE, 0.6))
     CUT.keep(c, "Handle", c.t(GLAZE, 0.35, 0.95), handle(), piece=2)
     return c.done()
 
