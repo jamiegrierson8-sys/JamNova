@@ -78,7 +78,31 @@ Vlogging room: backdrop on the outer wall, a camera stand facing it.
 - The floor textures in the place are the first short-board uploads of oak, birch and deck laid 8 x 4; the script in
   `pipeline/textures/house_tiles.py` now paints long boards, not yet re-uploaded.
 
+## Furnishing the rooms (2026-12-09, late evening)
+
+- A placement point named `Room_<Module>[_n]` takes the module of that name from any set in
+  `Workspace.CreatorHouse.Furnishings` (the first set that has it). A set's main mesh is renamed in the place to what
+  it is: `Games`, `Hook` (recording room), `Microphone`, `Headphones` (vlogging room); the vlogging wall set's plant
+  and shelf are `HangingPlant` and `VlogShelf`, because the recording room has a `Plant` and a `Shelf` of its own.
+- Recording room: desk on the back wall under the foam, bunting, posters and shelf; bed and bedside table in the
+  front corner on the vlogging side; bookcase, pinboard and hook on the front wall; bean bag, floor lamp, plant and
+  games by the kitchen side. Back windows stand at X ±14.5 so the wall behind the desk is whole.
+- Vlogging room (at -X): backdrop on the back wall with the sofa on its paper and the low table before it; camera
+  stand at Z -3 facing it with the ring light and softbox to its sides; product stand to one side; parcels in the
+  front corner; LED sign, felt panels and hanging plant on the back wall; shelf between the end wall's windows; wall
+  art between the front windows; headphones by the front corner.
+- Kitchen (at +X): after the equipment stands, `Furnish` dresses it from `Workspace.CreatorHouse.Kitchenware`: board,
+  apple and knife on the counter's `Board` point, plates on `Drainer`, kettle and toaster on `Work`, bowl and scales
+  on the island's `Work1` and `Work2`, saucepan with its lid and a frying pan on the oven's `Pan3` and `Pan2`.
+- `ServerStorage.CreatorHouseTools.RebuildShow` (place only): `require(RebuildShow:Clone())({t1, t2, t3})` rebuilds
+  the three show houses at Z -200, -300, -400 and furnishes stage n with tier tn. It is run after any change to the
+  builder or the furnisher.
+- The copies of `Install` and `House` in the place are the repo files byte for byte; `Furnish` in the place lacks
+  the repo file's header comment and is otherwise the same.
+
 ## Not yet done
 
-Furnishings for all three rooms; a garden path and planting; re-upload of the long-board floor textures;
-denser textures for the two kits (two textures, or split kits).
+A garden and planting; re-upload of the long-board floor textures; denser textures for the two kits; room finishes
+that follow the kitchen tier (the yellow walls and mint tiles suit the early tiers; a `finish` option on
+`House.build` would let a luxury or cosmic kitchen bring its own walls and floor); a rug and second seating group
+for the vlogging room and a dining table for the kitchen, to fill the front halves of those rooms.
