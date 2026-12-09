@@ -337,6 +337,11 @@ function Builder:core(house)
 	end
 	self:box(porch, "PorchRidge", -0.5, 0.5, 17.45, 17.85, -25.6, -15.4, COL.ridge)
 	self:module(porch, "Doormat", facing(V(0, FLOOR, -21.2), NZ), "Doormat")
+	-- the way in: a stone path from the steps to the front of the plot, and the mailbox beside it
+	local site = folder(g, "Site")
+	local path = self:box(site, "Path", -3, 3, 0, 0.12, -47, -28.25, COL.stone)
+	self:skin(path, Vector3.new(0, 1, 0), TEX.stone, rgb(214, 208, 200))
+	self:module(site, "Mailbox", facing(V(5.4, 0, -45), NZ), "Mailbox")
 	self:lamp(porch, "PorchLamp", 0, 10.95, -21.5, 18, 0.2)
 
 	-- places
