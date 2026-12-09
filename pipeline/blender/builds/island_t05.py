@@ -91,7 +91,7 @@ def make():
     add("Bowls", cream, lathe(UP, 0.55, py, prof, sides=16))
     z = SHELF - 0.01
     for i, (w, d, h, cell, dx) in enumerate(((0.92, 0.70, 0.14, BRICK, 0.0), (0.84, 0.64, 0.12, CREAM, 0.03), (0.78, 0.60, 0.13, MUSTARD, -0.02))):
-        add(f"Book{i + 1}", c.t(cell, 0.45, 0.92), box(-0.56 + dx - w / 2, -0.56 + dx + w / 2, Y0 + 0.12, Y0 + 0.12 + d, z, z + h, e=0.0))
+        add(f"Book{i + 1}", c.t(cell, 0.45, 0.92), box(-0.56 + dx - w / 2, -0.56 + dx + w / 2, Y0 + 0.12 + abs(dx), Y0 + 0.12 + d, z, z + h, e=0.0))
         z += h - 0.01
 
     # the ends and the back: shaker panels

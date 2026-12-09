@@ -4,7 +4,7 @@ A tall arched cabinet of midnight-indigo enamel sown with stars, shut by one gre
 gold. The door is opened by a gold vault wheel; round the wheel, on a gold orbit, ride the eight
 phases of the moon in pearl, full at the top and new at the bottom; in the arch above hangs a
 pearl crescent. A gold star stands on the crown. Inside is the cold of space: a pale blue-white
-liner lit by a strip of cold light down each side and a crescent lamp on the back wall, three
+liner lit by a strip of cold light down each side, its back wall a nebula with a crescent lamp in it, three
 glass shelves edged in gold, two salad drawers under a glass cover, and at the bottom, under a
 frosted pane, the freezer: a shelf and a drawer rimmed with frost.
 
@@ -78,7 +78,7 @@ def make():
 
     for d in (0.10, D - 0.36):                                      # two gold hoops round the cabinet, and a gold foot rail
         add("Hoop", gold_, ring(FA, arch(HW + 0.028, 0.36, ZS, RZ + 0.028, 32), arch(HW - 0.05, 0.38, ZS, RZ - 0.05, 32), d, d + 0.16))
-    add("Foot", gold_, chamfer(box(-HW - 0.035, HW + 0.035, -D + 0.02, -0.02, 0.33, 0.44, e=0.0), width=0.015))
+    add("Foot", gold_, chamfer(box(-HW - 0.035, HW + 0.035, -D + 0.03, -0.02, 0.30, 0.44, e=0.0), width=0.015))
     # the crown: a gold star on a short stem
     fs = Frame((0.0, -1.20, 0.0), (0, -1, 0))
     add("Crown", gold_, lathe(UP, 0.0, -1.20, [(0.13, ZS + RZ - 0.03), (0.13, ZS + RZ + 0.03), (0.045, ZS + RZ + 0.08), (0.045, ZS + RZ + 0.20), (0.0, ZS + RZ + 0.20)], sides=12))
@@ -129,7 +129,7 @@ def make():
         for sx in (-1, 1):
             add("Door_Bin", liner, box(sx * 1.40 - 0.03, sx * 1.40 + 0.03, -D + 0.108, -D + 0.452, z + 0.01, z + 0.36, e=0.0))
         add("Door_BinFront", glass, box(-1.39, 1.39, -D + 0.43, -D + 0.47, z + 0.02, z + 0.335, e=0.0))
-        add("Door_BinRail", gold_, box(-1.41, 1.41, -D + 0.425, -D + 0.475, z + 0.30, z + 0.345, e=0.0))
+        add("Door_BinRail", gold_, box(-1.41, 1.41, -D + 0.412, -D + 0.488, z + 0.30, z + 0.35, e=0.0))
     return c.done()
 
 
@@ -172,6 +172,15 @@ def paint(p, c):
         mouth = np.clip(1 - (P[:, 1] + D) / 0.7, 0, 1)
         fr = np.clip(0.25 + 0.7 * mouth + 0.5 * np.clip(1 - edge_ / 0.25, 0, 1) + 0.6 * (jp.noise(P, 0.18, 6) - 0.5), 0, 1)
         p.colour[cold] = np.clip(np.array([0.66, 0.80, 0.95])[None, :] * (1 - fr[:, None]) + np.array([0.97, 0.99, 1.0])[None, :] * fr[:, None], 0, 1)
+    # the back wall above the freezer: a nebula, pale cloud in deep blue, its own stars
+    wall = inside & p.facing((0, -1, 0), 0.8) & (y > -D + CD - 0.06) & (z > PANE)
+    if wall.any():
+        P = p.P[wall]
+        cloud = np.clip((jp.noise(P, 1.3, 31) * 0.65 + jp.noise(P, 0.45, 32) * 0.35 - 0.36) / 0.34, 0, 1)
+        core = np.clip((cloud - 0.72) / 0.28, 0, 1)[:, None]
+        col = np.array([0.05, 0.09, 0.27])[None, :] * (1 - cloud[:, None]) + np.array([0.22, 0.46, 0.84])[None, :] * cloud[:, None]
+        p.colour[wall] = np.clip(col * (1 - core) + np.array([0.82, 0.94, 1.0])[None, :] * core, 0, 1)
+        O.starfield(p, wall, cell=0.36, density=0.6, seed=33, size=1.2, colour=(0.92, 0.97, 1.0))
     edge = H.part(p, "Shelf", "Cover", "Pane") & (y < -D + 0.56)
     p.fill(edge, (0.90, 0.96, 1.0), 0.5)
     frosted = H.part(p, "Crisper", "Cold_Drawer", "Pane")
@@ -187,5 +196,5 @@ def paint(p, c):
     H.jobs(p, c, "lit")
     rest = ~lit
     glass = H.part(p, "Shelf", "Cover", "Door_BinFront")
-    p.spill(H.part(p, "Lit_Strip"), (0.86, 0.95, 1.0), radius=3.0, amount=0.50, onto=rest & (inside | glass | H.part(p, "Ledge", "Crisper")), points=400)
+    p.spill(H.part(p, "Lit_Strip"), (0.86, 0.95, 1.0), radius=3.0, amount=0.50, onto=rest & ((inside & ~wall) | glass | H.part(p, "Ledge", "Crisper")), points=400)
     p.spill(H.part(p, "NeonA_Lamp"), (0.80, 0.93, 1.0), radius=0.8, amount=0.55, onto=rest & inside, points=120)

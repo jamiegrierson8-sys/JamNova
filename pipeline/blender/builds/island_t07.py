@@ -54,7 +54,7 @@ def cup(x, z, yb, w=0.46, d=0.12, h=0.15):
 
 def tub(cx, cy, w0, d0, w1, d1, z0, z1, r=0.16):
     """A basket's body: a rounded box, wider at the rim."""
-    return kit.loft(UP, [(kit.rrect(cx, cy, w0, d0, r, 2), z0), (kit.rrect(cx, cy, (w0 + w1) / 2 + 0.03, (d0 + d1) / 2 + 0.03, r, 3), (z0 + z1) / 2), (kit.rrect(cx, cy, w1, d1, r, 2), z1)])
+    return kit.loft(UP, [(kit.rrect(cx, cy, w0, d0, r, 2), z0), (kit.rrect(cx, cy, (w0 + w1) / 2 + 0.03, (d0 + d1) / 2 + 0.03, r, 2), (z0 + z1) / 2), (kit.rrect(cx, cy, w1, d1, r, 2), z1)])
 
 
 def loaf(a, b, r, sides=8):
@@ -81,7 +81,7 @@ def make():
         apron.seat("Drawer", FA, AY, rect(dx, (D0 + D1) / 2, w, D1 - D0), green, depth=0.06, proud=-0.012)
         c.fronts.append((dx - w / 2, dx + w / 2, D0, D1))
         add("Pull", brass, cup(dx, (D0 + D1) / 2 - 0.07, -AY + 0.012))
-    add("Bead", green, chamfer(box(-AX - 0.02, AX + 0.02, -AY - 0.02, AY + 0.02, A0 - 0.01, A0 + 0.06, e=0.0), width=0.02))
+    add("Bead", green, chamfer(box(-AX - 0.035, AX + 0.035, -AY - 0.035, AY + 0.035, A0 - 0.01, A0 + 0.06, e=0.0), width=0.02))
 
     # four turned legs: a square block at the frame and another at the shelf, a vase between them, a bun in a brass cup below
     h = LEG / 2
@@ -183,9 +183,9 @@ def marble(p, mask, seed=0):
     P = p.P[mask]
     u = P[:, 0] * 0.62 + P[:, 1] * 0.90 + 0.30 * np.sin(P[:, 0] * 1.4 + seed) + 0.5 * (jp.noise(P, 1.3, 5 + seed) - 0.5)
     w = -P[:, 0] * 0.45 + P[:, 1] + 0.20 * np.sin(P[:, 1] * 2.1 + seed) + 0.3 * (jp.noise(P, 0.9, 7 + seed) - 0.5)
-    broad = np.exp(-((((u / 2.3) % 1.0) - 0.5) / 0.040) ** 2)
+    broad = np.exp(-((((u / 2.3) % 1.0) - 0.5) / 0.052) ** 2)
     fine = np.exp(-((((w / 3.1) % 1.0) - 0.5) / 0.010) ** 2)
-    a = np.clip(0.46 * broad + 0.32 * fine, 0, 0.55)
+    a = np.clip(0.62 * broad + 0.45 * fine, 0, 0.70)
     cloud = 0.985 + 0.035 * (jp.noise(P, 1.6, 9) - 0.5)
     base = np.array([0.965, 0.962, 0.955])[None, :] * cloud[:, None]
     p.colour[mask] = np.clip(base * (1 - a[:, None]) + np.array([0.60, 0.63, 0.68])[None, :] * a[:, None], 0, 1)
@@ -274,7 +274,7 @@ def paint(p, c):
     sack = H.part(p, "Sack")
     if sack.any():
         P = p.P[sack]
-        col = p.colour[sack] * (0.97 + 0.05 * np.cos(P[:, 2] / 0.022 * np.pi) * 0.3)[:, None]
+        col = p.colour[sack] * (0.97 + 0.03 * np.cos(P[:, 2] / 0.045 * np.pi))[:, None]
         p.colour[sack] = np.clip(col * np.array([0.98, 0.95, 0.86])[None, :], 0, 1)
     stamp = sack & fwd & (z > SHELF + 0.22) & (z < SHELF + 0.64)
     if stamp.any():                                                      # a sheaf of wheat in a ring, stamped in green

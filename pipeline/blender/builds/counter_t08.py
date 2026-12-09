@@ -10,13 +10,13 @@ edge over a gold finger rail, a third in the plinth.
     Sink      x = 12   a gold bowl let into the marble, a tall gold arc tap, gold lines inlaid as the drainer
     Prep      x = 18   a slab of white marble framed in gold, let into the black
     Corner    x = 24   2.6 x 2.6, the inside corner of an L; a gold bucket with a bottle on ice
-    End       x = 30   1.3 wide: the marble turns down its free end to the floor (a waterfall);
-                       a lit niche with a decanter, coupes and plates
+    End       x = 30   1.3 wide: the marble turns down both its ends to the floor (a waterfall, whichever
+                       end stands free); between the falls a lit niche with a decanter, coupes and plates
 
 Each is drawn with its back on the wall at y = 0 and its front to -Y; its placement point is the
 middle of the back edge of its box on the floor. The corner's is the wall corner itself: it is
-drawn with a second wall on its left (x = 22.7), so its two open sides face -Y and +X. The End's
-free end is its right (+x). The main mesh is a wall piece, drawn apart at x = -5 at the height it
+drawn with a second wall on its left (x = 22.7), so its two open sides face -Y and +X. The End is
+the same at both ends, so either may stand free. The main mesh is a wall piece, drawn apart at x = -5 at the height it
 hangs: a gold arch with a back-lit bar in it.
 
 The painting helpers at the foot of this file (`marble`, `gold`, `flutes`, `shade8` and the like)
@@ -54,7 +54,7 @@ MOVING = {"Straight": dict(parts=["Straight*"], place=(X["Straight"], 0, 0)),
           "Prep": dict(parts=["Prep*"], place=(X["Prep"], 0, 0)),
           "Corner": dict(parts=["Corner*"], place=(CL, 0, 0)),
           "End": dict(parts=["End*"], place=(X["End"], 0, 0))}
-ATTACH = {"Board": dict(at=(SLAB[0], SLAB[1], TOP + 0.016), yaw=0.0, note="COUNTER08_Prep: a chopping board (2.6 x 1.7), on the white marble slab"),
+ATTACH = {"Board": dict(at=(SLAB[0], SLAB[1], TOP + 0.03), yaw=0.0, note="COUNTER08_Prep: a chopping board (2.6 x 1.7), on the white marble slab"),
           "Bowl": dict(at=(BOWL[0], BOWL[1], 2.40), yaw=0.0, note="COUNTER08_Sink: the bowl's floor (1.95 x 1.65 inside)"),
           "Drainer": dict(at=(X["Sink"] + 1.15, -1.35, TOP), yaw=0.0, note="COUNTER08_Sink: the drainer of inlaid gold lines (1.2 x 1.7)"),
           "Work": dict(at=(X["Straight"], -1.45, TOP), yaw=0.0, note="COUNTER08_Straight: the free front of its worktop (4.0 x 1.9)")}
@@ -62,7 +62,7 @@ WEIGHTS = {"*_MarbTop*": 1.3, "*_WalFlute": 1.25, "*_MarbUpstand*": 0.9, "*Back"
            "*_Plinth": 0.2, "*_GoldRail": 0.8, "Straight_Bottle": 0.45, "Straight_GoldFoil": 0.6, "Bar_*": 1.1, "Bar_LitGlow": 1.4, "End_MarbFall": 1.0, "Prep_Slab": 1.2}
 INFO = dict(tier=8, name="Penthouse kitchen units", category="counters", slot="modules 4.0 x 2.6 (corner 2.6 x 2.6, end 1.3 x 2.6); worktop at 3.20",
             notes="Six modules, each its own mesh with its own placement point. The corner's two open sides face -Y and +X (a wall on its left). "
-                  "The End's marble runs down its right-hand (free) end to the floor. "
+                  "The End's marble runs down both its ends to the floor, so either end may stand free. "
                   "The main mesh COUNTER08 is a wall piece, a gold arch with a back-lit bar (2.4 wide, from 4.30 to 6.65): hang it above a unit.")
 VIEWS = [("front", (-0.2, -1.0, 0.45)), ("above", (0.0, -0.5, 1.2))]
 
@@ -118,10 +118,10 @@ def make():
     dark, blk, light = c.t(WALNUT, 0.12, 0.42), c.t(BLK, 0.30, 0.70), kit.flat(LIGHT, 0.85)
     cream, green, amber = c.t(CREAM, 0.55, 0.98), c.t(BOTTLE, 0.35, 0.85), c.t(AMBER, 0.45, 0.95)
 
-    def shell(L, cx, w, top=True, carcass=True, back=BACK, cut=0.0):
+    def shell(L, cx, w, top=True, carcass=True, back=BACK, cut=0.0):                # cut: how far the cabinet stops short at each end
         """What every module has: plinth, carcass, marble top and splash, the gold rail and cap, three lines of light."""
-        x0, x1 = cx - w / 2, cx + w / 2
-        xr = x1 - cut                                               # where the cabinet ends (the End's waterfall stands beyond it)
+        xa, x1 = cx - w / 2, cx + w / 2
+        x0, xr = xa + cut, x1 - cut                                 # where the cabinet ends (the End's waterfalls stand beyond it)
         add(f"{L}_Plinth", blk, box(x0 + 0.05, xr - 0.05, -2.34, -0.05, 0.0, 0.40, e=0.0))
         add(f"{L}_LitKick", light, box(x0 + 0.07, xr - 0.07, -2.372, -2.33, 0.30, 0.372, e=0.0))
         if carcass:
@@ -129,13 +129,13 @@ def make():
         if top:
             add(f"{L}_MarbTop", marble_, box(x0, xr, back, 0.0, UNDER, TOP, e=0.0))
         add(f"{L}_MarbTopNose", marble_, nose(x0, xr, back))
-        add(f"{L}_GoldRail", gold_, box(x0 + 0.012, xr - 0.012, -2.565, FACE + 0.03, RAIL0, RAIL1, e=0.0))
+        add(f"{L}_GoldRail", gold_, box(x0 + 0.024, xr - 0.024, -2.565, FACE + 0.03, RAIL0, RAIL1, e=0.0))
         add(f"{L}_LitEdge", light, box(x0 + 0.012, xr - 0.012, -2.60, -2.52, RAIL1 - 0.01, UNDER + 0.012, e=0.0))
-        add(f"{L}_MarbUpstand", marble_, box(x0, x1, -0.144, -0.09, TOP, WALL, e=0.0))
-        add(f"{L}_UpstandBack", marble_, box(x0, x1, -0.09, -0.03, TOP, WALL, e=0.0))
-        add(f"{L}_GoldCap", gold_, box(x0 + 0.012, x1 - 0.012, -0.175, -0.03, WALL - 0.012, WALL + 0.055, e=0.0))
-        add(f"{L}_LitWash", light, box(x0 + 0.012, x1 - 0.012, -0.205, -0.13, TOP - 0.012, TOP + 0.032, e=0.0))
-        return x0, x1
+        add(f"{L}_MarbUpstand", marble_, box(xa, x1, -0.144, -0.09, TOP, WALL, e=0.0))
+        add(f"{L}_UpstandBack", marble_, box(xa, x1, -0.09, -0.03, TOP, WALL, e=0.0))
+        add(f"{L}_GoldCap", gold_, box(xa + 0.012, x1 - 0.012, -0.175, -0.018, WALL - 0.012, WALL + 0.055, e=0.0))
+        add(f"{L}_LitWash", light, box(xa + 0.012, x1 - 0.012, -0.205, -0.13, TOP - 0.012, TOP + 0.032, e=0.0))
+        return xa, x1
 
     def front(L, cx, lines=()):
         """A fluted walnut front the width of a module, with gold lines across it where drawers part."""
@@ -187,8 +187,8 @@ def make():
     cx = X["Prep"]
     x0, x1 = shell("Prep", cx, 4.0, top=False)
     top = c.body("Prep_MarbTop", box(x0, x1, BACK, 0.0, UNDER, TOP, e=0.0), marble_)
-    top.seat("Prep_Slab", UP, TOP, kit.rrect(SLAB[0], SLAB[1], SLAB[2], SLAB[3], 0.05, 2), cream, depth=0.06, proud=0.016)
-    add("Prep_GoldInlay", gold_, H.ring(UP, kit.rrect(SLAB[0], SLAB[1], SLAB[2] + 0.12, SLAB[3] + 0.12, 0.08, 2), kit.rrect(SLAB[0], SLAB[1], SLAB[2] - 0.03, SLAB[3] - 0.03, 0.04, 2), TOP - 0.03, TOP + 0.008))
+    top.seat("Prep_Slab", UP, TOP, kit.rrect(SLAB[0], SLAB[1], SLAB[2], SLAB[3], 0.05, 2), cream, depth=0.06, proud=0.03)
+    add("Prep_GoldInlay", gold_, H.ring(UP, kit.rrect(SLAB[0], SLAB[1], SLAB[2] + 0.12, SLAB[3] + 0.12, 0.08, 2), kit.rrect(SLAB[0], SLAB[1], SLAB[2] - 0.03, SLAB[3] - 0.03, 0.04, 2), TOP - 0.03, TOP + 0.016))
     front("Prep", cx, lines=(1.98,))
 
     # Corner: a square of marble in the angle of two walls; a gold bucket, a bottle on ice
@@ -200,8 +200,8 @@ def make():
     add("Corner_UpstandBack", marble_, box(x0, x1, -0.09, -0.03, TOP, WALL, e=0.0))
     add("Corner_MarbUpstandL", marble_, box(x0 + 0.09, x0 + 0.144, -2.6, -0.144, TOP, WALL, e=0.0))
     add("Corner_UpstandLBack", marble_, box(x0 + 0.03, x0 + 0.09, -2.6, -0.144, TOP, WALL, e=0.0))
-    add("Corner_GoldCap", gold_, box(x0 + 0.03, x1 - 0.012, -0.175, -0.03, WALL - 0.012, WALL + 0.055, e=0.0))
-    add("Corner_GoldCapL", gold_, box(x0 + 0.03, x0 + 0.175, -2.588, -0.165, WALL - 0.012, WALL + 0.055, e=0.0))
+    add("Corner_GoldCap", gold_, box(x0 + 0.042, x1 - 0.012, -0.175, -0.018, WALL - 0.012, WALL + 0.055, e=0.0))
+    add("Corner_GoldCapL", gold_, box(x0 + 0.018, x0 + 0.175, -2.588, -0.175, WALL - 0.012, WALL + 0.055, e=0.0))
     add("Corner_LitWash", light, box(x0 + 0.20, x1 - 0.012, -0.205, -0.13, TOP - 0.012, TOP + 0.032, e=0.0))
     add("Corner_LitWashL", light, box(x0 + 0.13, x0 + 0.205, -2.588, -0.20, TOP - 0.012, TOP + 0.032, e=0.0))
     kx, ky, z = x0 + 1.02, -1.02, TOP - 0.01
@@ -211,25 +211,26 @@ def make():
     add("Corner_Bottle", green, lathe(fr, 0, 0, [(0.13, -0.22), (0.13, 0.34), (0.055, 0.56), (0.048, 0.70), (0.0, 0.70)], sides=10))
     add("Corner_GoldFoil", gold_, lathe(fr, 0, 0, [(0.062, 0.54), (0.060, 0.86), (0.045, 0.89), (0.0, 0.89)], sides=10))
 
-    # End: the marble turns down the free end to the floor; a lit niche of gold shelves with a decanter, coupes and plates
+    # End: the marble turns down both ends to the floor; between the falls a lit niche of gold shelves with a decanter, coupes and plates
     cx = X["End"]
     x0, x1 = shell("End", cx, 1.3, carcass=False, cut=0.15)
     add("End_MarbFall", marble_, box(x1 - 0.16, x1 + 0.012, EDGE - 0.012, -0.012, 0.0, TOP + 0.012, e=0.0))
-    nx = x0 + 0.575
-    body = c.body("End_WalCarcass", box(x0, x1 - 0.15, FACE, 0.0, 0.38, UNDER, e=0.0), dark, floor=c.t(WALNUT, 0.30, 0.70))
-    body.pocket(FA, -FACE, rect(nx, (0.50 + F1) / 2, 0.96, F1 - 0.50), depth=2.20)
+    add("End_MarbFall", marble_, box(x0 - 0.012, x0 + 0.16, EDGE - 0.012, -0.012, 0.0, TOP + 0.012, e=0.0))
+    nx = cx
+    body = c.body("End_WalCarcass", box(x0 + 0.15, x1 - 0.15, FACE, 0.0, 0.38, UNDER, e=0.0), dark, floor=c.t(WALNUT, 0.30, 0.70))
+    body.pocket(FA, -FACE, rect(nx, (0.50 + F1) / 2, 0.84, F1 - 0.50), depth=2.20)
     for z in (1.26, 2.02):
-        add("End_GoldShelf", gold_, box(nx - 0.492, nx + 0.492, FACE + 0.03, -0.288, z - 0.045, z, e=0.0))
+        add("End_GoldShelf", gold_, box(nx - 0.432, nx + 0.432, FACE + 0.03, -0.288, z - 0.045, z, e=0.0))
     for sx in (-1, 1):
-        add("End_LitSide", light, sbox(nx + sx * 0.492, nx + sx * 0.445, FACE + 0.06, FACE + 0.12, 0.512, F1 - 0.012))
+        add("End_LitSide", light, sbox(nx + sx * 0.432, nx + sx * 0.385, FACE + 0.06, FACE + 0.12, 0.512, F1 - 0.012))
     z = 0.49                                                         # on the niche's floor: a stack of black plates edged with gold
     for i in range(5):
-        add("End_Plate", c.t(BLK, 0.5, 0.9), lathe(UP, nx, -1.95, [(0.0, z + 0.05 * i), (0.20, z + 0.05 * i), (0.36, z + 0.05 * i + 0.035), (0.36, z + 0.05 * i + 0.055), (0.0, z + 0.05 * i + 0.055)], sides=14))
+        add("End_Plate", c.t(BLK, 0.5, 0.9), lathe(UP, nx, -1.95, [(0.0, z + 0.05 * i), (0.19, z + 0.05 * i), (0.34, z + 0.05 * i + 0.035), (0.34, z + 0.05 * i + 0.055), (0.0, z + 0.05 * i + 0.055)], sides=14))
     z = 1.25                                                         # on the first shelf: a decanter of amber
     add("End_Decanter", amber, lathe(UP, nx, -1.95, [(0.0, z), (0.24, z), (0.27, z + 0.05), (0.27, z + 0.22), (0.07, z + 0.40), (0.055, z + 0.52), (0.085, z + 0.55), (0.0, z + 0.55)], sides=12))
     add("End_GoldStopper", gold_, lathe(UP, nx, -1.95, [(0.05, z + 0.53), (0.095, z + 0.60), (0.06, z + 0.67), (0.0, z + 0.68)], sides=8))
     z = 2.01                                                         # on the second: two coupes
-    for dx, dy in ((-0.20, -2.05), (0.20, -1.78)):
+    for dx, dy in ((-0.19, -2.05), (0.19, -1.78)):
         add("End_Coupe", c.t(PETAL, 0.6, 0.98), coupe(nx + dx, dy, z, 1.15))
 
     # the main mesh, apart from the modules: a gold arch on the wall, a back-lit bar in it
@@ -243,7 +244,7 @@ def make():
                                            (-0.50, 0.11, 0.70, "a", zh), (-0.08, 0.125, 0.88, "g", zh))):
         add(f"Bar_Bottle{k.upper()}", cells[k], bottle(AX + dx, -0.20, zz, r, h))
         add("Bar_GoldTop", gold_, lathe(UP, AX + dx, -0.20, [(0.06, zz + h * 0.93), (0.06, zz + h + 0.02), (0.0, zz + h + 0.02)], sides=8))
-    for dx in (0.36, 0.66):
+    for dx in (0.34, 0.70):
         add("Bar_Coupe", c.t(PETAL, 0.6, 0.98), coupe(AX + dx, -0.20, zh, 1.05))
     return c.done()
 
@@ -389,7 +390,7 @@ def paint(p, c):
     p.vary(crystal, 0.04, 0.12, seed=4)
     gloss(p, crystal, 0.25, 6.0)
     plates = H.part(p, "End_Plate")
-    gold(p, plates & (np.hypot(x - (X["End"] - 0.65 + 0.575), y + 1.95) > 0.335))   # a gold edge to every plate
+    gold(p, plates & (np.hypot(x - X["End"], y + 1.95) > 0.315))   # a gold edge to every plate
     H.jobs(p, c, "colour")
 
     shade8(p)
@@ -408,7 +409,7 @@ def paint(p, c):
         p.colour[back] = np.clip(col, 0, 1)
     rest = ~lit
     warm = (1.0, 0.80, 0.48)
-    p.spill(H.part(p, "*_LitWash*"), warm, radius=0.95, amount=0.42, onto=rest & H.part(p, "*_MarbUpstand*", "*_MarbTop", "*_GoldCap*", "Sink_GoldTap", "Corner_GoldBucket", "Corner_Bottle", "Corner_Ice"), points=500)
+    p.spill(H.part(p, "*_LitWash*"), warm, radius=0.60, amount=0.36, onto=rest & H.part(p, "*_MarbUpstand*", "*_MarbTop", "*_GoldCap*", "Sink_GoldTap", "Corner_GoldBucket", "Corner_Bottle", "Corner_Ice"), points=500)
     p.spill(H.part(p, "*_LitEdge"), warm, radius=0.55, amount=0.50, onto=rest & H.part(p, "*_GoldRail", "*_WalFlute", "*_WalCarcass", "*_GoldLine"), points=500)
     p.spill(H.part(p, "*_LitKick"), warm, radius=0.40, amount=0.45, onto=rest & H.part(p, "*_Plinth", "*_WalFlute", "*_WalCarcass"), points=400)
     p.spill(H.part(p, "Straight_LitSide"), warm, radius=2.0, amount=0.50, onto=rest & H.part(p, "Straight_WalCarcass", "Straight_Bottle", "Straight_GoldFoil", "Straight_GoldShelf"), points=400)

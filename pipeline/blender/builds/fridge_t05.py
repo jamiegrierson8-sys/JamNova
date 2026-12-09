@@ -22,7 +22,7 @@ import numpy as np
 
 import counter_t05 as K5
 import props_v1 as H
-from props_v1 import FA, UP, Frame, box, chamfer, jp, kit, lathe, prism, rect, v1
+from props_v1 import FA, FK, FX, UP, Frame, box, chamfer, jp, kit, lathe, prism, rect, v1
 
 MOD = sys.modules[__name__]
 FAMILY, SLUG, PREFIX, HEIGHT = "fridges", "fridge-tier-05-v1", "FRIDGE05", 8.3
@@ -36,8 +36,9 @@ COVER = 3.50                                                    # the top of the
 SHELVES = (4.45, 5.40, 6.35)
 BINS = (3.75, 4.85, 5.95)
 PLATE = 1.40                                                    # the freezer's shelf
+FW = 0.22                                                       # the width of a shaker frame on the doors and the sides
 HINGE_R, HINGE_L = (HW - 0.02, -D, 0.0), (-HW + 0.02, -D, 0.0)
-SCR = (-0.98, 5.30, 0.86, 1.16)                                 # the screen: middle x and z, width, height
+SCR = (-0.925, 5.30, 0.86, 1.16)                                 # the screen: middle x and z, width, height
 PHOTOS = ((0.62, 5.72, -7), (1.18, 5.20, 6), (0.70, 4.66, 3))   # the photographs on the right door: x, z, turn
 MOVING = {"Door": dict(parts=["DoorR*"], at=HINGE_R, axis=(0, 0, 1), open=95, range=(0, 100), note="the right-hand fridge door; hinged on the right"),
           "DoorL": dict(parts=["DoorL*", "Lit_Screen*"], at=HINGE_L, axis=(0, 0, -1), open=95, range=(0, 100), note="the left-hand fridge door, with the screen; hinged on the left"),
@@ -46,7 +47,7 @@ ATTACH = {**{f"Shelf{i + 1}": dict(at=(0.0, -1.16, z + 0.012), yaw=0.0, note="on
           "Crisper": dict(at=(0.0, -1.16, COVER + 0.012), yaw=0.0, note="on the glass over the salad drawers; 0.9 clear"),
           **{f"Door{i + 1}": dict(at=(0.86, -2.16, z + 0.05), yaw=0.0, note="in a bin of FRIDGE05_Door, the right-hand door (given with the door shut; it moves with the door)") for i, z in enumerate(BINS)},
           "Freezer": dict(at=(0.45, -1.3, PLATE + 0.012), yaw=0.0, note="on the freezer's shelf; 0.8 clear")}
-WEIGHTS = {"Body": 0.7, "DoorR": 1.3, "DoorL": 1.3, "Freezer": 1.2, "DoorR_Liner": 0.4, "DoorL_Liner": 0.4, "Freezer_Liner": 0.4, "DoorR_Bin": 0.45, "DoorL_Bin": 0.45, "Shelf": 0.35,
+WEIGHTS = {"Body": 0.7, "DoorR": 1.3, "DoorL": 1.3, "Freezer": 1.2, "DoorR_Frame": 1.1, "DoorL_Frame": 1.1, "Freezer_Frame": 1.1, "SideDoor": 0.6, "SidePanel": 0.6, "DoorR_Liner": 0.4, "DoorL_Liner": 0.4, "Freezer_Liner": 0.4, "DoorR_Bin": 0.45, "DoorL_Bin": 0.45, "Shelf": 0.35,
            "Cover": 0.35, "Crisper": 0.7, "Cold_Drawer": 0.7, "Cold_Plate": 0.35, "Plinth": 0.3, "Ledge": 0.4, "Lit_Screen": 2.2, "Top_Board": 0.6, "Top_Bowl": 0.9}
 INFO = dict(tier=5, name="Creator's French-door fridge", category="fridge", slot="4.0 x 2.9; 7.6 tall (8.3 with what stands on it)",
             notes="FRIDGE05_Door (right) and FRIDGE05_Freezer (lower) turn about the vertical axis at their right edge, FRIDGE05_DoorL (left, with the screen) at its "
@@ -57,13 +58,13 @@ VIEWS = [("front left", (-0.7, -1.0, 0.35)), ("front right", (0.8, -1.0, 0.3)), 
 
 def vbar(z0, z1, y, x):
     """A copper bar handle, upright, standing off a door's face at depth y on two posts."""
-    yb = y - 0.14
+    yb = y - 0.15
     return [v1.rod((x, yb, z0), (x, yb, z1), 0.05, sides=8)] + [v1.rod((x, y + 0.01, pz), (x, yb, pz), 0.035, sides=6) for pz in (z0 + 0.18, z1 - 0.18)]
 
 
 def hbar(x0, x1, y, z):
     """The same, level."""
-    yb = y - 0.14
+    yb = y - 0.15
     return [v1.rod((x0, yb, z), (x1, yb, z), 0.05, sides=8)] + [v1.rod((px, y + 0.01, z), (px, yb, z), 0.035, sides=6) for px in (x0 + 0.20, x1 - 0.20)]
 
 
@@ -71,6 +72,7 @@ def make():
     c = H.Asset(MOD)
     add = c.add
     teal, copper_, cream, dark = c.t(TEAL, 0.42, 0.95), c.t(COPPER, 0.40, 0.98), c.t(CREAM, 0.50, 0.98), c.t(DARK, 0.25, 0.70)
+    deep = c.t(TEAL, 0.30, 0.82)
     liner, glass, frost, block = c.t(LINER, 0.55, 0.98), c.t(SHELF, 0.50, 0.95), c.t(FROST, 0.45, 0.95), c.t(BLOCK, 0.45, 0.92)
     hx = CW / 2
 
@@ -79,6 +81,14 @@ def make():
     body = c.body("Body", chamfer(box(-HW, HW, -D, 0.0, 0.34, TOPZ, e=0.0), width=0.03), teal, floor=liner)
     body.pocket(FA, D, rect(0, (C0 + C1) / 2, CW, C1 - C0), depth=CD)
     body.pocket(FA, D, rect(0, (F0 + F1) / 2, CW, F1 - F0), depth=FD)
+
+    # its two sides are panelled like the kitchen's doors: a frame standing proud of a panel, below and above the freezer's line
+    cy, wy = -D / 2, D - 0.10
+    for fr, s in ((FX, 1), (FK, -1)):
+        for z0, z1 in ((0.44, SPLIT0), (SPLIT1, TOPZ - 0.04)):
+            cz, h = (z0 + z1) / 2, z1 - z0
+            add("SideDoor", teal, H.ring(fr, rect(s * cy, cz, wy, h), rect(s * cy, cz, wy - 2 * FW, h - 2 * FW), HW - 0.03, HW + 0.07))
+            add("SidePanel", deep, prism(fr, rect(s * cy, cz, wy - 2 * FW + 0.024, h - 2 * FW + 0.024), HW - 0.02, HW + 0.03))
 
     # inside the fridge: glass shelves on ledges, two salad drawers under a glass cover, a strip of light down each side
     y0, y1 = -D + 0.50, -D + CD - 0.02
@@ -105,6 +115,7 @@ def make():
     for L, sx in (("DoorR", 1), ("DoorL", -1)):
         a, b = sorted((sx * 0.02, sx * (HW - 0.02)))
         add(L, teal, chamfer(prism(FA, kit.rrect((a + b) / 2, zc, b - a, zh, 0.07, 2), d0, DD), width=0.03))
+        add(f"{L}_Frame", teal, H.ring(FA, rect((a + b) / 2, zc, b - a - 0.06, zh - 0.06), rect((a + b) / 2, zc, b - a - 0.06 - 2 * FW, zh - 0.06 - 2 * FW), DD - 0.01, DD + 0.05))
         la, lb = sorted((sx * 0.10, sx * (hx - 0.07)))
         add(f"{L}_Liner", liner, chamfer(prism(FA, kit.rrect((la + lb) / 2, (C0 + C1) / 2, lb - la, C1 - C0 - 0.16, 0.08, 2), D - 0.12, D + 0.01), width=0.02))
         ba, bb = la + 0.06, lb - 0.06
@@ -113,7 +124,7 @@ def make():
             for e in (ba, bb):
                 add(f"{L}_Bin", liner, box(e - 0.03, e + 0.03, -D + 0.108, -D + 0.452, z + 0.01, z + 0.36, e=0.0))
             add(f"{L}_BinFront", glass, box(ba + 0.01, bb - 0.01, -D + 0.43, -D + 0.47, z + 0.02, z + 0.335, e=0.0))
-        add(f"{L}_Handle", copper_, *vbar(3.30, 6.30, -DD, sx * 0.26))
+        add(f"{L}_Handle", copper_, *vbar(3.30, 6.30, -DD, sx * 0.16))
     # what stands in the left door's bins: two bottles and a jar (the right door's are left free for the game)
     for bx, z, r, h, cell in ((-0.50, BINS[0], 0.13, 0.62, MUSTARD), (-0.95, BINS[0], 0.13, 0.70, BRICK), (-0.70, BINS[1], 0.15, 0.40, CREAM)):
         zz = z + 0.04
@@ -130,8 +141,9 @@ def make():
 
     # the freezer door, its liner and its rail
     add("Freezer", teal, chamfer(prism(FA, kit.rrect(0, (0.44 + SPLIT0) / 2, 2 * HW - 0.04, SPLIT0 - 0.44, 0.07, 2), d0, DD), width=0.03))
+    add("Freezer_Frame", teal, H.ring(FA, rect(0, (0.44 + SPLIT0) / 2, 2 * HW - 0.10, SPLIT0 - 0.50), rect(0, (0.44 + SPLIT0) / 2, 2 * HW - 0.10 - 2 * FW, SPLIT0 - 0.50 - 2 * FW), DD - 0.01, DD + 0.05))
     add("Freezer_Liner", liner, chamfer(prism(FA, kit.rrect(0, (F0 + F1) / 2, CW - 0.14, F1 - F0 - 0.14, 0.08, 2), D - 0.10, D + 0.01), width=0.02))
-    add("Freezer_Handle", copper_, *hbar(-1.25, 1.25, -DD, 2.10))
+    add("Freezer_Handle", copper_, *hbar(-1.25, 1.25, -DD, 2.26))
 
     # on top: a butcher-block board, a cream mixing bowl with a whisk in it, two cookbooks
     z = TOPZ - 0.01
@@ -159,7 +171,10 @@ def paint(p, c):
     liner = fridge | H.part(p, "DoorR_Liner", "DoorL_Liner", "DoorR_Bin", "DoorL_Bin", "Freezer_Liner", "Ledge", "Cold_Plate")
 
     # teal enamel outside; the gaps between the doors fall dark
-    p.vary((body & ~fridge & ~freezer) | doors, 0.025, 1.2, seed=3)
+    frames = H.part(p, "DoorR_Frame", "DoorL_Frame", "Freezer_Frame", "SideDoor", "SidePanel")
+    p.vary((body & ~fridge & ~freezer) | doors | frames, 0.025, 1.2, seed=3)
+    sunk = doors & fwd                                                   # the doors' faces inside their frames: a touch deeper, as the kitchen's panels are
+    p.colour[sunk] = p.colour[sunk] * 0.88
     p.tint(body & front & (np.abs(z - (SPLIT0 + SPLIT1) / 2) < 0.08), (0.20, 0.24, 0.25), 0.75)
     p.tint(body & front & (np.abs(x) < 0.04) & (z > SPLIT1), (0.20, 0.24, 0.25), 0.75)
     # the backs of the doors: cream, with a grey seal round each opening

@@ -104,12 +104,12 @@ def make():
         """What every module has: kickboard, framed carcass, marble top, tiles under a cap, the rail."""
         x0, x1 = cx - w / 2, cx + w / 2
         add(f"{L}_Plinth", plinth, box(x0 + 0.05, x1 - 0.05, -2.34, -0.05, 0.0, 0.37, e=0.0))
-        body = c.body(f"{L}_Carcass", box(x0, x1, FRONT, 0.0, 0.34, UNDER + 0.01, e=0.0), green, floor=green_in) if carcass else None
+        body = c.body(f"{L}_Carcass", box(x0, x1, FRONT, 0.0, 0.34, UNDER, e=0.0), green, floor=green_in) if carcass else None
         if top:
             add(f"{L}_Top", marble, box(x0, x1, -1.95, 0.0, UNDER, TOP, e=0.0))
             add(f"{L}_TopNose", marble, nose(x0, x1))
-        add(f"{L}_Upstand", tile, box(x0, x1, -0.144, -0.09, TOP - 0.01, WALL, e=0.0))
-        add(f"{L}_UpstandBack", tile, box(x0, x1, -0.09, -0.03, TOP - 0.01, WALL, e=0.0))
+        add(f"{L}_Upstand", tile, box(x0, x1, -0.144, -0.09, TOP, WALL, e=0.0))
+        add(f"{L}_UpstandBack", tile, box(x0, x1, -0.09, -0.03, TOP, WALL, e=0.0))
         add(f"{L}_Cap", green, chamfer(box(x0, x1, -0.21, -0.03, WALL - 0.01, WALL + 0.08, e=0.0), width=0.02))
         c.walls.append((f"{L}_Upstand", 0, x0, BRICK))
         if rail:
@@ -160,8 +160,8 @@ def make():
     x0, x1, _ = shell("Sink", cx, 4.0, top=False, carcass=False, rail=False)
     body = c.body("Sink_Carcass", box(x0, x1, FRONT, 0.0, 0.34, SZ0 + 0.02, e=0.0), green, floor=green_in)
     doors("Sink", body, cx, F0, SZ0 - 0.10)
-    add("Sink_Stile", green, box(x0, SX0 + 0.01, FRONT, 0.0, SZ0 + 0.01, UNDER + 0.01, e=0.0))
-    side = c.body("Sink_Side", box(SX1 - 0.01, x1, FRONT, 0.0, SZ0 + 0.01, UNDER + 0.01, e=0.0), green, floor=green_in)
+    add("Sink_Stile", green, box(x0, SX0 + 0.01, FRONT, 0.0, SZ0 + 0.02, UNDER, e=0.0))
+    side = c.body("Sink_Side", box(SX1 - 0.01, x1, FRONT, 0.0, SZ0 + 0.02, UNDER, e=0.0), green, floor=green_in)
     side.seat("Sink_Door", FA, f, rect((SX1 + x1) / 2 - 0.01, 2.60, x1 - SX1 - 0.22, 0.60), green, depth=0.06, proud=-0.012)
     c.fronts.append(("Sink", SX1 + 0.10, x1 - 0.12, 2.30, 2.90, 0.12))
     add("Sink_Pull", brass, cup((SX1 + x1) / 2 - 0.01, 2.54, w=0.40))
@@ -177,14 +177,14 @@ def make():
         tx = bx + sx * 0.40
         add("Sink_Tap", brass, lathe(UP, tx, ty, [(0.10, TOP - 0.02), (0.10, TOP + 0.04), (0.06, TOP + 0.08), (0.06, TOP + 0.30), (0.085, TOP + 0.33), (0.085, TOP + 0.40), (0.0, TOP + 0.42)], sides=10))
         add("Sink_TapCross", brass, v1.rod((tx - 0.15, ty, TOP + 0.47), (tx + 0.15, ty, TOP + 0.47), 0.026, sides=6),
-            v1.rod((tx, ty - 0.15, TOP + 0.47), (tx, ty + 0.15, TOP + 0.47), 0.026, sides=6))
+            v1.rod((tx, ty - 0.15, TOP + 0.458), (tx, ty + 0.15, TOP + 0.458), 0.026, sides=6))
         add("Sink_TapHead", ceramic, lathe(UP, tx, ty, [(0.05, TOP + 0.40), (0.062, TOP + 0.50), (0.0, TOP + 0.53)], sides=8))
     add("Sink_Tap", brass, v1.rod((bx - 0.40, ty, TOP + 0.22), (bx + 0.40, ty, TOP + 0.22), 0.045, sides=8))
     neck = [(ty, TOP + 0.20), (ty, TOP + 0.86), (ty - 0.12, TOP + 1.02), (ty - 0.34, TOP + 1.08), (ty - 0.54, TOP + 1.00), (ty - 0.62, TOP + 0.84)]
     for a, b in zip(neck[:-1], neck[1:]):
         add("Sink_Tap", brass, v1.rod((bx, a[0], a[1]), (bx, b[0], b[1]), 0.045, sides=8))
     for a in neck[1:-1]:
-        add("Sink_Tap", brass, lathe(UP, bx, a[0], [(0.0, a[1] - 0.045), (0.045, a[1] - 0.02), (0.045, a[1] + 0.02), (0.0, a[1] + 0.045)], sides=8))
+        add("Sink_Tap", brass, lathe(UP, bx, a[0], [(0.0, a[1] - 0.06), (0.056, a[1] - 0.025), (0.056, a[1] + 0.025), (0.0, a[1] + 0.06)], sides=8))
 
     # Prep: a drawer over two doors; an end-grain walnut block let into the marble
     cx = X["Prep"]
@@ -198,12 +198,12 @@ def make():
     # Corner: a square of marble in the angle of two walls; plain green where its neighbours stand; a crock of spoons
     x0, x1 = CL, CL + 2.6
     add("Corner_Plinth", plinth, box(x0 + 0.05, x1 - 0.26, -2.34, -0.05, 0.0, 0.37, e=0.0))
-    add("Corner_Carcass", green, box(x0, x1, -2.6, 0.0, 0.34, UNDER + 0.01, e=0.0))
+    add("Corner_Carcass", green, box(x0, x1, -2.6, 0.0, 0.34, UNDER, e=0.0))
     add("Corner_Top", marble, box(x0, x1, -2.6, 0.0, UNDER, TOP, e=0.0))
-    add("Corner_Upstand", tile, box(x0, x1, -0.144, -0.09, TOP - 0.01, WALL, e=0.0))
-    add("Corner_UpstandBack", tile, box(x0, x1, -0.09, -0.03, TOP - 0.01, WALL, e=0.0))
-    add("Corner_UpstandL", tile, box(x0 + 0.09, x0 + 0.144, -2.6, -0.143, TOP - 0.01, WALL, e=0.0))
-    add("Corner_UpstandLBack", tile, box(x0 + 0.03, x0 + 0.09, -2.6, -0.143, TOP - 0.01, WALL, e=0.0))
+    add("Corner_Upstand", tile, box(x0, x1, -0.144, -0.09, TOP, WALL, e=0.0))
+    add("Corner_UpstandBack", tile, box(x0, x1, -0.09, -0.03, TOP, WALL, e=0.0))
+    add("Corner_UpstandL", tile, box(x0 + 0.09, x0 + 0.144, -2.6, -0.143, TOP, WALL, e=0.0))
+    add("Corner_UpstandLBack", tile, box(x0 + 0.03, x0 + 0.09, -2.6, -0.143, TOP, WALL, e=0.0))
     add("Corner_Cap", green, chamfer(box(x0 + 0.03, x1, -0.21, -0.03, WALL - 0.01, WALL + 0.08, e=0.0), width=0.02))
     add("Corner_Cap", green, chamfer(box(x0 + 0.03, x0 + 0.21, -2.6, -0.20, WALL - 0.01, WALL + 0.08, e=0.0), width=0.02))
     c.walls += [("Corner_Upstand", 0, x0, 2.6 / 5), ("Corner_UpstandL", 1, -2.6, 2.6 / 5)]
@@ -220,7 +220,7 @@ def make():
     # End: open shelves; cream plates, a copper pot, folded linen
     cx = X["End"]
     x0, x1, _ = shell("End", cx, 1.3, carcass=False, rail=False)
-    body = c.body("End_Carcass", box(x0, x1, FRONT, 0.0, 0.34, UNDER + 0.01, e=0.0), green, floor=green_in)
+    body = c.body("End_Carcass", box(x0, x1, FRONT, 0.0, 0.34, UNDER, e=0.0), green, floor=green_in)
     body.pocket(FA, f, rect(cx, (F0 + F1) / 2, 1.08, F1 - F0), depth=2.30)
     for z in (1.25, 2.10):
         add("End_Shelf", green, box(cx - 0.56, cx + 0.56, FRONT + 0.05, -0.25, z, z + 0.07, e=0.0))
@@ -245,11 +245,11 @@ def make():
     # the main mesh, apart from the modules: an oak shelf on two iron brackets, jars and herbs on it, three copper pans under it
     sx, sz = SHELF
     oak = c.t(H.OAK, 0.50, 0.95)
-    add("Wall_Shelf", oak, chamfer(box(sx - 1.35, sx + 1.35, -0.62, 0.0, sz - 0.11, sz, e=0.0), width=0.02))
+    add("Wall_Shelf", oak, chamfer(box(sx - 1.35, sx + 1.35, -0.62, -0.012, sz - 0.11, sz, e=0.0), width=0.02))
     add("Wall_Board", oak, chamfer(box(sx - 1.20, sx + 1.20, -0.07, 0.0, sz - 0.62, sz - 0.10, e=0.0), width=0.015))
     for s in (-1, 1):
         bxk = sx + s * 1.05
-        br = [(0.0, sz - 0.10), (0.56, sz - 0.10), (0.56, sz - 0.16), (0.14, sz - 0.50), (0.06, sz - 0.60), (0.0, sz - 0.60)]
+        br = [(0.03, sz - 0.10), (0.56, sz - 0.10), (0.56, sz - 0.16), (0.14, sz - 0.50), (0.06, sz - 0.60), (0.03, sz - 0.60)]
         add("Wall_Bracket", iron, prism(FX, [(-a, b) for a, b in br][::-1], bxk - 0.035, bxk + 0.035))
     rz, ry = sz - 0.34, -0.40
     add("Wall_Rail", brass, v1.rod((sx - 1.05, ry, rz), (sx + 1.05, ry, rz), 0.028, sides=6))
@@ -299,9 +299,9 @@ def marble(p, mask, seed=0):
     P = p.P[mask]
     u = P[:, 0] * 0.62 + P[:, 1] * 0.90 + 0.30 * np.sin(P[:, 0] * 1.4 + seed) + 0.5 * (jp.noise(P, 1.3, 5 + seed) - 0.5)
     w = -P[:, 0] * 0.45 + P[:, 1] + 0.20 * np.sin(P[:, 1] * 2.1 + seed) + 0.3 * (jp.noise(P, 0.9, 7 + seed) - 0.5)
-    broad = np.exp(-((((u / 2.3) % 1.0) - 0.5) / 0.040) ** 2)
+    broad = np.exp(-((((u / 2.3) % 1.0) - 0.5) / 0.052) ** 2)
     fine = np.exp(-((((w / 3.1) % 1.0) - 0.5) / 0.010) ** 2)
-    a = np.clip(0.46 * broad + 0.32 * fine, 0, 0.55)
+    a = np.clip(0.62 * broad + 0.45 * fine, 0, 0.70)
     cloud = 0.985 + 0.035 * (jp.noise(P, 1.6, 9) - 0.5)
     base = np.array([0.965, 0.962, 0.955])[None, :] * cloud[:, None]
     p.colour[mask] = np.clip(base * (1 - a[:, None]) + np.array([0.60, 0.63, 0.68])[None, :] * a[:, None], 0, 1)

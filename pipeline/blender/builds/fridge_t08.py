@@ -114,7 +114,7 @@ def make():
         add("GoldCradle", gold_, box(-hx - 0.012, hx + 0.012, yy - 0.04, yy + 0.04, F0 - 0.012, zc - 0.13, e=0.0))
     for bx in CHAMP:
         add("Bottle", green, lathe(FA, bx, zc, [(0.0, D - 1.90), (0.12, D - 1.92), (0.20, D - 1.92), (0.215, D - 1.86), (0.215, D - 1.10), (0.20, D - 0.96), (0.155, D - 0.82), (0.10, D - 0.70), (0.08, D - 0.60), (0.075, D - 0.42), (0.0, D - 0.42)], sides=14))
-        add("GoldFoil", gold_, lathe(FA, bx, zc, [(0.115, D - 0.76), (0.092, D - 0.66), (0.088, D - 0.44), (0.105, D - 0.42), (0.11, D - 0.37), (0.085, D - 0.33), (0.0, D - 0.32)], sides=14))
+        add("GoldFoil", gold_, lathe(FA, bx, zc, [(0.128, D - 0.76), (0.104, D - 0.66), (0.100, D - 0.44), (0.115, D - 0.42), (0.12, D - 0.37), (0.09, D - 0.33), (0.0, D - 0.32)], sides=14))
         add("BottleLabel", c.t(CREAM, 0.6, 0.98), lathe(FA, bx, zc, [(0.20, D - 1.63), (0.225, D - 1.62), (0.225, D - 1.22), (0.20, D - 1.21)], sides=14))
     add("Lit_Cellar", light, box(-hx + 0.10, hx - 0.10, -D + 0.14, -D + 0.22, F1 - 0.035, F1 + 0.012, e=0.0))
     add("IceBox", crystal, chamfer(box(-1.30, -0.30, -D + 0.62, -D + 1.42, PLATE - 0.01, PLATE + 0.26, e=0.0), width=0.03))
@@ -131,13 +131,13 @@ def make():
     add("Pane", bronze, prism(FA, kit.rrect(wx, wz, ww + 0.03, wh + 0.03, 0.05, 3), D + 0.05, D + 0.10))
     add("Door_Liner", c.t(BLK, 0.35, 0.75), H.ring(FA, kit.rrect(0, (C0 + C1) / 2, CW - 0.10, C1 - C0 - 0.10, 0.06, 3), kit.rrect(0, (C0 + C1) / 2, CW - 0.30, C1 - C0 - 0.30, 0.04, 3), D - 0.12, D + 0.01))
     for z in BINS:                                                   # the bins: a glass floor in a gold wire rail
-        add("Door_Bin", crystal, box(-1.46, 1.46, -D + 0.09, -D + 0.46, z, z + 0.04, e=0.0))
+        add("Door_Bin", crystal, box(-1.445, 1.445, -D + 0.09, -D + 0.445, z, z + 0.04, e=0.0))
         for sx in (-1, 1):
-            add("Door_GoldBin", gold_, box(sx * 1.43 - 0.03, sx * 1.43 + 0.03, -D + 0.10, -D + 0.452, z + 0.01, z + 0.30, e=0.0))
+            add("Door_GoldBin", gold_, box(sx * 1.43 - 0.03, sx * 1.43 + 0.03, -D + 0.10, -D + 0.46, z + 0.01, z + 0.32, e=0.0))
         for zz in (z + 0.14, z + 0.28):
-            add("Door_GoldBin", gold_, v1.rod((-1.44, -D + 0.45, zz), (1.44, -D + 0.45, zz), 0.022, sides=6))
+            add("Door_GoldBin", gold_, v1.rod((-1.44, -D + 0.45, zz), (1.44, -D + 0.45, zz), 0.03, sides=6))
         for k in range(9):                                           # a gallery of fine gold pickets
-            add("Door_GoldBin", gold_, v1.rod((-1.20 + 0.30 * k, -D + 0.45, z + 0.02), (-1.20 + 0.30 * k, -D + 0.45, z + 0.28), 0.014, sides=5))
+            add("Door_GoldBin", gold_, v1.rod((-1.20 + 0.30 * k, -D + 0.45, z + 0.02), (-1.20 + 0.30 * k, -D + 0.45, z + 0.28), 0.016, sides=5))
     add("Door_GoldBlade", gold_, chamfer(box(-1.70, -1.63, -DD - 0.22, -DD + 0.012, 3.35, 6.60, e=0.0), width=0.02))
 
     # the cellar's door: fluted walnut, a gold line under it and over it, a gold bar
@@ -166,14 +166,12 @@ def paint(p, c):
     p.tint(body & front & (np.abs(z - (SPLIT0 + SPLIT1) / 2) < 0.08), (0.10, 0.07, 0.05), 0.75)
     K8.marble(p, H.part(p, "MarbCap"), seed=3.3)
     # the fridge's inside: warm white; the cellar's: dark, so the gold and the foil stand out
-    p.vary(fridge, 0.012, 0.8, seed=5)
     p.fill(cellar, (0.13, 0.11, 0.10))
     # glass: shelves pale with a bright front edge; the drawers frosted; ice
     edge = H.part(p, "Shelf", "Cover", "Cold_Plate") & (y < -D + 0.56)
     p.tint(H.part(p, "Shelf", "Cover", "Cold_Plate", "Door_Bin"), (0.80, 0.90, 0.92), 0.25)
     p.fill(edge, (0.93, 0.98, 0.97), 0.6)
     frosted = H.part(p, "Crisper", "IceBox")
-    p.vary(frosted, 0.03, 0.5, seed=8)
     p.tint(frosted, (0.82, 0.90, 0.95), 0.25)
     p.tint(H.part(p, "Crisper") & (z > COVER - 0.20), (1.0, 1.0, 1.0), 0.5)
     K8.gloss(p, H.part(p, "IceCube"), 0.2, 4.0)
@@ -183,7 +181,7 @@ def paint(p, c):
         P = p.P[pane]
         t = P[:, 0] + 0.75 * (P[:, 2] - 5.0)
         band = np.clip(1 - np.abs(t + 0.6) / 0.30, 0, 1) * 0.30 + np.clip(1 - np.abs(t + 1.25) / 0.09, 0, 1) * 0.22
-        col = np.array([0.34, 0.22, 0.12])[None, :] + band[:, None] * np.array([1.0, 0.90, 0.74])[None, :]
+        col = np.array([0.20, 0.125, 0.065])[None, :] + (0.8 * band)[:, None] * np.array([1.0, 0.90, 0.74])[None, :]
         p.colour[pane] = np.clip(col, 0, 1)
     # bottles; gold
     K8.gloss(p, H.part(p, "Bottle"), 0.40, 10.0)

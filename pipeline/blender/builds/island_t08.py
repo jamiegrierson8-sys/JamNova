@@ -77,7 +77,7 @@ def make():
     for sx in (-1, 1):
         add("MarbFall", marble_, sbox(sx * (HX - 0.012), sx * (HX - FALL), -HY + 0.012, HY - 0.012, 0.0, UNDER + 0.012))
     # the block between the falls on a recessed plinth; a recess in the middle of the front
-    add("Plinth", blk, box(-BX, BX, Y0 + 0.14, Y1 - 0.10, 0.0, 0.40, e=0.0))
+    add("Plinth", blk, box(-HX + FALL, HX - FALL, Y0 + 0.14, Y1 - 0.10, 0.0, 0.40, e=0.0))
     block = c.body("WalBlock", box(-BX, BX, Y0, Y1, 0.38, UNDER, e=0.0), dark, floor=c.t(WALNUT, 0.30, 0.70))
     block.pocket(FA, -Y0, rect(0, (F0 + F1) / 2, 2 * NICHE, F1 - F0), depth=1.60, out=0.02)
     add("GoldShelf", gold_, box(-NICHE - 0.012, NICHE + 0.012, Y0 + 0.03, Y0 + 1.612, NSHELF - 0.05, NSHELF, e=0.0))
@@ -114,8 +114,9 @@ def make():
         fr = Frame((px, py, z + 0.37), (-math.sin(a), math.cos(a), 0.0))
         add("Leaf", c.t(GREEN, 0.40, 0.95), prism(fr, leaf(s, turn), -0.014, 0.014))
     for pts in STEMS:
-        for a, b in zip(pts[:-1], pts[1:]):
-            add("Stem", c.t(GREEN, 0.35, 0.80), v1.rod(a, b, 0.018, sides=5))
+        for k, (a, b) in enumerate(zip(pts[:-1], pts[1:])):                   # alternate lengths stand a hair aside, so no two share a plane at a bend
+            dy = 0.009 * (k % 2)
+            add("Stem", c.t(GREEN, 0.35, 0.80), v1.rod((a[0], a[1] + dy, a[2]), (b[0], b[1] + dy, b[2]), 0.018, sides=5))
     for bx, by, bz, sx, i in BLOSSOMS:
         fr = Frame((bx, by, bz), (0.22 * sx, -0.95, 0.22))
         r = 0.20 - 0.014 * i

@@ -109,21 +109,21 @@ def make():
     add("Door_GoldHandle", gold_, *gbar(-1.55, 1.55, -D1, 2.325))
 
     # the marble climbs the wall behind the hob
-    add("MarbSplash", marble_, box(-HW, HW, -0.144, -0.09, TOP, T0 + 0.02, e=0.0))
-    add("SplashBack", marble_, box(-HW, HW, -0.09, -0.03, TOP, T1, e=0.0))
+    add("MarbSplash", marble_, box(-HW, HW, -0.144, -0.09, TOP, T0, e=0.0))
+    add("SplashBack", marble_, box(-HW, HW, -0.09, -0.03, TOP, T0, e=0.0))
     add("LitWash", light, box(-HW + 0.012, HW - 0.012, -0.205, -0.13, TOP - 0.012, TOP + 0.032, e=0.0))
     # the upper block: marble, on two gold posts; the second oven's glass in its face; light under it; gold lines at foot and crown
-    add("MarbTower", marble_, box(-HW, HW, TY, -0.085, T0, T1, e=0.0))
+    add("MarbTower", marble_, box(-HW, HW, TY, -0.03, T0, T1, e=0.0))
     for sx in (-1, 1):
         add("GoldPost", gold_, v1.rod((sx * 1.84, TY + 0.14, TOP - 0.01), (sx * 1.84, TY + 0.14, T0 + 0.01), 0.05, sides=12))
         add("GoldPost", gold_, lathe(UP, sx * 1.84, TY + 0.14, [(0.0, TOP - 0.005), (0.10, TOP - 0.005), (0.10, TOP + 0.04), (0.06, TOP + 0.07), (0.0, TOP + 0.07)], sides=10))
     add("GoldFoot", gold_, box(-HW + 0.012, HW - 0.012, TY - 0.035, -0.10, T0 - 0.03, T0 + 0.035, e=0.0))
-    add("GoldCrown", gold_, box(-HW - 0.012, HW + 0.012, TY - 0.04, -0.10, T1 - 0.17, T1 - 0.09, e=0.0))
+    add("GoldCrown", gold_, box(-HW - 0.020, HW + 0.020, TY - 0.04, -0.10, T1 - 0.17, T1 - 0.09, e=0.0))
     for sx in (-1, 1):                                              # a gold edge down each front corner of the block
         add("GoldEdge", gold_, K8.sbox(sx * (HW + 0.010), sx * (HW - 0.05), TY - 0.022, TY + 0.05, T0 + 0.012, T1 - 0.10))
     for i in range(13):                                             # the extractor under the block: a grille of gold slats
         gx = -1.38 + i * 0.23
-        add("GoldGrille", gold_, box(gx - 0.07, gx + 0.07, TY + 0.34, -0.36, T0 - 0.035, T0 + 0.01, e=0.0))
+        add("GoldGrille", gold_, box(gx - 0.07, gx + 0.07, TY + 0.34, -0.36, T0 - 0.062, T0 + 0.01, e=0.0))
     # a gold ledge on the splash under the block: five jars of spice with gold lids, a bottle of oil
     add("GoldLedge", gold_, box(-1.50, 1.50, -0.40, -0.10, 3.74, 3.785, e=0.0))
     for i, jx in enumerate((-1.25, -0.95, -0.65, -0.35, -0.05)):

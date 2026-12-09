@@ -81,9 +81,9 @@ def make():
     gx, gy = HW + 0.04, -DD - 0.03
     for x, y in ((-gx, gy), (-gx / 3, gy), (gx / 3, gy), (gx, gy), (-gx, -1.30), (gx, -1.30), (-gx, -0.08), (gx, -0.08)):
         add("Gallery", brass, lathe(UP, x, y, [(0.045, TOPZ + 0.20), (0.026, TOPZ + 0.25), (0.026, gz), (0.048, gz + 0.03), (0.0, gz + 0.07)], sides=6))
-    add("Gallery", brass, v1.rod((-gx, gy, gz), (gx, gy, gz), 0.024, sides=6))
+    add("Gallery", brass, v1.rod((-gx, gy, gz), (gx, gy, gz), 0.024, sides=8))
     for sx in (-1, 1):
-        add("Gallery", brass, v1.rod((sx * gx, gy, gz), (sx * gx, -0.08, gz), 0.024, sides=6))
+        add("Gallery", brass, v1.rod((sx * gx, gy, gz - 0.014), (sx * gx, -0.08, gz - 0.014), 0.024, sides=8))
 
     # the wine rack: a shelf and five uprights make twelve holes; eleven hold a bottle, neck out
     zm = (W0 + W1) / 2
@@ -123,7 +123,7 @@ def make():
     add("Cold_Plate", liner, box(-hx - 0.012, hx + 0.012, -D + 0.40, -D + CD + 0.012, ICE - 0.06, ICE, e=0.0))
     add("Cold_Lip", brass, box(-hx + 0.03, hx - 0.03, -D + 0.365, -D + 0.42, ICE - 0.085, ICE + 0.014, e=0.0))
     add("Ice", frost, chamfer(box(-1.15, -0.15, -D + 0.60, -D + 1.15, ICE - 0.01, ICE + 0.14, e=0.0), width=0.02))
-    add("Lit_Lamp", kit.flat(LAMP, 0.95), lathe(Frame((0.0, -D + 0.30, ICE - 0.06), (0, 0, -1)), 0, 0, [(0.13, -0.01), (0.13, 0.03), (0.09, 0.08), (0.0, 0.10)], sides=12))
+    add("Lit_Lamp", kit.flat(LAMP, 0.95), lathe(Frame((0.0, -D + 0.75, ICE - 0.06), (0, 0, -1)), 0, 0, [(0.13, -0.01), (0.13, 0.03), (0.09, 0.08), (0.0, 0.10)], sides=12))
 
     # the door: a green slab with two fielded panels; inside it a liner and three bins behind brass rails
     d0 = D - 0.006
@@ -150,14 +150,14 @@ def make():
         add("Door_Hinge", brass, v1.rod((HW - 0.075, -DD - 0.008, hz - 0.17), (HW - 0.075, -DD - 0.008, hz + 0.17), 0.036, sides=8))
         add("Door_Hinge", brass, lathe(UP, HW - 0.075, -DD - 0.008, [(0.0, hz + 0.16), (0.05, hz + 0.18), (0.0, hz + 0.23)], sides=8),
             lathe(UP, HW - 0.075, -DD - 0.008, [(0.0, hz - 0.23), (0.05, hz - 0.18), (0.0, hz - 0.16)], sides=8))
-    add("Door_Badge", brass, chamfer(prism(FA, kit.ngon(BADGE[0], BADGE[1], 0.20, 18), DD - 0.01, DD + 0.03), width=0.012))
+    add("Door_Badge", brass, chamfer(prism(FA, kit.ngon(BADGE[0], BADGE[1], 0.20, 18), DD + 0.02, DD + 0.06), width=0.012))
 
     # on top: a wicker hamper and a stoneware crock
     z = TOPZ + 0.21
     add("Basket", c.t(WICKER, 0.45, 0.95), chamfer(box(-1.45, 0.10, -1.60, -0.50, z, z + 0.50, e=0.0), width=0.05))
     add("BasketLid", c.t(WICKER, 0.50, 1.0), chamfer(box(-1.49, 0.14, -1.64, -0.46, z + 0.49, z + 0.60, e=0.0), width=0.04))
     for x in (-1.10, -0.26):
-        add("BasketStrap", c.t(WINE, 0.35, 0.8), box(x - 0.05, x + 0.05, -1.665, -0.44, z + 0.60, z + 0.625, e=0.0), box(x - 0.05, x + 0.05, -1.665, -1.63, z + 0.22, z + 0.61, e=0.0))
+        add("BasketStrap", c.t(WINE, 0.35, 0.8), box(x - 0.05, x + 0.05, -1.65, -0.44, z + 0.60, z + 0.625, e=0.0), box(x - 0.04, x + 0.04, -1.665, -1.63, z + 0.22, z + 0.61, e=0.0))
         add("BasketClasp", brass, chamfer(box(x - 0.075, x + 0.075, -1.69, -1.655, z + 0.30, z + 0.40, e=0.0), width=0.012))
     for sx, hx in ((-1, -1.45), (1, 0.10)):
         pts = [(hx, -1.25, z + 0.34), (hx + sx * 0.09, -1.20, z + 0.24), (hx + sx * 0.09, -0.90, z + 0.24), (hx, -0.85, z + 0.34)]

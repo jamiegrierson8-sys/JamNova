@@ -111,17 +111,17 @@ def make():
     # the back: iron, panelled with glazed tiles; a warming shelf on two brackets with a brass gallery
     add("Back", iron, chamfer(box(-HW, HW, -0.25, 0.0, HOB - 0.05, BACK + 0.02, e=0.0), width=0.03))
     add("BackTiles", cream, box(-1.20, HW - 0.22, -0.285, -0.24, HOB + 0.22, BACK - 0.20, e=0.0))
-    add("Shelf", iron, chamfer(box(-HW - 0.06, HW + 0.06, -0.78, 0.0, SHELF - 0.10, SHELF, e=0.0), width=0.025))
+    add("Shelf", iron, chamfer(box(-HW - 0.06, HW + 0.06, -0.78, -0.012, SHELF - 0.10, SHELF, e=0.0), width=0.025))
     for sx in (-1, 1):
-        br = [(0.0, SHELF - 0.09), (0.70, SHELF - 0.09), (0.70, SHELF - 0.15), (0.34, SHELF - 0.30), (0.26, SHELF - 0.62), (0.24, SHELF - 0.62), (0.0, SHELF - 0.62)]
+        br = [(0.03, SHELF - 0.09), (0.70, SHELF - 0.09), (0.70, SHELF - 0.15), (0.34, SHELF - 0.30), (0.26, SHELF - 0.62), (0.24, SHELF - 0.62), (0.03, SHELF - 0.62)]
         add("Bracket", iron, prism(FX, [(-a, b) for a, b in br][::-1], sx * (HW - 0.10) - 0.04, sx * (HW - 0.10) + 0.04))
     gz = SHELF + 0.20
     posts = [(-HW + 0.02, -0.72), (-0.64, -0.72), (0.64, -0.72), (HW - 0.02, -0.72), (-HW + 0.02, -0.06), (HW - 0.02, -0.06)]
     for x, y in posts:
         add("Gallery", brass, lathe(UP, x, y, [(0.04, SHELF - 0.01), (0.025, SHELF + 0.04), (0.025, gz), (0.045, gz + 0.03), (0.0, gz + 0.06)], sides=6))
-    add("Gallery", brass, v1.rod((-HW + 0.02, -0.72, gz), (HW - 0.02, -0.72, gz), 0.024, sides=6))
+    add("Gallery", brass, v1.rod((-HW + 0.02, -0.72, gz), (HW - 0.02, -0.72, gz), 0.024, sides=8))
     for sx in (-1, 1):
-        add("Gallery", brass, v1.rod((sx * (HW - 0.02), -0.72, gz), (sx * (HW - 0.02), -0.06, gz), 0.024, sides=6))
+        add("Gallery", brass, v1.rod((sx * (HW - 0.02), -0.72, gz - 0.014), (sx * (HW - 0.02), -0.06, gz - 0.014), 0.024, sides=8))
 
     # the flue: up from the hob past the shelf, an elbow into the wall; brass collars and a damper
     fx, fy, fr = FLUE
@@ -153,7 +153,7 @@ def make():
         add("Rack", wire, v1.rod((CX - rx, y, RACK), (CX + rx, y, RACK), 0.03, sides=6))
     for i in range(10):
         x = CX - rx + 0.12 + i * (2 * rx - 0.24) / 9
-        add("Rack", wire, v1.rod((x, y0, RACK - 0.012), (x, y1, RACK - 0.012), 0.022 if i not in (0, 9) else 0.03, sides=6))
+        add("Rack", wire, v1.rod((x, y0, RACK - 0.025), (x, y1, RACK - 0.025), 0.022 if i not in (0, 9) else 0.03, sides=6))
 
     # the oven door: side-hung on two brass straps; a thermometer in a brass ring; a coiled grip on brass posts
     d0, d1 = f - 0.006, f + 0.12

@@ -37,7 +37,7 @@ CZ, R = 1.66, 1.18                                               # the porthole:
 C0, C1, CW, CD = 0.46, 2.87, 2.70, 2.12                          # the chamber: floor, roof, width, depth from the body's front
 RACK = 1.42
 SUN = (0.0, -0.70, 2.12)                                         # the star in the chamber
-HINGE = (1.49, -2.56, 0.0)
+HINGE = (1.49, -2.59, 0.0)
 RINGS = [(-0.90, -1.98), (0.90, -1.98), (-0.90, -1.06), (0.90, -1.06)]
 ARM = (0.0, -0.46, 5.46)                                         # the armillary's middle
 MOVING = {"Door": dict(parts=["Door*", "Lit_DoorSun"], at=HINGE, axis=(0, 0, 1), open=95, range=(0, 100), note="the porthole; hinged on the right, swings out")}
@@ -265,7 +265,7 @@ def make():
     inner = [(R * math.cos(a), CZ + R * math.sin(a)) for a in angles]
     add("Fascia", indigo, ring(FA, outer, inner, B - 0.01, f))
     add("Bezel", gold_, ring(FA, circle(0, CZ, R + 0.10, 48), circle(0, CZ, R - 0.02, 48), f - 0.012, f + 0.028))
-    add("Skirt", gold_, chamfer(box(-HW + 0.012, HW - 0.012, -f - 0.055, -B + 0.03, 0.345, 0.425, e=0.0), width=0.012))
+    add("Skirt", gold_, chamfer(box(-HW + 0.012, HW - 0.012, -f - 0.055, -B + 0.03, 0.322, 0.425, e=0.0), width=0.012))
 
     # the chamber: runners and a gold rack; on the back wall a crown of rays, and on a stem before it the star
     for sx in (-1, 1):
@@ -275,10 +275,13 @@ def make():
         add("Rack", gold_, v1.rod((-rx, y, RACK), (rx, y, RACK), 0.03, sides=6))
     for i in range(11):
         x = -rx + 0.12 + i * (2 * rx - 0.24) / 10
-        add("Rack", gold_, v1.rod((x, y0, RACK - 0.012), (x, y1, RACK - 0.012), 0.022 if i not in (0, 10) else 0.03, sides=6))
+        add("Rack", gold_, v1.rod((x, y0, RACK - 0.024), (x, y1, RACK - 0.024), 0.022 if i not in (0, 10) else 0.03, sides=6))
     back = B - CD                                                # the back wall, as a depth towards -Y
     add("Rays", gold_, prism(FA, star(SUN[0], SUN[2], 0.74, points=12, waist=0.60), back - 0.012, back + 0.035))
     add("Rays", gold_, v1.rod((SUN[0], -back + 0.01, SUN[2]), (SUN[0], SUN[1], SUN[2]), 0.055, sides=8))
+    add("Axle", gold_, v1.rod((-CW / 2 - 0.012, SUN[1], SUN[2]), (CW / 2 + 0.012, SUN[1], SUN[2]), 0.034, sides=8))      # the star turns on a gold axle from wall to wall
+    for sx in (-1, 1):
+        add("Axle", gold_, lathe(Frame((sx * (CW / 2 + 0.012), SUN[1], SUN[2]), (-sx, 0, 0)), 0, 0, [(0.11, 0.0), (0.11, 0.05), (0.06, 0.09), (0.0, 0.09)], sides=10))
     add("NeonA_Sun", fire, ball(SUN, 0.30, sides=14, n=7))
 
     # the hob: night stone with a gold front; four orbit rings, each with a core of star-fire
@@ -337,9 +340,9 @@ def make():
     add("Door_Grip", gold_, v1.rod((-1.225, -d0 - 0.265, CZ - 0.46), (-1.225, -d0 - 0.265, CZ + 0.46), 0.046, sides=10))
     for z in (CZ - 0.40, CZ + 0.40):
         add("Door_Hinge", gold_, lathe(UP, HINGE[0], HINGE[1], [(0.07, z - 0.15), (0.07, z + 0.15), (0.0, z + 0.15)], sides=10))
-        add("Door_Hinge", gold_, box(1.27, HINGE[0], -d0 - 0.12, -d0 - 0.02, z - 0.11, z + 0.11, e=0.0))
+        add("Door_Hinge", gold_, box(1.27, HINGE[0], -d0 - 0.13, -d0 - 0.045, z - 0.11, z + 0.11, e=0.0))
     add("Hinge", gold_, lathe(UP, HINGE[0], HINGE[1], [(0.06, CZ - 0.22), (0.06, CZ + 0.22), (0.0, CZ + 0.22)], sides=10))
-    add("Hinge", gold_, box(HINGE[0], HW - 0.04, -f - 0.02, -f + 0.02, CZ - 0.18, CZ + 0.18, e=0.0))
+    add("Hinge", gold_, box(HINGE[0], HW - 0.04, -f - 0.07, -f + 0.02, CZ - 0.18, CZ + 0.18, e=0.0))
     return c.done()
 
 
@@ -418,7 +421,7 @@ def paint(p, c):
         if m.any():
             band = 0.5 + 0.5 * np.sin(z[m] * 60.0 + x[m] * 9.0)
             p.colour[m] = np.clip(p.colour[m] * (0.86 + 0.26 * band)[:, None], 0, 1)
-    gold(p, H.part(p, "Bezel", "Skirt", "Rack", "Rays", "RingOuter", "RingInner", "DialRing", "Knobs", "Pedestal", "Ring1", "Ring2", "Ring3", "Pins", "Finial",
+    gold(p, H.part(p, "Bezel", "Skirt", "Rack", "Rays", "Axle", "RingOuter", "RingInner", "DialRing", "Knobs", "Pedestal", "Ring1", "Ring2", "Ring3", "Pins", "Finial",
                    "Door", "Door_Studs", "Door_Grip", "Door_Hinge", "Hinge"))
     rays = H.part(p, "Rays") & fwd                               # the crown of rays takes the star's light
     if rays.any():
@@ -450,7 +453,7 @@ def paint(p, c):
         p.colour[dial] = np.clip(col, 0, 1)
     H.jobs(p, c, "lit")
     rest = ~lit
-    p.spill(H.part(p, "NeonA_Sun"), (1.0, 0.80, 0.42), radius=1.4, amount=0.55, onto=rest & (chamber | H.part(p, "Rack", "Rays")), points=300)
+    p.spill(H.part(p, "NeonA_Sun"), (1.0, 0.80, 0.42), radius=1.4, amount=0.55, onto=rest & (chamber | H.part(p, "Rack", "Rays", "Axle")), points=300)
     p.spill(H.part(p, "NeonA_Core"), (1.0, 0.70, 0.26), radius=0.34, amount=0.55, onto=rest & H.part(p, "RingInner", "RingOuter", "Bead"), points=300)
     p.spill(H.part(p, "NeonA_Orb"), (1.0, 0.76, 0.34), radius=0.9, amount=0.45, onto=rest & H.part(p, "Ring3", "Ring2", "Pins", "Planet"), points=200)
     p.spill(H.part(p, "Lit_Dial"), (1.0, 0.70, 0.30), radius=0.30, amount=0.40, onto=rest & H.part(p, "Console", "DialRing"), points=100)

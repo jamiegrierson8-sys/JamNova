@@ -36,7 +36,7 @@ ROW, ROWS, PITCH = 0.40, 7, 0.38                                 # the tiles beh
 HOOD0, HOOD1, FLUE = HOB + ROW * ROWS, 7.22, 8.0                 # the hood's mouth, its shoulder, the top of its flue
 RAIL = 5.25
 RINGS = [(-0.88, -1.92), (0.88, -1.92), (-0.88, -0.90), (0.88, -0.90)]
-GRATE = HOB + 0.085                                              # the top of the grates
+GRATE = HOB + 0.10                                               # the top of the grates
 MOVING = {"Door": dict(parts=["Door*"], at=HINGE, axis=(1, 0, 0), open=84, range=(0, 84), note="drops forward and down")}
 ATTACH = {"Tray": dict(at=(0.0, FRONT + 1.15, RACK + 0.03), yaw=0.0, note="a tray's middle, on the rack"),
           "Tray2": dict(at=(0.0, FRONT + 1.15, UPPER + 0.05), yaw=0.0, note="a second tray, slid onto the upper runners"),
@@ -89,26 +89,28 @@ def make():
     for sx in (-1, 1):
         cx = sx * 0.88
         for dx in (-0.66, 0.66):                                         # the long bars, front to back
-            add("Grate", dark, box(cx + dx - 0.035, cx + dx + 0.035, -2.44, -0.38, g0 - 0.02, g1, e=0.0))
+            add("Grate", dark, box(cx + dx - 0.035, cx + dx + 0.035, -2.46, -0.36, g0 - 0.02, g1, e=0.0))
         for y in (-2.40, -1.41, -0.42):                                  # the cross bars, a hair lower
-            add("Grate", dark, box(cx - 0.69, cx + 0.69, y - 0.035, y + 0.035, g0 + 0.02, g1 - 0.006, e=0.0))
+            add("Grate", dark, box(cx - 0.69, cx + 0.69, y - 0.035, y + 0.035, g0 + 0.005, g1 - 0.012, e=0.0))
         for y in (-1.92, -0.90):                                         # four fingers over each burner
             for dx in (-1, 1):
-                add("Grate", dark, box(cx + dx * 0.14, cx + dx * 0.63, y - 0.03, y + 0.03, g0 + 0.035, g1 - 0.012, e=0.0) if dx > 0
-                    else box(cx - 0.63, cx - 0.14, y - 0.03, y + 0.03, g0 + 0.035, g1 - 0.012, e=0.0))
+                add("Grate", dark, box(cx + dx * 0.14, cx + dx * 0.63, y - 0.03, y + 0.03, g0 + 0.015, g1 - 0.024, e=0.0) if dx > 0
+                    else box(cx - 0.63, cx - 0.14, y - 0.03, y + 0.03, g0 + 0.015, g1 - 0.024, e=0.0))
             for dy in (-1, 1):
                 a, b = sorted((y + dy * 0.14, y + dy * 0.46))
-                add("Grate", dark, box(cx - 0.03, cx + 0.03, a, b, g0 + 0.035, g1 - 0.018, e=0.0))
+                add("Grate", dark, box(cx - 0.03, cx + 0.03, a, b, g0 + 0.025, g1 - 0.036, e=0.0))
 
     # the tiled back, up to the hood
     add("Splash", cream, box(-HW, HW, -0.144, -0.09, HOB - 0.01, HOOD0 + 0.01, e=0.0))
     add("SplashBack", cream, box(-HW, HW, -0.09, -0.03, HOB - 0.01, HOOD0 + 0.01, e=0.0))
 
     # the hood: a band round its mouth, a hammered canopy, a flue; a strip of light inside its front edge
-    mouth, neck = rect(0, -0.96, 3.84, 1.92), rect(0, -0.62, 1.50, 1.24)
+    mouth, neck = rect(0, -0.9515, 3.782, 1.879), rect(0, -0.626, 1.50, 1.228)           # a hair off the wall, so no two backs share a plane
     add("HoodBand", copper_, box(-1.92, 1.92, -1.92, 0.0, HOOD0, HOOD0 + 0.20, e=0.0))
-    add("Hood", copper_, kit.loft(UP, [(kit.scaled(mouth, 0.985, 0.985, about=(0, 0)), HOOD0 + 0.19), (neck, HOOD1)]))
-    add("Flue", copper_, box(-0.52, 0.52, -0.98, 0.0, HOOD1 - 0.03, FLUE, e=0.0))
+    add("Hood", copper_, kit.loft(UP, [(mouth, HOOD0 + 0.19), (neck, HOOD1)]))
+    for sx in (-1, 1):                                                   # a polished strap down each front hip
+        add("HoodStrap", copper_, v1.rod((sx * 1.857, -1.871, HOOD0 + 0.22), (sx * 0.773, -1.253, HOOD1 - 0.02), 0.04, sides=6))
+    add("Flue", copper_, box(-0.52, 0.52, -0.98, -0.03, HOOD1 - 0.03, FLUE, e=0.0))
     add("FlueBand", copper_, box(-0.56, 0.56, -1.02, 0.0, HOOD1 + 0.30, HOOD1 + 0.42, e=0.0))
     add("HoodFilter", dark, box(-1.50, 1.50, -1.25, -0.40, HOOD0 - 0.02, HOOD0 + 0.01, e=0.0))
     add("Lit_Hood", kit.flat(LED, 0.95), box(-1.50, 1.50, -1.62, -1.50, HOOD0 - 0.025, HOOD0 + 0.01, e=0.0))
@@ -151,11 +153,11 @@ def make():
         add("Rack", wire, v1.rod((-rx, y, RACK), (rx, y, RACK), 0.03, sides=6))
     for i in range(11):
         x = -rx + 0.12 + i * (2 * rx - 0.24) / 10
-        add("Rack", wire, v1.rod((x, y0, RACK - 0.012), (x, y1, RACK - 0.012), 0.022 if i not in (0, 10) else 0.03, sides=6))
+        add("Rack", wire, v1.rod((x, y0, RACK - 0.02), (x, y1, RACK - 0.02), 0.022 if i not in (0, 10) else 0.03, sides=6))
     for sx in (-1, 1):
         add("Element", dark, v1.rod((sx * 0.9, FRONT + 0.35, C1 - 0.09), (sx * 0.9, FRONT + CD - 0.05, C1 - 0.09), 0.035, sides=6),
             v1.rod((sx * 0.35, FRONT + 0.35, C1 - 0.09), (sx * 0.35, FRONT + CD - 0.05, C1 - 0.09), 0.035, sides=6),
-            v1.rod((sx * 0.9, FRONT + 0.37, C1 - 0.10), (sx * 0.35, FRONT + 0.37, C1 - 0.10), 0.03, sides=6))
+            v1.rod((sx * 0.9, FRONT + 0.37, C1 - 0.115), (sx * 0.35, FRONT + 0.37, C1 - 0.115), 0.03, sides=6))
     add("Lit_Bulb", kit.flat(LED, 0.95), lathe(FA, 1.10, C1 - 0.30, [(0.11, f - CD - 0.02), (0.11, f - CD + 0.04), (0.07, f - CD + 0.09), (0.0, f - CD + 0.10)], sides=10))
 
     # the door: hinged along its bottom edge; a wide window in a copper frame, a copper towel rail
@@ -176,11 +178,19 @@ def hammered(p, mask, z0, z1):
         return
     P, n = p.P[mask], p.N[mask]
     v = np.clip((P[:, 2] - z0) / (z1 - z0), 0, 1)
-    t = np.clip(0.30 + 0.30 * v + 0.25 * n[:, 2] + 0.18 * (-n[:, 1]) - 0.10 * np.abs(n[:, 0]), 0, 1)
+    t = np.clip(0.36 + 0.28 * v + 0.25 * n[:, 2] + 0.18 * (-n[:, 1]) - 0.06 * np.abs(n[:, 0]), 0, 1)
+    t = np.clip(t + 0.22 * np.exp(-((v - 0.44) / 0.09) ** 2) - 0.10 * np.exp(-((v - 0.30) / 0.05) ** 2), 0, 1)       # a band of sky across the canopy, a dark line under it
     lo, mid, hi = K5.CU
     col = lo * (1 - t[:, None]) + (0.75 * mid + 0.25 * hi) * t[:, None]
-    dimple = jp.noise(P, 0.075, 5)
-    col = col * (0.86 + 0.30 * dimple)[:, None] + (np.clip(dimple - 0.72, 0, 1) * 1.1)[:, None] * hi
+    s = np.where(np.abs(n[:, 0]) > 0.6, P[:, 1], P[:, 0])              # the hammer's marks: rows of shallow dishes, each row half a step along
+    j = np.floor(P[:, 2] / 0.15)
+    u = s / 0.17 + 0.5 * (j % 2)
+    i = np.floor(u)
+    fu, fv = u - i - 0.5, P[:, 2] / 0.15 - j - 0.5
+    r = np.hypot(fu, fv)
+    dish = r < 0.46
+    col = col * (0.97 + 0.06 * K5._hash(i, j))[:, None] * (1 + np.where(dish, 0.13 * (fu - fv), -0.05))[:, None]
+    col = col + (np.clip(1 - np.hypot(fu - 0.10, fv + 0.10) / 0.16, 0, 1) * 0.12)[:, None] * hi
     p.colour[mask] = np.clip(col, 0, 1)
 
 
@@ -229,7 +239,7 @@ def paint(p, c):
     # the tiles
     K5.tiles(p, H.part(p, "Splash") & fwd, 0, -HW, PITCH, z0=HOB, row=ROW)
     # copper: polished where it is small, hammered on the hood
-    K5.copper(p, H.part(p, "Legs", "Pull", "BurnerCap", "Rail", "Hooks", "Ladle", "Whisk", "HangPan", "Knobs", "GaugeRing", "Door_Trim", "Door_Handle"))
+    K5.copper(p, H.part(p, "HoodStrap", "Legs", "Pull", "BurnerCap", "Rail", "Hooks", "Ladle", "Whisk", "HangPan", "Knobs", "GaugeRing", "Door_Trim", "Door_Handle"))
     hammered(p, H.part(p, "Hood", "Flue"), HOOD0, FLUE)
     p.fill(H.part(p, "Flue") & up, (0.16, 0.08, 0.05))
     bands = H.part(p, "HoodBand", "FlueBand")
@@ -269,7 +279,7 @@ def paint(p, c):
     H.jobs(p, c, "colour")
 
     H.shade(p, occlusion=0.70, light=0.18, edge=0.10)
-    p.edges(0.02, 0.28, mask=H.part(p, "Legs", "Pull", "Rail", "Knobs", "GaugeRing", "Door_Trim", "Door_Handle", "Rack", "HoodBand", "FlueBand", "Grate"))
+    p.edges(0.02, 0.28, mask=H.part(p, "Legs", "Pull", "Rail", "Knobs", "GaugeRing", "Door_Trim", "Door_Handle", "Rack", "HoodBand", "FlueBand", "HoodStrap", "Grate"))
 
     lit = H.lit(p)
     p.colour[lit] = p.base[lit]

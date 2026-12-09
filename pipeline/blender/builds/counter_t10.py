@@ -40,6 +40,7 @@ BOWL = (X["Sink"] - 0.72, -1.28, 0.84)                           # the sink's bo
 BLOCK = (X["Prep"], -1.06, 2.9, 1.6)                             # the moonstone
 CL = X["Corner"] - 1.3                                           # the corner's second wall
 CLOCK = (-5.0, 5.0)                                              # the clock's middle
+CRATERS = [(-0.95, 0.30, 0.26), (-0.30, -0.42, 0.15), (0.25, 0.28, 0.20), (0.95, -0.30, 0.24), (-1.12, -0.45, 0.10), (0.62, -0.50, 0.08), (-0.32, 0.50, 0.09), (1.15, 0.42, 0.11), (0.10, -0.18, 0.07)]   # on the moonstone: dx, dy, radius
 PHASES = (0.5, 0.625, 0.75, 0.875, 0.0, 0.125, 0.25, 0.375)      # clockwise from the top
 JARS = [(-0.28, 0.34, F0, 0.22, 0.62), (0.28, 0.44, F0, 0.165, 0.44), (-0.27, 0.36, 2.16, 0.18, 0.50), (0.26, 0.40, 2.16, 0.20, 0.60)]   # dx, in from the face, z, radius, height
 LINES = {"Straight": [(-2.0, LZ), (-1.30, 1.98), (-0.62, 1.22), (0.35, 0.92), (1.08, 1.52), (2.0, LZ)],
@@ -117,7 +118,7 @@ def make():
         add(f"{L}_Plinth", dark, box(x0 + 0.05, x1 - 0.05, -2.34, -0.05, 0.0, 0.37, e=0.0))
         if carcass:
             add(f"{L}_Carcass", indigo, box(x0, x1, FACE, 0.0, 0.34, UNDER, e=0.0))
-        add(f"{L}_Rail", gold_, chamfer(box(x0 + 0.012, x1 - 0.012, FACE - 0.055, FACE + 0.03, 0.345, 0.425, e=0.0), width=0.012))
+        add(f"{L}_Rail", gold_, chamfer(box(x0 + 0.012, x1 - 0.012, FACE - 0.055, FACE + 0.03, 0.322, 0.425, e=0.0), width=0.012))
         if top:
             add(f"{L}_Top", stone, box(x0, x1, -1.95, 0.0, UNDER, TOP, e=0.0))
             add(f"{L}_TopNose", stone, nose(x0, x1))
@@ -174,9 +175,9 @@ def make():
     add("Sink_Tap", gold_, lathe(UP, bx, -0.30, [(0.36, TOP - 0.012), (0.36, TOP + 0.03), (0.30, TOP + 0.05), (0.0, TOP + 0.05)], sides=16))
     add("Sink_Tap", gold_, *tail((bx, -0.30, TOP + 0.02), (bx, -0.24, TOP + 1.02), head, 0.045, 0.095))
     for s in (-1, 1):
-        add("Sink_Tap", gold_, *tail((bx + s * 0.22, -0.26, TOP + 0.02), (bx + s * 0.20, -0.20, TOP + 0.78), head, 0.022, 0.055, sides=6))
+        add("Sink_Tap", gold_, *tail((bx + s * 0.22, -0.26, TOP + 0.02), (bx + s * 0.20, -0.20, TOP + 0.78 + s * 0.05), (head[0], head[1], head[2] + s * 0.025), 0.022, 0.055 - s * 0.006, sides=6))
     add("Sink_Tap", gold_, ball(head, 0.135, sides=12, n=6))
-    add("Sink_Tap", gold_, lathe(Frame((head[0], head[1] - 0.02, head[2] - 0.08), (0, 0, -1)), 0, 0, [(0.065, 0.0), (0.05, 0.13), (0.0, 0.13)], sides=8))
+    add("Sink_Tap", gold_, lathe(Frame((head[0], head[1] - 0.02, head[2] - 0.08), (0, 0, -1), up=(0, 1, 0)), 0, 0, [(0.065, 0.0), (0.05, 0.13), (0.0, 0.13)], sides=8))
     hx = bx + 0.62
     add("Sink_Turn", gold_, lathe(UP, hx, -0.34, [(0.09, TOP - 0.012), (0.09, TOP + 0.04), (0.045, TOP + 0.07), (0.045, TOP + 0.24), (0.0, TOP + 0.24)], sides=10))
     add("Sink_Turn", gold_, prism(UP, star(hx, -0.34, 0.17, points=4, waist=0.36, turn=45), TOP + 0.20, TOP + 0.26))
@@ -282,8 +283,14 @@ def paint(p, c):
     block = H.part(p, "Prep_Block")
     if block.any():
         P = p.P[block]
-        seas = np.clip((jp.noise(P, 0.55, 5) - 0.50) / 0.20, 0, 1)
-        col = np.array([0.96, 0.94, 0.86])[None, :] * (1 - seas[:, None]) + np.array([0.80, 0.80, 0.78])[None, :] * seas[:, None]
+        col = np.array([0.74, 0.75, 0.76])[None, :] * (0.96 + 0.08 * jp.noise(P, 0.9, 5))[:, None]
+        for dx, dy, r in CRATERS:                                       # craters: a darker floor, a rim lit on one side and shaded on the other
+            ux, uy = P[:, 0] - BLOCK[0] - dx, P[:, 1] - BLOCK[1] - dy
+            q = np.hypot(ux, uy)
+            col[q < r] = col[q < r] * np.array([0.80, 0.83, 0.90])[None, :]
+            rim = np.abs(q - r) < 0.016
+            side = np.clip(0.5 + 0.5 * (ux[rim] * 0.6 + uy[rim] * 0.8) / r, 0, 1)[:, None]
+            col[rim] = np.array([0.50, 0.53, 0.62])[None, :] * (1 - side) + np.array([0.96, 0.95, 0.90])[None, :] * side
         d = np.minimum(BLOCK[2] / 2 - np.abs(P[:, 0] - BLOCK[0]), BLOCK[3] / 2 - np.abs(P[:, 1] - BLOCK[1]))
         rim = (d < 0.05) & (P[:, 2] > TOP)
         col[rim] = O.goldmix(np.full(int(rim.sum()), 0.66))

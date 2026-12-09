@@ -78,7 +78,7 @@ def cup(x, z, y=FRONT, w=0.62):
     return prism(FX, pts, x - w / 2, x + w / 2)
 
 
-def knob(x, z, d=-FRONT, r=0.085):
+def knob(x, z, d=-FRONT, r=0.105):
     """A round copper knob on a door, standing out of depth d."""
     return lathe(FA, x, z, [(r * 0.55, d - 0.006), (r * 0.42, d + 0.07), (r, d + 0.10), (r, d + 0.135), (r * 0.6, d + 0.165), (0.0, d + 0.17)], sides=10)
 
@@ -116,9 +116,10 @@ def make():
 
     def wall(L, x0, x1, n):
         """The tiles behind a module, the ledge on top of them, the strip of light under the ledge."""
-        add(f"{L}_Upstand", cream, box(x0, x1, -0.144, -0.09, TOP, WALL, e=0.0))
-        add(f"{L}_UpstandBack", cream, box(x0, x1, -0.09, -0.03, TOP, WALL, e=0.0))        # the wall side: its own part, with little texture
-        add(f"{L}_Ledge", block, box(x0, x1, LEDGE_Y, -0.03, WALL, LEDGE, e=0.0))
+        a, b = x0 + 0.009, x1 - 0.009                                    # a hair short of the module's ends: no end face in one plane with the worktop's or the ledge's
+        add(f"{L}_Upstand", cream, box(a, b, -0.144, -0.09, TOP, WALL, e=0.0))
+        add(f"{L}_UpstandBack", cream, box(a, b, -0.09, -0.03, TOP, WALL, e=0.0))        # the wall side: its own part, with little texture
+        add(f"{L}_Ledge", block, box(x0, x1, LEDGE_Y, -0.02, WALL, LEDGE, e=0.0))
         add(f"Lit_{L}Strip", led, box(x0 + 0.06, x1 - 0.06, -0.44, -0.36, WALL - 0.075, WALL + 0.01, e=0.0))
         c.walls.append((f"{L}_Upstand", 0, x0, (x1 - x0) / n))
 
@@ -182,8 +183,8 @@ def make():
     add("Sink_TopBack", block, box(s0 + 0.012, s1 - 0.012, -0.37, 0.0, UNDER, TOP, e=0.0))
     basin = c.body("Sink_Basin", chamfer(box(s0, s1, NOSE + 0.02, -0.36, 2.26, TOP - 0.05, e=0.0), width=0.04), cream, floor=cream)
     basin.pocket(UP, TOP - 0.05, kit.rrect(bx, by, bw, bd, 0.16, 3), depth=TOP - 0.05 - 2.40)
-    add("Sink_Carcass", teal, box(x0, x1, FACE, 0.0, 0.34, 2.30, e=0.0))
-    add("Sink_CarcassTop", teal, box(x0, s0 + 0.03, FACE, 0.0, 2.29, UNDER, e=0.0), box(s1 - 0.03, x1, FACE, 0.0, 2.29, UNDER, e=0.0))
+    carcass = c.body("Sink_Carcass", box(x0, x1, FACE, 0.0, 0.34, UNDER, e=0.0), teal)             # one box; the basin drops into a well in its top
+    carcass.pocket(UP, UNDER, rect(bx, (FACE - 0.36) / 2, s1 - s0 - 0.06, -0.36 - FACE - 0.06), depth=UNDER - 2.29)
     add("Sink_Plug", copper_, lathe(UP, bx, by, [(0.14, 2.38), (0.14, 2.43), (0.0, 2.43)], sides=12))
     ty = -0.19
     add("Sink_Tap", copper_, lathe(UP, bx, ty, [(0.13, TOP - 0.03), (0.13, TOP + 0.05), (0.075, TOP + 0.10), (0.06, TOP + 0.30), (0.0, TOP + 0.30)], sides=10))
@@ -212,7 +213,7 @@ def make():
     ox, oy, oz = PHONE
     fr = Frame(PHONE, PHONE_N)
     add("Prep_Phone", dark, chamfer(prism(fr, kit.rrect(0, 0, 0.44, 0.80, 0.06, 2), -0.035, 0.03), width=0.012))
-    add("Lit_PrepScreen", kit.flat(LED, 0.5), prism(fr, kit.rrect(0, 0, 0.37, 0.72, 0.04, 2), 0.02, 0.038))
+    add("Lit_PrepScreen", kit.flat(LED, 0.5), prism(fr, kit.rrect(0, 0, 0.37, 0.72, 0.04, 2), 0.02, 0.048))
     hub = (ox + 0.03, oy + 0.10, TOP + 0.40)
     add("Prep_Tripod", dark, v1.rod(hub, (ox + 0.012, oy + 0.035, oz - 0.10), 0.035, sides=6), lathe(UP, hub[0], hub[1], [(0.0, hub[2] - 0.06), (0.06, hub[2] - 0.04), (0.06, hub[2] + 0.04), (0.0, hub[2] + 0.06)], sides=8))
     for k in range(3):
@@ -228,9 +229,9 @@ def make():
     add("Corner_Carcass", teal, box(x0, x1, -2.6, 0.0, 0.34, UNDER, e=0.0))
     add("Corner_Top", block, box(x0, x1, -2.6, 0.0, UNDER, TOP, e=0.0))
     wall("Corner", x0, x1, 6)
-    add("Corner_UpstandL", cream, box(x0 + 0.09, x0 + 0.144, -2.6, -0.144, TOP, WALL, e=0.0))
-    add("Corner_UpstandLBack", cream, box(x0 + 0.03, x0 + 0.09, -2.6, -0.144, TOP, WALL, e=0.0))
-    add("Corner_LedgeL", block, box(x0 + 0.03, x0 - LEDGE_Y, -2.6, LEDGE_Y, WALL, LEDGE, e=0.0))
+    add("Corner_UpstandL", cream, box(x0 + 0.09, x0 + 0.144, -2.591, -0.144, TOP, WALL, e=0.0))
+    add("Corner_UpstandLBack", cream, box(x0 + 0.03, x0 + 0.09, -2.591, -0.144, TOP, WALL, e=0.0))
+    add("Corner_LedgeL", block, box(x0 + 0.02, x0 - LEDGE_Y, -2.6, LEDGE_Y, WALL, LEDGE, e=0.0))
     add("Lit_CornerStripL", led, box(x0 + 0.36, x0 + 0.44, -2.54, -0.50, WALL - 0.075, WALL + 0.01, e=0.0))
     c.walls.append(("Corner_UpstandL", 1, -2.6, 2.6 / 6))
 
@@ -264,8 +265,8 @@ def make():
     co, si = math.cos(a), math.sin(a)
     hx, hz = sx - 1.14, sz + 0.80
     stick = [(hx + x * co - z * si, hz + x * si + z * co) for x, z in ((-0.06, -0.04), (2.34, -0.04), (2.34, 0.16), (-0.06, 0.16))]
-    add("Clapper", cream, prism(FA, stick, 0.012, 0.115))
-    add("ClapperPin", copper_, lathe(FA, hx, hz + 0.02, [(0.075, 0.10), (0.075, 0.135), (0.04, 0.15), (0.0, 0.15)], sides=10))
+    add("Clapper", cream, prism(FA, stick, 0.03, 0.135))
+    add("ClapperPin", copper_, lathe(FA, hx + 0.02, hz + 0.05, [(0.075, 0.12), (0.075, 0.155), (0.04, 0.17), (0.0, 0.17)], sides=10))
     c.clap = (hx, hz, co, si)
     c.picture("colour", "Slate", FA, sx, sz - 0.15, 2.20, 1.22, "recipe", depth=0.06, tol=0.01, cos=0.9)
     return c.done()
@@ -313,7 +314,7 @@ def butcher(p, mask, along=0, across=1, stave=0.26, length=1.7, seed=0.0):
     u = P[:, along] / length + _hash(j, seed)
     i = np.floor(u)
     h = _hash(i, j, seed)
-    col = p.colour[mask] * (0.84 + 0.30 * h)[:, None]
+    col = p.colour[mask] * (0.88 + 0.22 * h)[:, None]
     col[:, 0] *= 1.0 + 0.05 * (_hash(j, i, 3.0 + seed) - 0.5)
     q = P.copy()
     q[:, along] *= 0.07                                                  # the grain: drawn out along each length
@@ -351,10 +352,10 @@ def tiles(p, mask, axis, u0, pitch, z0=TOP, row=ROW, seed=0.0):
     i, j = np.floor(u), np.floor(v)
     fu, fv = u - i, v - j
     col = p.colour[mask] * (0.93 + 0.10 * _hash(i, j, seed))[:, None]
-    col = 1 - (1 - col) * (1 - 0.35 * np.clip(1 - np.hypot(fu - 0.30, fv - 0.72) / 0.45, 0, 1) ** 2)[:, None]       # a soft highlight, up and to the left
+    col = 1 - (1 - col) * (1 - 0.22 * np.clip(1 - np.hypot(fu - 0.30, fv - 0.72) / 0.45, 0, 1) ** 2)[:, None]       # a soft highlight, up and to the left
     edge = np.minimum(np.minimum(fu, 1 - fu) * pitch, np.minimum(fv, 1 - fv) * row)
     col *= (0.90 + 0.10 * np.clip(edge / 0.05, 0, 1))[:, None]                                                     # the glaze rolls off at the edges
-    grout = edge < 0.013
+    grout = edge < 0.02
     col[grout] = np.array([0.66, 0.58, 0.46])
     p.colour[mask] = np.clip(col, 0, 1)
 
