@@ -66,7 +66,19 @@ the room. The doorway to the recording room is in the wall 21 from the middle, a
 Recording room: desk against the back wall, chair in front of it, a camera stand facing it.
 Vlogging room: backdrop on the outer wall, a camera stand facing it.
 
+## In the place (2026-12-09, evening)
+
+- `ServerStorage.CreatorHouseTools`: `House` (builder), `Furnish` (stands a tier's equipment on the placement
+  points), `Install` (batch installer), `HouseKit` (the kit modules by name, with `Doormat` and `Mailbox`).
+- `House.build({parent, origin, stage, kit, name})`, `House.setStage(house, n)`, `Furnish(house, tier)`.
+  Furnishings live inside each group, so they park with it.
+- Placement points are Attachments on the `Places` part of each group; their look direction is the way the thing
+  placed there faces. A camera stand's point is already turned so that its camera looks at the subject.
+- Interior lamps are kept very low (0.16): the place's own ambient light is full white.
+- The floor textures in the place are the first short-board uploads of oak, birch and deck laid 8 x 4; the script in
+  `pipeline/textures/house_tiles.py` now paints long boards, not yet re-uploaded.
+
 ## Not yet done
 
-The builder module (`pipeline/roblox/creator_house_build.lua`), both kits, assembly of the three
-stages, equipment places, furnishings.
+Furnishings for all three rooms; a garden path and planting; re-upload of the long-board floor textures;
+denser textures for the two kits (two textures, or split kits).

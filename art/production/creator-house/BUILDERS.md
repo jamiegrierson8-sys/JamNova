@@ -101,6 +101,27 @@ as their own meshes with a hinge or a shift (see `props_v1`); `ATTACH` points go
 - It must read at a glance from 30 studs: a clear silhouette, two or three materials told
   apart by value and colour, one idea a player remembers. Then reward a close look.
 
+## Sets (counter collections, kits): what the first three taught
+
+- A set is one module whose `MOVING` holds an entry with `place=(x, y, z)` for each module of the set; draw the modules
+  in a strip 6 studs apart or more (occlusion reaches far). The installer gives each its own Model in Roblox with its
+  pivot on `place`. **The main mesh is a module too** (called `Main` in Roblox): its placement point is under its
+  middle at y = 0, z = 0, so keep the main mesh small and self-contained (the peg rail of counter set 1).
+- The inspection judges a set with the tolerance of a 12-stud asset (0.008), so the usual small steps work.
+- One 1024 texture has to cover the whole set: weight tops and fronts (`WEIGHTS` by wildcard), split a part where only
+  one face shows, and paint hidden sides plainly. Tops and fronts at about 60 texels a stud is the aim; a typical
+  figure of 20 to 30 for the whole set is accepted.
+- Judge each module alone with `H.look(..., only=[...])` or a scratch script; the standard sheet frames the whole strip.
+  Do not set `RADIUS` on a set.
+- `ATTACH` is per asset; the installer puts each attach point on the module nearest to it in x.
+- A cell named `GLOW` switches on the glow texture; `Lit*` matches only at the start of a part's name; `c.t` tones over
+  the whole asset's `HEIGHT` (use `kit.tone` over a module's own height).
+- Hidden faces are trimmed with moving parts **open**: a fixed part that a door only covers when shut keeps its faces,
+  but a part of the body buried by the open door comes out holed when shut. Put hinge barrels on the door.
+- Counter modules (STANDARDS): Straight 4.0, Drawers 4.0, Sink 4.0, Prep 4.0, Corner 2.6 x 2.6 (placement point is the
+  wall corner; the second wall is on its left, asset -x), End 1.3; worktop at 3.2; depth 2.6; the island 8.0 x 3.6.
+  Use an even count of wall tiles per module so a pattern carries across joins.
+
 ## Judge your own work before you report
 
 Look at your pictures as the user would (the questions in `art/GUIDE.md`): silhouette,

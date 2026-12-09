@@ -466,5 +466,10 @@ def inspect(mod, texture=None):
     import jamnova_inspect as ji
     mod = module(mod)
     obs = final(mod)
-    r = ji.inspect(obs, texture=texture or getattr(mod, "TEXTURE", 1024))
+    # A set is drawn as a strip of modules many studs long, and the inspection's "one plane" tolerance grows
+    # with the size of what it is given. Each module is seen on its own in the game, so a set is judged
+    # with the tolerance of an asset 12 studs across (0.008), not of the whole strip.
+    is_set = any("place" in e for e in getattr(mod, "MOVING", {}).values()) if isinstance(getattr(mod, "MOVING", None), dict) else \
+        any("place" in e for e in getattr(mod, "MOVING", []) if isinstance(e, dict))
+    r = ji.inspect(obs, texture=texture or getattr(mod, "TEXTURE", 1024), gap=12 / 1500 if is_set else None)
     return r, ji.text(r, mod.SLUG)

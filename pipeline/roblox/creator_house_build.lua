@@ -20,7 +20,7 @@ local TEX = {
 	siding = { id = "rbxassetid://109006536188581", u = 4, v = 4, tint = Color3.fromRGB(212, 210, 214) },
 	stone = { id = "rbxassetid://137695010621667", u = 4, v = 4 },
 	shingles = { id = "rbxassetid://106353623623636", u = 4, v = 4, tint = Color3.fromRGB(205, 210, 225) },
-	oak = { id = "rbxassetid://117962822888812", u = 8, v = 4, tint = Color3.fromRGB(172, 192, 232) },
+	oak = { id = "rbxassetid://117962822888812", u = 8, v = 4, tint = Color3.fromRGB(158, 176, 216) },
 	birch = { id = "rbxassetid://135594112279009", u = 8, v = 4, tint = Color3.fromRGB(214, 220, 240) },
 	deck = { id = "rbxassetid://72912002280376", u = 8, v = 4, tint = Color3.fromRGB(172, 190, 226) },
 	tiles = { id = "rbxassetid://93313481235537", u = 4, v = 4, tint = Color3.fromRGB(226, 226, 232) },
@@ -36,11 +36,11 @@ local COL = {
 	timber = rgb(201, 142, 78),
 	stone = rgb(154, 148, 140),
 	ridge = rgb(62, 78, 99),
-	ceiling = rgb(236, 234, 230),
-	recording = rgb(232, 225, 212),      -- warm white
+	ceiling = rgb(212, 209, 204),
+	recording = rgb(208, 199, 184),      -- warm white
 	accent = rgb(52, 96, 104),           -- the deep teal wall behind the desk
-	kitchen = rgb(246, 232, 196),        -- butter
-	vlog = rgb(214, 228, 214),           -- pale sage
+	kitchen = rgb(226, 208, 164),        -- butter
+	vlog = rgb(186, 204, 186),           -- pale sage
 	sun = rgb(255, 214, 150),
 	floorTint = rgb(225, 225, 225),      -- floors come out bright in the place's lighting
 }
@@ -229,9 +229,9 @@ function Builder:place(group, name, cf, note)
 	end
 	local a = Instance.new("Attachment")
 	a.Name = name
-	a.WorldCFrame = self.origin * cf
 	if note then a:SetAttribute("Note", note) end
 	a.Parent = holder
+	a.CFrame = cf
 	return a
 end
 
@@ -242,8 +242,8 @@ function Builder:lamp(group, name, x, y, z, range, brightness)
 	p.MaterialVariant = ""
 	p.CastShadow = false
 	local l = Instance.new("PointLight")
-	l.Range = range or 34
-	l.Brightness = brightness or 0.55
+	l.Range = range or 26
+	l.Brightness = brightness or 0.16
 	l.Color = COL.sun
 	l.Shadows = false
 	l.Parent = p
@@ -337,7 +337,7 @@ function Builder:core(house)
 	end
 	self:box(porch, "PorchRidge", -0.5, 0.5, 17.45, 17.85, -25.6, -15.4, COL.ridge)
 	self:module(porch, "Doormat", facing(V(0, FLOOR, -21.2), NZ), "Doormat")
-	self:lamp(porch, "PorchLamp", 0, 10.95, -21.5, 22, 0.5)
+	self:lamp(porch, "PorchLamp", 0, 10.95, -21.5, 18, 0.2)
 
 	-- places
 	self:place(g, "Desk", CFrame.new(0, FLOOR, 15.4), "desk: its player side faces the room (-Z)")

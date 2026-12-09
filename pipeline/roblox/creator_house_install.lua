@@ -9,6 +9,10 @@
 -- front (-y) is the Model's -Z. Neon and glass are set; a moving part's pivot is its hinge
 -- (attributes HingeAxis, OpenMin, OpenMax); every attach point is an Attachment on the main mesh
 -- whose LookVector is the way the attached thing faces.
+--
+-- A set (an asset with modules): every module is its own Model inside the asset's, pivot on its
+-- placement point; the main mesh becomes a module too, called Main, with its placement point under
+-- its middle on the wall plane at floor level; an attach point goes on the module it is nearest to.
 return function(json, batch, at)
 	local DATA = game:GetService("HttpService"):JSONDecode(json)
 	local root = workspace.CreatorHouse
@@ -28,6 +32,8 @@ return function(json, batch, at)
 		if old then old:Destroy() end
 		local model = Instance.new("Model")
 		model.Name = a.slug
+		local isSet = false
+		for _, m in ipairs(a.meshes) do if m.role == "module" then isSet = true end end
 		for _, m in ipairs(a.meshes) do
 			local part = parts[m.name]
 			if not part then table.insert(report, a.slug .. ": MISSING " .. m.name) continue end
@@ -68,12 +74,30 @@ return function(json, batch, at)
 			local look = a.look
 			local dir = {look[1] * math.cos(yaw) - look[2] * math.sin(yaw), look[1] * math.sin(yaw) + look[2] * math.cos(yaw), 0}
 			local pos = origin + map(p.at)
-			att.Parent = main
+			local host, best = main, math.huge
+			if isSet then
+				for _, m in ipairs(a.meshes) do
+					local d = math.abs(m.centre[1] - p.at[1])
+					if parts[m.name] and (m.role == "module" or m.role == "main") and d < best then host, best = parts[m.name], d end
+				end
+			end
+			att.Parent = host
 			att.WorldCFrame = CFrame.lookAt(pos, pos + map(dir))
 			if p.note then att:SetAttribute("Note", p.note) end
 		end
-		main.PivotOffset = main.CFrame:ToObjectSpace(CFrame.new(origin))      -- (with a PrimaryPart, the model's pivot is that part's)
-		model.PrimaryPart = main
+		if isSet then
+			local c = a.meshes[1].centre
+			local sub = Instance.new("Model")
+			sub.Name = "Main"
+			main.PivotOffset = main.CFrame:ToObjectSpace(CFrame.new(origin + map({c[1], 0, 0})))
+			main.Parent = sub
+			sub.PrimaryPart = main
+			sub.Parent = model
+			model.WorldPivot = CFrame.new(origin)
+		else
+			main.PivotOffset = main.CFrame:ToObjectSpace(CFrame.new(origin))      -- (with a PrimaryPart, the model's pivot is that part's)
+			model.PrimaryPart = main
+		end
 		for k, v in pairs(a.info) do if type(v) == "string" or type(v) == "number" then model:SetAttribute(k:sub(1, 1):upper() .. k:sub(2), v) end end
 		model:SetAttribute("Slug", a.slug)
 		model:SetAttribute("Family", a.family)

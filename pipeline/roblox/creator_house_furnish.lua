@@ -1,0 +1,69 @@
+-- Stands one tier's equipment on a house's placement points (see creator_house_build.lua).
+-- Kept in the test place as ServerStorage.CreatorHouseTools.Furnish:
+--   require(game.ServerStorage.CreatorHouseTools.Furnish)(house, tier)  ->  list of what was placed
+--
+-- Every group of the house that has placement points gets a Furnishings folder, so parking a group
+-- (House.setStage) parks its equipment with it. What a tier does not have yet is simply left out.
+-- The sources are the installed assets: workspace.CreatorHouse.<Family> and the approved desks, PCs
+-- and cameras, which are only cloned, never changed.
+return function(house, tier)
+	local root = workspace.CreatorHouse
+	local t = string.format("%02d", tier)
+	local function from(folder, name)
+		local f = folder and (typeof(folder) == "Instance" and folder or root:FindFirstChild(folder))
+		return f and f:FindFirstChild(name)
+	end
+	local desk = from(workspace:FindFirstChild("DeskTiersV3"), "DeskTier" .. t)
+	local pc
+	for _, m in ipairs(workspace:FindFirstChild("PCTiersV3") and workspace.PCTiersV3:GetChildren() or {}) do
+		if m.Name:match(t .. "$") then pc = m end
+	end
+	local camera = from(workspace:FindFirstChild("CameraTiersV10"), "CameraTier" .. t)
+	local chair = from("Chairs", "chair-tier-" .. t .. "-v1")
+	local stand = from("Stands", "camera-stand-" .. t .. "-v1")
+	local oven = from("Ovens", "oven-tier-" .. t .. "-v1")
+	local fridge = from("Fridges", "fridge-tier-" .. t .. "-v1")
+	local counters = from("Counters", "counter-tier-" .. t .. "-v1")
+	local island = from("Counters", "island-tier-" .. t .. "-v1")
+	local placed = {}
+	for _, group in ipairs(house:GetChildren()) do
+		local places = group:FindFirstChild("Places")
+		if places then
+			local old = group:FindFirstChild("Furnishings")
+			if old then old:Destroy() end
+			local F = Instance.new("Folder")
+			F.Name = "Furnishings"
+			local function put(src, cf, name)
+				if not src then return nil end
+				local m = src:Clone()
+				m.Name = name
+				m:PivotTo(cf)
+				m.Parent = F
+				table.insert(placed, group.Name .. "/" .. name)
+				return m
+			end
+			for _, a in ipairs(places:GetChildren()) do
+				local cf = a.WorldCFrame
+				if a.Name == "Desk" then
+					local d = put(desk, cf, "Desk")                  -- the chair and the PC keep their places relative to the desk
+					if d and chair then put(chair, cf * desk:GetPivot():ToObjectSpace(chair:GetPivot()), "Chair") end
+					if d and pc and (pc:GetPivot().Position - desk:GetPivot().Position).Magnitude < 12 then
+						put(pc, cf * desk:GetPivot():ToObjectSpace(pc:GetPivot()), "PC")
+					end
+				elseif a.Name == "CameraStand" then
+					local s = put(stand, cf, "CameraStand")
+					local mount = s and s:FindFirstChild("Camera", true)
+					if mount and camera then put(camera, mount.WorldCFrame, "Camera") end
+				elseif a.Name == "Oven" then put(oven, cf, "Oven")
+				elseif a.Name == "Fridge" then put(fridge, cf, "Fridge")
+				elseif a.Name == "Island" then put(island, cf, "Island")
+				elseif counters and a.Name:match("^Counter_") then
+					put(counters:FindFirstChild(a.Name:match("^Counter_(%a+)")), cf, a.Name)
+					if a.Name == "Counter_Drawers" then put(counters:FindFirstChild("Main"), cf, "Counter_Extra") end
+				end
+			end
+			F.Parent = group
+		end
+	end
+	return placed
+end
