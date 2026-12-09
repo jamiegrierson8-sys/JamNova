@@ -44,8 +44,10 @@ INFO = dict(name="Porch kit", category="house trim",
                     "Chimney: stack 3.2 x 2.4, cap 3.8 x 3.0, 9.0 tall to the pots' rims; origin at the middle of its foot (sink the foot into the roof). "
                     "Mailbox (the main mesh): 1.5 wide, 2.4 deep, 4.9 tall; origin at the middle of its post's foot on the ground; its door faces -Y, its flag is on +X.",
             notes="A set: every module is its own mesh sharing one texture. The round window is painted lit and opaque. The star is brass, without digits.")
-VIEWS = [("front", (0.0, -1.0, 0.22)), ("front left", (-0.55, -1.0, 0.45)), ("front right", (0.55, -1.0, 0.45)),
-         ("back", (0.3, 1.0, 0.4)), ("above", (0.0, -0.45, 1.3)), ("left end", (-1.0, -0.5, 0.35))]
+# The set is a strip 60 long, so its sheet looks along it at a slant (a square view from the front crops the ends). No RADIUS here:
+# `H.shots` would use it for a single module too (`only=`), and show the module as a speck.
+VIEWS = [("front left", (-0.55, -1.0, 0.45)), ("front right", (0.55, -1.0, 0.45)), ("left end", (-1.0, -0.5, 0.35)),
+         ("back left", (-0.5, 1.0, 0.4)), ("back right", (0.5, 1.0, 0.4)), ("above", (0.35, -0.45, 1.3))]
 
 
 def tn(cell, z0, z1, a, b):
@@ -113,7 +115,7 @@ def steps(c):
     stone, stone_l = tn(STONE, -1.0, 0.6, 0.24, 0.50), tn(STONE, -1.0, 0.6, 0.42, 0.66)
     tim = tn(TIMBER, -1.0, 0.2, 0.40, 0.66)
     tops = (0.0, -1 / 3, -2 / 3)
-    prof = [(-0.06, -1.0), (-0.06, tops[0] - 0.08), (-0.87, tops[0] - 0.08), (-0.87, tops[1] - 0.08), (-1.87, tops[1] - 0.08), (-1.87, tops[2] - 0.08),
+    prof = [(-0.13, -1.0), (-0.13, tops[0] - 0.08), (-0.87, tops[0] - 0.08), (-0.87, tops[1] - 0.08), (-1.87, tops[1] - 0.08), (-1.87, tops[2] - 0.08),
             (-2.87, tops[2] - 0.08), (-2.87, -1.0)]
     add("Step_Stone", stone, prism(FX, prof, x - 4.40, x + 4.40))
     for k, top in enumerate(tops):
@@ -121,7 +123,8 @@ def steps(c):
     for s in (-1, 1):
         a, b = sorted((x + s * 4.30, x + s * 4.94))
         ca, cb = sorted((x + s * 4.21, x + s * 5.0))
-        add("Step_Cheek", stone, box(a, b, -1.60, -0.05, -1.05, 0.37, e=0.05), box(a + 0.05, b - 0.05, -2.94, -1.54, -1.05, -0.30, e=0.05))
+        wall = [(-0.05, -1.05), (-0.05, 0.37), (-1.60, 0.37), (-1.60, -0.30), (-2.94, -0.30), (-2.94, -1.05)]      # one stepped block: a hair into the ground
+        add("Step_Cheek", stone, chamfer(prism(FX, wall, a, b), width=0.04))
         add("Step_Cap", stone_l, box(ca, cb, -1.69, 0.0, 0.31, 0.55, e=0.04, top=0.06), box(ca, cb, -3.0, -1.52, -0.37, -0.12, e=0.04, top=0.06))
 
 

@@ -33,7 +33,7 @@ F0, F1 = 0.44, 2.94                                              # the fronts, b
 WALL = 4.02                                                      # the top of the tiles
 X = dict(Straight=0.0, Drawers=6.0, Sink=12.0, Prep=18.0, Corner=24.0, End=30.0)
 BOWL = (X["Sink"] - 0.72, -1.28, 2.0, 1.7)                       # the sink's bowl: middle, width, depth
-BLOCK = (X["Prep"], -1.33, 2.9, 1.9)                             # the butcher's block
+BLOCK = (X["Prep"], -1.06, 2.9, 1.6)                             # the butcher's block
 CL = X["Corner"] - 1.3                                           # the corner's second wall
 MOVING = {"Straight": dict(parts=["Straight*"], place=(X["Straight"], 0, 0)),
           "Drawers": dict(parts=["Drawers*"], place=(X["Drawers"], 0, 0)),
@@ -45,20 +45,21 @@ ATTACH = {"Board": dict(at=(BLOCK[0], BLOCK[1], TOP + 0.016), yaw=0.0, note="COU
           "Bowl": dict(at=(BOWL[0], BOWL[1], 2.40), yaw=0.0, note="COUNTER01_Sink: the bowl's floor (1.95 x 1.65 inside)"),
           "Drainer": dict(at=(X["Sink"] + 1.15, -1.35, TOP), yaw=0.0, note="COUNTER01_Sink: the ribbed drainer (1.4 x 1.7)"),
           "Work": dict(at=(X["Straight"], -1.35, TOP), yaw=0.0, note="COUNTER01_Straight: the middle of its worktop")}
-WEIGHTS = {"*_Top": 1.25, "*_Door": 1.25, "*_Block": 1.2, "*_Upstand*": 1.1, "*_Knob*": 1.0, "End_Side": 0.9, "End_Carcass": 0.7, "*_Side": 0.5,
-           "*_Carcass": 0.3, "*_Plinth": 0.3, "Towel": 1.3}
+WEIGHTS = {"*_Top*": 1.3, "*_Door": 1.3, "*_Block": 1.2, "Sink_Bowl": 0.9, "*Back": 0.2, "*_Upstand*": 1.0, "End_Carcass": 0.8, "*_Carcass": 0.45, "*_Plinth": 0.25,
+           "Rail": 0.9, "Towel": 1.2}
 INFO = dict(tier=1, name="Hand-me-down kitchen units", category="counters", slot="modules 4.0 x 2.6 (corner 2.6 x 2.6, end 1.3 x 2.6); worktop at 3.20",
             notes="Six modules, each its own mesh with its own placement point. The corner's two open sides face -Y and +X (a wall on its left). "
                   "The main mesh COUNTER01 is a peg rail with a tea towel, drawn 5 studs to the left of the origin at wall height: place it by hand.")
 VIEWS = [("front", (-0.2, -1.0, 0.45)), ("above", (0.0, -0.5, 1.2))]
 
 
-def worktop(x0, x1):
-    """The laminate top: square at the back, rolled over at the front."""
-    pts = [(0.0, UNDER), (0.0, TOP)]
+def nose(x0, x1, back=-1.95):
+    """The front of a worktop from `back` forward, rolled over at its edge."""
+    pts = [(back, UNDER), (back, TOP)]
     for i in range(7):
         a = math.radians(90 + 180 * i / 6)
         pts.append((NOSE + 0.09 + 0.09 * math.cos(a), (TOP + UNDER) / 2 + 0.09 * math.sin(a)))
+    pts.append((FACE, UNDER))                                    # so that the part of the underside that lies on the carcass is a face of its own, and goes
     return prism(FX, pts, x0, x1)
 
 
@@ -93,23 +94,27 @@ def make():
     wood, chrome, steel = c.t(H.OAK, 0.40, 0.95), c.t(H.STEEL, 0.45, 1.0), c.t(H.ALU, 0.45, 0.95)
     c.fronts, c.walls = [], []
 
+    # How the parts of a module meet. The set is 37 studs from end to end, and the inspection counts two faces
+    # that look the same way as one plane when they are within 1/1500 of that (0.025): so parts either meet
+    # exactly, face to face, or stand at least 0.03 apart. The worktop is two pieces (a slab, and its rolled
+    # front from the board seam at y = -1.95) so that the slab's underside is wholly covered and takes no texture.
     def shell(L, cx, w, top=True, carcass=True):
-        """What every module has: kickboard, carcass, two finished sides, worktop, tiles."""
+        """What every module has: kickboard, carcass, worktop, tiles."""
         x0, x1 = cx - w / 2, cx + w / 2
-        add(f"{L}_Plinth", plinth, box(x0 + 0.02, x1 - 0.02, -2.34, -0.03, 0.0, 0.36, e=0.0))
+        add(f"{L}_Plinth", plinth, box(x0 + 0.05, x1 - 0.05, -2.34, -0.05, 0.0, 0.37, e=0.0))
         if carcass:
-            add(f"{L}_Carcass", cream, box(x0 + 0.012, x1 - 0.012, FACE, -0.012, 0.34, UNDER + 0.01, e=0.0))
-        for xa, xb in ((x0 + 0.004, x0 + 0.044), (x1 - 0.044, x1 - 0.004)):
-            add(f"{L}_Side", cream, box(xa, xb, FACE - 0.006, -0.006, 0.33, UNDER + 0.006, e=0.0))
+            add(f"{L}_Carcass", cream, box(x0, x1, FACE, 0.0, 0.34, UNDER, e=0.0))
         if top:
-            add(f"{L}_Top", lam, worktop(x0, x1))
-        add(f"{L}_Upstand", tile, chamfer(box(x0 + 0.003, x1 - 0.003, -0.144, -0.004, TOP - 0.01, WALL, e=0.0), width=0.02))
+            add(f"{L}_Top", lam, box(x0, x1, -1.95, 0.0, UNDER, TOP, e=0.0))
+            add(f"{L}_TopNose", lam, nose(x0, x1))
+        add(f"{L}_Upstand", tile, box(x0, x1, -0.144, -0.09, TOP, WALL, e=0.0))
+        add(f"{L}_UpstandBack", tile, box(x0, x1, -0.09, -0.03, TOP, WALL, e=0.0))      # the wall side: its own part, with little texture
         n = 10 if w > 3 else 4
         c.walls.append((f"{L}_Upstand", 0, x0, w / n))
         return x0, x1
 
     def front(L, x0, x1, z0, z1, knobs, inset=0.20, red=None):
-        add(f"{L}_Door", door, chamfer(box(x0, x1, FRONT, FACE + 0.006, z0, z1, e=0.0), width=0.025))
+        add(f"{L}_Door", door, chamfer(box(x0, x1, FRONT, FACE + 0.03, z0, z1, e=0.0), width=0.025))
         c.fronts.append((L, x0, x1, z0, z1, inset))
         for i, (kx, kz) in enumerate(knobs):
             name, paint = (f"{L}_KnobRed", c.t(RED, 0.45, 0.95)) if red == i else (f"{L}_Knob", wood)
@@ -130,64 +135,67 @@ def make():
     for i, (z0, z1) in enumerate(((2.32, F1), (1.38, 2.27), (F0, 1.33))):
         front("Drawers", cx - 1.95, cx + 1.95, z0, z1, [(cx - 1.0, (z0 + z1) / 2), (cx + 1.0, (z0 + z1) / 2)], inset=0.14, red=1 if i == 1 else None)
 
-    # Sink: one pressed steel top, the bowl cut through it and into the carcass; a drainer; two pillar taps
+    # Sink: a pressed steel top, the bowl cut through it and into the slab below; a drainer; two pillar taps
     cx = X["Sink"]
     x0, x1 = shell("Sink", cx, 4.0, top=False, carcass=False)
     bx, by, bw, bd = BOWL
-    top = c.body("Sink_Top", worktop(x0, x1), steel, floor=steel)
-    top.pocket(UP, TOP, kit.rrect(bx, by, bw, bd, 0.22, 4), depth=0.30)
-    body = c.body("Sink_Carcass", box(x0 + 0.012, x1 - 0.012, FACE, -0.012, 0.34, UNDER + 0.01, e=0.0), cream, floor=steel)
-    body.pocket(UP, UNDER + 0.01, kit.rrect(bx, by, bw - 0.03, bd - 0.03, 0.21, 4), depth=0.66)
-    add("Sink_Plug", chrome, lathe(UP, bx, by, [(0.14, 2.36), (0.14, 2.39), (0.0, 2.39)], sides=12))
+    hole = kit.rrect(bx, by, bw, bd, 0.22, 4)
+    top = c.body("Sink_Top", box(x0, x1, -2.30, 0.0, UNDER, TOP, e=0.0), steel, floor=steel)
+    top.pocket(UP, TOP, hole, depth=0.30)
+    add("Sink_TopNose", steel, nose(x0, x1, back=-2.30))
+    slab = c.body("Sink_Bowl", box(x0, x1, FACE, 0.0, 2.30, UNDER, e=0.0), cream, floor=steel)
+    slab.pocket(UP, UNDER, hole, depth=0.65)
+    add("Sink_Carcass", cream, box(x0, x1, FACE, 0.0, 0.34, 2.30, e=0.0))
+    add("Sink_Plug", chrome, lathe(UP, bx, by, [(0.14, 2.36), (0.14, 2.40), (0.0, 2.40)], sides=12))
     for i, tx in enumerate((bx - 0.45, bx + 0.45)):
-        add("Sink_Tap", chrome, lathe(UP, tx, -0.30, [(0.105, TOP - 0.01), (0.105, TOP + 0.05), (0.062, TOP + 0.10), (0.062, TOP + 0.54), (0.0, TOP + 0.54)], sides=10))
-        add("Sink_Tap", chrome, v1.rod((tx, -0.30, TOP + 0.40), (tx, -0.78, TOP + 0.36), 0.05, sides=8))
-        add("Sink_Tap", chrome, lathe(Frame((tx, -0.75, TOP + 0.39), (0, 0, -1)), 0, 0, [(0.052, 0.0), (0.06, 0.15), (0.0, 0.15)], sides=8))
-        add("Sink_TapHead", chrome, lathe(UP, tx, -0.30, [(0.03, TOP + 0.52), (0.09, TOP + 0.56), (0.09, TOP + 0.62), (0.05, TOP + 0.65), (0.0, TOP + 0.65)], sides=10))
-        add("Sink_Tap", chrome, v1.rod((tx - 0.15, -0.30, TOP + 0.59), (tx + 0.15, -0.30, TOP + 0.59), 0.028, sides=6))
+        add("Sink_Tap", chrome, lathe(UP, tx, -0.27, [(0.10, TOP - 0.03), (0.10, TOP + 0.05), (0.062, TOP + 0.10), (0.062, TOP + 0.54), (0.0, TOP + 0.54)], sides=10))
+        add("Sink_Tap", chrome, v1.rod((tx, -0.27, TOP + 0.40), (tx, -0.80, TOP + 0.36), 0.05, sides=8))
+        add("Sink_Tap", chrome, lathe(Frame((tx, -0.77, TOP + 0.39), (0, 0, -1)), 0, 0, [(0.052, 0.0), (0.06, 0.15), (0.0, 0.15)], sides=8))
+        add("Sink_TapHead", chrome, lathe(UP, tx, -0.27, [(0.03, TOP + 0.52), (0.09, TOP + 0.56), (0.09, TOP + 0.62), (0.05, TOP + 0.65), (0.0, TOP + 0.65)], sides=10))
+        add("Sink_Tap", chrome, v1.rod((tx - 0.15, -0.27, TOP + 0.59), (tx + 0.15, -0.27, TOP + 0.59), 0.028, sides=6))
     doors("Sink", cx, F0, F1)
 
     # Prep: a drawer over two doors; a butcher's block let into the worktop
     cx = X["Prep"]
     x0, x1 = shell("Prep", cx, 4.0, top=False)
-    top = c.body("Prep_Top", worktop(x0, x1), lam)
+    top = c.body("Prep_Top", box(x0, x1, -1.95, 0.0, UNDER, TOP, e=0.0), lam)
     top.seat("Prep_Block", UP, TOP, kit.rrect(BLOCK[0], BLOCK[1], BLOCK[2], BLOCK[3], 0.06, 2), wood, depth=0.06, proud=0.016)
+    add("Prep_TopNose", lam, nose(x0, x1))
     front("Prep", cx - 1.95, cx + 1.95, 2.32, F1, [(cx - 1.0, 2.63), (cx + 1.0, 2.63)], inset=0.14)
     doors("Prep", cx, F0, 2.27)
 
-    # Corner: a square of worktop in the angle of two walls; plain panels where its neighbours stand
+    # Corner: a square of worktop in the angle of two walls; plain cream where its neighbours stand
     x0, x1 = CL, CL + 2.6
-    add("Corner_Plinth", plinth, box(x0 + 0.02, x1 - 0.26, -2.34, -0.03, 0.0, 0.36, e=0.0))
-    add("Corner_Carcass", cream, box(x0 + 0.012, x1 - 0.012, -2.588, -0.012, 0.34, UNDER + 0.01, e=0.0))
-    add("Corner_Side", cream, box(x0 + 0.02, x1 - 0.03, -2.596, -2.556, 0.33, UNDER + 0.006, e=0.0))
-    add("Corner_Side", cream, box(x1 - 0.044, x1 - 0.004, -2.59, -0.006, 0.33, UNDER + 0.004, e=0.0))
+    add("Corner_Plinth", plinth, box(x0 + 0.05, x1 - 0.26, -2.34, -0.05, 0.0, 0.37, e=0.0))
+    add("Corner_Carcass", cream, box(x0, x1, -2.6, 0.0, 0.34, UNDER, e=0.0))
     add("Corner_Top", lam, box(x0, x1, -2.6, 0.0, UNDER, TOP, e=0.0))
-    add("Corner_Post", lam, chamfer(box(x1 - 0.01, x1 + 0.06, NOSE, -2.59, UNDER + 0.01, TOP - 0.004, e=0.0), width=0.02))
-    add("Corner_Upstand", tile, chamfer(box(x0 + 0.003, x1 - 0.003, -0.144, -0.004, TOP - 0.01, WALL, e=0.0), width=0.02))
-    add("Corner_UpstandL", tile, chamfer(box(x0 + 0.004, x0 + 0.144, -2.597, -0.10, TOP - 0.01, WALL - 0.005, e=0.0), width=0.02))
+    add("Corner_Upstand", tile, box(x0, x1, -0.144, -0.09, TOP, WALL, e=0.0))
+    add("Corner_UpstandBack", tile, box(x0, x1, -0.09, -0.03, TOP, WALL, e=0.0))
+    add("Corner_UpstandL", tile, box(x0 + 0.09, x0 + 0.144, -2.6, -0.144, TOP, WALL, e=0.0))
+    add("Corner_UpstandLBack", tile, box(x0 + 0.03, x0 + 0.09, -2.6, -0.144, TOP, WALL, e=0.0))
     c.walls += [("Corner_Upstand", 0, x0, 2.6 / 6), ("Corner_UpstandL", 1, -2.6, 2.6 / 6)]
 
     # End: open shelves; cookbooks, a mixing bowl, folded tea towels
     cx = X["End"]
     x0, x1 = shell("End", cx, 1.3, carcass=False)
-    body = c.body("End_Carcass", box(x0 + 0.012, x1 - 0.012, FACE, -0.012, 0.34, UNDER + 0.01, e=0.0), cream, floor=cream_in)
+    body = c.body("End_Carcass", box(x0, x1, FACE, 0.0, 0.34, UNDER, e=0.0), cream, floor=cream_in)
     body.pocket(FA, -FACE, rect(cx, (F0 + F1) / 2, 1.14, F1 - F0), depth=2.30)
     for z in (1.25, 2.10):
-        add("End_Shelf", lam, box(cx - 0.58, cx + 0.58, FACE + 0.03, -0.19, z, z + 0.06, e=0.0))
+        add("End_Shelf", lam, box(cx - 0.60, cx + 0.60, FACE + 0.03, -0.17, z, z + 0.06, e=0.0))
     for i, (bx0, w, h, d, cell) in enumerate(((-0.50, 0.17, 0.74, 1.30, BLUE), (-0.325, 0.21, 0.66, 1.42, MUSTARD), (-0.11, 0.15, 0.70, 1.36, RED))):
-        add(f"End_Book{i + 1}", c.t(cell, 0.40, 0.90), chamfer(box(cx + bx0, cx + bx0 + w, FACE + 0.10, FACE + 0.10 + d, F0 - 0.01, F0 + h, e=0.0), width=0.012))
-    z = 1.30
+        add(f"End_Book{i + 1}", c.t(cell, 0.40, 0.90), box(cx + bx0, cx + bx0 + w, FACE + 0.10 + 0.03 * i, FACE + 0.10 + d, F0, F0 + h, e=0.0))
+    z = 1.31
     add("End_Bowl", c.t(MINT, 0.40, 0.95), lathe(UP, cx + 0.04, -1.90, [(0.0, z), (0.24, z), (0.44, z + 0.36), (0.47, z + 0.40), (0.43, z + 0.40), (0.22, z + 0.10), (0.0, z + 0.08)], sides=14))
     for i in range(2):
-        add("End_Towels", c.t(H.WHITE, 0.6, 1.0), chamfer(box(cx - 0.40 + 0.03 * i, cx + 0.40 - 0.02 * i, FACE + 0.10 + 0.03 * i, FACE + 0.82, 2.15 + 0.13 * i, 2.29 + 0.13 * i, e=0.0), width=0.03))
+        add("End_Towels", c.t(H.WHITE, 0.6, 1.0), chamfer(box(cx - 0.40 + 0.03 * i, cx + 0.40 - 0.03 * i, FACE + 0.10 + 0.03 * i, FACE + 0.82 - 0.03 * i, 2.16 + 0.14 * i, 2.30 + 0.14 * i, e=0.0), width=0.03))
 
     # the main mesh, apart from the modules: a peg rail on the wall and a tea towel
     rx = -5.0
     add("Rail", c.t(H.PINE, 0.45, 0.90), chamfer(box(rx - 0.85, rx + 0.85, -0.10, 0.0, 4.52, 4.84, e=0.0), width=0.03))
     for dx in (-0.55, 0.0, 0.55):
         add("Peg", wood, lathe(FA, rx + dx, 4.68, [(0.055, 0.09), (0.045, 0.30), (0.08, 0.33), (0.08, 0.39), (0.0, 0.41)], sides=10))
-    add("Towel", c.t(H.WHITE, 0.6, 1.0), prism(FA, [(rx - 0.36, 3.50), (rx + 0.36, 3.50), (rx + 0.36, 4.36), (rx + 0.13, 4.76), (rx - 0.13, 4.76), (rx - 0.36, 4.36)], 0.092, 0.15))
-    add("Towel", c.t(H.WHITE, 0.6, 1.0), prism(FA, [(rx - 0.345, 3.78), (rx + 0.345, 3.78), (rx + 0.345, 4.34), (rx + 0.12, 4.72), (rx - 0.12, 4.72), (rx - 0.345, 4.34)], 0.14, 0.20))
+    add("Towel", c.t(H.WHITE, 0.6, 1.0), prism(FA, [(rx - 0.36, 3.50), (rx + 0.36, 3.50), (rx + 0.36, 4.36), (rx + 0.13, 4.80), (rx - 0.13, 4.80), (rx - 0.36, 4.36)], 0.07, 0.15))
+    add("Towel", c.t(H.WHITE, 0.6, 1.0), prism(FA, [(rx - 0.32, 3.78), (rx + 0.32, 3.78), (rx + 0.32, 4.28), (rx + 0.16, 4.60), (rx - 0.16, 4.60), (rx - 0.32, 4.28)], 0.12, 0.20))
     return c.done()
 
 
@@ -196,12 +204,12 @@ def paint(p, c):
     up = p.facing((0, 0, 1), 0.7)
 
     # laminate: a calm pine print in boards 0.65 wide
-    tops = (H.part(p, "*_Top", "Corner_Post", "End_Shelf") & ~H.part(p, "Sink_Top"))
+    tops = H.part(p, "*_Top*", "End_Shelf") & ~H.part(p, "Sink_Top*")
     H.wood(p, tops, axis=0, seed=2, lines=2.2, strength=0.45)
     for yk in (-0.65, -1.30, -1.95):
         jp.seam(p, tops & up, y, yk, width=0.010, depth=0.22)
     # paint: cream carcasses, butter doors with a routed line
-    p.vary(H.part(p, "*_Carcass", "*_Side", "*_Door"), 0.02, 1.1, seed=3, warm=0.05)
+    p.vary(H.part(p, "End_Carcass", "*_Door"), 0.02, 1.1, seed=3, warm=0.05)
     for L, x0, x1, z0, z1, inset in c.fronts:
         m = H.part(p, f"{L}_Door") & (x > x0 - 0.01) & (x < x1 + 0.01) & (z > z0 - 0.01) & (z < z1 + 0.01) & p.facing((0, -1, 0), 0.7)
         if m.any():
@@ -227,12 +235,13 @@ def paint(p, c):
     # the steel sink top: brushed, the bowl darker as it deepens, a ribbed drainer, the plughole
     bx, by, bw, bd = BOWL
     bowl = (np.abs(x - bx) < bw / 2 + 0.01) & (np.abs(y - by) < bd / 2 + 0.01)
-    steel = H.part(p, "Sink_Top") | (H.part(p, "Sink_Carcass") & bowl & (z > 2.3))
+    steel = H.part(p, "Sink_Top*") | (H.part(p, "Sink_Bowl") & bowl)
     p.fill(steel, (0.80, 0.82, 0.85))
     jp.brushed(p, steel, axis=0, amount=0.07)
     deep = steel & bowl & (z < TOP - 0.01)
     if deep.any():
         p.colour[deep] = p.colour[deep] * (0.74 + 0.26 * np.clip((z[deep] - 2.37) / 0.83, 0, 1))[:, None]
+    jp.seam(p, H.part(p, "Sink_Top*") & up, y, -2.30, width=0.014, depth=0.22)
     drain = H.part(p, "Sink_Top") & up & (x > X["Sink"] + 0.45) & (x < X["Sink"] + 1.85) & (y > -2.20) & (y < -0.50)
     jp.ribs(p, drain, axis=1, pitch=0.17, colour=(0.50, 0.53, 0.58), amount=0.55)
     mirror(p, H.part(p, "Sink_Tap", "Sink_TapHead", "Sink_Plug"))
