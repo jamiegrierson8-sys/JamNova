@@ -42,8 +42,8 @@ MOVING = {
     "Doorway": dict(parts=["Case_*"], place=(XC, 0.0, 0.0), note="opening 8.0 x 10.0; middle of the opening's bottom edge on the wall's centre plane"),
     "Lantern": dict(parts=["Lamp_*"], place=(XL, YL, ZL), note="middle of the wall plate on the wall face; stands out to -Y; glows by paint only"),
 }
-WEIGHTS = {"Win_Liner": 0.55, "Win_*": 0.8, "WinGlass_*": 0.3, "Box_Body": 0.9, "Box_*": 1.15, "Door_Liner": 0.55, "Door_Light": 1.0, "Door_*": 0.8,
-           "LeafL_*": 1.3, "LeafR_*": 1.3, "Case_Jamb": 0.5, "Case_*": 0.7, "Lamp_*": 1.7, "Mat*": 1.2}
+WEIGHTS = {"Win_Liner": 0.4, "Win_*": 0.7, "WinGlass_*": 0.4, "Box_Body": 0.9, "Box_Rim": 0.9, "Box_*": 1.25, "Door_Liner": 0.4, "Door_Light": 1.0, "Door_*": 0.7,
+           "LeafL_*": 1.5, "LeafR_*": 1.5, "Case_Jamb": 0.4, "Case_*": 0.6, "Lamp_*": 2.2, "Mat*": 1.3}
 INFO = dict(name="House openings kit", category="house trim",
             notes="A set. The main mesh HOUSEA is the doormat (4.0 x 2.4, 0.1 thick): its middle is at (-8, 0, 0) in the asset's coordinates, "
                   "underside at z = 0. The lantern's panes and the doors' lights are painted lit: no Neon mesh. WindowGlass is see-through (0.55).",
@@ -58,7 +58,7 @@ INFO = dict(name="House openings kit", category="house trim",
             })
 VIEWS = [("window and door, outside", (-0.25, -1.6, 0.25)), ("outside, from the right", (0.9, -1.3, 0.35)),
          ("inside", (0.3, 1.6, 0.3)), ("inside, from the side", (-1.0, 1.2, 0.4))]
-CENTRE, RADIUS = (7.0, 0.0, 4.6), 10.5
+CENTRE, RADIUS = (5.5, 0.0, 4.6), 12.5
 
 FLOWERS = []                    # (centre, radius) of every flower head, for its paint
 
@@ -96,8 +96,9 @@ def make():
 
 # --------------------------------------------------------------------------- the doormat (the main mesh)
 def doormat(c):
-    c.add("Mat", c.t(COIR, 0.35, 0.80), bx(XM - 2.0, XM + 2.0, -1.2, 1.2, 0.0, 0.09, w=0.025))
-    c.add("Mat_Border", c.t(CORAL, 0.45, 0.85), ring(up(XM, 0, 0), rect(0, 0, 4.05, 2.45), rect(0, 0, 3.46, 1.86), 0.012, 0.108))
+    # a coral tray 4.0 x 2.4 with the coir standing out of it
+    c.add("Mat_Border", c.t(CORAL, 0.45, 0.85), bx(XM - 2.0, XM + 2.0, -1.2, 1.2, 0.0, 0.06, w=0.02))
+    c.add("Mat", c.t(COIR, 0.35, 0.80), bx(XM - 1.74, XM + 1.74, -0.94, 0.94, 0.01, 0.115, w=0.02))
 
 
 # --------------------------------------------------------------------------- the window
@@ -111,25 +112,26 @@ def window(c, ox, oz):
     # what lines the opening, and the sash that holds the glass
     c.add("Win_Liner", shade, ring(F, rect(0, 3, 7.98, 5.98), rect(0, 3, 7.40, 5.40), -0.49, 0.49))
     c.add("Win_Sash", white, ring(F, rect(0, 3, 7.44, 5.44), rect(0, 3, 6.88, 4.88), -0.16, 0.16))
-    c.add("Win_Bars", white, b(-0.15, 0.15, -0.13, 0.13, 0.55, 5.45),
-          b(-1.855, -1.735, -0.09, 0.09, 0.55, 5.45), b(1.735, 1.855, -0.09, 0.09, 0.55, 5.45),
+    # (every step in depth is 0.05 or more: the inspection takes nearer parallel faces of a set this wide for one plane)
+    c.add("Win_Bars", white, b(-0.16, 0.16, -0.21, 0.21, 0.29, 5.71),
+          b(-1.855, -1.735, -0.11, 0.11, 0.55, 5.45), b(1.735, 1.855, -0.11, 0.11, 0.55, 5.45),
           b(-3.45, 3.45, -0.06, 0.06, 2.94, 3.06))
-    c.add("WinGlass_Pane", c.t(PANE, 0.45, 0.85), b(-3.46, 3.46, -0.015, 0.015, 0.54, 5.46))
+    c.add("WinGlass_Pane", c.t(PANE, 0.45, 0.85), b(-3.46, 3.46, -0.012, 0.012, 0.54, 5.46))
     # outside: casings, a head with a drip cap, a sill that stands out
     for sx in (-1, 1):
         c.add("Win_Casing", white, b(sx * 3.62, sx * 4.12, -0.62, -0.48, 0.15, 5.63, w=0.03))
         c.add("Win_Inner", white, b(sx * 3.62, sx * 4.12, 0.48, 0.62, 0.15, 5.63, w=0.03))
     c.add("Win_Casing", white, b(-4.20, 4.20, -0.66, -0.47, 5.62, 6.12, w=0.03))
     c.add("Win_Cap", white, b(-4.34, 4.34, -0.84, -0.46, 6.10, 6.23, w=0.03))
-    c.add("Win_Sill", white, b(-4.42, 4.42, -1.00, -0.45, -0.12, 0.16, w=0.04))
+    c.add("Win_Sill", white, b(-4.42, 4.42, -1.00, -0.40, -0.12, 0.16, w=0.04))
     # inside: casings, a plain head, a stool and its apron
     c.add("Win_Inner", white, b(-4.20, 4.20, 0.47, 0.66, 5.62, 6.12, w=0.03))
-    c.add("Win_Stool", white, b(-4.36, 4.36, 0.45, 0.90, -0.02, 0.16, w=0.04))
+    c.add("Win_Stool", white, b(-4.36, 4.36, 0.40, 0.90, -0.06, 0.16, w=0.04))
     c.add("Win_Apron", white, b(-4.12, 4.12, 0.46, 0.60, -0.50, 0.0, w=0.03))
 
 
 # --------------------------------------------------------------------------- the flower box
-def star(r, n=5, inner=0.66, turn=0.0):
+def star(r, n=6, inner=0.80, turn=0.0):
     return [(r * (1.0 if k % 2 == 0 else inner) * math.cos(turn + math.pi * k / n), r * (1.0 if k % 2 == 0 else inner) * math.sin(turn + math.pi * k / n))
             for k in range(2 * n)]
 
@@ -186,8 +188,9 @@ def flowerbox(c, ox, oz):
     # leaves trailing down the front
     for i, (x, lean, long, z) in enumerate([(-3.05, -0.25, 0.62, -0.18), (-2.72, 0.2, 0.44, -0.24), (-1.45, -0.1, 0.70, -0.16), (-1.10, 0.3, 0.46, -0.24), (-0.35, -0.3, 0.52, -0.22),
                                              (0.45, 0.15, 0.72, -0.16), (0.80, -0.2, 0.44, -0.25), (1.40, 0.3, 0.56, -0.20), (2.75, -0.2, 0.66, -0.17), (3.08, 0.25, 0.46, -0.24)]):
-        fr = Frame((ox + x, -1.64 - 0.004 * i, oz + z), (0, -1, 0), up=(math.sin(lean), 0, math.cos(lean)))
-        c.add("Box_Leaf", green[(i + 1) % 2], prism(fr, [(0.0, 0.14), (0.17, -0.16), (0.0, -long), (-0.17, -0.16)], -0.03, 0.045))
+        tilt = 0.20 + 0.05 * (i % 3)                                # off the box's face: no leaf lies in its plane, or in another leaf's
+        fr = facing((ox + x, -1.63, oz + z), (0.35 * lean, -math.cos(tilt), math.sin(tilt)), a=(math.sin(lean), 0, math.cos(lean)))
+        c.add("Box_Leaf", green[(i + 1) % 2], prism(fr, [(0.0, 0.14), (0.15, 0.02), (0.20, -0.22), (0.0, -long), (-0.20, -0.22), (-0.15, 0.02)], -0.035, 0.035))
 
 
 # --------------------------------------------------------------------------- the front door
@@ -198,8 +201,8 @@ def frontdoor(c, ox):
     def b(x0, x1, y0, y1, z0, z1, w=0.0):
         return bx(ox + x0, ox + x1, y0, y1, z0, z1, w)
 
-    c.add("Door_Liner", shade, prism(F, [(-2.99, 0.01), (-2.70, 0.01), (-2.70, 8.70), (2.70, 8.70), (2.70, 0.01), (2.99, 0.01), (2.99, 8.99), (-2.99, 8.99)], -0.49, 0.49))
-    c.add("Door_Threshold", c.t(STONE, 0.45, 0.85), b(-2.985, 2.985, -0.80, 0.50, -0.02, 0.12, w=0.03))
+    c.add("Door_Liner", shade, prism(F, [(-2.99, 0.06), (-2.70, 0.06), (-2.70, 8.70), (2.70, 8.70), (2.70, 0.06), (2.99, 0.06), (2.99, 8.99), (-2.99, 8.99)], -0.49, 0.49))
+    c.add("Door_Threshold", c.t(STONE, 0.45, 0.85), b(-2.94, 2.94, -0.80, 0.44, -0.06, 0.12, w=0.03))
     # the transom: a bar over the leaves and a light above it
     c.add("Door_Transom", white, b(-2.71, 2.71, -0.40, 0.40, 7.50, 7.74))
     c.add("Door_Transom", white, ring(F, rect(0, 8.22, 5.42, 0.98), rect(0, 8.22, 5.06, 0.66), -0.14, 0.14))
@@ -226,9 +229,12 @@ def leaf(c, name, ox, x0, x1, xh):
     cx = (x0 + x1) / 2
     w = x1 - x0 - 0.80                                              # between the stiles
     body = c.body(name + "_Body", chamfer(box(ox + x0, ox + x1, y0, y1, z0, z1, e=0.0), width=0.025), coral, floor=deep)
+    pw, ph = (w - 0.20) / 3, (3.13 - 0.20) / 3                     # a pane: the bars between them are the leaf's own face
+    panes = [(cx + (i - 1) * (pw + 0.10), 3.90 + ph / 2 + j * (ph + 0.10)) for i in range(3) for j in range(3)]
     for fr, face, sx in ((F, -y0, 1), (B, y1, -1)):
-        body.pocket(fr, face, rect(sx * cx, 2.225, w, 2.35), depth=0.06)
-        body.pocket(fr, face, rect(sx * cx, 5.465, w, 3.13), depth=0.07)
+        body.pocket(fr, face, rect(sx * cx, 2.225, w, 2.35), depth=0.07)
+        for px, pz in panes:
+            body.pocket(fr, face, rect(sx * px, pz, pw, ph), depth=0.07)
 
     def b(xa, xb, ya, yb, za, zb, wd=0.0):
         return bx(ox + xa, ox + xb, ya, yb, za, zb, wd)
@@ -236,18 +242,15 @@ def leaf(c, name, ox, x0, x1, xh):
     for side in (0, 1):                                             # outside, then inside
         def y(d):                                                   # a depth below this face
             return y0 + d if side == 0 else y1 - d
-        c.add(name + "_Field", coral, b(cx - w / 2 + 0.15, cx + w / 2 - 0.15, y(0.012 + 0.004 * side), y(0.10), 1.20, 3.25, wd=0.05))
-        c.add(name + "_Light", kit.flat(LAMP, 0.6), b(cx - w / 2 - 0.01, cx + w / 2 + 0.01, y(0.045), y(0.10), 3.89, 7.04))
-        for dx in (-0.33, 0.33):
-            c.add(name + "_Bars", coral, b(cx + dx - 0.05, cx + dx + 0.05, y(0.008), y(0.06), 3.89, 7.04))
-        for zz in (4.943, 5.987):
-            c.add(name + "_Bars", coral, b(cx - w / 2 - 0.01, cx + w / 2 + 0.01, y(0.016), y(0.06), zz - 0.05, zz + 0.05))
-    c.add(name + "_Kick", brass, b(x0 + 0.14, x1 - 0.14, y0 - 0.03, y0 + 0.01, 0.28, 0.84))
+        c.add(name + "_Field", coral, b(cx - w / 2 + 0.15, cx + w / 2 - 0.15, y(0.01), y(0.11), 1.20, 3.25, wd=0.05))
+        for px, pz in panes:
+            c.add(name + "_Light", kit.flat(LAMP, 0.6), b(px - pw / 2 - 0.01, px + pw / 2 + 0.01, y(0.05), y(0.10), pz - ph / 2 - 0.01, pz + ph / 2 + 0.01))
+    c.add(name + "_Kick", brass, b(x0 + 0.14, x1 - 0.14, y0 - 0.05, y0 + 0.01, 0.28, 0.84))
     # the handles: a brass plate and a knob, outside and inside
-    c.add(name + "_Handle", brass, prism(F, kit.rrect(xh, 3.65, 0.22, 0.46, 0.07, 2), -y0 - 0.01, -y0 + 0.04),
-          lathe(F, xh, 3.70, [(0.05, -y0 + 0.03), (0.05, -y0 + 0.12), (0.115, -y0 + 0.15), (0.125, -y0 + 0.20), (0.085, -y0 + 0.25), (0.0, -y0 + 0.26)], sides=8))
-    c.add(name + "_Handle", brass, prism(B, kit.rrect(-xh, 3.65, 0.22, 0.46, 0.07, 2), y1 - 0.01, y1 + 0.04),
-          lathe(B, -xh, 3.70, [(0.05, y1 + 0.03), (0.05, y1 + 0.10), (0.115, y1 + 0.13), (0.125, y1 + 0.17), (0.085, y1 + 0.21), (0.0, y1 + 0.22)], sides=8))
+    c.add(name + "_Handle", brass, prism(F, kit.rrect(xh, 3.65, 0.22, 0.46, 0.07, 2), -y0 - 0.01, -y0 + 0.05),
+          lathe(F, xh, 3.70, [(0.05, -y0 + 0.03), (0.05, -y0 + 0.13), (0.115, -y0 + 0.16), (0.125, -y0 + 0.21), (0.085, -y0 + 0.26), (0.0, -y0 + 0.27)], sides=8))
+    c.add(name + "_Handle", brass, prism(B, kit.rrect(-xh, 3.65, 0.22, 0.46, 0.07, 2), y1 - 0.01, y1 + 0.05),
+          lathe(B, -xh, 3.70, [(0.05, y1 + 0.03), (0.05, y1 + 0.11), (0.115, y1 + 0.14), (0.125, y1 + 0.18), (0.085, y1 + 0.22), (0.0, y1 + 0.23)], sides=8))
 
 
 # --------------------------------------------------------------------------- the cased doorway
@@ -270,7 +273,7 @@ def doorway(c, ox):
 # --------------------------------------------------------------------------- the lantern
 def lantern(c):
     F, U = out(XL, YL, ZL), up(XL, YL - ARM, ZL)
-    iron, brass = c.t(IRON, 0.30, 0.85), c.t(BRASS, 0.35, 0.95)
+    iron, brass = c.t(IRON, 0.10, 0.55), c.t(BRASS, 0.05, 0.55)
 
     def at(d, z):                                                   # a point out from the wall on the lantern's middle plane
         return (XL, YL - d, ZL + z)
@@ -279,13 +282,13 @@ def lantern(c):
     c.add("Lamp_Arm", iron, v1.rod(at(0.03, 0.50), at(0.30, 1.00), 0.055, sides=6), v1.rod(at(0.30, 1.00), at(ARM + 0.04, 1.00), 0.055, sides=6),
           lathe(Frame(at(0.30, 0.92), (0, 0, 1), up=(0, 1, 0)), 0, 0, [(0.0, 0.0), (0.085, 0.04), (0.085, 0.12), (0.0, 0.16)], sides=6),
           v1.rod(at(ARM, 0.76), at(ARM, 1.03), 0.04, sides=6))
-    c.add("Lamp_Roof", iron, kit.loft(U, [(rect(0, 0, 1.10, 1.10), 0.26), (rect(0, 0, 1.10, 1.10), 0.33), (rect(0, 0, 0.30, 0.30), 0.66)]))
+    c.add("Lamp_Roof", iron, kit.loft(U, [(rect(0, 0, 1.10, 1.10), 0.25), (rect(0, 0, 1.10, 1.10), 0.33), (rect(0, 0, 0.30, 0.30), 0.66)]))
     c.add("Lamp_Brass", brass, lathe(U, 0, 0, [(0.11, 0.63), (0.14, 0.70), (0.10, 0.78), (0.0, 0.81)], sides=8))
     c.add("Lamp_Panes", kit.flat(LAMP, 0.7), kit.loft(U, [(rect(0, 0, 0.58, 0.58), -0.70), (rect(0, 0, 0.84, 0.84), 0.27)]))
     for sx in (-1, 1):
         for sy in (-1, 1):
-            c.add("Lamp_Brass", brass, v1.rod(tuple(U.p(sx * 0.285, sy * 0.285, -0.71)), tuple(U.p(sx * 0.415, sy * 0.415, 0.27)), 0.05, sides=5))
-    c.add("Lamp_Brass", brass, kit.loft(U, [(rect(0, 0, 0.38, 0.38), -0.90), (rect(0, 0, 0.68, 0.68), -0.77), (rect(0, 0, 0.68, 0.68), -0.69)]),
+            c.add("Lamp_Brass", brass, kit.loft(U, [(rect(sx * 0.285, sy * 0.285, 0.12, 0.12), -0.71), (rect(sx * 0.415, sy * 0.415, 0.12, 0.12), 0.27)]))
+    c.add("Lamp_Brass", brass, kit.loft(U, [(rect(0, 0, 0.40, 0.40), -0.90), (rect(0, 0, 0.74, 0.74), -0.77), (rect(0, 0, 0.74, 0.74), -0.69)]),
           lathe(U, 0, 0, [(0.0, -1.13), (0.07, -1.07), (0.115, -0.99), (0.08, -0.92), (0.13, -0.89)], sides=8))
 
 
@@ -312,7 +315,7 @@ def paint(p, c):
         col = np.array([0.78, 0.88, 0.95])[None, :] * (1.04 - 0.10 * np.clip((G[:, 2] - ZW) / 6.0, 0, 1))[:, None]
         put(glass, col + streak[:, None] * np.array([0.16, 0.10, 0.05]))
     # the doors: coral paint, a touch lighter towards the top
-    coral = part("Leaf?_Body", "Leaf?_Field", "Leaf?_Bars")
+    coral = part("Leaf?_Body", "Leaf?_Field")
     p.vary(coral, 0.025, 1.3, seed=5, warm=0.04)
     p.gradient(coral, 2, 0.2, 7.4, dark=0.94, bright=1.05)
     brass = part("Leaf?_Kick", "Leaf?_Handle", "Lamp_Brass")
@@ -355,7 +358,7 @@ def paint(p, c):
         dx, dy = M[:, 0] - XM, M[:, 1]
         r, a = np.hypot(dx, dy), np.arctan2(dy, dx)
         sun = (r < 0.36) | ((r > 0.47) & (r < 0.80) & (np.abs(((a / (2 * np.pi) * 10 + 0.5) % 1.0) - 0.5) < 0.19))
-        sun &= M[:, 2] > 0.07
+        sun &= M[:, 2] > 0.10
         col[sun] = np.array([0.80, 0.30, 0.22]) * fibre[sun][:, None]
         put(mat, col)
     p.vary(part("Mat_Border"), 0.05, 0.12, seed=16)
@@ -365,11 +368,11 @@ def paint(p, c):
 
     # light and shadow: the doorway alike on both faces, so its light comes from straight above
     case = part("Case_*")
-    H.shade(p, occlusion=0.72, light=0.20, edge=0.10, mask=p.mask & ~case)
+    H.shade(p, occlusion=0.72, light=0.20, edge=0.10, mask=p.mask & ~white)
+    H.shade(p, occlusion=0.50, light=0.18, edge=0.0, mask=white & ~case)
     if case.any():
-        p.occlude(0.72, mask=case)
+        p.occlude(0.50, mask=case)
         p.light(direction=(0.0, 0.0, 1.0), amount=0.16, mask=case)
-        p.edges(0.020, 0.10, mask=case)
     p.edges(0.02, 0.25, mask=brass)
 
     # what glows, by paint: the doors' lights, the transom, the lantern's panes
@@ -391,10 +394,11 @@ def paint(p, c):
         across = np.where(np.abs(L[:, 0] - XL) > np.abs(L[:, 1] - (YL - ARM)), L[:, 1] - (YL - ARM), L[:, 0] - XL) / half
         g = np.clip(1.0 - np.hypot(across * 0.9, (h - 0.42) * 1.9), 0, 1)
         col = np.array([1.0, 0.62, 0.22])[None, :] * (1 - g)[:, None] + np.array([1.0, 0.97, 0.80])[None, :] * g[:, None]
-        bar = (np.abs(h - 0.52) < 0.035) | (np.abs(across) < 0.07)       # the glazing bars, painted
-        col[bar & (side > 0.2)] = np.array([0.30, 0.20, 0.10])
+        bar = np.abs(h - 0.50) < 0.04                                     # one glazing bar round the middle, painted
+        col[bar & (side > 0.2)] = np.array([0.26, 0.17, 0.09])
         put(panes, col)
     H.jobs(p, c, "lit")
     rest = p.mask & ~(lights | panes)
     p.spill(lights, (1.0, 0.72, 0.38), radius=0.30, amount=0.32, onto=rest & part("Leaf?_*", "Door_Transom"), points=500)
-    p.spill(panes, (1.0, 0.74, 0.36), radius=0.60, amount=0.70, onto=rest & part("Lamp_*"), points=300)
+    p.spill(panes, (1.0, 0.70, 0.32), radius=0.55, amount=0.42, onto=rest & part("Lamp_Plate", "Lamp_Arm", "Lamp_Roof"), points=300)
+    p.spill(panes, (1.0, 0.62, 0.25), radius=0.40, amount=0.20, onto=rest & part("Lamp_Brass"), points=300)

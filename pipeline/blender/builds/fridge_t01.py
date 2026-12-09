@@ -24,7 +24,7 @@ MOD = sys.modules[__name__]
 FAMILY, SLUG, PREFIX, HEIGHT = "fridges", "fridge-tier-01-v1", "FRIDGE01", 6.2
 CREAM, LINER, BULB, RED, ICE, CRISPER, YELLOW, BLUE, GASKET = (H.X[i] for i in range(9))
 HW, FOOT, TOPZ = 1.70, 0.22, 6.20                               # half the width, the feet, the top
-D, DD = 2.40, 2.72                                              # the body's front and the doors' front, as depths towards -Y
+D, DD = 2.40, 2.70                                              # the body's front and the doors' front, as depths towards -Y
 SPLIT0, SPLIT1 = 4.55, 4.62                                     # the gap between the two doors
 C0, C1, CW, CD = 0.50, 4.40, 2.90, 2.05                         # the fridge's inside: floor, roof, width, depth
 F0, F1, FW, FD = 4.80, 5.85, 2.80, 1.90                         # the freezer box
@@ -132,8 +132,8 @@ def make():
     # its handle: a chrome rod on a plate, on the left
     add("Door_Handle", chrome, chamfer(box(-1.50, -1.20, -DD - 0.02, -DD + 0.02, 2.86, 4.02, e=0.0), width=0.015))
     for z in (3.00, 3.88):
-        add("Door_Handle", chrome, lathe(FA, -1.35, z, [(0.06, DD + 0.008), (0.045, DD + 0.17), (0.0, DD + 0.17)], sides=8))
-    add("Door_Handle", chrome, v1.rod((-1.35, -DD - 0.17, 2.86), (-1.35, -DD - 0.17, 4.02), 0.07, sides=10))
+        add("Door_Handle", chrome, lathe(FA, -1.35, z, [(0.06, DD + 0.008), (0.045, DD + 0.14), (0.0, DD + 0.14)], sides=8))
+    add("Door_Handle", chrome, v1.rod((-1.35, -DD - 0.13, 2.86), (-1.35, -DD - 0.13, 4.02), 0.07, sides=10))
     # what is stuck to it: three magnets and a drawing under the heart
     px, pz, pw, ph, tilt = PAPER
     add("Door_Paper", c.t(H.WHITE, 0.6, 1.0), prism(FA, turned(px, pz, pw, ph, tilt), DD - 0.005, DD + 0.012))
@@ -148,8 +148,8 @@ def make():
     add("Freezer", cream, pillow(top, d0, DD))
     add("Freezer_Liner", white, chamfer(prism(FA, kit.rrect(0, (F0 + F1) / 2, FW - 0.14, F1 - F0 - 0.14, 0.08, 2), D - 0.10, D + 0.01), width=0.02))
     for x in (-1.32, -0.76):
-        add("Freezer_Handle", chrome, lathe(FA, x, 5.06, [(0.055, DD - 0.006), (0.042, DD + 0.16), (0.0, DD + 0.16)], sides=8))
-    add("Freezer_Handle", chrome, v1.rod((-1.46, -DD - 0.16, 5.06), (-0.62, -DD - 0.16, 5.06), 0.065, sides=10))
+        add("Freezer_Handle", chrome, lathe(FA, x, 5.06, [(0.055, DD - 0.006), (0.042, DD + 0.13), (0.0, DD + 0.13)], sides=8))
+    add("Freezer_Handle", chrome, v1.rod((-1.46, -DD - 0.125, 5.06), (-0.62, -DD - 0.125, 5.06), 0.065, sides=10))
     add("Freezer_Strip", chrome, chamfer(box(-1.57, 1.57, -DD - 0.03, -DD + 0.02, 4.71, 4.79, e=0.0), width=0.012))
     add("Freezer_Badge", chrome, chamfer(prism(FA, H.cutrect(0.62, 5.42, 1.10, 0.24, 0.10), DD - 0.005, DD + 0.035), width=0.012))
     add("Freezer_BadgeRed", c.t(RED, 0.45, 0.95), prism(FA, [(0.20, 5.38), (1.04, 5.38), (0.98, 5.46), (0.26, 5.46)], DD + 0.02, DD + 0.048))

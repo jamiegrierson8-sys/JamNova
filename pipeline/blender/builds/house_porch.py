@@ -26,7 +26,7 @@ from props_v1 import FA, FX, UP, box, chamfer, jp, kit, lathe, prism, rect, ring
 MOD = sys.modules[__name__]
 FAMILY, SLUG, PREFIX, HEIGHT = "house", "house-porch-v1", "HOUSEB", 10.0
 TEXTURE = 1024
-STONE, CREAM, TRIM, TIMBER, CORAL, TERRA, BRASS, GLOW = (H.X[i] for i in range(8))
+STONE, CREAM, TRIM, TIMBER, CORAL, TERRA, BRASS, WARM = (H.X[i] for i in range(8))        # (not GLOW: that name is a switch of props_v1)
 
 MX, SX, TX, PX, CX = 0.0, 12.0, 31.0, 47.0, 57.0            # where each is drawn along x
 WZ = 2.1                                                     # the round window's centre above the truss's base
@@ -67,15 +67,15 @@ def mailbox(c):
     add, x = c.add, MX
     tim, tim_d = tn(TIMBER, 0, 5, 0.40, 0.66), tn(TIMBER, 0, 5, 0.26, 0.54)
     coral, coral_l = tn(CORAL, 3.4, 4.9, 0.44, 0.70), tn(CORAL, 3.4, 4.9, 0.62, 0.86)
-    add("MFoot", tn(STONE, 0, 0.4, 0.34, 0.60), box(x - 0.48, x + 0.48, -0.48, 0.48, 0.0, 0.32, e=0.06, top=0.07))
+    add("MFoot", tn(STONE, 0, 0.4, 0.30, 0.54), box(x - 0.48, x + 0.48, -0.48, 0.48, 0.0, 0.32, e=0.06, top=0.07))
     add("MPost", tim_d, box(x - 0.27, x + 0.27, -0.27, 0.27, 0.24, 3.42, e=0.045))
     add("MPost", tim_d, prism(FX, [(-0.19, 2.25), (-0.19, 2.72), (-0.86, 3.42), (-1.10, 3.42), (-1.10, 3.20)], x - 0.14, x + 0.14))     # a brace to the street
-    add("MPost", tim, box(x - 0.76, x + 0.76, -1.22, 1.22, 3.34, 3.52, e=0.04))
+    add("MPost", tim, box(x - 0.82, x + 0.82, -1.22, 1.22, 3.34, 3.52, e=0.04))
     arch = [(-0.66, 3.44), (0.66, 3.44)] + [(0.66 * math.cos(a), 4.18 + 0.66 * math.sin(a)) for a in np.linspace(0.0, math.pi, 11)]
     arch = [(x + a, b) for a, b in arch]
     add("Box", coral, prism(FA, arch, -1.06, 1.06))
-    add("BoxBand", tn(TRIM, 3.4, 4.9, 0.50, 0.80), prism(FA, kit.scaled(arch, 1.06, 1.045, about=(x, 3.44)), -1.00, -0.84),            # two bands, as a strapped box
-        prism(FA, kit.scaled(arch, 1.06, 1.045, about=(x, 3.44)), 0.78, 0.94))
+    add("BoxBand", tn(TRIM, 3.4, 4.9, 0.50, 0.80), prism(FA, kit.scaled(arch, 1.10, 1.05, about=(x, 3.44)), -1.00, -0.84),            # two bands, as a strapped box
+        prism(FA, kit.scaled(arch, 1.10, 1.05, about=(x, 3.44)), 0.78, 0.94))
     add("Door", coral_l, prism(FA, kit.scaled(arch, 0.84, 0.84, about=(x, 4.10)), 0.98, 1.13))
     add("Plate", tn(BRASS, 3.6, 4.4, 0.30, 0.58), prism(FA, kit.rrect(x, 3.98, 0.56, 0.56, 0.08, 2), 1.05, 1.20))
     add("Plate", tn(BRASS, 3.6, 4.4, 0.66, 0.92), prism(FA, star(x, 3.97, 0.21), 1.12, 1.27))
@@ -84,15 +84,15 @@ def mailbox(c):
     add("Plate", tn(BRASS, 3.7, 4.1, 0.50, 0.90), lathe(FX, -0.34, 3.92, [(0.13, x + 0.60), (0.13, x + 0.74), (0.07, x + 0.80), (0.0, x + 0.81)], sides=10))
     flag = tn(TRIM, 3.9, 5.0, 0.52, 0.84)
     add("Flag", flag, box(x + 0.67, x + 0.75, -0.40, -0.28, 3.90, 4.92, e=0.0))
-    add("Flag", flag, box(x + 0.665, x + 0.755, -0.34, 0.24, 4.50, 4.90, e=0.0))
+    add("Flag", flag, box(x + 0.62, x + 0.80, -0.34, 0.24, 4.50, 4.87, e=0.0))
 
 
 # --------------------------------------------------------------------------- the porch post
 def post(c):
     add, x = c.add, PX
-    stone, stone_l = tn(STONE, 0, 2.6, 0.30, 0.56), tn(STONE, 0, 2.6, 0.46, 0.72)
+    stone, stone_l = tn(STONE, 0, 2.6, 0.24, 0.50), tn(STONE, 0, 2.6, 0.42, 0.66)
     tim, tim_d, tim_l = tn(TIMBER, 2.6, 10, 0.38, 0.64), tn(TIMBER, 2.6, 10, 0.26, 0.52), tn(TIMBER, 2.6, 10, 0.46, 0.72)
-    add("Post_Pier", stone, box(x - 0.80, x + 0.80, -0.80, 0.80, 0.0, 2.30, e=0.06))
+    add("Post_Pier", stone, box(x - 0.80, x + 0.80, -0.80, 0.80, 0.10, 2.30, e=0.06))
     add("Post_Pier", stone, box(x - 0.89, x + 0.89, -0.89, 0.89, 0.0, 0.40, e=0.06, top=0.05))
     for x0, x1, y0, y1, k in ((-0.36, 0.36, -0.875, -0.6, 1), (0.6, 0.875, 0.04, 0.72, 2), (-0.875, -0.6, -0.72, -0.04, 2), (-0.36, 0.36, 0.6, 0.875, 1)):
         add("Post_Stones", stone_l, box(x + x0, x + x1, y0, y1, k * 0.575 + 0.04, (k + 1) * 0.575 - 0.04, e=0.035))     # whole blocks of the painted courses
@@ -110,10 +110,10 @@ def post(c):
 # --------------------------------------------------------------------------- the porch steps
 def steps(c):
     add, x = c.add, SX
-    stone, stone_l = tn(STONE, -1.0, 0.6, 0.30, 0.56), tn(STONE, -1.0, 0.6, 0.48, 0.72)
+    stone, stone_l = tn(STONE, -1.0, 0.6, 0.24, 0.50), tn(STONE, -1.0, 0.6, 0.42, 0.66)
     tim = tn(TIMBER, -1.0, 0.2, 0.40, 0.66)
     tops = (0.0, -1 / 3, -2 / 3)
-    prof = [(0.0, -1.0), (0.0, tops[0] - 0.08), (-0.87, tops[0] - 0.08), (-0.87, tops[1] - 0.08), (-1.87, tops[1] - 0.08), (-1.87, tops[2] - 0.08),
+    prof = [(-0.06, -1.0), (-0.06, tops[0] - 0.08), (-0.87, tops[0] - 0.08), (-0.87, tops[1] - 0.08), (-1.87, tops[1] - 0.08), (-1.87, tops[2] - 0.08),
             (-2.87, tops[2] - 0.08), (-2.87, -1.0)]
     add("Step_Stone", stone, prism(FX, prof, x - 4.40, x + 4.40))
     for k, top in enumerate(tops):
@@ -121,7 +121,7 @@ def steps(c):
     for s in (-1, 1):
         a, b = sorted((x + s * 4.30, x + s * 4.94))
         ca, cb = sorted((x + s * 4.21, x + s * 5.0))
-        add("Step_Cheek", stone, box(a, b, -1.60, 0.0, -1.0, 0.37, e=0.05), box(a + 0.001, b - 0.001, -2.94, -1.50, -1.0, -0.30, e=0.05))
+        add("Step_Cheek", stone, box(a, b, -1.60, -0.05, -1.05, 0.37, e=0.05), box(a + 0.05, b - 0.05, -2.94, -1.54, -1.05, -0.30, e=0.05))
         add("Step_Cap", stone_l, box(ca, cb, -1.69, 0.0, 0.31, 0.55, e=0.04, top=0.06), box(ca, cb, -3.0, -1.52, -0.37, -0.12, e=0.04, top=0.06))
 
 
@@ -129,34 +129,36 @@ def steps(c):
 def truss(c):
     add, x = c.add, TX
     at = lambda pts: [(x + a, b) for a, b in pts]                         # noqa: E731
-    cream = tn(CREAM, 0, 6, 0.54, 0.80)
+    cream = tn(CREAM, 0, 6, 0.42, 0.70)
     trim, trim_l = tn(TRIM, 0, 6, 0.48, 0.76), tn(TRIM, 0, 6, 0.60, 0.86)
     tim, tim_d, tim_l = tn(TIMBER, 0, 6, 0.38, 0.64), tn(TIMBER, 0, 6, 0.28, 0.54), tn(TIMBER, 0, 6, 0.46, 0.72)
-    # depths are -y: the front plane is 0, the back -0.6. From the front: star, key, barge, tie, king post, struts, window, shingles.
-    add("Truss_Infill", cream, prism(FA, at([(-7.753, 0.06), (7.753, 0.06), (0.0, 5.875)]), -0.60, -0.50))
-    add("Truss_Barge", trim, prism(FA, at([(-8.0, 0.0), (-6.75, 0.0), (0.0, 5.0625), (6.75, 0.0), (8.0, 0.0), (0.0, 6.0)]), -0.56, -0.14))
-    add("Truss_Key", trim_l, prism(FA, at([(-1.16, 5.055), (0.0, 4.46), (1.16, 5.055), (0.0, 5.925)]), -0.40, -0.07))
-    add("Truss_Star", tn(BRASS, 4.8, 5.6, 0.50, 0.86), prism(FA, at(star(0.0, 5.17, 0.40)), -0.20, 0.0))
-    add("Truss_Tie", tim, prism(FA, at([(-6.83, 0.0), (6.83, 0.0), (5.90, 0.70), (-5.90, 0.70)]), -0.56, -0.21))
-    add("Truss_King", tim_l, prism(FA, at([(-0.31, 3.86), (0.0, 3.52), (0.31, 3.86), (0.31, 5.50), (-0.31, 5.50)]), -0.57, -0.28))
+    # Depths are -y: the front plane is 0, the back -0.6. From the front: star 0, key 0.06, barge 0.12, tie 0.18, king post 0.24,
+    # struts 0.30, the shingled board 0.40 to 0.60. Whatever is let into the board ends inside it at a depth of its own (0.45, 0.50
+    # or 0.55): the inspection counts hidden faces too, and at this set's size takes faces 0.04 apart for one plane.
+    add("Truss_Infill", cream, prism(FA, at([(-7.753, 0.06), (7.753, 0.06), (0.0, 5.875)]), -0.60, -0.40))
+    add("Truss_Barge", trim, prism(FA, at([(-8.0, 0.0), (-6.75, 0.0), (0.0, 5.0625), (6.75, 0.0), (8.0, 0.0), (0.0, 6.0)]), -0.55, -0.12))
+    add("Truss_Key", trim_l, prism(FA, at([(-1.16, 5.055), (0.0, 4.46), (1.16, 5.055), (0.0, 5.925)]), -0.34, -0.06))
+    add("Truss_Star", tn(BRASS, 4.8, 5.6, 0.50, 0.86), prism(FA, at(star(0.0, 5.17, 0.40)), -0.19, 0.0))
+    add("Truss_Tie", tim, prism(FA, at([(-6.66, 0.0), (6.66, 0.0), (6.00, 0.70), (-6.00, 0.70)]), -0.50, -0.18))
+    add("Truss_King", tim_l, prism(FA, at([(-0.31, 3.86), (0.0, 3.52), (0.31, 3.86), (0.31, 5.50), (-0.31, 5.50)]), -0.45, -0.24))
     for s in (-1, 1):
         p0, p1 = (3.45, 0.55), (0.18, 4.60)
         L = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
         n = (-(p1[1] - p0[1]) / L * 0.26, (p1[0] - p0[0]) / L * 0.26)
         pts = [(p0[0] + n[0], p0[1] + n[1]), (p0[0] - n[0], p0[1] - n[1]), (p1[0] - n[0], p1[1] - n[1]), (p1[0] + n[0], p1[1] + n[1])]
-        add("Truss_Strut", tim_d, prism(FA, at([(s * a, b) for a, b in pts]), -0.58, -0.35))
+        add("Truss_Strut", tim_d, prism(FA, at([(s * a, b) for a, b in pts]), -0.55, -0.30))
     # the round window: a white surround, four panes of warm light behind a cross
-    add("Truss_Ring", trim_l, chamfer(ring(FA, at(kit.ngon(0.0, WZ, 1.26, 24)), at(kit.ngon(0.0, WZ, 0.96, 24)), -0.56, -0.30), width=0.03))
-    add("Truss_Pane", kit.flat(GLOW, 0.7), lathe(FA, x, WZ, [(1.02, -0.56), (1.02, -0.44)], sides=24))
+    add("Truss_Ring", trim_l, chamfer(ring(FA, at(kit.ngon(0.0, WZ, 1.26, 24)), at(kit.ngon(0.0, WZ, 0.96, 24)), -0.50, -0.22), width=0.03))
+    add("Truss_Pane", kit.flat(WARM, 0.7), lathe(FA, x, WZ, [(1.02, -0.45), (1.02, -0.34)], sides=24))
     b, r = 0.075, 1.0
     cross = [(-b, -r), (b, -r), (b, -b), (r, -b), (r, b), (b, b), (b, r), (-b, r), (-b, b), (-r, b), (-r, -b), (-b, -b)]
-    add("Truss_Bars", trim_l, prism(FA, at([(a, WZ + q) for a, q in cross]), -0.50, -0.37))
+    add("Truss_Bars", trim_l, prism(FA, at([(a, WZ + q) for a, q in cross]), -0.55, -0.28))
 
 
 # --------------------------------------------------------------------------- the chimney
 def chimney(c):
     add, x = c.add, CX
-    stone, stone_l, stone_d = tn(STONE, 0, 9, 0.30, 0.58), tn(STONE, 0, 9, 0.46, 0.72), tn(STONE, 0, 9, 0.12, 0.36)
+    stone, stone_l, stone_d = tn(STONE, 0, 9, 0.24, 0.52), tn(STONE, 0, 9, 0.42, 0.66), tn(STONE, 0, 9, 0.10, 0.32)
     add("Chim_Stack", stone, box(x - 1.60, x + 1.60, -1.20, 1.20, 0.0, 7.80, e=0.07))
     # proud stones: whole blocks of the painted courses (course k is 0.78 tall; odd courses have a block in the middle of each face)
     proud = [(-0.75, 0.75, -1.275, -1.0, 3), (0.05, 1.52, -1.275, -1.0, 6), (-1.52, -0.05, -1.275, -1.0, 8),
@@ -210,7 +212,7 @@ def blocks(p, mask, z0, course, lx, ly, ox, joint=0.05, seed=1, depth=0.72):
     p.colour[mask] = np.clip(jp.mix(col, JOINT, (groove * depth)[:, None]), 0, 1)
 
 
-def shingles(p, mask, rh=0.56, w=0.74):
+def shingles(p, mask, rh=0.62, w=0.90):
     """Fish-scale shingles in paint: each row laps the one below with a round foot and a soft shadow."""
     P = p.P[mask]
     xx, z = P[:, 0] - TX, P[:, 2]
@@ -224,10 +226,10 @@ def shingles(p, mask, rh=0.56, w=0.74):
     jj = np.where(below, np.floor(xx / w + 0.5 * ((r - 1) % 2)), j)
     rr = np.where(below, r - 1, r)
     t = np.modf(np.abs(np.sin(rr * 31.7 + jj * 57.3) * 4375.85))[0]
-    col = p.colour[mask] * (0.94 + 0.10 * t)[:, None]
-    shadow = np.where(below, 1.0 - jp.smooth(0.0, 0.11, -d), 0.0)          # cast on the row beneath, under each foot
-    lip = np.where(below, 0.0, 1.0 - jp.smooth(0.0, 0.045, d))
-    col = jp.mix(col, np.array([0.56, 0.45, 0.33]), (0.55 * shadow)[:, None])
+    col = p.colour[mask] * (0.94 + 0.10 * t)[:, None] * np.where(rr % 3 == 0, 0.93, 1.0)[:, None]      # every third row a shade deeper
+    shadow = np.where(below, 1.0 - jp.smooth(0.0, 0.17, -d), 0.0)          # cast on the row beneath, under each foot
+    lip = np.where(below, 0.0, 1.0 - jp.smooth(0.0, 0.07, d))
+    col = jp.mix(col, np.array([0.52, 0.41, 0.30]), (0.62 * shadow)[:, None])
     col = 1.0 - (1.0 - col) * (1.0 - 0.35 * lip[:, None])
     p.colour[mask] = np.clip(col, 0, 1)
 

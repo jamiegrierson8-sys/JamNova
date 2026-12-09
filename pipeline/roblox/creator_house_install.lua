@@ -37,7 +37,8 @@ return function(json, batch, at)
 			if m.role == "neon" then
 				part.Material = Enum.Material.Neon
 				part.TextureID = ""
-				part.Color = Color3.new(m.colour[1], m.colour[2], m.colour[3])
+				local k = math.max(m.colour[1], m.colour[2], m.colour[3]) > 1 and 255 or 1      -- modules write 0..255
+				part.Color = Color3.new(m.colour[1] / k, m.colour[2] / k, m.colour[3] / k)
 				part.CanCollide = false
 			end
 			if m.transparency then part.Transparency = m.transparency end

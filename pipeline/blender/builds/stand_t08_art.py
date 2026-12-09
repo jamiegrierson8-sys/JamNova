@@ -44,8 +44,8 @@ def gauge(size=320):
 
 if __name__ == "__main__":
     A.begin("stands", "camera-stand-08-v1")
-    A.atlas({"X0": ((104, 64, 16), (244, 194, 82)),        # BRASS    polished: rods, gears, bands, cradle
-             "X1": ((66, 42, 14), (190, 138, 54)),         # CAST     cast brass, deeper: the claw feet, the bracket
+    A.atlas({"X0": ((84, 48, 12), (232, 172, 64)),         # BRASS    polished: rods, gears, bands, cradle
+             "X1": ((50, 30, 12), (160, 108, 42)),         # CAST     cast brass, deeper: the claw feet, the bracket
              "X2": ((92, 38, 18), (228, 126, 66)),         # COPPER   the steam pipe (the camera's copper)
              "X3": ((26, 15, 10), (92, 52, 30)),           # WALNUT   the plinth, the crank's grip
              "X4": ((186, 164, 124), (246, 234, 200)),     # FACE     the gauge's cream face
