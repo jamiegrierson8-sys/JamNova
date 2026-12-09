@@ -24,6 +24,10 @@ An asset is one module `builds/<name>.py` and its art script `builds/<name>_art.
                                         # about the hinge, or moved by `shift`), so what the closed door hides is
                                         # kept, lit and painted; it is EXPORTED closed, where the script drew it.
                                         # `glass=True` on an entry makes it see-through (a door's window).
+                                        # An entry with `place=(x, y, z)` and no hinge is a MODULE of a set (a
+                                        # counter unit, a pan of a pan set): drawn where it is to be painted, it
+                                        # leaves as its own mesh and becomes its own Model in Roblox, whose pivot
+                                        # is `place`. A moving part of a module names it: `of="Sink"`.
     ATTACH = {"Camera": dict(at=(x, y, z), yaw=0.0, note="...")}      # written to the manifest
     TEXTURE, PAINT = 1024, 2048         # the written and the painted size
     GLOW = True                         # also write <slug>-glow.png from the lit texels (or from p.glow)
@@ -274,6 +278,13 @@ def finish(mod, size=None, out=None, samples=32):
         soft.glow_mask(p, lit(p) if glow is None else glow, folder(mod), mod.SLUG, out=out)
     _home(p, posed)
     made = p.finish(folder(mod), mod.SLUG, out=out, split=_split(mod, p.names), collection=f"JamNova_{mod.SLUG}-final")
+    for ob in list(made):                                   # a moving part's mesh takes its label's name, even where a source part had it
+        base, _, tail = ob.name.rpartition(".")
+        if base and tail.isdigit():
+            other = bpy.data.objects.get(base)
+            if other is not None and other is not ob:
+                other.name = base + "_src"
+            ob.name = base
     bpy.context.view_layer.update()
     knife = getattr(mod, "CUT", None)
     if knife is not None:                                   # a cuttable: the pieces shade as the whole does
@@ -326,8 +337,10 @@ def manifest(mod):
             entry["role"], entry["transparency"] = "glass", getattr(mod, "GLASS", 0.5)
         elif label in _moving(mod):
             e = _moving(mod)[label]
-            entry["role"] = "moving"
-            for k in ("at", "axis", "range", "shift", "note"):
+            entry["role"] = "module" if "place" in e else "moving"       # a module of a set: placed on its own (`place` is its placement point)
+            if "place" in e:
+                entry["place"] = list(e["place"])
+            for k in ("at", "axis", "range", "note", "of"):               # (`shift` is only the pose a part is painted in)
                 if k in e:
                     entry["hinge" if k == "at" else k] = list(e[k]) if isinstance(e[k], (tuple, list)) else e[k]
             if e.get("glass"):
