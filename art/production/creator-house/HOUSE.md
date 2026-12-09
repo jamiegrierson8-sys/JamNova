@@ -32,7 +32,8 @@ and roughness maps, flat normal map), which removes the plastic glare on large s
 
 - Flat ceilings in every room (they hide the attic and let a porch roof run into the main roof
   without showing inside); roof and ceilings in their own group so a game can hide them.
-- The front of the house faces -Z; kitchen at -X, vlogging room at +X.
+- The front of the house faces -Z; seen from the front the kitchen is on the left, which is +X (a viewer looking
+  along +Z has -X on their right); the vlogging room is at -X.
 - An asset's (x, y, z) is (-x, z, y) in its Roblox Model, and a module's outside (-Y) is the
   Model's -Z: place a module with `CFrame.lookAt(point, point + outward)`.
 - Not purple: cream siding, white trim, honey timber, grey stone, coral door, slate-blue roof.
@@ -57,11 +58,11 @@ The first uploads of floor-oak, floor-birch and deck above are the long-board ve
 
 ## Kitchen and room layout (Roblox studs, house origin = middle of the recording room floor)
 
-Kitchen inside X -61..-21, Z -17..17; appliances stand with their backs to the back wall (Z 17).
+Kitchen inside X 21..61, Z -17..17 (distances below are from the house's middle); appliances stand with their backs to the back wall (Z 17).
 From the outer corner along the back wall: Corner (2.6), Straight, Sink (a window above it),
-Prep, the oven slot, Drawers, End (1.3), a gap, the fridge slot (4 wide, near X -32). Along the
+Prep, the oven slot, Drawers, End (1.3), a gap, the fridge slot (4 wide, 32 from the middle). Along the
 outer wall from the corner towards the front: Straight, Drawers, End. Island in the middle of
-the room. The doorway to the recording room is in the X -21 wall at Z -4..4.
+the room. The doorway to the recording room is in the wall 21 from the middle, at Z -4..4.
 Recording room: desk against the back wall, chair in front of it, a camera stand facing it.
 Vlogging room: backdrop on the outer wall, a camera stand facing it.
 

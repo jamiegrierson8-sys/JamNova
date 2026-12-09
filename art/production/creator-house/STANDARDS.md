@@ -122,14 +122,14 @@ One house in three stages. Assembled in Roblox by `pipeline/roblox/creator_house
 tiling painted textures (floors, walls, roof slopes) and a kit of painted meshes for everything
 with shape (windows, doors, porch, chimney). Sizes below are in Roblox studs; the house's origin
 is the middle of the recording room's floor at ground level; **its front (the entrance) faces
--Z**, so the kitchen wing (the player's left, seen from the front) is at **-X** and the vlogging
-wing at **+X**.
+-Z**, so the kitchen wing (the viewer's left, seen from the front) is at **+X** and the vlogging
+wing at **-X**.
 
 | | |
 |---|---|
 | Floor level | 1.0 above the ground (a stone plinth course; the porch steps climb it) |
 | Recording room (stage 1) | inside 40 x 36: X -20..20, Z -18..18; walls 14 high (to Y 15); front door at X 0 |
-| Kitchen (stage 2), vlogging room (stage 3) | inside 40 x 34: X -61..-21 and 21..61, Z -17..17; walls 12 high (to Y 13) |
+| Kitchen (stage 2), vlogging room (stage 3) | inside 40 x 34: X 21..61 (kitchen) and -61..-21 (vlogging room), Z -17..17; walls 12 high (to Y 13) |
 | Walls | 1 thick; the wings share the recording room's side walls (X -21..-20 and 20..21) |
 | Roofs | slope 1 in 2; ridges along X; recording room ridge at Y 24.5, wings at 22: each wing's roof dies into the taller gable wall, no valleys |
 | Porch | a gabled bay over the entrance, 16 wide, 6 deep, on timber posts; deck at floor level; slope 3 in 4 |

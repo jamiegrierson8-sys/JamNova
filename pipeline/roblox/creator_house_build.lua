@@ -9,7 +9,7 @@ Creator house builder (C77). Kept in the place as ModuleScript `ServerStorage.Cr
 
 Sizes, groups and module interfaces: art/production/creator-house/STANDARDS.md (House) and HOUSE.md.
 The house's origin is the middle of the recording room's floor at ground level; its front faces -Z;
-the kitchen is at -X and the vlogging room at +X. Big plain Parts carry tiling painted textures; the
+seen from the front the kitchen is on the left, which is +X, and the vlogging room on the right, -X. Big plain Parts carry tiling painted textures; the
 kit's painted meshes (windows, doors, porch) are cloned into the openings. Every group is built once;
 a stage is a set of groups, and the groups a stage does not use are parked in ServerStorage.
 ]]
@@ -17,12 +17,12 @@ a stage is a set of groups, and the groups a stage does not use are parked in Se
 local House = {}
 
 local TEX = {
-	siding = { id = "rbxassetid://109006536188581", u = 4, v = 4, tint = Color3.fromRGB(222, 222, 230) },
+	siding = { id = "rbxassetid://109006536188581", u = 4, v = 4, tint = Color3.fromRGB(212, 210, 214) },
 	stone = { id = "rbxassetid://137695010621667", u = 4, v = 4 },
 	shingles = { id = "rbxassetid://106353623623636", u = 4, v = 4, tint = Color3.fromRGB(205, 210, 225) },
-	oak = { id = "rbxassetid://117962822888812", u = 8, v = 4, tint = Color3.fromRGB(196, 210, 238) },
+	oak = { id = "rbxassetid://117962822888812", u = 8, v = 4, tint = Color3.fromRGB(172, 192, 232) },
 	birch = { id = "rbxassetid://135594112279009", u = 8, v = 4, tint = Color3.fromRGB(214, 220, 240) },
-	deck = { id = "rbxassetid://72912002280376", u = 8, v = 4, tint = Color3.fromRGB(190, 204, 232) },
+	deck = { id = "rbxassetid://72912002280376", u = 8, v = 4, tint = Color3.fromRGB(172, 190, 226) },
 	tiles = { id = "rbxassetid://93313481235537", u = 4, v = 4, tint = Color3.fromRGB(226, 226, 232) },
 	plaster = { id = "rbxassetid://89816078049653", u = 8, v = 8 },
 	carpet = { id = "rbxassetid://105369647325732", u = 4, v = 4 },
@@ -350,9 +350,9 @@ end
 
 -- ---------------------------------------------------------------- the recording room's side walls (two versions each)
 
--- side = -1 (left, the kitchen side) or +1 (right, the vlogging side)
+-- side = +1 (the viewer's left from the front: the kitchen side) or -1 (the vlogging side)
 function Builder:sideWall(house, side)
-	local name = (side < 0 and "SideLeft" or "SideRight") .. "_Wall"
+	local name = (side > 0 and "SideLeft" or "SideRight") .. "_Wall"
 	local g = folder(house, name)
 	local out = V(side, 0, 0)
 	local x0, x1 = math.min(20 * side, 21 * side), math.max(20 * side, 21 * side)
@@ -369,10 +369,10 @@ function Builder:sideWall(house, side)
 end
 
 function Builder:sideDoorway(house, side)
-	local name = (side < 0 and "SideLeft" or "SideRight") .. "_Doorway"
+	local name = (side > 0 and "SideLeft" or "SideRight") .. "_Doorway"
 	local g = folder(house, name)
 	local out = V(side, 0, 0)
-	local wing = side < 0 and COL.kitchen or COL.vlog
+	local wing = side > 0 and COL.kitchen or COL.vlog
 	local x0, x1 = math.min(20 * side, 21 * side), math.max(20 * side, 21 * side)
 	-- up to the wing's ceiling the far face is the wing's own wall; above it, outside wall again
 	self:wall(g, "Wall", "z", -18, 18, x0, x1, 0, 13, { { at = 0, w = 8, y = FLOOR, h = 10 } },
@@ -386,10 +386,10 @@ function Builder:sideDoorway(house, side)
 	return g
 end
 
--- ---------------------------------------------------------------- a wing (kitchen at -X, vlogging room at +X)
+-- ---------------------------------------------------------------- a wing (kitchen at +X, vlogging room at -X)
 
 function Builder:wing(house, side)
-	local kitchen = side < 0
+	local kitchen = side > 0
 	local g = folder(house, kitchen and "Kitchen" or "Vlog")
 	local shell, roof = folder(g, "Shell"), folder(g, "Roof")
 	local TOP = 13
@@ -453,29 +453,30 @@ function Builder:wing(house, side)
 	end
 
 	if kitchen then
-		-- the kitchen's slots: backs to the back wall (inside face Z 17), fronts to the room
-		local back = function(x) return facing(V(x, FLOOR, 17), NZ) end
-		self:place(g, "Counter_Corner", back(-61), "the wall corner itself")
-		self:place(g, "Counter_Straight", back(-56.4))
-		self:place(g, "Counter_Sink", back(-52.4), "under the window")
-		self:place(g, "Counter_Prep", back(-48.4))
-		self:place(g, "Oven", back(-44.4), "oven slot, 4.0 wide")
-		self:place(g, "Counter_Drawers", back(-40.4))
-		self:place(g, "Counter_End", back(-37.75))
-		self:place(g, "Fridge", back(-32), "fridge slot, 4.0 wide; its doors need 3.5 clear in front")
-		-- the short leg of the L, along the end wall (inside face X -61), fronts to the room (+X)
-		local leg = function(z) return facing(V(-61, FLOOR, z), PX) end
+		-- the kitchen's slots: backs to the back wall (inside face Z 17), fronts to the room. The L starts in the
+		-- far back corner and runs along the back wall towards the recording room.
+		local back = function(d) return facing(V(X(d), FLOOR, 17), NZ) end
+		self:place(g, "Counter_Corner", back(61), "the wall corner itself")
+		self:place(g, "Counter_Straight", back(56.4))
+		self:place(g, "Counter_Sink", back(52.4), "under the window")
+		self:place(g, "Counter_Prep", back(48.4))
+		self:place(g, "Oven", back(44.4), "oven slot, 4.0 wide")
+		self:place(g, "Counter_Drawers", back(40.4))
+		self:place(g, "Counter_End", back(37.75))
+		self:place(g, "Fridge", back(32), "fridge slot, 4.0 wide; its doors need 3.5 clear in front")
+		-- the short leg of the L, along the end wall (inside face at 61), fronts to the room
+		local leg = function(z) return facing(V(X(61), FLOOR, z), -out) end
 		self:place(g, "Counter_Straight2", leg(12.4))
 		self:place(g, "Counter_Drawers2", leg(8.4))
 		self:place(g, "Counter_End2", leg(5.75))
-		self:place(g, "Island", facing(V(-44, FLOOR, 1), NZ), "island, 8.0 x 3.6, long side along X")
-		self:place(g, "CameraStand", facing(V(-31, FLOOR, -9), (V(-44, 0, 1) - V(-31, 0, -9)).Unit) * CFrame.Angles(0, -math.pi / 2, 0),
+		self:place(g, "Island", facing(V(X(44), FLOOR, 1), NZ), "island, 8.0 x 3.6, long side along X")
+		self:place(g, "CameraStand", facing(V(X(31), FLOOR, -9), (V(X(44), 0, 1) - V(X(31), 0, -9)).Unit) * CFrame.Angles(0, -math.pi / 2, 0),
 			"camera stand: the camera looks at the island")
 	else
-		self:place(g, "Backdrop", facing(V(41, FLOOR, 17), NZ), "backdrop against the back wall")
-		self:place(g, "Sofa", facing(V(41, FLOOR, 9), NZ))
-		self:place(g, "CameraStand", facing(V(41, FLOOR, -4), PZ) * CFrame.Angles(0, -math.pi / 2, 0), "camera stand: the camera looks at the backdrop")
-		self:place(g, "Table", facing(V(52, FLOOR, -8), NZ))
+		self:place(g, "Backdrop", facing(V(X(41), FLOOR, 17), NZ), "backdrop against the back wall")
+		self:place(g, "Sofa", facing(V(X(41), FLOOR, 9), NZ))
+		self:place(g, "CameraStand", facing(V(X(41), FLOOR, -4), PZ) * CFrame.Angles(0, -math.pi / 2, 0), "camera stand: the camera looks at the backdrop")
+		self:place(g, "Table", facing(V(X(52), FLOOR, -8), NZ))
 	end
 	return g
 end
