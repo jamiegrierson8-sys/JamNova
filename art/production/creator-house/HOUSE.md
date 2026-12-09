@@ -97,12 +97,13 @@ Vlogging room: backdrop on the outer wall, a camera stand facing it.
 - `ServerStorage.CreatorHouseTools.RebuildShow` (place only): `require(RebuildShow:Clone())({t1, t2, t3})` rebuilds
   the three show houses at Z -200, -300, -400 and furnishes stage n with tier tn. It is run after any change to the
   builder or the furnisher.
-- The copies of `Install` and `House` in the place are the repo files byte for byte; `Furnish` in the place lacks
-  the repo file's header comment and is otherwise the same.
+- From tier 5 up `Furnish` gives the kitchen its own walls and floor (the `FINISH` table in the furnisher: wall
+  colour, floor texture, floor tint); tiers 1 to 4 keep the builder's yellow walls and mint tiles. The finishes for
+  tiers 5 to 10 were chosen before their kitchens existed and are to be judged with them.
+- The copies of `Install`, `House` and `Furnish` in the place are the repo files byte for byte.
 
 ## Not yet done
 
-A garden and planting; re-upload of the long-board floor textures; denser textures for the two kits; room finishes
-that follow the kitchen tier (the yellow walls and mint tiles suit the early tiers; a `finish` option on
-`House.build` would let a luxury or cosmic kitchen bring its own walls and floor); a rug and second seating group
+A garden and planting; re-upload of the long-board floor textures; denser textures for the two kits; a neutral (grey) tile texture, so
+dark and coloured kitchen floors do not inherit the mint of the tile picture; a rug and second seating group
 for the vlogging room and a dining table for the kitchen, to fill the front halves of those rooms.

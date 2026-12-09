@@ -27,10 +27,41 @@ return function(house, tier)
 	local counters = from("Counters", "counter-tier-" .. t .. "-v1")
 	local island = from("Counters", "island-tier-" .. t .. "-v1")
 	local furnishings = root:FindFirstChild("Furnishings")
+	-- the kitchen's own walls and floor follow its tier from tier 5 up: {wall, floor texture, floor tint}
+	local RGB = Color3.fromRGB
+	local FINISH = {
+		[5] = { RGB(226, 216, 198), "oak", RGB(196, 176, 150) },      -- creator: warm white, oak boards
+		[6] = { RGB(214, 218, 220), "tiles", RGB(186, 190, 198) },    -- chef: cool white, grey tiles
+		[7] = { RGB(222, 210, 186), "oak", RGB(150, 128, 104) },      -- artisan: cream, dark boards
+		[8] = { RGB(176, 166, 152), "tiles", RGB(84, 82, 88) },       -- luxury: greige, dark tiles
+		[9] = { RGB(214, 224, 232), "tiles", RGB(226, 232, 240) },    -- laboratory: ice white, pale tiles
+		[10] = { RGB(52, 58, 112), "tiles", RGB(70, 74, 110) },       -- cosmic: night blue
+	}
+	local House = require(game.ServerStorage.CreatorHouseTools.House:Clone())
+	local function finish(group)
+		local look = FINISH[tier] or { House.COL.kitchen, "tiles", House.TEX.tiles.tint }
+		local was                                                   -- the walls' colour now: the front wall's plaster
+		for _, d in ipairs(group:GetDescendants()) do
+			if d:IsA("Texture") and d.Texture == House.TEX.plaster.id and d.Parent.Name:match("^Front_%d") then was = d.Color3 end
+		end
+		local door = house:FindFirstChild("SideLeft_Doorway")
+		for _, where in ipairs({ group, door }) do
+			for _, d in ipairs(was and where:GetDescendants() or {}) do
+				if d:IsA("Texture") and d.Texture == House.TEX.plaster.id and d.Color3 == was then d.Color3 = look[1] end
+			end
+		end
+		local floor = group:FindFirstChild("Floor", true)
+		local skin = floor and floor:FindFirstChildWhichIsA("Texture")
+		if skin then
+			local tex = House.TEX[look[2]]
+			skin.Texture, skin.StudsPerTileU, skin.StudsPerTileV, skin.Color3 = tex.id, tex.u, tex.v, look[3]
+		end
+	end
 	local placed = {}
 	for _, group in ipairs(house:GetChildren()) do
 		local places = group:FindFirstChild("Places")
 		if places then
+			if group.Name == "Kitchen" then finish(group) end
 			local old = group:FindFirstChild("Furnishings")
 			if old then old:Destroy() end
 			local F = Instance.new("Folder")
