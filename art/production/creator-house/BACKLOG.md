@@ -29,6 +29,25 @@ wrong. **Read this first when resuming.** Then `STANDARDS.md` (sizes and interfa
 | Baking, Real or Cake, extra studio equipment | todo (second priority) |
 | Catalogue, independent backup, final report | todo |
 
+**In flight (builders started 2026-12-09 evening; a file on disk from one of these is a DRAFT until its builder has
+reported and the lead has looked at it):**
+
+| Builder | Files (in `pipeline/blender/builds/`) | Brief in one line |
+|---|---|---|
+| Kitchen tier 2 "Rental" | `oven_t02`, `fridge_t02`, `counter_t02`, `island_t02` (+`_art`) | four assets to tier 1's interfaces |
+| Kitchen tier 3 "Retro diner" | `oven_t03`, `fridge_t03`, `counter_t03`, `island_t03` | the same |
+| Kitchen tier 4 "Scandi" | `oven_t04`, `fridge_t04`, `counter_t04`, `island_t04` | the same |
+| Foods A | `food_banana`, `food_tomato`, `food_pear`, `food_carrot` | intact + five pieces each, the apple's interface |
+| Foods B | `food_cucumber`, `food_orange`, `food_watermelon`, `food_potato`, `food_strawberry` | the same |
+| Recording-room furnishings | `room_rec_floor` (ROOMA), `room_rec_wall` (ROOMB) | rug, bookcase, bed, bedside table, floor lamp, plant; foam panels, shelf with awards, posters, pinboard, curtains |
+| Vlogging-room furnishings | `room_vlog_floor` (ROOMC), `room_vlog_wall` (ROOMD) | backdrop, sofa, table, ring light, softbox, display plinth, parcels, microphone; LED sign, panels, shelf, wall art, plant |
+| Kitchenware A | `kitchenware_tools` (KWAREA) | board, knife, bowl, whisk, spatula, spoon, rolling pin, pans, lid, tray, tin, jug, scales |
+| Kitchenware B | `kitchenware_table` (KWAREB) | plates, dish, mug, cup, glass, containers, stand mixer + bowl, blender + jug, toaster or kettle |
+
+Next after these report: look at each, batch, upload, install, stand in the houses (extend `Furnish` for the
+furnishing sets: wall pieces need positions on the walls), save the place, regenerate the catalogue, back up; then
+kitchen tiers 5–10 (one builder a tier, the same brief with the design from the kitchen table below).
+
 Known weaknesses to put right or report:
 - The house is roomy and bare: rooms are 40 x 36/34 studs and hold only a tier's equipment. Furnishings are the cure.
 - House kit textures are thin (18 and 29 texels a stud typical): a 1024 texture over a whole kit. Fine at a house's
