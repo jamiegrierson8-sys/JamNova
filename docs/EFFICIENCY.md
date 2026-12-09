@@ -168,10 +168,8 @@ the work itself, and are left as they were.
    minutes each on one core, so a collection cannot finish sooner than its slowest asset.
    Approved scripts are not touched; new assets can be profiled the same way
    (`cProfile` under background Blender).
-4. **UV packing.** `uv.pack_islands(shape_method="CONCAVE")` is 97% of the paint test (236 s
-   of the suite's 266 s) and a large share of every painted build. A cache of packed UVs keyed
-   on the mesh would remove it from rebuilds of an unchanged mesh. It belongs in a shared
-   module, so it needs its own reproducibility tests and the user's agreement first.
+4. **UV packing** is now cached (C80; section 7). What remains is the asset's own painting,
+   which no cache touches.
 5. **Unmeasured until used:** the publisher agent (needs an upload the user allows) and a
    second A/B builder on a different family. `bin/jamnova cost` measures both after the next
    production.
@@ -181,18 +179,62 @@ the work itself, and are left as they were.
 
 ## 6. Where things are
 
-- Branch `experiment/production-efficiency`: cut from the creator house's checkpoint
-  `cf9d1c3` (which already held the Fable framework and toolkit), with
-  `experiment/opus-production` merged in (Opus chairs v3 and v4, its handover archived) and
-  later `experiment/creator-house` up to `a34dd07` (kitchen tiers 5–10, baking sets). It
-  contains `main`, `experiment/framework-and-toolkit`, `record-pc-tiers-verdict` and
-  `desk-v2-baseline`; nothing was merged into `main`, and every source branch is as it was.
-  Git-ignored assets were copied in (APFS clones, then newer files from the creator house);
-  the creator house's kitchen drafts as they stood when cut off are kept as a patch in
-  `art/production/creator-house/wip/`.
+- Branch `experiment/production-efficiency`, rebuilt on 2026-12-09 on the pushed
+  `experiment/creator-house` (`0bbde65`, the finished creator house, C79). The creator house's
+  history had been rewritten before its push to take the Roblox account's user id and home-folder
+  paths out of every commit. This branch was rebuilt on that clean history so that it carries
+  neither:
+  - the Opus experiment as one commit, its handover archived with paths written as `$JAMNOVA`;
+  - then the efficiency commits, the unwrap cache, and the Opus and C80 documents.
+
+  The earlier, unscrubbed history is kept locally only, as
+  `backup/production-efficiency-before-scrub` (never to be pushed). The branch contains `main`,
+  `experiment/framework-and-toolkit`, `record-pc-tiers-verdict` and `desk-v2-baseline`. Nothing
+  was merged into `main`; `experiment/opus-production` and every other source branch are as they
+  were. Git-ignored assets were copied in (APFS clones, then the creator house's final files,
+  newer winning). The creator house's backups are in `$JAMNOVA/backups/2026-12-09-creator-house-*`
+  (milestone 4 is its final state), and this branch's baseline backup sits beside them. The
+  kitchen drafts as they stood when cut off are kept as a patch in
+  `art/production/creator-house/wip/`, superseded by the finished tiers.
 - Tools: `pipeline/tools/` (`jn_build.py`, `context_pack.py`, `session_cost.py`) through
   `bin/jamnova build|context|cost`; tests in `pipeline/tools/tests`, part of
   `pipeline/blender/tests/run.py`.
 - Agents: `.claude/agents/asset-builder.md`, `.claude/agents/roblox-publisher.md`.
 - How to run a production: `art/PRODUCTION.md`. The A/B builder's two scripts:
   `art/archive/benchmarks/2026-12-09-fresh-builder/`.
+
+## 7. Unwrap cache (C80, measured)
+
+`jamnova_paint` keeps packed UVs on disk, keyed on everything they depend on (`art/TOOLKIT.md`,
+"Building and the production tools"). Developing it turned up a fact worth knowing: a join gives
+vertices in a stable order but not always faces and corners, so the key and the stored UVs use a
+canonical face order (each face's vertex cycle). The finished texture and GLB never depended on
+that order.
+
+| Check | Result |
+|---|---|
+| `tests/test_uvcache.py`: off, empty and filled cache, each paint in a fresh Blender | every corner's UV, UV report, culled faces, texture and GLB identical; the filled run served from the cache; 27 of 27 checks |
+| Invalidation | a vertex moved 0.0001, another margin, another angle, a hidden face, weights, a moved part: each a new key; unreadable or mismatched entries are misses |
+| The ten approved chairs, rebuilt cold (filling the cache) and warm, `--verify` against the creator-house exports | 40 of 40 files byte-identical |
+| Wall-clock, ten chairs, four at once | cold 473 s, warm 435 s (−8%); per chair −5% to −35% (tier 1 34 → 28 s, tier 3 46 → 32 s, tier 5 62 → 59 s, tier 8 51 → 33 s) |
+
+The saving on these chairs is modest because their builds are bound by their own painting (tiers
+7 and 10, about 6 minutes each, are unchanged). The cache pays most where packing dominates: the
+paint test (97% packing) and large rebuilds of unchanged meshes. The regression tests run with
+the cache off, so they always unwrap and pack for real.
+
+## 8. Models from here on (C80)
+
+Opus 5.5 is now the primary production model for the lead and the builders; only the routine
+`roblox-publisher` runs on Sonnet. Every cost above was measured on Fable 5.2. Opus's token
+prices are half of Fable's, so the next production should cost less per token for that reason
+alone. That is a model difference, not a framework one, and should be kept apart when the next
+run is measured with `bin/jamnova cost`.
+
+## 9. Final validation of this baseline (measured)
+
+On the final branch, `JAMNOVA_STORED=$JAMNOVA python3 pipeline/blender/tests/run.py`: 9 of 9 test
+files pass (bake 73, inspect 38, organic 73, paint 56, reproduce 11, session 114, surface 154,
+uvcache 27 checks, and the tools tests), 6 min 15 s. No test was removed. The ten approved chairs
+rebuild byte-identical to the creator-house exports with the cache cold and warm (40 of 40
+files). No approved asset's script, texture, scene or export was changed.
