@@ -147,7 +147,8 @@ class Context(unittest.TestCase):
         if not os.path.exists(os.path.join(context_pack.BUILDS, "props_v1.py")):
             self.skipTest("props_v1 not in this checkout")
         text = context_pack.pack("chairs")
-        for want in ("## The asset contract", "`box(", "class `Painter`", "### Chairs", "chair_t01"):
+        for want in ("## The asset contract", "`box(", "class `Painter`", "### Chairs", "chair_t01",
+                     ".add(", "from Thing", "`kit.loft(", "`v1.rod("):     # inherited methods, helpers the examples call
             self.assertIn(want, text)
         self.assertLess(len(text), 40_000)                       # a map, not the modules again
 

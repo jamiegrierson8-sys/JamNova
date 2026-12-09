@@ -155,6 +155,7 @@ def card(rel: str, label: str, only=None) -> list[str]:
             for m in n.body:
                 if isinstance(m, ast.FunctionDef) and (not m.name.startswith("_") or m.name == "__init__"):
                     out.append(f"    - `.{sig(m)}`" + (f": {first(m)}" if first(m) else ""))
+            out += inherited(n, {m.name for m in n.body if isinstance(m, ast.FunctionDef)})
     return out
 
 
@@ -174,6 +175,59 @@ def standards(family: str) -> list[str]:
         if any(p.startswith(w) for w in want):
             out += ["", "### " + p.strip()]
     return out
+
+
+def module_file(alias: str):
+    """The file of a module props_v1 makes available under `alias` (as `H.v1`, `kit`, ...)."""
+    hit = find_def(alias, os.path.join(BUILDS, "props_v1.py"))
+    if hit and isinstance(hit[1], ast.Constant) and str(hit[1].value).startswith("module "):
+        for d in (BUILDS, LIB):
+            q = os.path.join(d, str(hit[1].value)[7:].split(".")[0] + ".py")
+            if os.path.exists(q):
+                return q
+    return None
+
+
+def inherited(cls: ast.ClassDef, own: set) -> list[str]:
+    """Public methods a props_v1 class gets from its bases (Asset from v1.Thing), not overridden."""
+    out = []
+    for b in cls.bases:
+        if isinstance(b, ast.Attribute) and isinstance(b.value, ast.Name):
+            q = module_file(b.value.id)
+            hit = find_def(b.attr, q) if q else None
+            if hit and isinstance(hit[1], ast.ClassDef):
+                for m in hit[1].body:
+                    if isinstance(m, ast.FunctionDef) and not m.name.startswith("_") and m.name not in own:
+                        d = (ast.get_docstring(m) or "").strip().split("\n")[0][:150]
+                        out.append(f"    - `.{m.name}({ast.unparse(m.args)})` from {b.attr}, "
+                                   f"{os.path.basename(hit[0])} L{m.lineno}" + (f": {d}" if d else ""))
+    return out
+
+
+CARDED = {"H", "soft", "cut", "jp", "A", "np", "math", "bpy", "sys", "os", "self"}
+
+
+def used_by_examples(family: str) -> list[str]:
+    """Helpers the family's worked examples call through other module names (`v1.rod`, `kit.loft`):
+    the card above does not list those modules whole, so list what the examples actually use."""
+    seen = {}
+    for name, _ in EXAMPLES.get(family, []):
+        path = os.path.join(BUILDS, name + ".py")
+        if not os.path.exists(path):
+            continue
+        for n in ast.walk(ast.parse(open(path, encoding="utf-8").read())):
+            if (isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and isinstance(n.func.value, ast.Name)
+                    and n.func.value.id not in CARDED):
+                seen.setdefault((n.func.value.id, n.func.attr), None)
+    out = []
+    for alias, attr in sorted(seen):
+        q = module_file(alias)
+        hit = find_def(attr, q) if q else None
+        if hit and isinstance(hit[1], ast.FunctionDef):
+            d = (ast.get_docstring(hit[1]) or "").strip().split("\n")[0][:150]
+            out.append(f"- `{alias}.{attr}({ast.unparse(hit[1].args)})` {os.path.relpath(hit[0], ROOT)} L{hit[1].lineno}"
+                       + (f": {d}" if d else ""))
+    return (["### other helpers the worked examples call (import them as the example does)"] + out) if out else []
 
 
 def outline(name: str) -> list[str]:
@@ -211,6 +265,7 @@ def pack(target: str) -> str:
     lines += ["## API card", ""]
     for rel, label, only in API:
         lines += card(rel, label, only) + [""]
+    lines += used_by_examples(family) + [""]
     lines += standards(family) + [""]
     ex = EXAMPLES.get(family, [])
     if ex or module:
