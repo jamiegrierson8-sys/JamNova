@@ -29,8 +29,8 @@ FAMILY, SLUG, PREFIX, HEIGHT = "chairs", "chair-tier-10-v1", "CHAIR10", 8.5
 LAVA, HOT, OBSIDIAN, BASALT, CRUST, ASH, EMBER = (H.X[i] for i in range(7))
 NEON = {"A": (255, 106, 16), "B": (255, 214, 110)}
 STEP = 0.016
-# one texture covers a throne eight studs tall: what is hidden or barely seen (the columns' faces inside the cracks, undersides) gets little of it
-WEIGHTS = {"Cushion*": 1.5, "Welt": 0.7, "Columns": 1.0, "ColumnsIn": 0.2, "Stubs": 0.7, "Spires": 0.7, "Block": 1.0, "BlockTop": 0.3, "Arms": 1.0, "Plinth": 0.6, "PlinthUnder": 0.1, "Talons": 0.6, "Rim": 0.4, "Neon*": 0.15}
+# one texture covers a throne eight studs tall: what is hidden or barely seen (undersides, the seat block's top) gets little of it
+WEIGHTS = {"Cushion*": 1.5, "Welt": 0.7, "Columns": 1.0, "Stubs": 0.7, "Spires": 0.7, "Block": 1.0, "BlockTop": 0.3, "Arms": 1.0, "Plinth": 0.6, "PlinthUnder": 0.1, "Talons": 0.6, "Rim": 0.4, "Neon*": 0.15}
 ATTACH = {"Seat": dict(at=(0.0, 0.20, 2.04), yaw=0.0, note="the sitter's hips; looks to +Y")}
 INFO = dict(tier=10, name="Inferno throne", category="chair", desk="desk-tier-10-v3",
             notes="Basalt columns with lava in the cracks, a crown of obsidian shards, embers held in talons. NeonGlowA is orange lava, NeonGlowB its yellow-white cores.")
@@ -46,7 +46,7 @@ FRONT = {-3: 3.35, -2: 4.75, -1: 5.95, 0: 6.25, 1: 5.70, 2: 4.95, 3: 3.15}
 BACK = {-3: 5.45, -2: 6.75, -1: 7.35, 0: 7.05, 1: 6.45, 2: 5.15}
 COLS = [(i * S, Y0, h, (i % 3)) for i, h in FRONT.items()] + [((i + 0.5) * S, Y1, h, ((i + 1) % 3)) for i, h in BACK.items()]      # x, y, top, a number for small differences
 CROWN = [(0.0, -1.62, 5.85, 2.62, 0.46, 0.04), (-0.62, -1.60, 5.60, 2.05, 0.37, -0.46), (0.62, -1.60, 5.45, 1.80, 0.37, 0.50), (-1.20, -1.62, 4.75, 1.85, 0.35, -0.62),
-         (1.20, -1.62, 4.65, 1.60, 0.35, 0.66), (-1.72, -1.55, 2.95, 2.15, 0.33, -0.40), (1.72, -1.55, 2.90, 1.85, 0.33, 0.42)]              # x, y, foot, height, radius, lean in x
+         (1.20, -1.62, 4.65, 1.60, 0.35, 0.66), (-1.76, -1.48, 2.95, 2.15, 0.33, -0.36), (1.76, -1.48, 2.90, 1.85, 0.33, 0.38)]              # x, y, foot, height, radius, lean in x
 PAD = [(-1.10, -0.92), (1.10, -0.92), (1.20, 0.50), (1.12, 1.30), (0.70, 1.44), (-0.70, 1.44), (-1.12, 1.30), (-1.20, 0.50)]                # the seat cushion
 BACKPAD = [(-0.82, 2.22), (0.82, 2.22), (0.88, 3.50), (0.60, 4.20), (0.0, 4.72), (-0.60, 4.20), (-0.88, 3.50)]                              # the back cushion, in its own plane
 BACKFR = Frame((0.0, -1.08, 0.0), (0.0, 1.0, 0.0))
@@ -83,33 +83,40 @@ def ember(ox, oy, oz, r, seed):
 JOINTS = {1: 3.30, 2: 5.15, 3: 5.60, 5: 3.90, 7: 3.45, 8: 4.10, 10: 5.25, 12: 2.65}       # column number: the height at which it has broken across, and glows
 
 
+def cracks():
+    """The cracks between neighbouring columns: (i, j, how high the lava stands in it)."""
+    out = []
+    for i, (xa, ya, ta, _) in enumerate(COLS):
+        for j, (xb, yb, tb, _) in enumerate(COLS[i + 1:], i + 1):
+            if math.hypot(xb - xa, yb - ya) > S * 1.1:
+                continue
+            low, r = min(ta, tb), ((i * 7 + j * 3) % 5) / 4
+            behind = ya < Y0 - 0.1 and yb < Y0 - 0.1                     # a crack in the back row is seen only from behind, whole: let its lava stand at any height
+            rise = low * ((0.36 + 0.56 * r) if behind else (0.72 + 0.22 * r)) + 0.019 * (len(out) % 6)       # no two stand at one level
+            for k in (i, j):                                             # nor level with the faces of a break in either column
+                if k in JOINTS and abs(rise - JOINTS[k]) < 0.11:
+                    rise = JOINTS[k] + 0.11 + 0.019 * (len(out) % 6)
+            out.append((i, j, round(min(rise, low - 0.12), 3)))
+    return out
+
+
 def column(k):
-    """Column k, in two parts: what is seen, and its faces inside the cracks (below the top of the neighbour they look at).
-    A column that has broken across (`JOINTS`) is two lengths, the upper a little out of true."""
+    """Column k, as one or (if it has broken across, `JOINTS`) two lengths, the upper a little out of true. Each
+    is cut round at the level of the lava in the cracks beside it: below that level the face against the lava is
+    wholly buried, and the painter drops it; above it the face is seen and kept."""
     x, y, top, n = COLS[k]
     turn = math.pi / 6 + 0.03 * (n - 1)                                                 # a corner to the front, flats to the neighbours
-    near = [(xb, yb, tb) for j, (xb, yb, tb, _) in enumerate(COLS) if j != k and math.hypot(xb - x, yb - y) < S * 1.1]
-
-    def inner(f):
-        if abs(f.normal.z) > 0.3:
-            return False
-        cz = f.calc_center_median().z
-        for xb, yb, tb in near:
-            d = math.hypot(xb - x, yb - y)
-            if (f.normal.x * (xb - x) + f.normal.y * (yb - y)) / d > 0.95 and cz < tb:
-                return True
-        return False
+    levels = sorted({rise for i, j, rise in cracks() if k in (i, j)})
     zj = JOINTS.get(k)
     lengths = [(x, y, 0.10 + 0.012 * k, top, turn)] if zj is None else [(x, y, 0.10 + 0.012 * k, zj - 0.035, turn), (x + 0.012 * (1 - n), y - 0.010, zj + 0.035, top, turn + 0.035 * (1 if k % 2 else -1))]
-    seen, hidden = [], []
+    out = []
     for cx, cy, za, zb, t in lengths:
         bm = T10.column(cx, cy, R, za, zb, t)
-        for tb in sorted({tb for _, _, tb in near if za + 0.05 < tb < zb - 0.05}):
-            bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, tb), plane_no=(0, 0, 1))
-        a, b = T10.split(bm, inner)
-        seen += [a] if len(a.faces) else []
-        hidden += [b] if len(b.faces) else []
-    return seen, hidden
+        for level in levels:
+            if za + 0.06 < level < zb - 0.08:
+                bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, level), plane_no=(0, 0, 1))
+        out.append(bm)
+    return out
 
 
 def make():
@@ -135,29 +142,21 @@ def make():
     c.soft("CushionSeat", c.t(EMBER, 0.30, 0.95), soft.cushion(UP, PAD, 1.76, 1.985, back=0.06, front=0.11, bulge=0.05, n=32, levels=1, convex=True))
     add("Welt", c.t(H.GOLD, 0.40, 0.95), kit.loft(UP, [(T10.grow(PAD, 0.90), 1.782), (T10.grow(PAD, 1.035), 1.832), (T10.grow(PAD, 0.90), 1.882)]))
     c.soft("CushionBack", c.t(EMBER, 0.30, 0.95), soft.cushion(BACKFR, BACKPAD, 0.0, 0.22, back=0.05, front=0.10, bulge=0.05, n=32, levels=1))
-    add("Welt", c.t(H.GOLD, 0.40, 0.95), kit.loft(BACKFR, [(H.ccw(T10.grow(BACKPAD, 0.90)), 0.030), (H.ccw(T10.grow(BACKPAD, 1.04)), 0.078), (H.ccw(T10.grow(BACKPAD, 0.90)), 0.126)]))
+    add("Welt", c.t(H.GOLD, 0.40, 0.95), kit.loft(BACKFR, [(H.ccw(T10.grow(BACKPAD, 0.88)), 0.034), (H.ccw(T10.grow(BACKPAD, 1.045)), 0.078), (H.ccw(T10.grow(BACKPAD, 0.88)), 0.122)]))
     c.picture("colour", "CushionBack", BACKFR, 0.0, 3.40, 1.04, 1.35, "flame", cos=0.55)
 
     # ----------------------------------------------------------------- the back: basalt columns, lava in the cracks, molten heads
     turn = math.pi / 6
     for k, (x, y, top, n) in enumerate(COLS):
-        seen, hidden = column(k)
-        paint_ = (basalt, basalt_d, ash)[(k * 2 + n) % 3] if top < 7.0 else basalt
-        add("Columns", paint_, *seen)
-        add("ColumnsIn", paint_, *hidden)
+        add("Columns", (basalt, basalt_d, ash)[(k * 2 + n) % 3] if top < 7.0 else basalt, *column(k))
         if k in JOINTS:
             add("NeonA_Joint", lava, prism(UP, T10.gon(x, y, R * 0.90, 6, turn), JOINTS[k] - 0.07, JOINTS[k] + 0.07))
         if top in (4.75, 4.95, 5.45, 5.15, 3.35, 3.15):               # the lower columns at the shoulders are molten at the head
             add("NeonB_Head", hot, prism(UP, T10.gon(x, y, R * 0.52, 6, turn), top - 0.04, top + 0.022))
-    for i, (xa, ya, ta, _) in enumerate(COLS):
-        for j, (xb, yb, tb, _) in enumerate(COLS[i + 1:], i + 1):
-            if math.hypot(xb - xa, yb - ya) > S * 1.1:
-                continue
-            low, r = min(ta, tb), ((i * 7 + j * 3) % 5) / 4
-            behind = ya < Y0 - 0.1 and yb < Y0 - 0.1                     # a crack in the back row is seen only from behind, whole: let its lava stand at any height
-            rise = low * ((0.36 + 0.56 * r) if behind else (0.72 + 0.22 * r))
-            add("NeonA_Crack", lava, plate((xa, ya), (xb, yb), 0.095, 0.10, 0.30 + STEP * ((i + j) % 4), rise))
-            add("NeonB_Crack", hot, plate((xa, ya), (xb, yb), 0.070, 0.125, 0.32, rise * (0.24 + 0.11 * ((i + j) % 3))))
+    for i, j, rise in cracks():                                       # the lava fills a crack from mouth to mouth: a column face it stands against is wholly buried, never a sliver
+        a, b = COLS[i][:2], COLS[j][:2]
+        add("NeonA_Crack", lava, plate(a, b, 0.095, 0.150, 0.30 + STEP * ((i + j) % 4), rise))
+        add("NeonB_Crack", hot, plate(a, b, 0.070, 0.170, 0.20 + 0.013 * ((i * 3 + j) % 7), rise * (0.24 + 0.11 * ((i + j) % 3))))
     # the crown: shards of black glass standing between the two rows, fanning out
     for k, (x, y, foot, h, r, lean) in enumerate(CROWN):
         add("Spires", obsidian_hi if k % 2 else kit.flat(OBSIDIAN, 0.24, top=0.15), T10.spire(x, y, foot, h, r, (lean, -0.04 if k % 2 else 0.05), sides=6, turn=0.10 * (1 if lean < 0 else -1), flat=0.55))
@@ -210,7 +209,7 @@ def joints(p, mask):
 
 def paint(p, c):
     z = p.P[..., 2]
-    rock_ = H.part(p, "Columns", "ColumnsIn", "Stubs", "Arms", "Plinth", "PlinthUnder", "Rim")
+    rock_ = H.part(p, "Columns", "Stubs", "Arms", "Plinth", "PlinthUnder", "Rim")
     glassy = H.part(p, "Block", "BlockTop", "Spires", "Talons")
     cushion = H.part(p, "Cushion*")
     welt = H.part(p, "Welt")
@@ -219,7 +218,7 @@ def paint(p, c):
     # what things are made of. Rock: slow patches, the columns jointed
     p.vary(rock_, 0.10, 0.55, seed=4, warm=0.05)
     p.vary(rock_, 0.05, 0.12, seed=9)
-    joints(p, H.part(p, "Columns", "ColumnsIn"))
+    joints(p, H.part(p, "Columns"))
     # obsidian: black glass, violet-blue where it catches light
     p.vary(glassy, 0.05, 1.3, seed=6)
     jp.gloss(p, glassy, (-0.45, 0.60, 0.66), power=5.0, amount=0.34, colour=(0.46, 0.44, 1.0))
@@ -260,5 +259,5 @@ def paint(p, c):
     fire = lava & ~cracks
     p.spill(fire, (0.75, 0.10, 0.04), radius=1.0, amount=0.22, onto=rest & ~cushion, points=1000, seed=4)
     p.spill(fire, (1.0, 0.46, 0.08), radius=0.42, amount=0.85, onto=rest, points=2000, seed=3)
-    p.spill(cracks, (1.0, 0.40, 0.07), radius=0.22, amount=0.80, onto=rest & H.part(p, "Columns", "ColumnsIn", "Spires"), points=2400, seed=5)
+    p.spill(cracks, (1.0, 0.40, 0.07), radius=0.22, amount=0.80, onto=rest & H.part(p, "Columns", "Spires"), points=2400, seed=5)
     jp.bounce(p, rest & H.part(p, "Block", "Arms") & (z < 1.6), colour=(1.0, 0.42, 0.10), amount=0.22)

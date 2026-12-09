@@ -142,8 +142,8 @@ def make():
     for sx in (-1, 1):
         for u in (-0.02, 0.86):
             add("Bolts", steel, bolt(BB, sx * 0.84, u, REAR + 0.34, r=0.05))
-    handle = [BB.p(-0.34, 4.62, REAR - 0.04), BB.p(-0.34, 4.62, REAR + 0.24), BB.p(0.34, 4.62, REAR + 0.24), BB.p(0.34, 4.62, REAR - 0.04)]
-    add("Handle", steel, kit.pipe(kit.fillet(handle, 0.10, steps=3), 0.05, sides=8))
+    handle = [BB.p(-0.34, 4.62, REAR - 0.04), BB.p(-0.34, 4.62, REAR + 0.15), BB.p(0.34, 4.62, REAR + 0.15), BB.p(0.34, 4.62, REAR - 0.04)]
+    add("Handle", steel, kit.pipe(kit.fillet(handle, 0.07, steps=3), 0.05, sides=8))
 
     # ------------------------------------------------------------------ cushions
     for name, (fr, cx, cy, w, h, r, d0, d1, bulge) in PADS.items():

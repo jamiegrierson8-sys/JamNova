@@ -117,20 +117,50 @@ All ten tiers fit the same slots, so a kitchen is re-equipped by swapping models
 
 ## House
 
-One house in three stages, front to -Y. All sizes interior unless said.
+One house in three stages. Assembled in Roblox by `pipeline/roblox/creator_house_build.lua`
+(kept in the place as `ServerStorage.CreatorHouseTools.House`) from big plain Parts carrying
+tiling painted textures (floors, walls, roof slopes) and a kit of painted meshes for everything
+with shape (windows, doors, porch, chimney). Sizes below are in Roblox studs; the house's origin
+is the middle of the recording room's floor at ground level; **its front (the entrance) faces
+-Z**, so the kitchen wing (the player's left, seen from the front) is at **-X** and the vlogging
+wing at **+X**.
 
 | | |
 |---|---|
-| Recording room (stage 1, the middle) | 40 wide (x from -20 to 20) x 36 deep (y from -18 to 18); walls 14 to the eaves; front door at x = 0 in the -Y wall |
-| Kitchen (stage 2, on the left seen from the front) and vlogging room (stage 3, on the right) | 40 wide x 34 deep (y from -17 to 17); walls 12 to the eaves |
-| Walls | 1 thick; the rooms share the recording room's side walls |
-| Inner doorways (recording room to each wing) | 8 wide, 10 high, centred on y = 0 |
-| Front door | 6 wide, 9 high |
-| Roofs | ridges along x; the middle block taller, so each wing's roof dies into its gable wall with no valley; a front gable with the entrance porch |
-| Whole house, stage 3 | about 124 x 38 outside, ridge near 25 |
+| Floor level | 1.0 above the ground (a stone plinth course; the porch steps climb it) |
+| Recording room (stage 1) | inside 40 x 36: X -20..20, Z -18..18; walls 14 high (to Y 15); front door at X 0 |
+| Kitchen (stage 2), vlogging room (stage 3) | inside 40 x 34: X -61..-21 and 21..61, Z -17..17; walls 12 high (to Y 13) |
+| Walls | 1 thick; the wings share the recording room's side walls (X -21..-20 and 20..21) |
+| Roofs | slope 1 in 2; ridges along X; recording room ridge at Y 24.5, wings at 22: each wing's roof dies into the taller gable wall, no valleys |
+| Porch | a gabled bay over the entrance, 16 wide, 6 deep, on timber posts; deck at floor level; slope 3 in 4 |
+| Openings | windows 8 wide x 6 high, sill 4 above the floor; front door 6 x 9; doorways between rooms 8 x 10, centred on Z 0 |
+| Whole house, stage 3 | 124 x 38 outside the walls |
 
-Equipment places (the floor points equipment is swapped at) are named in the layout file and
-the catalogue: the desk place takes the largest desk (15.6 x 6.7) with a chair behind and a PC
-beside it; the kitchen wall run takes fridge + 5 modules + oven; the island stands free.
-Which side is "left" in Roblox coordinates is fixed when stage 1 is first assembled there and
-written here.
+Stages are sets of named parts: `Core` (always), `SideLeft_Wall` / `SideRight_Wall` (the
+recording room's outside wall on that side, with windows: present while that wing is absent),
+`SideLeft_Doorway` / `SideRight_Doorway` (the same wall with a doorway: present once the wing is
+built), `Kitchen`, `Vlog`. Stage 1 = Core + both walls; stage 2 = Core + SideLeft_Doorway +
+Kitchen + SideRight_Wall; stage 3 = Core + both doorways + Kitchen + Vlog.
+
+Colours (not purple: the house is the calm frame for ten tiers of loud equipment): cream
+siding `#EFE3C8`, white trim `#F7F3EA`, honey timber `#C98E4E`, warm grey stone `#9A948C`, a
+coral-red front door `#D9523F`, a slate-blue roof `#4E6078`, brass lanterns with warm light.
+
+The trim kit's modules (asset coordinates: x right, y back, z up; the OUTSIDE of a wall is -Y).
+A module set in a wall has its origin at the middle of the bottom edge of its opening, on the
+wall's centre plane (the wall is y -0.5..0.5):
+
+| Module | Fits |
+|---|---|
+| `Window` | an opening 8.0 wide x 6.0 high; casing on both faces, a sill outside; glass as its own see-through mesh |
+| `WindowBox` | hangs under a window's outside sill (same origin as the window) |
+| `FrontDoor` | an opening 6.0 x 9.0; frame, threshold, two leaves that swing inwards (+Y) on hinges at their outer edges |
+| `Doorway` | an opening 8.0 x 10.0 in an inside wall: a cased opening, the same on both faces |
+| `Lantern` | a wall lantern; origin at the middle of its wall plate, on the wall face (it stands out to -Y) |
+| `PorchPost` | a stone pier and a timber post with two brackets, 10.0 from the deck to the underside of the beam; origin at the middle of its foot |
+| `PorchSteps` | 10 wide, climbing 1.0 over a depth of 3; origin at the middle of the top step's back edge; it descends to -Y |
+| `GableTruss` | the porch gable's front: a triangle 16 wide and 6 high (slope 3 in 4), 0.6 thick; origin at the middle of its base on its front plane |
+| `Chimney` | a stone stack 3.2 x 2.4 and 9 tall with a cap; origin at the middle of its foot (it is sunk into the roof) |
+
+Equipment places (the floor points equipment is swapped at) are named in the builder's layout
+table and the catalogue.

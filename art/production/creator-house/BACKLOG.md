@@ -14,6 +14,33 @@ wrong. **Read this first when resuming.** Then `STANDARDS.md` (sizes and interfa
 - The user's steer (second text of C77): fewer exceptional assets rather than a rushed
   backlog; leave the rest documented for another run.
 
+## Where the run stands (checkpoint 2026-12-09, afternoon)
+
+**The run was interrupted by the account's usage limit while eleven parallel builders were
+working.** Everything they had written is on disk and committed as drafts; none of the
+interrupted ones had finished or reported. A draft is NOT judged work: run it, look at it, fix
+it, inspect it before counting it.
+
+| Collection | State |
+|---|---|
+| Shared modules, batch upload, Studio installer, cuttable method, hinged doors | proven in Roblox (apple, oven 1, chair 1) |
+| Chairs 1–9 | built and reported clean (0/0/0), judged side by side: strong. Not yet in Roblox (only chair 1 is) |
+| Chair 10 (lava throne) | built and exported, looks finished; its builder was cut off during a last polish: re-run `--inspect --with` and read the result |
+| Stand 1 | built, 0/0/0 |
+| Stand 2 | built, 0/0/0, reported (hub a little busy; `HEIGHT` says 4.3, built 4.2) |
+| Stands 3, 4, 5, 6, 7, 9, 10 | DRAFTS, cut off mid-build (each has an export of a `--fast` or early run) |
+| Stand 8 (clockwork pedestal) | not started |
+| Oven 1 | proven in Roblox |
+| Fridge 1 | DRAFT (`fridge_t01.py`), cut off |
+| Counter set 1, island 1 | not started; the set mechanism (`place=` modules in `MOVING`, installer sub-Models) is written but UNPROVEN |
+| House tiling textures | painted (`pipeline/textures/house_tiles.py`) and uploaded; ids in `art/production/creator-house/HOUSE.md` |
+| House kits (`house_openings`, `house_porch`) | not started (builders cut off before writing) |
+| House builder for Studio | designed (see `HOUSE.md`), not written |
+| Foods 2–10, kitchen tiers 2–10, kitchenware, later collections | not started |
+
+Builders' designs are in the tables below and in the transcript's builder briefs; the briefs for
+the stands and the kitchen are short enough to rewrite from the tables.
+
 ## State legend
 
 `todo` · `wip` · `built` (scripts run, pictures judged) · `checked` (inspected, exported,
