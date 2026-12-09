@@ -7,6 +7,7 @@
 set -e
 cd "$(dirname "$0")/../.."
 label=${1:-checkpoint}
+JAMNOVA=$(cd "$(git rev-parse --git-common-dir)/.." && pwd)   # the main checkout, wherever it is
 dest=$JAMNOVA/backups/$(date +%Y-%m-%d)-creator-house-$label
 mkdir -p "$dest"
 git bundle create "$dest/experiment-creator-house.bundle" experiment/creator-house >/dev/null 2>&1
