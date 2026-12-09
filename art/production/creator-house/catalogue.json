@@ -1,0 +1,2820 @@
+{
+ "batches": {
+  "creator-house-proto-1": "134463038646503",
+  "creator-house-chairs-1": "94379829643001",
+  "creator-house-stands-1": "80252780350028",
+  "creator-house-kit-1": "72799042379293",
+  "creator-house-kitchen-1": "79389866543552"
+ },
+ "assets": [
+  {
+   "slug": "chair-tier-01-v1",
+   "family": "chairs",
+   "info": {
+    "tier": 1,
+    "name": "Kitchen chair",
+    "category": "chair",
+    "desk": "desk-tier-01-v3",
+    "notes": "Pine ladder-back with a heart rail and a tied gingham cushion."
+   },
+   "size": [
+    2.4111,
+    2.5112,
+    5.12
+   ],
+   "triangles": 3416,
+   "meshes": [
+    {
+     "name": "CHAIR01",
+     "triangles": 3416,
+     "min": [
+      -1.2055,
+      -1.3912,
+      0.0
+     ],
+     "max": [
+      1.2055,
+      1.12,
+      5.12
+     ],
+     "centre": [
+      0.0,
+      -0.1356,
+      2.56
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "86275276085906",
+      "texture": "106339998788943"
+     }
+    }
+   ],
+   "attach": {
+    "Seat": {
+     "at": [
+      0.0,
+      0.05,
+      2.12
+     ],
+     "yaw": 0.0,
+     "note": "the sitter's hips; looks to +Y"
+    }
+   }
+  },
+  {
+   "slug": "chair-tier-02-v1",
+   "family": "chairs",
+   "info": {
+    "tier": 2,
+    "name": "Student task chair",
+    "category": "chair",
+    "desk": "desk-tier-02-v3",
+    "notes": "Teal fabric swivel chair on a five-star base; coral controls; stickers on the back shell."
+   },
+   "size": [
+    3.1558,
+    3.41,
+    4.5139
+   ],
+   "triangles": 6001,
+   "meshes": [
+    {
+     "name": "CHAIR02",
+     "triangles": 6001,
+     "min": [
+      -1.5779,
+      -1.785,
+      0.0041
+     ],
+     "max": [
+      1.5779,
+      1.625,
+      4.518
+     ],
+     "centre": [
+      0.0,
+      -0.08,
+      2.2611
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "119181507477117",
+      "texture": "114219828438776"
+     }
+    }
+   ],
+   "attach": {
+    "Seat": {
+     "at": [
+      0.0,
+      0.1,
+      2.12
+     ],
+     "yaw": 0.0,
+     "note": "the sitter's hips; looks to +Y"
+    }
+   }
+  },
+  {
+   "slug": "chair-tier-03-v1",
+   "family": "chairs",
+   "info": {
+    "tier": 3,
+    "name": "Entry racing seat",
+    "category": "chair",
+    "desk": "desk-tier-03-v3",
+    "notes": "Black bucket shell, red cloth bolsters, an off-centre racing stripe, fixed loop arms, star base on castors. No lights."
+   },
+   "size": [
+    3.0821,
+    3.2597,
+    4.9087
+   ],
+   "triangles": 11933,
+   "meshes": [
+    {
+     "name": "CHAIR03",
+     "triangles": 11933,
+     "min": [
+      -1.5411,
+      -1.6697,
+      0.0038
+     ],
+     "max": [
+      1.5411,
+      1.59,
+      4.9125
+     ],
+     "centre": [
+      0.0,
+      -0.0398,
+      2.4581
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "101247229748270",
+      "texture": "106327975088538"
+     }
+    }
+   ],
+   "attach": {
+    "Seat": {
+     "at": [
+      0.0,
+      0.05,
+      2.02
+     ],
+     "yaw": 0.0,
+     "note": "the sitter's hips, on the seat cushion; looks to +Y"
+    }
+   }
+  },
+  {
+   "slug": "chair-tier-04-v1",
+   "family": "chairs",
+   "info": {
+    "tier": 4,
+    "name": "Pro mesh chair",
+    "category": "chair",
+    "desk": "desk-tier-04-v3",
+    "notes": "Ergonomic mesh chair: aluminium spine and ribs behind a mesh back, violet accents, polished five-star base. Arm pads top at 2.82."
+   },
+   "size": [
+    3.551,
+    3.7661,
+    5.5426
+   ],
+   "triangles": 11582,
+   "meshes": [
+    {
+     "name": "CHAIR04",
+     "triangles": 11582,
+     "min": [
+      -1.7755,
+      -1.9311,
+      0.0048
+     ],
+     "max": [
+      1.7755,
+      1.835,
+      5.5473
+     ],
+     "centre": [
+      0.0,
+      -0.0481,
+      2.776
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "107125415210907",
+      "texture": "105546954884643"
+     }
+    }
+   ],
+   "attach": {
+    "Seat": {
+     "at": [
+      0.0,
+      0.08,
+      2.06
+     ],
+     "yaw": 0.0,
+     "note": "the sitter's hips; looks to +Y"
+    }
+   }
+  },
+  {
+   "slug": "chair-tier-05-v1",
+   "family": "chairs",
+   "info": {
+    "tier": 5,
+    "name": "Streamer's bucket seat",
+    "category": "chair",
+    "desk": "desk-tier-05-v3",
+    "notes": "Black hide, diamond-quilted panels, pink (-X) and teal (+X) side panels and welts, winged shoulders with slots. CHAIR05_NeonGlowA (pink) and _NeonGlowB (teal) are the light lines down the back's edges: Material Neon."
+   },
+   "size": [
+    3.2577,
+    3.7286,
+    5.4287
+   ],
+   "triangles": 13672,
+   "meshes": [
+    {
+     "name": "CHAIR05",
+     "triangles": 12894,
+     "min": [
+      -1.6288,
+      -2.1186,
+      0.0073
+     ],
+     "max": [
+      1.6288,
+      1.61,
+      5.4361
+     ],
+     "centre": [
+      0.0,
+      -0.2543,
+      2.7217
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "88759439000618",
+      "texture": "128344538434556"
+     }
+    },
+    {
+     "name": "CHAIR05_NeonGlowA",
+     "triangles": 390,
+     "min": [
+      -1.4393,
+      -1.7968,
+      2.1352
+     ],
+     "max": [
+      -0.8183,
+      -1.0692,
+      4.7017
+     ],
+     "centre": [
+      -1.1288,
+      -1.433,
+      3.4184
+     ],
+     "role": "neon",
+     "colour": [
+      255,
+      60,
+      170
+     ],
+     "roblox": {
+      "mesh": "99488657804595",
+      "texture": ""
+     }
+    },
+    {
+     "name": "CHAIR05_NeonGlowB",
+     "triangles": 388,
+     "min": [
+      0.8183,
+      -1.7968,
+      2.1352
+     ],
+     "max": [
+      1.4393,
+      -1.0692,
+      4.7017
+     ],
+     "centre": [
+      1.1288,
+      -1.433,
+      3.4184
+     ],
+     "role": "neon",
+     "colour": [
+      50,
+      235,
+      220
+     ],
+     "roblox": {
+      "mesh": "123355558819957",
+      "texture": ""
+     }
+    }
+   ],
+   "attach": {
+    "Seat": {
+     "at": [
+      0.0,
+      0.05,
+      2.07
+     ],
+     "yaw": 0.0,
+     "note": "the sitter's hips, on the quilted panel; looks to +Y"
+    }
+   }
+  },
+  {
+   "slug": "chair-tier-06-v1",
+   "family": "chairs",
+   "info": {
+    "tier": 6,
+    "name": "Studio lounge chair",
+    "category": "chair",
+    "desk": "desk-tier-06-v3",
+    "notes": "Bent oak plywood shells, channelled tan leather with an amber welt, polished five-star base. CHAIR06_NeonGlowA is a thin amber ring under the seat."
+   },
+   "size": [
+    3.7568,
+    3.8103,
+    5.1367
+   ],
+   "triangles": 7432,
+   "meshes": [
+    {
+     "name": "CHAIR06",
+     "triangles": 7364,
+     "min": [
+      -1.8784,
+      -2.2332,
+      0.0
+     ],
+     "max": [
+      1.8784,
+      1.5771,
+      5.1367
+     ],
+     "centre": [
+      0.0,
+      -0.3281,
+      2.5683
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "82934254461299",
+      "texture": "107869081454325"
+     }
+    },
+    {
+     "name": "CHAIR06_NeonGlowA",
+     "triangles": 68,
+     "min": [
+      -0.27,
+      -0.2659,
+      1.222
+     ],
+     "max": [
+      0.27,
+      0.2659,
+      1.252
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      1.237
+     ],
+     "role": "neon",
+     "colour": [
+      255,
+      150,
+      50
+     ],
+     "roblox": {
+      "mesh": "82626640357598",
+      "texture": ""
+     }
+    }
+   ],
+   "attach": {
+    "Seat": {
+     "at": [
+      0.0,
+      0.1,
+      2.13
+     ],
+     "yaw": 0.0,
+     "note": "the sitter's hips; looks to +Y; the seat leans back 6 degrees"
+    }
+   }
+  },
+  {
+   "slug": "chair-tier-07-v1",
+   "family": "chairs",
+   "info": {
+    "tier": 7,
+    "name": "Cockpit seat",
+    "category": "chair",
+    "desk": "desk-tier-07-v3",
+    "notes": "Armoured pilot's seat on a pedestal and floor plate; harness, arm pods (stick right, throttle left). NeonA cyan, NeonB magenta. At the desk it stands at the desk's seat line (x = -0.4 in the desk's own drawing), its pods clear of the desk's edge."
+   },
+   "size": [
+    4.374,
+    4.3727,
+    6.5701
+   ],
+   "triangles": 9982,
+   "meshes": [
+    {
+     "name": "CHAIR07",
+     "triangles": 9478,
+     "min": [
+      -2.187,
+      -2.3447,
+      0.0
+     ],
+     "max": [
+      2.187,
+      2.0,
+      6.5701
+     ],
+     "centre": [
+      0.0,
+      -0.1723,
+      3.2851
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "79888459204147",
+      "texture": "138632150455104"
+     }
+    },
+    {
+     "name": "CHAIR07_NeonGlowA",
+     "triangles": 318,
+     "min": [
+      -2.05,
+      -2.2568,
+      0.045
+     ],
+     "max": [
+      2.04,
+      2.028,
+      6.261
+     ],
+     "centre": [
+      -0.005,
+      -0.1144,
+      3.153
+     ],
+     "role": "neon",
+     "colour": [
+      40,
+      220,
+      255
+     ],
+     "roblox": {
+      "mesh": "79685109920614",
+      "texture": ""
+     }
+    },
+    {
+     "name": "CHAIR07_NeonGlowB",
+     "triangles": 186,
+     "min": [
+      -0.79,
+      -1.8221,
+      1.9352
+     ],
+     "max": [
+      2.015,
+      0.206,
+      3.6395
+     ],
+     "centre": [
+      0.6125,
+      -0.808,
+      2.7873
+     ],
+     "role": "neon",
+     "colour": [
+      255,
+      50,
+      200
+     ],
+     "roblox": {
+      "mesh": "100957233132764",
+      "texture": ""
+     }
+    }
+   ],
+   "attach": {
+    "Seat": {
+     "at": [
+      0.0,
+      0.05,
+      2.1
+     ],
+     "yaw": 0.0,
+     "note": "the sitter's hips; looks to +Y"
+    }
+   }
+  },
+  {
+   "slug": "chair-tier-08-v1",
+   "family": "chairs",
+   "info": {
+    "tier": 8,
+    "name": "Buttoned wing chair",
+    "category": "chair",
+    "desk": "desk-tier-08-v3",
+    "notes": "Oxblood buttoned leather, brass nails and buttons, walnut scroll arms and a swivel on four cabriole feet with ball castors."
+   },
+   "size": [
+    4.2417,
+    3.9971,
+    5.3742
+   ],
+   "triangles": 11391,
+   "meshes": [
+    {
+     "name": "CHAIR08",
+     "triangles": 11391,
+     "min": [
+      -2.122,
+      -2.4073,
+      0.0
+     ],
+     "max": [
+      2.1197,
+      1.5898,
+      5.3742
+     ],
+     "centre": [
+      -0.0012,
+      -0.4088,
+      2.6871
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "138880807967530",
+      "texture": "96105517676838"
+     }
+    }
+   ],
+   "attach": {
+    "Seat": {
+     "at": [
+      0.0,
+      0.1,
+      2.14
+     ],
+     "yaw": 0.0,
+     "note": "the sitter's hips; looks to +Y"
+    }
+   }
+  },
+  {
+   "slug": "chair-tier-09-v1",
+   "family": "chairs",
+   "info": {
+    "tier": 9,
+    "name": "Hover seat",
+    "category": "chair",
+    "desk": "desk-tier-09-v3",
+    "notes": "The shell (with cushions and arms), the hoop and the headrest touch nothing: they float over the base. CHAIR09_NeonGlowA is cyan, CHAIR09_NeonGlowB near white."
+   },
+   "size": [
+    4.0982,
+    3.7251,
+    5.7524
+   ],
+   "triangles": 9348,
+   "meshes": [
+    {
+     "name": "CHAIR09",
+     "triangles": 6274,
+     "min": [
+      -2.0199,
+      -2.2441,
+      0.0
+     ],
+     "max": [
+      2.0199,
+      1.481,
+      5.5489
+     ],
+     "centre": [
+      0.0,
+      -0.3816,
+      2.7745
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "136278771067119",
+      "texture": "88153200436154"
+     }
+    },
+    {
+     "name": "CHAIR09_NeonGlowA",
+     "triangles": 2956,
+     "min": [
+      -2.0491,
+      -2.2018,
+      0.115
+     ],
+     "max": [
+      2.0491,
+      1.4709,
+      5.7524
+     ],
+     "centre": [
+      0.0,
+      -0.3655,
+      2.9337
+     ],
+     "role": "neon",
+     "colour": [
+      40,
+      225,
+      255
+     ],
+     "roblox": {
+      "mesh": "86807507004157",
+      "texture": ""
+     }
+    },
+    {
+     "name": "CHAIR09_NeonGlowB",
+     "triangles": 118,
+     "min": [
+      -0.2,
+      -2.2429,
+      0.3
+     ],
+     "max": [
+      0.2,
+      0.05,
+      5.0778
+     ],
+     "centre": [
+      0.0,
+      -1.0965,
+      2.6889
+     ],
+     "role": "neon",
+     "colour": [
+      215,
+      248,
+      255
+     ],
+     "roblox": {
+      "mesh": "118405995440857",
+      "texture": ""
+     }
+    }
+   ],
+   "attach": {
+    "Seat": {
+     "at": [
+      0.0,
+      0.0,
+      2.08
+     ],
+     "yaw": 0.0,
+     "note": "the sitter's hips; looks to +Y"
+    }
+   }
+  },
+  {
+   "slug": "chair-tier-10-v1",
+   "family": "chairs",
+   "info": {
+    "tier": 10,
+    "name": "Inferno throne",
+    "category": "chair",
+    "desk": "desk-tier-10-v3",
+    "notes": "Basalt columns with lava in the cracks, a crown of obsidian shards, embers held in talons. NeonGlowA is orange lava, NeonGlowB its yellow-white cores."
+   },
+   "size": [
+    4.3663,
+    4.3442,
+    8.47
+   ],
+   "triangles": 5083,
+   "meshes": [
+    {
+     "name": "CHAIR10",
+     "triangles": 4335,
+     "min": [
+      -2.1741,
+      -2.2359,
+      0.0
+     ],
+     "max": [
+      2.1922,
+      2.1084,
+      8.47
+     ],
+     "centre": [
+      0.009,
+      -0.0638,
+      4.235
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "106731103154446",
+      "texture": "77931874166726"
+     }
+    },
+    {
+     "name": "CHAIR10_NeonGlowA",
+     "triangles": 362,
+     "min": [
+      -2.0363,
+      -2.1261,
+      0.3
+     ],
+     "max": [
+      2.012,
+      1.558,
+      5.767
+     ],
+     "centre": [
+      -0.0121,
+      -0.284,
+      3.0335
+     ],
+     "role": "neon",
+     "colour": [
+      255,
+      106,
+      16
+     ],
+     "roblox": {
+      "mesh": "102402673881421",
+      "texture": ""
+     }
+    },
+    {
+     "name": "CHAIR10_NeonGlowB",
+     "triangles": 386,
+     "min": [
+      -1.9587,
+      -2.0396,
+      0.2
+     ],
+     "max": [
+      1.9626,
+      1.8137,
+      5.472
+     ],
+     "centre": [
+      0.0019,
+      -0.113,
+      2.836
+     ],
+     "role": "neon",
+     "colour": [
+      255,
+      214,
+      110
+     ],
+     "roblox": {
+      "mesh": "106043815230265",
+      "texture": ""
+     }
+    }
+   ],
+   "attach": {
+    "Seat": {
+     "at": [
+      0.0,
+      0.2,
+      2.04
+     ],
+     "yaw": 0.0,
+     "note": "the sitter's hips; looks to +Y"
+    }
+   }
+  },
+  {
+   "slug": "camera-stand-01-v1",
+   "family": "stands",
+   "info": {
+    "tier": 1,
+    "name": "Make-do stand",
+    "category": "camera stand",
+    "camera": "camera-tier-01-v10",
+    "notes": "A stool and three books; the camera sits on the top book between a taped pencil and a cardboard back stop."
+   },
+   "size": [
+    2.12,
+    2.184,
+    4.7006
+   ],
+   "triangles": 1146,
+   "meshes": [
+    {
+     "name": "STAND01",
+     "triangles": 1146,
+     "min": [
+      -1.06,
+      -1.06,
+      -0.1046
+     ],
+     "max": [
+      1.06,
+      1.124,
+      4.596
+     ],
+     "centre": [
+      0.0,
+      0.032,
+      2.2457
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "99680797441687",
+      "texture": "130892814541090"
+     }
+    }
+   ],
+   "attach": {
+    "Camera": {
+     "at": [
+      0.0,
+      0.0,
+      3.616
+     ],
+     "yaw": 0.0,
+     "note": "the camera's bottom centre; it looks along +X"
+    }
+   }
+  },
+  {
+   "slug": "camera-stand-02-v1",
+   "family": "stands",
+   "info": {
+    "tier": 2,
+    "name": "Travel tripod",
+    "category": "camera stand",
+    "camera": "camera-tier-02-v10",
+    "notes": "A light aluminium tripod; the camera sits on the quick-release pad. Its carry bag hangs from the column hook."
+   },
+   "size": [
+    3.259,
+    3.5463,
+    4.2
+   ],
+   "triangles": 2633,
+   "meshes": [
+    {
+     "name": "STAND02",
+     "triangles": 2633,
+     "min": [
+      -1.234,
+      -1.7731,
+      0.0
+     ],
+     "max": [
+      2.025,
+      1.7731,
+      4.2
+     ],
+     "centre": [
+      0.3955,
+      0.0,
+      2.1
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "138432551515240",
+      "texture": "137721372772335"
+     }
+    }
+   ],
+   "attach": {
+    "Camera": {
+     "at": [
+      0.0,
+      0.0,
+      4.2
+     ],
+     "yaw": 0.0,
+     "note": "the camera's bottom centre; it looks along +X"
+    }
+   }
+  },
+  {
+   "slug": "camera-stand-03-v1",
+   "family": "stands",
+   "info": {
+    "tier": 3,
+    "name": "Photo tripod",
+    "category": "camera stand",
+    "camera": "camera-tier-03-v10",
+    "notes": "Black tripod with red twist locks, a geared column and a three-way pan head; the camera sits on the quick-release plate."
+   },
+   "size": [
+    3.8216,
+    3.7623,
+    4.3729
+   ],
+   "triangles": 4285,
+   "meshes": [
+    {
+     "name": "STAND03",
+     "triangles": 4285,
+     "min": [
+      -1.6666,
+      -1.8812,
+      -0.0129
+     ],
+     "max": [
+      2.155,
+      1.8812,
+      4.36
+     ],
+     "centre": [
+      0.2442,
+      0.0,
+      2.1735
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "103978942643607",
+      "texture": "85669281030612"
+     }
+    }
+   ],
+   "attach": {
+    "Camera": {
+     "at": [
+      0.0,
+      0.0,
+      4.359999999999999
+     ],
+     "yaw": 0.0,
+     "note": "the camera's bottom centre; it looks along +X"
+    }
+   }
+  },
+  {
+   "slug": "camera-stand-04-v1",
+   "family": "stands",
+   "info": {
+    "tier": 4,
+    "name": "Carbon studio tripod",
+    "category": "camera stand",
+    "camera": "camera-tier-04-v10",
+    "notes": "Carbon legs, ball head with a violet tension dial, dovetail clamp and long plate; a sandbag on the centre hook."
+   },
+   "size": [
+    3.48,
+    3.9487,
+    4.01
+   ],
+   "triangles": 3862,
+   "meshes": [
+    {
+     "name": "STAND04",
+     "triangles": 3862,
+     "min": [
+      -1.235,
+      -1.9744,
+      0.0
+     ],
+     "max": [
+      2.245,
+      1.9744,
+      4.01
+     ],
+     "centre": [
+      0.505,
+      0.0,
+      2.005
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "108036012564142",
+      "texture": "83188212959510"
+     }
+    }
+   ],
+   "attach": {
+    "Camera": {
+     "at": [
+      0.0,
+      0.0,
+      4.01
+     ],
+     "yaw": 0.0,
+     "note": "the camera's bottom centre, on the plate's pad; it looks along +X"
+    }
+   }
+  },
+  {
+   "slug": "camera-stand-05-v1",
+   "family": "stands",
+   "info": {
+    "tier": 5,
+    "name": "Studio tripod and dolly",
+    "category": "camera stand",
+    "camera": "camera-tier-05-v10",
+    "notes": "A twin-tube video tripod with a fluid head and pan bar, on a three-armed dolly with braked castors. The plate is under the camcorder's body."
+   },
+   "size": [
+    4.143,
+    3.7795,
+    4.3947
+   ],
+   "triangles": 6000,
+   "meshes": [
+    {
+     "name": "STAND05",
+     "triangles": 6000,
+     "min": [
+      -1.988,
+      -1.8897,
+      0.0053
+     ],
+     "max": [
+      2.155,
+      1.8897,
+      4.4
+     ],
+     "centre": [
+      0.0835,
+      0.0,
+      2.2026
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "90847329941667",
+      "texture": "71113495608520"
+     }
+    }
+   ],
+   "attach": {
+    "Camera": {
+     "at": [
+      -0.12,
+      -0.28,
+      4.4
+     ],
+     "yaw": 0.0,
+     "note": "the camera's bottom centre; it looks along +X. Its body's middle is then over the tripod's axis"
+    }
+   }
+  },
+  {
+   "slug": "camera-stand-06-v1",
+   "family": "stands",
+   "info": {
+    "tier": 6,
+    "name": "Portrait tripod",
+    "category": "camera stand",
+    "camera": "camera-tier-06-v10",
+    "notes": "Wooden tripod with a cream crown carrying the camera's stripe, a brass tilt head and three prints on a cord."
+   },
+   "size": [
+    3.1386,
+    3.5895,
+    4.275
+   ],
+   "triangles": 3389,
+   "meshes": [
+    {
+     "name": "STAND06",
+     "triangles": 3389,
+     "min": [
+      -2.0533,
+      -1.7948,
+      -0.0
+     ],
+     "max": [
+      1.0853,
+      1.7948,
+      4.275
+     ],
+     "centre": [
+      -0.484,
+      0.0,
+      2.1375
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "86689298808954",
+      "texture": "126231601707289"
+     }
+    }
+   ],
+   "attach": {
+    "Camera": {
+     "at": [
+      0.25,
+      0.0,
+      4.2
+     ],
+     "yaw": 0.0,
+     "note": "the camera's bottom centre; it looks along +X"
+    }
+   }
+  },
+  {
+   "slug": "camera-stand-07-v1",
+   "family": "stands",
+   "info": {
+    "tier": 7,
+    "name": "Surveillance mast",
+    "category": "camera stand",
+    "camera": "camera-tier-07-v10",
+    "notes": "A pole in a concrete-filled tyre; the camera's foot sits on the round plate at the end of the arm. STAND07_NeonGlowA is the red light."
+   },
+   "size": [
+    2.66,
+    2.66,
+    4.49
+   ],
+   "triangles": 4017,
+   "meshes": [
+    {
+     "name": "STAND07",
+     "triangles": 3967,
+     "min": [
+      -1.33,
+      -1.33,
+      0.0
+     ],
+     "max": [
+      1.33,
+      1.33,
+      4.35
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      2.175
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "71953843751522",
+      "texture": "73652657763879"
+     }
+    },
+    {
+     "name": "STAND07_NeonGlowA",
+     "triangles": 50,
+     "min": [
+      -0.328,
+      -0.0742,
+      4.34
+     ],
+     "max": [
+      -0.172,
+      0.0742,
+      4.49
+     ],
+     "centre": [
+      -0.25,
+      0.0,
+      4.415
+     ],
+     "role": "neon",
+     "colour": [
+      255,
+      48,
+      36
+     ],
+     "roblox": {
+      "mesh": "70834612322363",
+      "texture": ""
+     }
+    }
+   ],
+   "attach": {
+    "Camera": {
+     "at": [
+      0.563,
+      0.0,
+      4.3
+     ],
+     "yaw": 0.0,
+     "note": "the camera's bottom centre; it looks along +X; its round foot sits on the plate"
+    }
+   }
+  },
+  {
+   "slug": "camera-stand-08-v1",
+   "family": "stands",
+   "info": {
+    "tier": 8,
+    "name": "Clockwork pedestal",
+    "category": "camera stand",
+    "camera": "camera-tier-08-v10",
+    "notes": "An urn of brass rods on a walnut plinth with claw feet; a crank, worm and wheel raise its screw; a copper pipe coils to a pressure gauge. The camera sits on the tray's pad against the back rail, held by three thumb-screws."
+   },
+   "size": [
+    3.443,
+    3.4781,
+    4.32
+   ],
+   "triangles": 10409,
+   "meshes": [
+    {
+     "name": "STAND08",
+     "triangles": 10291,
+     "min": [
+      -1.9536,
+      -1.739,
+      0.0
+     ],
+     "max": [
+      1.4894,
+      1.739,
+      4.32
+     ],
+     "centre": [
+      -0.2321,
+      0.0,
+      2.16
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "94342237179237",
+      "texture": "122143659028527"
+     }
+    },
+    {
+     "name": "STAND08_GlassPane",
+     "triangles": 118,
+     "min": [
+      0.098,
+      0.547,
+      3.407
+     ],
+     "max": [
+      0.15,
+      1.133,
+      3.993
+     ],
+     "centre": [
+      0.124,
+      0.84,
+      3.7
+     ],
+     "role": "glass",
+     "transparency": 0.75,
+     "roblox": {
+      "mesh": "136470658787844",
+      "texture": "122143659028527"
+     }
+    }
+   ],
+   "attach": {
+    "Camera": {
+     "at": [
+      0.1,
+      0.0,
+      4.2
+     ],
+     "yaw": 0.0,
+     "note": "the camera's bottom centre, on the tray's pad; it looks along +X"
+    }
+   }
+  },
+  {
+   "slug": "camera-stand-09-v1",
+   "family": "stands",
+   "info": {
+    "tier": 9,
+    "name": "Hazard rig",
+    "category": "camera stand",
+    "camera": "camera-tier-09-v10",
+    "notes": "A leaking waste barrel with a two-link clamp arm; the camera sits in the clawed cradle. STAND09_NeonGlowA is the fluid in the hose, the lid's seam and the puddle; STAND09_GlassPane is the hose's sleeve."
+   },
+   "size": [
+    3.3092,
+    3.0188,
+    4.58
+   ],
+   "triangles": 5980,
+   "meshes": [
+    {
+     "name": "STAND09",
+     "triangles": 4800,
+     "min": [
+      -1.65,
+      -1.7288,
+      0.0
+     ],
+     "max": [
+      1.29,
+      1.29,
+      4.58
+     ],
+     "centre": [
+      -0.18,
+      -0.2194,
+      2.29
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "135852434425827",
+      "texture": "126416709326627"
+     }
+    },
+    {
+     "name": "STAND09_GlassPane",
+     "triangles": 588,
+     "min": [
+      -1.514,
+      -1.7019,
+      0.892
+     ],
+     "max": [
+      0.05,
+      -0.2845,
+      4.2699
+     ],
+     "centre": [
+      -0.732,
+      -0.9932,
+      2.581
+     ],
+     "role": "glass",
+     "transparency": 0.55,
+     "roblox": {
+      "mesh": "83821950018011",
+      "texture": "126416709326627"
+     }
+    },
+    {
+     "name": "STAND09_NeonGlowA",
+     "triangles": 592,
+     "min": [
+      -1.4773,
+      -1.662,
+      0.006
+     ],
+     "max": [
+      1.6592,
+      1.13,
+      4.2547
+     ],
+     "centre": [
+      0.091,
+      -0.266,
+      2.1304
+     ],
+     "role": "neon",
+     "colour": [
+      120,
+      255,
+      40
+     ],
+     "roblox": {
+      "mesh": "123295119839843",
+      "texture": ""
+     }
+    }
+   ],
+   "attach": {
+    "Camera": {
+     "at": [
+      0.0,
+      0.0,
+      4.3
+     ],
+     "yaw": 0.0,
+     "note": "the camera's bottom centre; it looks along +X"
+    }
+   }
+  },
+  {
+   "slug": "camera-stand-10-v1",
+   "family": "stands",
+   "info": {
+    "tier": 10,
+    "name": "Anti-gravity gimbal",
+    "category": "camera stand",
+    "camera": "camera-tier-10-v10",
+    "notes": "Three floating hoops round a floating cradle plate; STAND10_NeonGlowA is every line of light. The hoops and the plate touch nothing by design."
+   },
+   "size": [
+    3.88,
+    4.52,
+    6.532
+   ],
+   "triangles": 7176,
+   "meshes": [
+    {
+     "name": "STAND10",
+     "triangles": 5222,
+     "min": [
+      -1.94,
+      -2.1729,
+      0.0
+     ],
+     "max": [
+      1.94,
+      2.1729,
+      6.532
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      3.266
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "129350448707153",
+      "texture": "126373408007941"
+     }
+    },
+    {
+     "name": "STAND10_NeonGlowA",
+     "triangles": 1954,
+     "min": [
+      -1.3076,
+      -2.26,
+      0.215
+     ],
+     "max": [
+      1.3076,
+      2.26,
+      6.432
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      3.3235
+     ],
+     "role": "neon",
+     "colour": [
+      50,
+      210,
+      255
+     ],
+     "roblox": {
+      "mesh": "118564058246407",
+      "texture": ""
+     }
+    }
+   ],
+   "attach": {
+    "Camera": {
+     "at": [
+      0.0,
+      0.0,
+      3.66
+     ],
+     "yaw": 0.0,
+     "note": "the camera's bottom centre; it looks along +X"
+    }
+   }
+  },
+  {
+   "slug": "oven-tier-01-v1",
+   "family": "ovens",
+   "info": {
+    "tier": 1,
+    "name": "Hand-me-down cooker",
+    "category": "oven",
+    "slot": "4.0 x 2.6; hob at 3.20",
+    "notes": "OVEN01_Door turns about the x axis at its bottom edge (0 to 84 degrees). The cavity is 3.0 wide, 2.2 deep, 1.7 high."
+   },
+   "size": [
+    3.66,
+    2.97,
+    4.29
+   ],
+   "triangles": 5834,
+   "meshes": [
+    {
+     "name": "OVEN01",
+     "triangles": 5339,
+     "min": [
+      -1.83,
+      -2.815,
+      0.0
+     ],
+     "max": [
+      1.83,
+      0.0,
+      4.29
+     ],
+     "centre": [
+      0.0,
+      -1.4075,
+      2.145
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "83671722632649",
+      "texture": "90209006031188"
+     }
+    },
+    {
+     "name": "OVEN01_Door",
+     "triangles": 495,
+     "min": [
+      -1.64,
+      -2.97,
+      0.74
+     ],
+     "max": [
+      1.64,
+      -2.544,
+      2.64
+     ],
+     "centre": [
+      0.0,
+      -2.757,
+      1.69
+     ],
+     "role": "moving",
+     "hinge": [
+      0.0,
+      -2.66,
+      0.74
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "range": [
+      0,
+      84
+     ],
+     "note": "drops forward and down",
+     "roblox": {
+      "mesh": "108739301462773",
+      "texture": "90209006031188"
+     }
+    }
+   ],
+   "attach": {
+    "Tray": {
+     "at": [
+      0.0,
+      -1.4500000000000002,
+      1.55
+     ],
+     "yaw": 0.0,
+     "note": "a tray's middle, on the rack"
+    },
+    "Food": {
+     "at": [
+      0.0,
+      -1.4500000000000002,
+      1.58
+     ],
+     "yaw": 0.0,
+     "note": "food standing on the rack"
+    },
+    "Pan1": {
+     "at": [
+      -0.86,
+      -1.92,
+      3.3000000000000003
+     ],
+     "yaw": 0.0,
+     "note": "on a ring"
+    },
+    "Pan2": {
+     "at": [
+      0.86,
+      -1.92,
+      3.3000000000000003
+     ],
+     "yaw": 0.0,
+     "note": "on a ring"
+    },
+    "Pan3": {
+     "at": [
+      -0.86,
+      -0.86,
+      3.3000000000000003
+     ],
+     "yaw": 0.0,
+     "note": "on a ring"
+    },
+    "Pan4": {
+     "at": [
+      0.86,
+      -0.86,
+      3.3000000000000003
+     ],
+     "yaw": 0.0,
+     "note": "on a ring"
+    }
+   }
+  },
+  {
+   "slug": "fridge-tier-01-v1",
+   "family": "fridges",
+   "info": {
+    "tier": 1,
+    "name": "Hand-me-down fridge",
+    "category": "fridge",
+    "slot": "4.0 x 2.9; 6.2 tall",
+    "notes": "FRIDGE01_Door and FRIDGE01_Freezer turn about the vertical axis at their right edge (0 to 100 degrees). Inside 2.9 wide, 2.05 deep; three shelves."
+   },
+   "size": [
+    3.49,
+    2.9,
+    6.2
+   ],
+   "triangles": 2744,
+   "meshes": [
+    {
+     "name": "FRIDGE01",
+     "triangles": 1315,
+     "min": [
+      -1.7,
+      -2.4,
+      0.0
+     ],
+     "max": [
+      1.7,
+      0.0,
+      6.2
+     ],
+     "centre": [
+      0.0,
+      -1.2,
+      3.1
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "91315146794380",
+      "texture": "119414195811617"
+     }
+    },
+    {
+     "name": "FRIDGE01_Door",
+     "triangles": 855,
+     "min": [
+      -1.68,
+      -2.9,
+      0.3
+     ],
+     "max": [
+      1.79,
+      -1.94,
+      4.55
+     ],
+     "centre": [
+      0.055,
+      -2.42,
+      2.425
+     ],
+     "role": "moving",
+     "hinge": [
+      1.7,
+      -2.4,
+      0.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      0,
+      100
+     ],
+     "note": "the fridge door; hinged on the right",
+     "roblox": {
+      "mesh": "137801106904056",
+      "texture": "119414195811617"
+     }
+    },
+    {
+     "name": "FRIDGE01_Freezer",
+     "triangles": 574,
+     "min": [
+      -1.68,
+      -2.89,
+      4.62
+     ],
+     "max": [
+      1.79,
+      -2.3,
+      6.14
+     ],
+     "centre": [
+      0.055,
+      -2.595,
+      5.38
+     ],
+     "role": "moving",
+     "hinge": [
+      1.7,
+      -2.4,
+      0.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      0,
+      100
+     ],
+     "note": "the freezer door; hinged on the right",
+     "roblox": {
+      "mesh": "76294452391372",
+      "texture": "119414195811617"
+     }
+    }
+   ],
+   "attach": {
+    "Shelf1": {
+     "at": [
+      0.0,
+      -1.11,
+      1.585
+     ],
+     "yaw": 0.0,
+     "note": "on a wire shelf; 2.8 wide, 1.45 deep, 0.9 clear"
+    },
+    "Shelf2": {
+     "at": [
+      0.0,
+      -1.11,
+      2.535
+     ],
+     "yaw": 0.0,
+     "note": "on a wire shelf; 2.8 wide, 1.45 deep, 0.9 clear"
+    },
+    "Shelf3": {
+     "at": [
+      0.0,
+      -1.11,
+      3.4850000000000003
+     ],
+     "yaw": 0.0,
+     "note": "on a wire shelf; 2.8 wide, 1.45 deep, 0.9 clear"
+    },
+    "Crisper": {
+     "at": [
+      0.0,
+      -1.11,
+      1.47
+     ],
+     "yaw": 0.0,
+     "note": "on the salad drawer's cover"
+    },
+    "Door1": {
+     "at": [
+      0.0,
+      -2.12,
+      1.0
+     ],
+     "yaw": 0.0,
+     "note": "in a bin of FRIDGE01_Door (given with the door shut; it moves with the door)"
+    },
+    "Door2": {
+     "at": [
+      0.0,
+      -2.12,
+      2.1999999999999997
+     ],
+     "yaw": 0.0,
+     "note": "in a bin of FRIDGE01_Door (given with the door shut; it moves with the door)"
+    },
+    "Door3": {
+     "at": [
+      0.0,
+      -2.12,
+      3.4
+     ],
+     "yaw": 0.0,
+     "note": "in a bin of FRIDGE01_Door (given with the door shut; it moves with the door)"
+    },
+    "Freezer": {
+     "at": [
+      0.3,
+      -1.3,
+      4.819999999999999
+     ],
+     "yaw": 0.0,
+     "note": "on the freezer box's floor"
+    }
+   }
+  },
+  {
+   "slug": "counter-tier-01-v1",
+   "family": "counters",
+   "info": {
+    "tier": 1,
+    "name": "Hand-me-down kitchen units",
+    "category": "counters",
+    "slot": "modules 4.0 x 2.6 (corner 2.6 x 2.6, end 1.3 x 2.6); worktop at 3.20",
+    "notes": "Six modules, each its own mesh with its own placement point. The corner's two open sides face -Y and +X (a wall on its left). The main mesh COUNTER01 is a peg rail with a tea towel, drawn 5 studs to the left of the origin at wall height: place it by hand."
+   },
+   "size": [
+    36.5,
+    2.72,
+    4.84
+   ],
+   "triangles": 3187,
+   "meshes": [
+    {
+     "name": "COUNTER01",
+     "triangles": 290,
+     "min": [
+      -5.85,
+      -0.41,
+      3.5
+     ],
+     "max": [
+      -4.15,
+      0.0,
+      4.84
+     ],
+     "centre": [
+      -5.0,
+      -0.205,
+      4.17
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "136027458895375",
+      "texture": "127287552563056"
+     }
+    },
+    {
+     "name": "COUNTER01_Corner",
+     "triangles": 58,
+     "min": [
+      22.7,
+      -2.6,
+      0.0
+     ],
+     "max": [
+      25.3,
+      0.0,
+      4.02
+     ],
+     "centre": [
+      24.0,
+      -1.3,
+      2.01
+     ],
+     "role": "module",
+     "place": [
+      22.7,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "100375447666656",
+      "texture": "127287552563056"
+     }
+    },
+    {
+     "name": "COUNTER01_Drawers",
+     "triangles": 706,
+     "min": [
+      4.0,
+      -2.72,
+      0.0
+     ],
+     "max": [
+      8.0,
+      0.0,
+      4.02
+     ],
+     "centre": [
+      6.0,
+      -1.36,
+      2.01
+     ],
+     "role": "module",
+     "place": [
+      6.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "87323830285459",
+      "texture": "127287552563056"
+     }
+    },
+    {
+     "name": "COUNTER01_End",
+     "triangles": 290,
+     "min": [
+      29.35,
+      -2.66,
+      0.0
+     ],
+     "max": [
+      30.65,
+      0.0,
+      4.02
+     ],
+     "centre": [
+      30.0,
+      -1.33,
+      2.01
+     ],
+     "role": "module",
+     "place": [
+      30.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "132884150824412",
+      "texture": "127287552563056"
+     }
+    },
+    {
+     "name": "COUNTER01_Prep",
+     "triangles": 632,
+     "min": [
+      16.0,
+      -2.72,
+      0.0
+     ],
+     "max": [
+      20.0,
+      0.0,
+      4.02
+     ],
+     "centre": [
+      18.0,
+      -1.36,
+      2.01
+     ],
+     "role": "module",
+     "place": [
+      18.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "130347788960449",
+      "texture": "127287552563056"
+     }
+    },
+    {
+     "name": "COUNTER01_Sink",
+     "triangles": 895,
+     "min": [
+      10.0,
+      -2.72,
+      0.0
+     ],
+     "max": [
+      14.0,
+      0.0,
+      4.02
+     ],
+     "centre": [
+      12.0,
+      -1.36,
+      2.01
+     ],
+     "role": "module",
+     "place": [
+      12.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "90779444538196",
+      "texture": "127287552563056"
+     }
+    },
+    {
+     "name": "COUNTER01_Straight",
+     "triangles": 316,
+     "min": [
+      -2.0,
+      -2.72,
+      0.0
+     ],
+     "max": [
+      2.0,
+      0.0,
+      4.02
+     ],
+     "centre": [
+      0.0,
+      -1.36,
+      2.01
+     ],
+     "role": "module",
+     "place": [
+      0.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "125174901478628",
+      "texture": "127287552563056"
+     }
+    }
+   ],
+   "attach": {
+    "Board": {
+     "at": [
+      18.0,
+      -1.06,
+      3.216
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER01_Prep: a chopping board (2.6 x 1.7), on the butcher's block"
+    },
+    "Bowl": {
+     "at": [
+      11.28,
+      -1.28,
+      2.4
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER01_Sink: the bowl's floor (1.95 x 1.65 inside)"
+    },
+    "Drainer": {
+     "at": [
+      13.15,
+      -1.35,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER01_Sink: the ribbed drainer (1.4 x 1.7)"
+    },
+    "Work": {
+     "at": [
+      0.0,
+      -1.35,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER01_Straight: the middle of its worktop"
+    }
+   }
+  },
+  {
+   "slug": "island-tier-01-v1",
+   "family": "counters",
+   "info": {
+    "tier": 1,
+    "name": "Pine kitchen table",
+    "category": "island",
+    "slot": "8.0 x 3.6; top at 3.20",
+    "notes": "A table used as an island: 7.8 x 3.47, finished all round, drawers to -Y (they do not open)."
+   },
+   "size": [
+    7.8,
+    3.47,
+    3.225
+   ],
+   "triangles": 1700,
+   "meshes": [
+    {
+     "name": "ISLAND01",
+     "triangles": 1700,
+     "min": [
+      -3.9,
+      -1.735,
+      0.0
+     ],
+     "max": [
+      3.9,
+      1.735,
+      3.225
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      1.6125
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "105709759360464",
+      "texture": "88369491461376"
+     }
+    }
+   ],
+   "attach": {
+    "Work1": {
+     "at": [
+      -2.4,
+      0.0,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "the work place left of the runner; 3.0 x 3.4 clear"
+    },
+    "Work2": {
+     "at": [
+      2.4,
+      0.0,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "the work place right of the runner; 3.0 x 3.4 clear"
+    },
+    "Shelf": {
+     "at": [
+      0.15,
+      0.0,
+      0.98
+     ],
+     "yaw": 0.0,
+     "note": "the free middle of the lower shelf; 1.6 wide, 1.9 under the aprons"
+    }
+   }
+  },
+  {
+   "slug": "food-apple-v1",
+   "family": "foods",
+   "info": {
+    "name": "Apple",
+    "category": "food, choppable",
+    "cut": {
+     "pieces": 5,
+     "order": "P1 is freed first; show the whole mesh until the first cut, then the pieces in its place",
+     "planes": [
+      {
+       "point": [
+        -0.27,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+       ]
+      },
+      {
+       "point": [
+        -0.09,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+       ]
+      }
+     ]
+    },
+    "notes": "FOODAPPLE is the whole apple; FOODAPPLE_P1..P5 are its slices, in place. P3 carries the stem and leaf."
+   },
+   "size": [
+    1.01,
+    1.01,
+    1.0944
+   ],
+   "triangles": 3428,
+   "meshes": [
+    {
+     "name": "FOODAPPLE",
+     "triangles": 1356,
+     "min": [
+      -0.505,
+      -0.505,
+      0.0
+     ],
+     "max": [
+      0.505,
+      0.505,
+      1.0944
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      0.5472
+     ],
+     "role": "main",
+     "roblox": null
+    },
+    {
+     "name": "FOODAPPLE_P1",
+     "triangles": 280,
+     "min": [
+      -0.505,
+      -0.4255,
+      0.01
+     ],
+     "max": [
+      -0.27,
+      0.4255,
+      0.88
+     ],
+     "centre": [
+      -0.3875,
+      0.0,
+      0.445
+     ],
+     "role": "moving",
+     "shift": [
+      1.25,
+      0.0,
+      0.0
+     ],
+     "note": "cut piece 1 of 5: in place it completes the whole",
+     "roblox": null
+    },
+    {
+     "name": "FOODAPPLE_P2",
+     "triangles": 522,
+     "min": [
+      -0.27,
+      -0.4961,
+      0.0
+     ],
+     "max": [
+      -0.09,
+      0.4961,
+      0.89
+     ],
+     "centre": [
+      -0.18,
+      0.0,
+      0.445
+     ],
+     "role": "moving",
+     "shift": [
+      1.7999999523162842,
+      0.0,
+      0.0
+     ],
+     "note": "cut piece 2 of 5: in place it completes the whole",
+     "roblox": null
+    },
+    {
+     "name": "FOODAPPLE_P3",
+     "triangles": 716,
+     "min": [
+      -0.09,
+      -0.505,
+      0.0
+     ],
+     "max": [
+      0.3243,
+      0.505,
+      1.0944
+     ],
+     "centre": [
+      0.1171,
+      0.0,
+      0.5472
+     ],
+     "role": "moving",
+     "shift": [
+      2.3499999046325684,
+      0.0,
+      0.0
+     ],
+     "note": "cut piece 3 of 5: in place it completes the whole",
+     "roblox": null
+    },
+    {
+     "name": "FOODAPPLE_P4",
+     "triangles": 342,
+     "min": [
+      0.09,
+      -0.4961,
+      0.0
+     ],
+     "max": [
+      0.27,
+      0.4961,
+      0.89
+     ],
+     "centre": [
+      0.18,
+      0.0,
+      0.445
+     ],
+     "role": "moving",
+     "shift": [
+      2.9000000953674316,
+      0.0,
+      0.0
+     ],
+     "note": "cut piece 4 of 5: in place it completes the whole",
+     "roblox": null
+    },
+    {
+     "name": "FOODAPPLE_P5",
+     "triangles": 212,
+     "min": [
+      0.27,
+      -0.4255,
+      0.01
+     ],
+     "max": [
+      0.505,
+      0.4255,
+      0.88
+     ],
+     "centre": [
+      0.3875,
+      0.0,
+      0.445
+     ],
+     "role": "moving",
+     "shift": [
+      3.450000047683716,
+      0.0,
+      0.0
+     ],
+     "note": "cut piece 5 of 5: in place it completes the whole",
+     "roblox": null
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "house-openings-v1",
+   "family": "house",
+   "info": {
+    "name": "House openings kit",
+    "category": "house trim",
+    "notes": "A set. The main mesh HOUSEA is the doormat (4.0 x 2.4, 0.1 thick): its middle is at (-8, 0, 0) in the asset's coordinates, underside at z = 0. The lantern's panes and the doors' lights are painted lit: no Neon mesh. WindowGlass is see-through (0.55).",
+    "modules": {
+     "Window": "opening 8.0 wide x 6.0 high in a wall 1.0 thick; origin (0, 0, 4): middle of the opening's bottom edge, wall centre plane",
+     "WindowGlass": "belongs to Window (same origin); a see-through sheet at y = 0",
+     "WindowBox": "7.1 wide, under the window's outside sill; origin (36, 0, 4): the window's origin",
+     "FrontDoor": "opening 6.0 wide x 9.0 high; origin (12, 0, 0): middle of the threshold, wall centre plane",
+     "LeafL / LeafR": "belong to FrontDoor; hinged on vertical axes at x = 12 -/+ 2.70, y = 0.62; open inwards (+Y), 0 to 100 degrees",
+     "Doorway": "opening 8.0 wide x 10.0 high; origin (24, 0, 0): middle of the opening's bottom edge, wall centre plane",
+     "Lantern": "1.1 wide, 2.2 tall; origin (48, -0.5, 6): middle of its wall plate on the wall's outside face"
+    }
+   },
+   "size": [
+    58.55,
+    3.0791,
+    10.44
+   ],
+   "triangles": 4759,
+   "meshes": [
+    {
+     "name": "HOUSEA",
+     "triangles": 82,
+     "min": [
+      -10.0,
+      -1.2,
+      0.0
+     ],
+     "max": [
+      -6.0,
+      1.2,
+      0.115
+     ],
+     "centre": [
+      -8.0,
+      0.0,
+      0.0575
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "115690214857715",
+      "texture": "73769707393652"
+     }
+    },
+    {
+     "name": "HOUSEA_WindowBox",
+     "triangles": 1613,
+     "min": [
+      32.43,
+      -1.8791,
+      2.02
+     ],
+     "max": [
+      39.57,
+      -0.48,
+      4.7816
+     ],
+     "centre": [
+      36.0,
+      -1.1796,
+      3.4008
+     ],
+     "role": "module",
+     "place": [
+      36.0,
+      0.0,
+      4.0
+     ],
+     "note": "hangs under the window's outside sill; the same origin as the window",
+     "roblox": {
+      "mesh": "111496696364271",
+      "texture": "73769707393652"
+     }
+    },
+    {
+     "name": "HOUSEA_Doorway",
+     "triangles": 536,
+     "min": [
+      19.5,
+      -0.76,
+      0.0
+     ],
+     "max": [
+      28.5,
+      0.76,
+      10.38
+     ],
+     "centre": [
+      24.0,
+      0.0,
+      5.19
+     ],
+     "role": "module",
+     "place": [
+      24.0,
+      0.0,
+      0.0
+     ],
+     "note": "opening 8.0 x 10.0; middle of the opening's bottom edge on the wall's centre plane",
+     "roblox": {
+      "mesh": "109241501955163",
+      "texture": "73769707393652"
+     }
+    },
+    {
+     "name": "HOUSEA_FrontDoor",
+     "triangles": 406,
+     "min": [
+      8.62,
+      -0.88,
+      -0.06
+     ],
+     "max": [
+      15.38,
+      0.66,
+      9.27
+     ],
+     "centre": [
+      12.0,
+      -0.11,
+      4.605
+     ],
+     "role": "module",
+     "place": [
+      12.0,
+      0.0,
+      0.0
+     ],
+     "note": "opening 6.0 x 9.0; middle of the threshold on the wall's centre plane",
+     "roblox": {
+      "mesh": "110136869431401",
+      "texture": "73769707393652"
+     }
+    },
+    {
+     "name": "HOUSEA_Lantern",
+     "triangles": 352,
+     "min": [
+      47.45,
+      -1.71,
+      4.87
+     ],
+     "max": [
+      48.55,
+      -0.4881,
+      7.08
+     ],
+     "centre": [
+      48.0,
+      -1.099,
+      5.975
+     ],
+     "role": "module",
+     "place": [
+      48.0,
+      -0.5,
+      6.0
+     ],
+     "note": "middle of the wall plate on the wall face; stands out to -Y; glows by paint only",
+     "roblox": {
+      "mesh": "107329267223370",
+      "texture": "73769707393652"
+     }
+    },
+    {
+     "name": "HOUSEA_LeafL",
+     "triangles": 638,
+     "min": [
+      9.31,
+      -0.07,
+      0.14
+     ],
+     "max": [
+      11.99,
+      0.71,
+      7.48
+     ],
+     "centre": [
+      10.65,
+      0.32,
+      3.81
+     ],
+     "role": "moving",
+     "hinge": [
+      9.3,
+      0.62,
+      0.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      0,
+      100
+     ],
+     "note": "the leaf at -x; swings inwards (+Y)",
+     "of": "FrontDoor",
+     "roblox": {
+      "mesh": "128697670118400",
+      "texture": "73769707393652"
+     }
+    },
+    {
+     "name": "HOUSEA_LeafR",
+     "triangles": 636,
+     "min": [
+      12.01,
+      -0.07,
+      0.14
+     ],
+     "max": [
+      14.69,
+      0.71,
+      7.48
+     ],
+     "centre": [
+      13.35,
+      0.32,
+      3.81
+     ],
+     "role": "moving",
+     "hinge": [
+      14.7,
+      0.62,
+      0.0
+     ],
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "range": [
+      0,
+      100
+     ],
+     "note": "the leaf at +x; swings inwards (+Y)",
+     "of": "FrontDoor",
+     "roblox": {
+      "mesh": "135828481373589",
+      "texture": "73769707393652"
+     }
+    },
+    {
+     "name": "HOUSEA_WindowGlass",
+     "triangles": 12,
+     "min": [
+      -3.46,
+      -0.012,
+      4.54
+     ],
+     "max": [
+      3.46,
+      0.012,
+      9.46
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      7.0
+     ],
+     "role": "moving",
+     "note": "the panes: one thin two-faced sheet at y = 0",
+     "of": "Window",
+     "transparency": 0.55,
+     "roblox": {
+      "mesh": "79930532401383",
+      "texture": "73769707393652"
+     }
+    },
+    {
+     "name": "HOUSEA_Window",
+     "triangles": 484,
+     "min": [
+      -4.42,
+      -1.0,
+      3.5
+     ],
+     "max": [
+      4.42,
+      0.9,
+      10.23
+     ],
+     "centre": [
+      0.0,
+      -0.05,
+      6.865
+     ],
+     "role": "module",
+     "place": [
+      0.0,
+      0.0,
+      4.0
+     ],
+     "note": "opening 8.0 x 6.0; middle of the opening's bottom edge on the wall's centre plane",
+     "roblox": {
+      "mesh": "134032493293658",
+      "texture": "73769707393652"
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "house-porch-v1",
+   "family": "house",
+   "info": {
+    "name": "Porch kit",
+    "category": "house trim",
+    "modules": "PorchPost: 4.0 wide over its brackets, pier 1.6 square (cap 1.9), 10.0 tall; origin at the middle of its foot on the deck. PorchSteps: 10.0 wide, 3.0 deep, from z = -1.0 (the ground) to z = 0 (the top tread, level with the deck), cheek caps to 0.55; origin at the middle of the top tread's back edge; it descends to -Y. GableTruss: a triangle 16.0 wide and 6.0 high (slope 3 in 4), from y = 0 (front) to y = 0.6; origin at the middle of its base on its front plane. Chimney: stack 3.2 x 2.4, cap 3.8 x 3.0, 9.0 tall to the pots' rims; origin at the middle of its foot (sink the foot into the roof). Mailbox (the main mesh): 1.5 wide, 2.4 deep, 4.9 tall; origin at the middle of its post's foot on the ground; its door faces -Y, its flag is on +X.",
+    "notes": "A set: every module is its own mesh sharing one texture. The round window is painted lit and opaque. The star is brass, without digits."
+   },
+   "size": [
+    59.72,
+    4.5,
+    11.05
+   ],
+   "triangles": 2130,
+   "meshes": [
+    {
+     "name": "HOUSEB",
+     "triangles": 463,
+     "min": [
+      -0.82,
+      -1.31,
+      0.0
+     ],
+     "max": [
+      0.82,
+      1.22,
+      4.92
+     ],
+     "centre": [
+      0.0,
+      -0.045,
+      2.46
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "82429710838617",
+      "texture": "110780774093402"
+     }
+    },
+    {
+     "name": "HOUSEB_Chimney",
+     "triangles": 606,
+     "min": [
+      55.1,
+      -1.5,
+      0.0
+     ],
+     "max": [
+      58.9,
+      1.5,
+      9.0
+     ],
+     "centre": [
+      57.0,
+      0.0,
+      4.5
+     ],
+     "role": "module",
+     "place": [
+      57.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "127738593847661",
+      "texture": "110780774093402"
+     }
+    },
+    {
+     "name": "HOUSEB_PorchPost",
+     "triangles": 364,
+     "min": [
+      45.0,
+      -0.96,
+      0.0
+     ],
+     "max": [
+      49.0,
+      0.96,
+      10.0
+     ],
+     "centre": [
+      47.0,
+      0.0,
+      5.0
+     ],
+     "role": "module",
+     "place": [
+      47.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "109489581434201",
+      "texture": "110780774093402"
+     }
+    },
+    {
+     "name": "HOUSEB_PorchSteps",
+     "triangles": 314,
+     "min": [
+      7.0,
+      -3.0,
+      -1.05
+     ],
+     "max": [
+      17.0,
+      0.0,
+      0.55
+     ],
+     "centre": [
+      12.0,
+      -1.5,
+      -0.25
+     ],
+     "role": "module",
+     "place": [
+      12.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "81443362301619",
+      "texture": "110780774093402"
+     }
+    },
+    {
+     "name": "HOUSEB_GableTruss",
+     "triangles": 383,
+     "min": [
+      23.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      39.0,
+      0.6,
+      6.0
+     ],
+     "centre": [
+      31.0,
+      0.3,
+      3.0
+     ],
+     "role": "module",
+     "place": [
+      31.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "129248672370106",
+      "texture": "110780774093402"
+     }
+    }
+   ],
+   "attach": {}
+  }
+ ]
+}
