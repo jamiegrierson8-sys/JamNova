@@ -97,6 +97,7 @@ def analyse(paths, since=None, until=None, turns=0):
     tool_calls = collections.Counter()
     tool_calls_sub = collections.Counter()
     tool_names = {}  # tool_use_id -> name
+    results_seen = set()
     result_chars = collections.Counter()
     result_imgs = collections.Counter()
     result_n = collections.Counter()
@@ -127,6 +128,8 @@ def analyse(paths, since=None, until=None, turns=0):
                         req[(thread, rid)] = (thread, msg.get("model", ""), msg["usage"], ts)
                     for b in msg.get("content") or []:
                         if isinstance(b, dict) and b.get("type") == "tool_use":
+                            if b.get("id") in tool_names:      # the same block written again by streaming
+                                continue
                             name = b.get("name", "?")
                             tool_names[b.get("id")] = name
                             (tool_calls if thread == "main" else tool_calls_sub)[name] += 1
@@ -140,6 +143,9 @@ def analyse(paths, since=None, until=None, turns=0):
                     if isinstance(c, list):
                         for b in c:
                             if isinstance(b, dict) and b.get("type") == "tool_result":
+                                if b.get("tool_use_id") in results_seen:     # a fork's copy of its parent's history
+                                    continue
+                                results_seen.add(b.get("tool_use_id"))
                                 name = tool_names.get(b.get("tool_use_id"), "?")
                                 ch, im = text_len(b.get("content"))
                                 result_chars[name] += ch

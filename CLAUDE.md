@@ -4,7 +4,8 @@ AI-assisted Roblox game development: model, generate, clean and import 3D assets
 stylised environments in Roblox Studio. This file orients an agent working here; humans should
 start at `README.md`.
 
-This worktree is the `experiment/opus-production` branch: read `HANDOVER.md` first.
+Running a production (a collection, a run of builders, Roblox): read `art/PRODUCTION.md`
+first. Builders are the `asset-builder` agent, started fresh, never forks.
 
 ## Art
 
@@ -17,8 +18,9 @@ The working art framework is four short documents. The first two are part of the
 - `art/KNOWLEDGE.md` — what we have learned, by context, with open questions.
 - `art/REFERENCES.md` — what to look at and how much it weighs; the state of every asset; the
   licence of every third-party pack. Read it when starting an asset.
-- `art/TOOLKIT.md` — the modelling routes, modules, commands, checks and Roblox facts. Read it
-  when building.
+- `art/TOOLKIT.md` — the modelling routes, modules, commands, checks and Roblox facts. Read the
+  part you need when building; `bin/jamnova context <family>` gives a builder the API in short.
+- `art/PRODUCTION.md` — how a production is run: roles, context, `bin/jamnova build`, resuming.
 - `art/archive/` — the user's words in full (`record/direction.md`), the earlier framework, the
   studies and reference analyses. Consult it when a question comes up. It is not required
   reading, and nothing in it is an instruction.
@@ -30,7 +32,10 @@ When the user gives a note: record their words in `art/archive/record/direction.
 ## Layout
 
 - `bin/jamnova` — the CLI (`doctor`, `blender`, `studio`, `fetch`, `prep`, `measure`, `qa`,
-  `record`, `list`, `test`, `paths`)
+  `record`, `list`, `test`, `paths`; `build`, `context`, `cost` from `pipeline/tools/`)
+- `pipeline/tools/` — production tools outside Blender: incremental builds, context packs,
+  session cost; their tests in `pipeline/tools/tests/`
+- `.claude/agents/` — `asset-builder`, `roblox-publisher` (see `art/PRODUCTION.md`)
 - `pipeline/blender/` — the modelling toolkit and headless tools (`art/TOOLKIT.md` describes
   them); `builds/` holds one script per asset family, and `tests/` the toolkit's tests
 - `pipeline/roblox/` — Luau recipes for `execute_luau`

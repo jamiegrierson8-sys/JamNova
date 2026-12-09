@@ -251,9 +251,25 @@ steps are taken, in the Blender that is open. (C58)
   (`Surface.of(x).bm.verts` frees the mesh under the loop and Blender crashes). An object that
   another tool changed after it was written opens as the mesh now is.
 
+## Building and the production tools
+
+`bin/jamnova build MODULE ... [--source|--fast] [--inspect --with --open --cut --studio]` builds
+`props_v1` assets incrementally: each module's stamp is a hash of its own file, every local
+module it imports, its art script and that script's imports, the Blender version and the flags.
+Up-to-date modules are skipped, stale ones run four at a time (`--jobs`), the art script runs
+only when it changed, the full log goes to `assets/generated/build-logs/`, and a few lines per
+asset are printed. `--status` says what would run and why; `--verify DIR` compares the GLB and
+manifest byte for byte with another checkout's (builds are deterministic, so this is a
+reproducibility check). State is per module in `assets/generated/build-state/`, written only on
+success, so an interrupted run resumes by running the same command.
+`bin/jamnova context FAMILY|MODULE` prints what a builder needs (contract, API card read from
+the code, standards, examples). `bin/jamnova cost SESSION.jsonl` measures what a session cost.
+How a production uses them: [PRODUCTION.md](PRODUCTION.md).
+
 ## Tests
 
-    python3 pipeline/blender/tests/run.py                  all seven, in background Blender
+    python3 pipeline/blender/tests/run.py                  all seven in background Blender, then `tools`
+    python3 pipeline/blender/tests/run.py tools            the production tools only (plain Python, a second)
     python3 pipeline/blender/tests/run.py surface bake     only these
     python3 pipeline/blender/tests/run.py --out DIR        also save each test's pieces
     python3 pipeline/blender/tests/run.py cameras          the slow check of the painted cameras (below)
@@ -267,6 +283,7 @@ steps are taken, in the Blender that is open. (C58)
 | `inspect` | Each defect made on purpose with boxes and found: tops in one plane or a hair apart (and not those clear of each other, crossing at an angle or back to back), an open box and a face turned inside out (and not a closed box), thin texture by the figure, a part in the air (and not one a hair off its seat); the one-sided picture shows an opening red. |
 | `reproduce` | The kit's self-test, then every approved build script is run and each asset compared, point for point, with the export stored when it was approved. |
 | `session` | Surfaces and clay opened again and written back in place. Steps: failure without trace, undo, checkpoints, alternatives, a file changed outside a step, an edited journal. That a journal replayed in a clean Blender reproduces geometry, materials, images and object state, and that `verify` says so when it does not. Pictures, and that the scene on screen is left alone. |
+| `tools` | The production tools outside Blender (`pipeline/tools/tests`): `session_cost` counts a streamed request once and prices main thread and sub-agents apart; `jn_build` follows imports through local modules (and `H.module("name")`), goes stale when anything in a module's closure or its art script changes and only then, and when an output is missing; `context_pack` resolves every helper `props_v1` re-exports, so the API card cannot drift from the code. |
 | `cameras` (slow; only when named) | The ten painted cameras, made again from their scripts, are the stored collection exactly: atlases, pictures, finished textures, geometry, normals, UVs, and one mesh each but for tier 9's pipe. Each is then inspected and must show no defect. |
 
 The painted cameras have a check of their own, `cameras`, kept out of the ordinary run because

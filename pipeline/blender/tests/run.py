@@ -5,6 +5,7 @@
     python3 pipeline/blender/tests/run.py surface bake    only these
     python3 pipeline/blender/tests/run.py cameras         a slow_*.py check: run only when named
     python3 pipeline/blender/tests/run.py --out DIR       also save each test's pieces as .blend files in DIR
+    python3 pipeline/blender/tests/run.py tools           the production tools' tests (plain Python; part of every full run)
 
 Exit status is 0 only if every test passed. Set BLENDER to use another Blender.
 """
@@ -25,9 +26,21 @@ def main(argv):
         i = argv.index("--out")
         out = os.path.abspath(argv[i + 1])
         argv = argv[:i] + argv[i + 2:]
-    names = argv or sorted(f[5:-3] for f in os.listdir(HERE) if f.startswith("test_") and f.endswith(".py"))
+    names = argv or sorted(f[5:-3] for f in os.listdir(HERE) if f.startswith("test_") and f.endswith(".py")) + ["tools"]
     failed = []
     for name in names:
+        if name == "tools":                                 # pipeline/tools: no Blender needed
+            began = time.time()
+            tools = os.path.join(os.path.dirname(os.path.dirname(HERE)), "tools", "tests")
+            run = subprocess.run([sys.executable, "-W", "ignore", "-m", "unittest", "discover", "-s", tools],
+                                 capture_output=True, text=True)
+            last = (run.stderr.strip().splitlines() or ["?"])[-1]
+            print(f"[tools] {'ok' if run.returncode == 0 else 'FAIL'}: {last}")
+            if run.returncode != 0:
+                failed.append(name)
+                print(run.stderr[-3000:])
+            print(f"[tools] {'passed' if run.returncode == 0 else 'FAILED'} in {time.time() - began:.1f} s")
+            continue
         path = os.path.join(HERE, f"test_{name}.py")
         if not os.path.exists(path):
             path = os.path.join(HERE, f"slow_{name}.py")       # long checks are never part of the ordinary run

@@ -5,9 +5,10 @@
     bin/jamnova context chair_t04              for a module: its family, plus its own outline
     bin/jamnova context chairs --out FILE      write it instead of printing
 
-A builder used to learn the toolkit by reading whole modules: in the creator-house run 83% of
-everything the builders' shell commands returned was source files printed in full (2.4 million
-characters over 36 builders; `session_cost.py`). This prints, in a few thousand tokens:
+A builder used to learn the toolkit by reading whole modules: in the creator-house run 80% of
+the text the builders' tools returned was source files printed in full (2.1 million characters,
+about 520,000 tokens, over 36 builders; measured from the session records). This prints, in
+about 6,000 tokens:
 
 1. the asset contract (`props_v1`'s opening comment: what a module declares);
 2. an API card: every public function and class of the modules a builder calls (`props_v1`,
