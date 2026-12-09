@@ -14,48 +14,64 @@ wrong. **Read this first when resuming.** Then `STANDARDS.md` (sizes and interfa
 - The user's steer (second text of C77): fewer exceptional assets rather than a rushed
   backlog; leave the rest documented for another run.
 
-## Where the run stands (checkpoint 2026-12-09, evening)
+## Where the run stands (checkpoint 2026-12-09, late evening)
 
 | Collection | State |
 |---|---|
-| Shared modules, batch upload, Studio installer (sets included), cuttable method, hinged doors | proven in Roblox |
-| Chairs 1–10 | **studio**: uploaded, standing at their desks beside `Workspace.DeskTiersV3`; ids recorded |
-| Camera stands 1–10 | **studio**: uploaded, in a row at Z -50 with a copy of each approved camera on its mount (`Workspace.CreatorHouse.StandsWithCameras`); ids recorded |
-| House: tiling textures, openings kit, porch kit, builder script, furnisher script | **studio**: three assembled stages stand at Z -200, -300, -400 (`Workspace.CreatorHouse.House.CreatorHouse_Stage1..3`) with tier 1 equipment; a fourth (`CreatorHouse_Switch`, Z -520) was stepped 1→2→3→1→3→2 with `House.setStage` and came out right each time |
-| Kitchen tier 1 (oven, fridge, counter set, island) | **studio**: uploaded and standing in the kitchens of the stage 2 and 3 houses; the set mechanism is proven |
-| Kitchen tiers 2–10 | todo (one builder per tier: oven, fridge, counter set, island) |
-| Foods 2–10 | todo (`food_apple.py` is the example); the apple needs re-uploading with matched normals in the foods batch |
-| Kitchenware, recording-room and vlogging furnishings | todo |
-| Baking, Real or Cake, extra studio equipment | todo (second priority) |
-| Catalogue, independent backup, final report | todo |
+| Shared modules, batch upload, Studio installer (sets, set glow), cuttable method, hinged doors | proven in Roblox |
+| Chairs 1–10 | **studio**: at their desks beside `Workspace.DeskTiersV3`; ids recorded |
+| Camera stands 1–10 | **studio**: row at Z -50, a copy of each approved camera on its mount; ids recorded |
+| House: textures, openings kit, porch kit, builder, furnisher | **studio**: three assembled stages at Z -200, -300, -400 (`Workspace.CreatorHouse.House.CreatorHouse_Stage1..3`), furnished with tiers 1, 2, 3; stage switching proven |
+| Kitchen tiers 1–4 (oven, fridge, counter set, island) | **studio**: showroom bays at Z -90 (tier 1 at X 60..-60; tier n at X 60+200(n-1) and left of it); tiers 2 and 3 stand in the stage 2 and 3 houses |
+| Kitchen tiers 5–10 | **in flight** (six builders, see below) |
+| Foods, all ten | **studio**: `Workspace.CreatorHouse.Foods` on plinths at Z -70, whole in front, a cut copy behind (`FoodsShow`); pieces seen fanned apart |
+| Kitchenware A (tools, cookware) and B (tableware, small appliances) | **studio**: `Workspace.CreatorHouse.Kitchenware` at X 300 and 220, Z -60; the furnisher stands a selection on every kitchen's attach points |
+| Recording-room furnishings (floor set, wall set) | **studio**: sets at X -200 and -300, Z -90; standing in all three houses |
+| Vlogging-room furnishings (floor set, wall set) | **studio**: sets at X -400 and -500, Z -90; standing in the stage 3 house |
+| Baking, Real or Cake, extra studio equipment | todo (second priority; not started) |
+| Catalogue | generated (`CATALOGUE.md`, 54 assets, all in Roblox) |
+| Independent backup | one at milestone 1; a second is due after tiers 5–10 |
+| Final report | todo |
 
-**In flight (builders started 2026-12-09 evening; a file on disk from one of these is a DRAFT until its builder has
+Place saved at version 44 after the kitchens were dressed.
+
+**In flight (started 2026-12-09 late evening; a file on disk from one of these is a DRAFT until its builder has
 reported and the lead has looked at it):**
 
-| Builder | Files (in `pipeline/blender/builds/`) | Brief in one line |
+| Builder | Files (in `pipeline/blender/builds/`) | Design |
 |---|---|---|
-| Kitchen tier 2 "Rental" | `oven_t02`, `fridge_t02`, `counter_t02`, `island_t02` (+`_art`) | four assets to tier 1's interfaces |
-| Kitchen tier 3 "Retro diner" | `oven_t03`, `fridge_t03`, `counter_t03`, `island_t03` | the same |
-| Kitchen tier 4 "Scandi" | `oven_t04`, `fridge_t04`, `counter_t04`, `island_t04` | the same |
-| Foods A | `food_banana`, `food_tomato`, `food_pear`, `food_carrot` | intact + five pieces each, the apple's interface |
-| Foods B | `food_cucumber`, `food_orange`, `food_watermelon`, `food_potato`, `food_strawberry` | the same |
-| Recording-room furnishings | `room_rec_floor` (ROOMA), `room_rec_wall` (ROOMB) | rug, bookcase, bed, bedside table, floor lamp, plant; foam panels, shelf with awards, posters, pinboard, curtains |
-| Vlogging-room furnishings | `room_vlog_floor` (ROOMC), `room_vlog_wall` (ROOMD) | backdrop, sofa, table, ring light, softbox, display plinth, parcels, microphone; LED sign, panels, shelf, wall art, plant |
-| Kitchenware A | `kitchenware_tools` (KWAREA) | board, knife, bowl, whisk, spatula, spoon, rolling pin, pans, lid, tray, tin, jug, scales |
-| Kitchenware B | `kitchenware_table` (KWAREB) | plates, dish, mug, cup, glass, containers, stand mixer + bowl, blender + jug, toaster or kettle |
+| Kitchen tier 5 "Creator" | `oven_t05`, `fridge_t05`, `counter_t05`, `island_t05` (+`_art`) | see the kitchen table |
+| Kitchen tier 6 "Chef" | `…_t06` | |
+| Kitchen tier 7 "Artisan" | `…_t07` | |
+| Kitchen tier 8 "Luxury" | `…_t08` | |
+| Kitchen tier 9 "Laboratory future" | `…_t09` | |
+| Kitchen tier 10 "Cosmic" | `…_t10` | |
 
-Next after these report: look at each, batch, upload, install, stand in the houses (extend `Furnish` for the
-furnishing sets: wall pieces need positions on the walls), save the place, regenerate the catalogue, back up; then
-kitchen tiers 5–10 (one builder a tier, the same brief with the design from the kitchen table below).
+When they report: look at `assets/generated/props-run/kitchen-tier-NN.png` (or the builder's sheet), batch
+(`props_batch.py -- creator-house-kitchen-3 <12 slugs> --pitch 60`, twice: tiers 5–7 and 8–10, to stay under the
+20 MB upload), upload, insert, install at `Vector3.new(1000, 0, -90)` and move each tier into its bay as tiers 2–4
+were, paste the installer's lines into `roblox_installs.txt`, `RebuildShow` with the tiers to look at, capture, save
+the place, regenerate the catalogue, commit, back up.
+
+How the last batches were taken in (the routine): batch → `open_cloud_invoke` upload → `insert_asset` under
+`Workspace.CreatorHouse` → installer with the trimmed `data.json` → rename a set's `Main` (Games, Hook, Microphone,
+Headphones, OvenGlove, SaltPepper; the vlog wall set's Plant and Shelf are `HangingPlant` and `VlogShelf` in the
+place) → `RebuildShow({t1, t2, t3})` → capture → `save_place`.
 
 Known weaknesses to put right or report:
-- The house is roomy and bare: rooms are 40 x 36/34 studs and hold only a tier's equipment. Furnishings are the cure.
-- House kit textures are thin (18 and 29 texels a stud typical): a 1024 texture over a whole kit. Fine at a house's
-  viewing distance, weak close to (the front door, the lantern).
-- Counter set 1 is 21 texels a stud typical (fronts and tops about 60).
+- The rooms are large (40 x 34 studs): the kitchen and vlogging room still have a bare front half. A rug and a second
+  seating group for the vlogging room, and a dining table for the kitchen, would cure it.
+- House kit textures are thin (18 and 29 texels a stud typical).
+- Counter sets are 18–30 texels a stud typical (fronts and tops about 60); the vlog backdrop paper is 8 (plain).
+- Tomato and pear are 5,600 triangles each with pieces (the apple 3,428); the carrot's fronds are flat plates.
+- All tiers share one kitchenware set and one furnishing set per room; tiered versions are not made.
 - The place's lighting is bright and saturated; interior colours are chosen about 15% darker than they should look.
 - Studio lost a minute of unsaved work when it reconnected once: **save the place after every install or rebuild.**
-- PCs are not stood on the desks (the approved desks already carry their screens; the PC towers stand in their own row).
+- PCs are not stood on the desks (the approved desks already carry their screens).
+- Shared-module findings from the builders, not yet applied: `Cut.planes()` merges symmetric cuts (uses `abs`); a
+  one-piece cuttable is flagged "touching nothing"; lathe sides must be a multiple of the wedge count; shared `STEEL`
+  reads lilac (each builder wrote its own metal); a per-module picture sheet is not in `props_run`; thin-texture
+  notes are raised for Neon meshes; `c.t` tones over the whole set's HEIGHT.
 
 ## State legend
 
