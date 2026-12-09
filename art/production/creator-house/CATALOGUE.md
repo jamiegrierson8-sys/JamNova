@@ -6,7 +6,7 @@ origin; in its Roblox Model, (x, y, z) here is (-x, z, y) and the front faces th
 `mesh | texture` on the personal account; every asset is installed in the private test place under
 `Workspace.CreatorHouse.<Family>.<slug>`.
 
-Uploaded batches: creator-house-proto-1 = 134463038646503, creator-house-chairs-1 = 94379829643001, creator-house-stands-1 = 80252780350028, creator-house-kit-1 = 72799042379293, creator-house-kitchen-1 = 79389866543552.
+Uploaded batches: creator-house-proto-1 = 134463038646503, creator-house-chairs-1 = 94379829643001, creator-house-stands-1 = 80252780350028, creator-house-kit-1 = 72799042379293, creator-house-kitchen-1 = 79389866543552, creator-house-rooms-1 = 103456785903193, creator-house-kitchen-2 = 105138970963652, creator-house-kitchenware-1 = 85772450197578, creator-house-foods-1 = 119921987582376, creator-house-rooms-2 = 100570151705829.
 
 ## Chairs
 
@@ -328,6 +328,68 @@ Uploaded batches: creator-house-proto-1 = 134463038646503, creator-house-chairs-
 | Pan3 | (-0.86, -0.86, 3.3) | 0 | on a ring |
 | Pan4 | (0.86, -0.86, 3.3) | 0 | on a ring |
 
+### oven-tier-02-v1 — Rented flat's cooker
+
+- tier 2; size 3.76 x 2.998 x 3.44; 2234 triangles; texture 1024; in Roblox
+- slot: 4.0 x 2.6; hob at 3.20
+- notes: OVEN02_Door turns about the x axis at its bottom edge (0 to 84 degrees); the tea towel is part of the door. The cavity is 3.0 wide, 2.2 deep, 1.7 high, with two racks.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| OVEN02 | main | 1900 |  | 138695319210626 \| 132039579195556 |
+| OVEN02_Door | moving | 334 | hinge at (0, -2.66, 0.74) about (1, 0, 0), 0 to 84 degrees | 129465926591255 \| 132039579195556 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Tray | (0, -1.45, 1.33) | 0 | a tray's middle, on the lower rack |
+| Tray2 | (0, -1.45, 2.01) | 0 | a tray's middle, on the upper rack (0.5 clear above) |
+| Food | (0, -1.45, 1.36) | 0 | food standing on the lower rack |
+| Pan1 | (-0.88, -1.92, 3.26) | 0 | on a ring |
+| Pan2 | (0.88, -1.92, 3.26) | 0 | on a ring |
+| Pan3 | (-0.88, -0.9, 3.26) | 0 | on a ring |
+| Pan4 | (0.88, -0.9, 3.26) | 0 | on a ring |
+
+### oven-tier-03-v1 — Diner cooker
+
+- tier 3; size 3.91 x 2.849 x 4.745; 7681 triangles; texture 1024; in Roblox
+- slot: 4.0 x 2.6; hob at 3.20; dome to 4.73
+- notes: OVEN03_Door turns about the x axis at its bottom edge (0 to 84 degrees). The cavity is 3.0 wide, 2.2 deep, 1.56 high.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| OVEN03 | main | 7042 |  | 108373210558783 \| 111368129095759 |
+| OVEN03_Door | moving | 639 | hinge at (0, -2.66, 0.96) about (1, 0, 0), 0 to 84 degrees | 85347654296141 \| 111368129095759 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Tray | (0, -1.45, 1.45) | 0 | a tray's middle, on the rack |
+| Tray2 | (0, -1.45, 2.09) | 0 | a second tray, slid onto the upper runners |
+| Food | (0, -1.45, 1.48) | 0 | food standing on the rack |
+| Pan1 | (-0.9, -1.92, 3.3) | 0 | on a ring |
+| Pan2 | (0.9, -1.92, 3.3) | 0 | on a ring |
+| Pan3 | (-0.9, -0.88, 3.3) | 0 | on a ring |
+| Pan4 | (0.9, -0.88, 3.3) | 0 | on a ring |
+
+### oven-tier-04-v1 — Built-in oven and induction hob
+
+- tier 4; size 3.96 x 2.76 x 6.805; 2416 triangles; texture 1024; in Roblox
+- slot: 4.0 x 2.6; hob at 3.20; tiled wall and hood to 6.8
+- notes: OVEN04_Door turns about the x axis at its bottom edge (0 to 84 degrees). The cavity is 3.0 wide, 2.2 deep, 1.48 high. Four cooking zones on the hob.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| OVEN04 | main | 2184 |  | 76892122821979 \| 128419733534141 |
+| OVEN04_Door | moving | 232 | hinge at (0, -2.54, 0.88) about (1, 0, 0), 0 to 84 degrees | 91383849306995 \| 128419733534141 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Tray | (0, -1.35, 1.53) | 0 | a tray's middle, on the rack |
+| Food | (0, -1.35, 1.56) | 0 | food standing on the rack |
+| Pan1 | (-0.8, -1.72, 3.23) | 0 | on a cooking zone of the hob |
+| Pan2 | (0.8, -1.72, 3.23) | 0 | on a cooking zone of the hob |
+| Pan3 | (-0.8, -0.88, 3.23) | 0 | on a cooking zone of the hob |
+| Pan4 | (0.8, -0.88, 3.23) | 0 | on a cooking zone of the hob |
+
 ## Fridges
 
 ### fridge-tier-01-v1 — Hand-me-down fridge
@@ -352,6 +414,74 @@ Uploaded batches: creator-house-proto-1 = 134463038646503, creator-house-chairs-
 | Door2 | (0, -2.12, 2.2) | 0 | in a bin of FRIDGE01_Door (given with the door shut; it moves with the door) |
 | Door3 | (0, -2.12, 3.4) | 0 | in a bin of FRIDGE01_Door (given with the door shut; it moves with the door) |
 | Freezer | (0.3, -1.3, 4.82) | 0 | on the freezer box's floor |
+
+### fridge-tier-02-v1 — Rented flat's fridge
+
+- tier 2; size 3.59 x 2.84 x 7; 1625 triangles; texture 1024; in Roblox
+- slot: 4.0 x 2.9; 7.0 tall
+- notes: FRIDGE02_Door and FRIDGE02_Freezer turn about the vertical axis at their right edge (0 to 100 degrees). Inside 3.0 wide, 2.05 deep; three glass shelves.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| FRIDGE02 | main | 801 |  | 107653844207301 \| 87446900789021 |
+| FRIDGE02_Door | moving | 564 | hinge at (1.75, -2.4, 0) about (0, 0, 1), 0 to 100 degrees | 105968325146044 \| 87446900789021 |
+| FRIDGE02_Freezer | moving | 260 | hinge at (1.75, -2.4, 0) about (0, 0, 1), 0 to 100 degrees | 119376247886393 \| 87446900789021 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Shelf1 | (0, -1.11, 1.625) | 0 | on a glass shelf; 2.9 wide, 1.45 deep, 0.95 clear |
+| Shelf2 | (0, -1.11, 2.725) | 0 | on a glass shelf; 2.9 wide, 1.45 deep, 0.95 clear |
+| Shelf3 | (0, -1.11, 3.825) | 0 | on a glass shelf; 2.9 wide, 1.45 deep, 0.95 clear |
+| Crisper | (0, -1.11, 1.47) | 0 | on the salad drawers' glass cover |
+| Door1 | (0, -2.12, 1) | 0 | in a bin of FRIDGE02_Door (given with the door shut; it moves with the door) |
+| Door2 | (0, -2.12, 2.25) | 0 | in a bin of FRIDGE02_Door (given with the door shut; it moves with the door) |
+| Door3 | (0, -2.12, 3.5) | 0 | in a bin of FRIDGE02_Door (given with the door shut; it moves with the door) |
+| Freezer | (0.3, -1.3, 5.46) | 0 | on the freezer box's floor |
+
+### fridge-tier-03-v1 — Bullet fridge
+
+- tier 3; size 3.61 x 2.849 x 7; 3606 triangles; texture 1024; in Roblox
+- slot: 4.0 x 2.9; 7.0 tall
+- notes: FRIDGE03_Door turns about the vertical axis at its right edge (0 to 100 degrees). Inside 3.0 wide, 2.05 deep; three shelves; the freezer box is behind the same door.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| FRIDGE03 | main | 1652 |  | 107694271810374 \| 125018196000840 |
+| FRIDGE03_Door | moving | 1954 | hinge at (1.75, -2.4, 0) about (0, 0, 1), 0 to 100 degrees | 131914440707374 \| 125018196000840 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Shelf1 | (0, -1.11, 2.135) | 0 | on a wire shelf; 2.9 wide, 1.45 deep, 0.9 clear |
+| Shelf2 | (0, -1.11, 3.085) | 0 | on a wire shelf; 2.9 wide, 1.45 deep, 0.9 clear |
+| Shelf3 | (0, -1.11, 4.035) | 0 | on a wire shelf; 2.9 wide, 1.45 deep, 0.9 clear |
+| Crisper | (0, -1.11, 1.57) | 0 | on the salad drawer's cover; 0.5 clear |
+| Door1 | (-0.45, -2.12, 1.1) | 0 | in the free left half of a bin of FRIDGE03_Door (given with the door shut; it moves with the door) |
+| Door2 | (-0.45, -2.12, 2.35) | 0 | in the free left half of a bin of FRIDGE03_Door (given with the door shut; it moves with the door) |
+| Door3 | (-0.45, -2.12, 3.6) | 0 | in the free left half of a bin of FRIDGE03_Door (given with the door shut; it moves with the door) |
+| Freezer | (0.3, -1.3, 5.22) | 0 | on the freezer box's floor |
+
+### fridge-tier-04-v1 — Oak-fronted fridge freezer
+
+- tier 4; size 3.794 x 2.77 x 8.385; 1812 triangles; texture 1024; in Roblox
+- slot: 4.0 x 2.9; 7.55 tall (8.4 with its plant)
+- notes: FRIDGE04_Door (upper) and FRIDGE04_Freezer (lower) turn about the vertical axis at their right edge (0 to 100 degrees). Inside 3.2 wide, 2.05 deep; three glass shelves and the glass over the salad drawers.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| FRIDGE04 | main | 1348 |  | 140737365351392 \| 140414272568166 |
+| FRIDGE04_Door | moving | 296 | hinge at (1.82, -2.44, 0) about (0, 0, 1), 0 to 100 degrees | 93949709469169 \| 140414272568166 |
+| FRIDGE04_Freezer | moving | 168 | hinge at (1.82, -2.44, 0) about (0, 0, 1), 0 to 100 degrees | 77519218671065 \| 140414272568166 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Shelf1 | (0, -1.16, 4.462) | 0 | on a glass shelf; 3.1 wide, 1.5 deep, 0.9 clear |
+| Shelf2 | (0, -1.16, 5.412) | 0 | on a glass shelf; 3.1 wide, 1.5 deep, 0.9 clear |
+| Shelf3 | (0, -1.16, 6.362) | 0 | on a glass shelf; 3.1 wide, 1.5 deep, 0.9 clear |
+| Crisper | (0, -1.16, 3.512) | 0 | on the glass over the salad drawers; 0.9 clear |
+| Door1 | (0, -2.16, 3.8) | 0 | in a bin of FRIDGE04_Door (given with the door shut; it moves with the door) |
+| Door2 | (0, -2.16, 4.9) | 0 | in a bin of FRIDGE04_Door (given with the door shut; it moves with the door) |
+| Door3 | (0, -2.16, 6) | 0 | in a bin of FRIDGE04_Door (given with the door shut; it moves with the door) |
+| Freezer | (0.45, -1.3, 1.412) | 0 | on the freezer's shelf; 0.8 clear |
 
 ## Counter collections and islands
 
@@ -394,21 +524,439 @@ Uploaded batches: creator-house-proto-1 = 134463038646503, creator-house-chairs-
 | Work2 | (2.4, 0, 3.2) | 0 | the work place right of the runner; 3.0 x 3.4 clear |
 | Shelf | (0.15, 0, 0.98) | 0 | the free middle of the lower shelf; 1.6 wide, 1.9 under the aprons |
 
+### counter-tier-02-v1 — Rented flat's kitchen units
+
+- tier 2; size 36.27 x 2.705 x 5.17; 2638 triangles; texture 1024; in Roblox
+- slot: modules 4.0 x 2.6 (corner 2.6 x 2.6, end 1.3 x 2.6); worktop at 3.20
+- notes: Six modules, each its own mesh with its own placement point. The corner's two open sides face -Y and +X (a wall on its left). The main mesh COUNTER02 is a wall clock, drawn 5 studs to the left of the origin at the height it hangs (its middle 4.55 above the floor).
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| COUNTER02 | main | 308 |  | 111106059841112 \| 118958241244504 |
+| COUNTER02_Corner | module | 58 | module, placement point (22.7, 0, 0) | 107194597582161 \| 118958241244504 |
+| COUNTER02_Drawers | module | 332 | module, placement point (6, 0, 0) | 115305244593289 \| 118958241244504 |
+| COUNTER02_End | module | 486 | module, placement point (30, 0, 0) | 109511662721905 \| 118958241244504 |
+| COUNTER02_Prep | module | 472 | module, placement point (18, 0, 0) | 130755983671556 \| 118958241244504 |
+| COUNTER02_Sink | module | 736 | module, placement point (12, 0, 0) | 138546956824823 \| 118958241244504 |
+| COUNTER02_Straight | module | 246 | module, placement point (0, 0, 0) | 91488904999535 \| 118958241244504 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Board | (18, -1.06, 3.26) | 0 | COUNTER02_Prep: on the beech chopping board (2.7 x 1.75) |
+| Bowl | (11.28, -1.28, 2.4) | 0 | COUNTER02_Sink: the bowl's floor (1.95 x 1.65 inside) |
+| Drainer | (13.1, -1.25, 3.235) | 0 | COUNTER02_Sink: the ribbed drainer (1.3 x 1.8) |
+| Work | (0, -1.35, 3.2) | 0 | COUNTER02_Straight: the middle of its worktop |
+
+### island-tier-02-v1 — Flat-pack breakfast bar
+
+- tier 2; size 7.8 x 3.405 x 4.096; 1489 triangles; texture 1024; in Roblox
+- slot: 8.0 x 3.6; top at 3.20
+- notes: 7.8 x 3.4, finished all round; doors and niche to -Y (the doors do not open), the bar with knee room at +X.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| ISLAND02 | main | 1489 |  | 78508546247714 \| 91090955257573 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Work1 | (-2, -0.2, 3.2) | 0 | the work place over the cabinet; 3.0 x 2.6 clear in front of the basil |
+| Work2 | (2.4, 0, 3.2) | 0 | the breakfast bar; 3.0 x 3.4 clear |
+| Shelf | (0.38, -0.55, 1.66) | 0 | the free right half of the niche's shelf; 1.0 wide, 1.9 deep, 1.2 clear |
+
+### counter-tier-03-v1 — Diner kitchen units
+
+- tier 3; size 36.773 x 2.684 x 5.607; 3095 triangles; texture 1024; in Roblox
+- slot: modules 4.0 x 2.6 (corner 2.6 x 2.6, end 1.3 x 2.6); worktop at 3.20
+- notes: Six modules, each its own mesh with its own placement point. The corner's two open sides face -Y and +X (a wall on its left). The main mesh COUNTER03 is a wall sign (an arrow that says EAT), 2.3 x 1.2, drawn 5 studs to the left of the origin with its middle 5.0 above the floor.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| COUNTER03 | main | 387 |  | 99338199305169 \| 118321460065926 |
+| COUNTER03_Corner | module | 58 | module, placement point (22.7, 0, 0) | 76498369474398 \| 118321460065926 |
+| COUNTER03_Drawers | module | 346 | module, placement point (6, 0, 0) | 114304934998856 \| 118321460065926 |
+| COUNTER03_End | module | 733 | module, placement point (30, 0, 0) | 85267519553614 \| 118321460065926 |
+| COUNTER03_Prep | module | 452 | module, placement point (18, 0, 0) | 137628268314808 \| 118321460065926 |
+| COUNTER03_Sink | module | 863 | module, placement point (12, 0, 0) | 97579316759365 \| 118321460065926 |
+| COUNTER03_Straight | module | 256 | module, placement point (0, 0, 0) | 115054065810225 \| 118321460065926 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Board | (18, -1.06, 3.216) | 0 | COUNTER03_Prep: a chopping board (2.6 x 1.7), on the maple block |
+| Bowl | (11.28, -1.28, 2.4) | 0 | COUNTER03_Sink: the bowl's floor (1.95 x 1.65 inside) |
+| Drainer | (13.15, -1.35, 3.2) | 0 | COUNTER03_Sink: the ribbed drainer (1.4 x 1.7) |
+| Work | (0, -1.35, 3.2) | 0 | COUNTER03_Straight: the middle of its worktop |
+
+### island-tier-03-v1 — Diner counter
+
+- tier 3; size 7.87 x 3.47 x 3.81; 1550 triangles; texture 1024; in Roblox
+- slot: 8.0 x 3.6; top at 3.20
+- notes: 7.87 x 3.47, finished all round; the doors face -Y (they do not open), the quilted panel faces +Y.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| ISLAND03 | main | 1550 |  | 85591870769229 \| 135023417730793 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Work1 | (-2.4, 0, 3.2) | 0 | the work place left of the middle; 3.0 x 3.2 clear |
+| Work2 | (2.4, 0, 3.2) | 0 | the work place right of the middle; 3.0 x 3.2 clear |
+| Shelf | (0, -0.45, 0.8) | 0 | the floor of the open bay; 1.6 wide, 1.9 deep, 0.95 clear |
+| Shelf2 | (0, -0.45, 1.86) | 0 | the bay's shelf; 1.6 wide, 1.9 deep, 0.85 clear |
+
+### counter-tier-04-v1 — Scandinavian kitchen units
+
+- tier 4; size 36.65 x 2.792 x 5.45; 3710 triangles; texture 1024; in Roblox
+- slot: modules 4.0 x 2.6 (corner 2.6 x 2.6, end 1.3 x 2.6); worktop at 3.20
+- notes: Six modules, each its own mesh with its own placement point. The corner's two open sides face -Y and +X (a wall on its left). The main mesh COUNTER04 is a wall shelf (2.0 wide, its top at 4.62) with a vase, bowls and a plant: hang it above a unit.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| COUNTER04 | main | 1050 |  | 72379017889211 \| 76188188163146 |
+| COUNTER04_Corner | module | 58 | module, placement point (22.7, 0, 0) | 95204740767093 \| 76188188163146 |
+| COUNTER04_Drawers | module | 238 | module, placement point (6, 0, 0) | 101003243231148 \| 76188188163146 |
+| COUNTER04_End | module | 494 | module, placement point (30, 0, 0) | 90369055541002 \| 76188188163146 |
+| COUNTER04_Prep | module | 344 | module, placement point (18, 0, 0) | 123655513221609 \| 76188188163146 |
+| COUNTER04_Sink | module | 726 | module, placement point (12, 0, 0) | 83686818781045 \| 76188188163146 |
+| COUNTER04_Straight | module | 800 | module, placement point (0, 0, 0) | 129651085456732 \| 76188188163146 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Board | (18, -1.06, 3.216) | 0 | COUNTER04_Prep: a chopping board (2.6 x 1.7), on the stone slab |
+| Bowl | (11.28, -1.28, 2.4) | 0 | COUNTER04_Sink: the bowl's floor (1.95 x 1.65 inside) |
+| Drainer | (13.15, -1.35, 3.2) | 0 | COUNTER04_Sink: the routed drainer (1.2 x 1.7) |
+| Work | (0, -1.45, 3.2) | 0 | COUNTER04_Straight: the free front of its worktop (4.0 x 1.9) |
+
+### island-tier-04-v1 — Slatted oak island
+
+- tier 4; size 7.9 x 3.5 x 3.693; 1751 triangles; texture 1024; in Roblox
+- slot: 8.0 x 3.6; top at 3.20
+- notes: 7.9 x 3.5, finished all round: drawers, doors and an open niche to -Y (they do not open), a breakfast bar 0.95 deep to +Y on two legs.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| ISLAND04 | main | 1751 |  | 119491265631798 \| 139226623208305 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Work1 | (-2.4, 0, 3.2) | 0 | the work place left of the bowl; 3.0 x 3.2 clear |
+| Work2 | (2.4, 0, 3.2) | 0 | the work place right of the bowl; 3.0 x 3.2 clear |
+| Shelf | (0, -0.8, 1.62) | 0 | the shelf in the open niche; 1.4 wide, 1.4 deep, 1.2 clear |
+
 ## Choppable foods
 
 ### food-apple-v1 — Apple
 
-- size 1.01 x 1.01 x 1.094; 3428 triangles; texture 512; **not yet in Roblox**
+- size 1.01 x 1.01 x 1.094; 3428 triangles; texture 512; in Roblox
 - notes: FOODAPPLE is the whole apple; FOODAPPLE_P1..P5 are its slices, in place. P3 carries the stem and leaf.
 
 | Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
 |---|---|---|---|---|
-| FOODAPPLE | main | 1356 |  |  |
-| FOODAPPLE_P1 | moving | 280 | slides (1.25, 0, 0) |  |
-| FOODAPPLE_P2 | moving | 522 | slides (1.8, 0, 0) |  |
-| FOODAPPLE_P3 | moving | 716 | slides (2.35, 0, 0) |  |
-| FOODAPPLE_P4 | moving | 342 | slides (2.9, 0, 0) |  |
-| FOODAPPLE_P5 | moving | 212 | slides (3.45, 0, 0) |  |
+| FOODAPPLE | main | 1356 |  | 91316959861400 \| 93137238535233 |
+| FOODAPPLE_P1 | moving | 280 | slides (1.25, 0, 0) | 72605712449585 \| 93137238535233 |
+| FOODAPPLE_P2 | moving | 522 | slides (1.8, 0, 0) | 126993979211700 \| 93137238535233 |
+| FOODAPPLE_P3 | moving | 716 | slides (2.35, 0, 0) | 106377122174172 \| 93137238535233 |
+| FOODAPPLE_P4 | moving | 342 | slides (2.9, 0, 0) | 96322013732594 \| 93137238535233 |
+| FOODAPPLE_P5 | moving | 212 | slides (3.45, 0, 0) | 111402064646368 \| 93137238535233 |
+
+### food-banana-v1 — Banana
+
+- size 1.915 x 0.593 x 0.434; 3912 triangles; texture 512; in Roblox
+- notes: FOODBANANA is the whole banana; FOODBANANA_P1..P5 are its lengths, in place. P1 is the tip, P5 keeps the stem.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| FOODBANANA | main | 1804 |  | 113263045197872 \| 71471894510505 |
+| FOODBANANA_P1 | moving | 438 |  | 136445669152699 \| 71471894510505 |
+| FOODBANANA_P2 | moving | 400 |  | 124095660107606 \| 71471894510505 |
+| FOODBANANA_P3 | moving | 356 |  | 74514108154682 \| 71471894510505 |
+| FOODBANANA_P4 | moving | 356 |  | 124438293666756 \| 71471894510505 |
+| FOODBANANA_P5 | moving | 558 |  | 82846082647923 \| 71471894510505 |
+
+### food-carrot-v1 — Carrot
+
+- size 2.439 x 0.59 x 0.584; 2892 triangles; texture 512; in Roblox
+- notes: FOODCARROT is the whole carrot; FOODCARROT_P1..P5 are its lengths, in place. P1 is the tip, P5 the crown with the greens.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| FOODCARROT | main | 1318 |  | 101771399439097 \| 83738056203832 |
+| FOODCARROT_P1 | moving | 172 |  | 78044666357301 \| 83738056203832 |
+| FOODCARROT_P2 | moving | 192 |  | 79466540164640 \| 83738056203832 |
+| FOODCARROT_P3 | moving | 188 |  | 92935750486116 \| 83738056203832 |
+| FOODCARROT_P4 | moving | 284 |  | 90812937947085 \| 83738056203832 |
+| FOODCARROT_P5 | moving | 738 |  | 132351504753665 \| 83738056203832 |
+
+### food-cucumber-v1 — Cucumber
+
+- size 2.195 x 0.561 x 0.55; 1952 triangles; texture 512; in Roblox
+- notes: FOODCUCUMBER is the whole cucumber; FOODCUCUMBER_P1..P5 are its chunks, in place, in order along x. P1 carries the stalk.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| FOODCUCUMBER | main | 824 |  | 94038175896266 \| 133010031264259 |
+| FOODCUCUMBER_P1 | moving | 262 |  | 75117062890860 \| 133010031264259 |
+| FOODCUCUMBER_P2 | moving | 196 |  | 139296928309101 \| 133010031264259 |
+| FOODCUCUMBER_P3 | moving | 236 |  | 135231785745205 \| 133010031264259 |
+| FOODCUCUMBER_P4 | moving | 196 |  | 80824254998042 \| 133010031264259 |
+| FOODCUCUMBER_P5 | moving | 238 |  | 135258192313558 \| 133010031264259 |
+
+### food-orange-v1 — Orange
+
+- size 1.071 x 1 x 1; 3104 triangles; texture 512; in Roblox
+- notes: FOODORANGE is the whole orange; FOODORANGE_P1..P5 are its wheels, in place, in order along x. P5 carries the stem button and the leaf.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| FOODORANGE | main | 1336 |  | 136368522757328 \| 121853786605643 |
+| FOODORANGE_P1 | moving | 334 |  | 125034880937631 \| 121853786605643 |
+| FOODORANGE_P2 | moving | 332 |  | 121361140358852 \| 121853786605643 |
+| FOODORANGE_P3 | moving | 388 |  | 135645645111459 \| 121853786605643 |
+| FOODORANGE_P4 | moving | 332 |  | 105602103911550 \| 121853786605643 |
+| FOODORANGE_P5 | moving | 382 |  | 132775110727956 \| 121853786605643 |
+
+### food-pear-v1 — Pear
+
+- size 0.91 x 0.91 x 1.352; 5575 triangles; texture 512; in Roblox
+- notes: FOODPEAR is the whole pear; FOODPEAR_P1..P5 are its wedges, in place. P5 keeps the stalk and the leaf.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| FOODPEAR | main | 2470 |  | 89130137823053 \| 130613504271621 |
+| FOODPEAR_P1 | moving | 638 |  | 88957730725211 \| 130613504271621 |
+| FOODPEAR_P2 | moving | 576 |  | 137719009218696 \| 130613504271621 |
+| FOODPEAR_P3 | moving | 582 |  | 90789567200250 \| 130613504271621 |
+| FOODPEAR_P4 | moving | 638 |  | 138602650660185 \| 130613504271621 |
+| FOODPEAR_P5 | moving | 671 |  | 140700643946955 \| 130613504271621 |
+
+### food-potato-v1 — Potato
+
+- size 1.3 x 0.94 x 0.707; 2520 triangles; texture 512; in Roblox
+- notes: FOODPOTATO is the whole potato; FOODPOTATO_P1..P5 are its slices, in place, in order along x. P5 carries the sprout.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| FOODPOTATO | main | 1076 |  | 77688871475230 \| 110915046764543 |
+| FOODPOTATO_P1 | moving | 238 |  | 132827417889267 \| 110915046764543 |
+| FOODPOTATO_P2 | moving | 284 |  | 103003111122266 \| 110915046764543 |
+| FOODPOTATO_P3 | moving | 284 |  | 87314545018620 \| 110915046764543 |
+| FOODPOTATO_P4 | moving | 284 |  | 79349205715316 \| 110915046764543 |
+| FOODPOTATO_P5 | moving | 354 |  | 79611700531545 \| 110915046764543 |
+
+### food-strawberry-v1 — Strawberry
+
+- size 0.964 x 0.71 x 0.82; 3624 triangles; texture 512; in Roblox
+- notes: FOODSTRAWBERRY is the whole strawberry; FOODSTRAWBERRY_P1..P5 are its lengthwise slices, in place, in order along y (P1 nearest the player). P3 carries the stalk.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| FOODSTRAWBERRY | main | 1429 |  | 113866979626535 \| 122509448493281 |
+| FOODSTRAWBERRY_P1 | moving | 252 |  | 129933718242446 \| 122509448493281 |
+| FOODSTRAWBERRY_P2 | moving | 498 |  | 132420405261437 \| 122509448493281 |
+| FOODSTRAWBERRY_P3 | moving | 703 |  | 128641135073322 \| 122509448493281 |
+| FOODSTRAWBERRY_P4 | moving | 498 |  | 113869397001179 \| 122509448493281 |
+| FOODSTRAWBERRY_P5 | moving | 244 |  | 131658196029945 \| 122509448493281 |
+
+### food-tomato-v1 — Tomato
+
+- size 0.959 x 0.959 x 0.902; 5604 triangles; texture 512; in Roblox
+- notes: FOODTOMATO is the whole tomato; FOODTOMATO_P1..P5 are its wedges, in place. Each keeps one sepal; P5 keeps the stalk.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| FOODTOMATO | main | 2640 |  | 123753331697873 \| 87173680781543 |
+| FOODTOMATO_P1 | moving | 597 |  | 89753870235400 \| 87173680781543 |
+| FOODTOMATO_P2 | moving | 598 |  | 125490894928929 \| 87173680781543 |
+| FOODTOMATO_P3 | moving | 597 |  | 79810385142981 \| 87173680781543 |
+| FOODTOMATO_P4 | moving | 597 |  | 108814774146015 \| 87173680781543 |
+| FOODTOMATO_P5 | moving | 575 |  | 98827975983841 \| 87173680781543 |
+
+### food-watermelon-v1 — Watermelon
+
+- size 2.754 x 1.7 x 1.7; 3506 triangles; texture 1024; in Roblox
+- notes: FOODWATERMELON is the whole melon; P1 is the back half (y > 0), P2..P5 the front half's four half-moons in order along x. P1 carries the stalk.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| FOODWATERMELON | main | 1627 |  | 115908972576266 \| 87221107313790 |
+| FOODWATERMELON_P1 | moving | 885 |  | 84558444012785 \| 87221107313790 |
+| FOODWATERMELON_P2 | moving | 268 |  | 84482765307163 \| 87221107313790 |
+| FOODWATERMELON_P3 | moving | 212 |  | 70951134925035 \| 87221107313790 |
+| FOODWATERMELON_P4 | moving | 246 |  | 83280112584380 \| 87221107313790 |
+| FOODWATERMELON_P5 | moving | 268 |  | 89297736099643 \| 87221107313790 |
+
+## Kitchenware
+
+### kitchenware-table-v1 — Tableware, storage and small appliances
+
+- size 23.56 x 5.42 x 2.27; 7791 triangles; texture 1024; in Roblox
+- notes: Sixteen modules, each its own mesh with its placement point under the middle of its base. Sizes (w x d x h): Plate 1.56 across x 0.22; PlateStack 1.56 x 0.49; ServingDish 2.52 x 1.4 x 0.34; Mug 0.62 across (0.85 with handle) x 0.70; CupSaucer 1.02 across x 0.47; Glass 0.54 across x 0.80; Jar 0.84 across x 1.16; Container 1.68 x 0.98 x 0.63; ContainerLid 1.44 x 1.04 (1.18 with its tab) x 0.15; Mixer 2.3 x 1.25 x 2.27; MixerBowl 1.28 across (1.47 deep with its handle) x 0.86; Blender base 1.1 across (1.18 deep with its dial) x 0.86; BlenderJug 0.92 x 0.92 (1.3 with handle) x 1.34; Toaster 1.5 x 0.89 x 1.16 with its toast; Kettle 1.41 x 1.12 x 1.18. Main mesh KWAREB: salt and pepper on a pine tray, 1.0 x 0.52 x 0.62.
+- gameplay: Plate, ServingDish (food is put on them: Serve, Dish); Mug, CupSaucer, Glass (held, filled: Drink); Container and ContainerLid (opened, filled: Lid, Store); Mixer and MixerBowl (the bowl comes off: Bowl, Mix); Blender and BlenderJug (the jug comes off: Jug, Blend).
+- decorative: PlateStack, Jar (its cork is fixed), Toaster (its two slices are fixed), Kettle, the salt and pepper tray.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| KWAREB | main | 405 |  | 91539413415384 \| 119615825226810 |
+| KWAREB_Blender | module | 458 | module, placement point (13.5, 4, 0) | 101186787635158 \| 119615825226810 |
+| KWAREB_MixerBowl | module | 520 | module, placement point (10.5, 4, 0) | 99602287020586 \| 119615825226810 |
+| KWAREB_CupSaucer | module | 520 | module, placement point (15, 0, 0) | 107238139242495 \| 119615825226810 |
+| KWAREB_ServingDish | module | 472 | module, placement point (9, 0, 0) | 132599008389323 \| 119615825226810 |
+| KWAREB_Jar | module | 352 | module, placement point (21, 0, 0) | 127885256139003 \| 119615825226810 |
+| KWAREB_BlenderJugGlass | moving | 156 | (part of BlenderJug) transparency 0.45 | 96540498992213 \| 119615825226810 |
+| KWAREB_BlenderJug | module | 478 | module, placement point (16.5, 4, 0) | 84475944620280 \| 119615825226810 |
+| KWAREB_Kettle | module | 696 | module, placement point (22.5, 4, 0) | 93500993869043 \| 119615825226810 |
+| KWAREB_ContainerLid | module | 230 | module, placement point (4.5, 4, 0) | 136803870304511 \| 119615825226810 |
+| KWAREB_Mixer | module | 1047 | module, placement point (7.5, 4, 0) | 104658272521860 \| 119615825226810 |
+| KWAREB_Mug | module | 244 | module, placement point (12, 0, 0) | 101221010638898 \| 119615825226810 |
+| KWAREB_Plate | module | 360 | module, placement point (3, 0, 0) | 140362747728782 \| 119615825226810 |
+| KWAREB_PlateStack | module | 912 | module, placement point (6, 0, 0) | 101724608695138 \| 119615825226810 |
+| KWAREB_Toaster | module | 437 | module, placement point (19.5, 4, 0) | 108357230042461 \| 119615825226810 |
+| KWAREB_Container | module | 280 | module, placement point (1.5, 4, 0) | 125383497702463 \| 119615825226810 |
+| KWAREB_Glass | module | 224 | module, placement point (18, 0, 0) transparency 0.45 | 82646951526834 \| 119615825226810 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Bowl | (7.05, 4, 0.22) | 0 | KWAREB_Mixer: the MixerBowl's placement point when it is on the mixer |
+| Jug | (13.5, 4, 0.86) | 0 | KWAREB_Blender: the BlenderJug's placement point when it is on the base |
+| Lid | (1.5, 4, 0.63) | 0 | KWAREB_Container: the ContainerLid's placement point when the tub is shut |
+| Store | (1.5, 4, 0.09) | 0 | KWAREB_Container: the tub's floor (1.0 x 0.6 inside, 0.5 deep) |
+| Mix | (10.5, 4, 0.1) | 0 | KWAREB_MixerBowl: the bowl's floor (1.1 across at the rim, 0.75 deep) |
+| Blend | (16.5, 4, 0.22) | 0 | KWAREB_BlenderJug: the jug's floor (0.7 across at the top, 0.9 deep) |
+| Serve | (3, 0, 0.1) | 0 | KWAREB_Plate: the middle of the plate (0.9 across inside the rim) |
+| Dish | (9, 0, 0.1) | 0 | KWAREB_ServingDish: the dish's floor (1.3 x 0.8) |
+| Drink | (12, 0, 0.09) | 0 | KWAREB_Mug: the mug's floor (0.47 across inside, 0.6 deep) |
+
+### kitchenware-tools-v1 — Kitchenware: tools and cookware
+
+- size 57 x 2.955 x 0.99; 4798 triangles; texture 1024; in Roblox
+- gameplay: Board, Knife, Bowl, Whisk, Spatula, Spoon, RollingPin, FryingPan, Saucepan, Lid, Tray, Tin, Jug, Scales
+- decorative: the main mesh KWAREA (an oven glove)
+- notes: Fourteen modules, each its own mesh with its placement point at the middle of its base. Held tools lie along y, handle to -Y. The board is 2.6 x 1.7 (the Prep counter's Board point), the tray 2.4 x 1.4 (an oven's Tray point); the frying pan and the saucepan stand on a hob ring by their placement points; KWAREA_Lid sits on the saucepan's Lid point.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| KWAREA | main | 196 |  | 86581023698114 \| 133806748759215 |
+| KWAREA_Board | module | 250 | module, placement point (0, 0, 0) | 105879989985855 \| 133806748759215 |
+| KWAREA_Bowl | module | 518 | module, placement point (8, 0, 0) | 123216605479455 \| 133806748759215 |
+| KWAREA_FryingPan | module | 330 | module, placement point (28, 0, 0) | 87254959802100 \| 133806748759215 |
+| KWAREA_Jug | module | 338 | module, placement point (48, 0, 0) | 82475402725908 \| 133806748759215 |
+| KWAREA_Knife | module | 218 | module, placement point (4, 0, 0) | 135385714722766 \| 133806748759215 |
+| KWAREA_Lid | module | 270 | module, placement point (36, 0, 0) | 70524255782822 \| 133806748759215 |
+| KWAREA_RollingPin | module | 248 | module, placement point (24, 0, 0) | 105763418420507 \| 133806748759215 |
+| KWAREA_Saucepan | module | 340 | module, placement point (32, 0, 0) | 129242156885716 \| 133806748759215 |
+| KWAREA_Scales | module | 454 | module, placement point (52, 0, 0) | 96337002768934 \| 133806748759215 |
+| KWAREA_Spatula | module | 137 | module, placement point (16, 0, 0) | 73048012224296 \| 133806748759215 |
+| KWAREA_Spoon | module | 265 | module, placement point (20, 0, 0) | 136699875765351 \| 133806748759215 |
+| KWAREA_Tin | module | 300 | module, placement point (44, 0, 0) | 121067383412256 \| 133806748759215 |
+| KWAREA_Tray | module | 212 | module, placement point (40, 0, 0) | 97228209251809 \| 133806748759215 |
+| KWAREA_Whisk | module | 722 | module, placement point (12, 0, 0) | 90436621691270 \| 133806748759215 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| On_Board | (-0.15, 0, 0.18) | 0 | KWAREA_Board: the middle of the bare wood, where food is cut |
+| Grip_Knife | (4, -0.55, 0.085) | 180 | KWAREA_Knife: the hand's place; looks from the handle towards the working end (+Y); the edge is on the -x side |
+| In_Bowl | (8, 0, 0.13) | 0 | KWAREA_Bowl: the bowl's floor (0.9 across; 1.7 across at the rim, 0.9 deep) |
+| Grip_Whisk | (12, -0.644, 0.155) | 180 | KWAREA_Whisk: the hand's place; looks from the handle towards the working end (+Y); the whisk leans up 9 degrees |
+| Grip_Spatula | (16, -0.62, 0.09) | 180 | KWAREA_Spatula: the hand's place; looks from the handle towards the working end (+Y) |
+| Grip_Spoon | (20, -0.6, 0.075) | 180 | KWAREA_Spoon: the hand's place; looks from the handle towards the working end (+Y) |
+| Grip_RollingPin | (24, 0, 0.23) | 90 | KWAREA_RollingPin: the middle of the barrel, on its axis (the pin lies along x; a handle at each end, 1.1 from here) |
+| Grip_FryingPan | (28, -1.5, 0.27) | 180 | KWAREA_FryingPan: the hand's place; looks from the handle towards the working end (+Y) |
+| In_FryingPan | (28, 0, 0.075) | 0 | KWAREA_FryingPan: the pan's floor (1.3 across) |
+| Grip_Saucepan | (32, -1.2, 0.63) | 180 | KWAREA_Saucepan: the hand's place; looks from the handle towards the working end (+Y) |
+| In_Saucepan | (32, 0, 0.085) | 0 | KWAREA_Saucepan: the pan's floor (1.06 across, 0.68 deep) |
+| Lid | (32, 0, 0.77) | 0 | KWAREA_Saucepan: where KWAREA_Lid's placement point goes when the lid is on |
+| Grip_Lid | (36, 0, 0.42) | 0 | KWAREA_Lid: the top of the knob |
+| On_Tray | (40, 0, 0.066) | 0 | KWAREA_Tray: the tray's floor (2.24 x 1.24) |
+| In_Tin | (44, 0, 0.07) | 0 | KWAREA_Tin: the tin's floor (1.38 across, 0.56 deep) |
+| Grip_Jug | (48, -0.68, 0.51) | 180 | KWAREA_Jug: the handle; the spout is at +Y |
+| In_Jug | (48, 0, 0.085) | 0 | KWAREA_Jug: the jug's floor (0.6 across, 0.8 deep) |
+| On_Scales | (52, 0.32, 0.8) | 0 | KWAREA_Scales: the middle of the weighing pan (1.0 across inside) |
+
+## Furnishings
+
+### room-recording-floor-v1 — Recording-room furnishings: floor pieces
+
+- size 81.8 x 14 x 9.27; 5190 triangles; texture 1024; in Roblox
+- modules: Rug: 14.0 x 10.0 x 0.11 with its fringes, origin at its middle on the floor (lay it under the desk and chair). Bookcase: 5.0 wide (top 5.2), 1.4 deep, 8.05 tall, plant on top to 9.2; origin at the middle of its back edge on the floor, front to -Y. Bed: 5.0 wide, 9.0 long, headboard 4.2 tall, mattress top at 2.05; origin at the middle of the headboard's back on the floor; the foot is to -Y. FloorLamp: feet on a circle of radius 1.15, shade 2.24 across, 6.9 tall; origin at the middle of its feet. Plant: pot 1.84 across, leaves reach 2.0 from the middle, 5.0 tall; origin at the middle of the pot's foot. BeanBag: 3.2 across, 2.65 tall, the seat faces -Y; origin at the middle of its foot. Bedside: 2.0 wide, 1.6 deep, 2.14 to its top, the lamp to 3.62; origin at the middle of its back edge on the floor, front to -Y. Games (the main mesh): 1.6 x 1.1, 1.12 tall; origin at the middle of its foot.
+- notes: A set: every module is its own mesh sharing one texture. The two lamp shades are painted lit and opaque (no Neon, no light).
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| ROOMA | main | 266 |  | 121884781529499 \| 71080437754715 |
+| ROOMA_BeanBag | module | 292 | module, placement point (72, 0, 0) | 72244068257289 \| 71080437754715 |
+| ROOMA_Bed | module | 692 | module, placement point (43, 0, 0) | 125618431573986 \| 71080437754715 |
+| ROOMA_Bookcase | module | 1704 | module, placement point (30, 0, 0) | 131278458515759 \| 71080437754715 |
+| ROOMA_FloorLamp | module | 508 | module, placement point (55, 0, 0) | 115319919847198 \| 71080437754715 |
+| ROOMA_Bedside | module | 598 | module, placement point (80, 0, 0) | 83648085140365 \| 71080437754715 |
+| ROOMA_Plant | module | 574 | module, placement point (63, 0, 0) | 91271709336681 \| 71080437754715 |
+| ROOMA_Rug | module | 556 | module, placement point (14, 0, 0) | 72350903903948 \| 71080437754715 |
+
+### room-recording-wall-v1 — Recording-room furnishings: wall pieces
+
+- size 88.16 x 1.2 x 7.502; 4728 triangles; texture 1024; in Roblox
+- modules: Every origin is on the wall plane at the middle of the piece's bottom edge; hang heights are of that origin above the floor. Foam: 6.0 x 4.0, 0.42 deep; hang at 4.5 (beside or behind the desk, on the side walls). Shelf: 6.0 wide, 1.05 deep, its things reach 2.0; hang at 6.0. Posters: 6.3 wide, 3.2 tall; hang at 5.5. Board: 4.6 x 3.0, the pen tray 0.36 deep; hang at 4.0. Clock: 1.9 across; hang at 9.5. Bunting: 10.2 long, the pins at 2.0 above the origin, the lowest flag's tip at the origin; hang at 10.5. Curtains: for the house's window opening (8 wide, 6 high, sill 4.0 above the floor): origin at the middle of the opening's bottom edge on the inside wall face; rod 10.6 long at 6.75 above the sill and 0.55 from the wall; each curtain covers 0.65 of the opening's width and hangs to 0.6 below the sill. Hook (the main mesh): 1.2 wide, 1.45 tall, 0.7 deep; hang at 4.5 by the door.
+- notes: A set: every module is its own mesh sharing one texture. The awards are invented: a gold star on a column and a silver frame with a star; no real platform's mark. The posters are original designs: a sun over hills, three arches, a ringed planet.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| ROOMB | main | 922 |  | 140259932830047 \| 106926034342780 |
+| ROOMB_Board | module | 424 | module, placement point (44, 0, 0) | 70969222353008 \| 106926034342780 |
+| ROOMB_Bunting | module | 438 | module, placement point (66, 0, 0) | 121312160591213 \| 106926034342780 |
+| ROOMB_Clock | module | 346 | module, placement point (54, 0, 0) | 94930448577310 \| 106926034342780 |
+| ROOMB_Curtains | module | 852 | module, placement point (82, 0, 0) | 133772117760619 \| 106926034342780 |
+| ROOMB_Foam | module | 240 | module, placement point (8, 0, 0) | 109036361196163 \| 106926034342780 |
+| ROOMB_Posters | module | 108 | module, placement point (32, 0, 0) | 85699220861259 \| 106926034342780 |
+| ROOMB_Shelf | module | 1398 | module, placement point (20, 0, 0) | 134386036254286 \| 106926034342780 |
+
+### room-vlog-floor-v1 — Vlogging room: floor pieces
+
+- size 83.862 x 10.554 x 9.013; 8243 triangles; texture 1024; in Roblox
+- modules: Backdrop: 12.1 wide, 9.0 high, back at y = 0; the blue paper is 10.4 wide and lies on the floor from y = -2.6 to y = -8.6; stand it against the middle of the back wall. Sofa: 8.0 wide, 3.4 deep, 3.5 high, back at y = 0; stand it on the paper about 4.5 in front of the wall, or against a side wall. Table: 5.0 x 3.0, top at 1.5, centred on its origin; in front of the sofa or under the softbox as a filming table. RingLight: 7.2 high, feet within a radius of 1.6, centred on its origin, faces -Y; beside the camera, facing the subject. Softbox: 8.0 high, feet within 1.8, centred, its face (3.1 x 2.4) looks to -Y and 12 degrees down; to one side of the backdrop, turned towards the subject. Display: plinth 2.04 across, turntable top at 2.68, cove to 4.3, centred, faces -Y; beside the table or in front of the backdrop. Parcels: 3.1 x 2.3, 2.75 high, centred on its origin; beside the table. Main (the microphone): 0.92 across, 1.82 high; on the table.
+- notes: A set: every module is its own mesh sharing one texture. ROOMC_NeonGlowA (the ring light's tube) belongs to RingLight: put it in that Model. ROOMC_Turntable turns about the plinth's axis. The softbox, the ring's diffuser and the microphone's lamp are painted lit.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| ROOMC | main | 606 |  | 139516269327232 \| 81236571510393 |
+| ROOMC_Backdrop | module | 1016 | module, placement point (13, 0, 0) | 112651991933741 \| 81236571510393 |
+| ROOMC_Display | module | 422 | module, placement point (73, 0, 0) | 81629235488317 \| 81236571510393 |
+| ROOMC_RingLight | module | 1155 | module, placement point (55, 0, 0) | 107982226882041 \| 81236571510393 |
+| ROOMC_Softbox | module | 885 | module, placement point (64, 0, 0) | 72228107530798 \| 81236571510393 |
+| ROOMC_NeonGlowA | neon | 168 | Neon, colour (255, 240, 214) | 132543843358890 \| none |
+| ROOMC_Parcels | module | 264 | module, placement point (82, 0, 0) | 110632073909467 \| 81236571510393 |
+| ROOMC_Sofa | module | 2911 | module, placement point (31, 0, 0) | 77322438538013 \| 81236571510393 |
+| ROOMC_Table | module | 630 | module, placement point (45, 0, 0) | 74780920511947 \| 81236571510393 |
+| ROOMC_Turntable | moving | 186 | hinge at (73, 0, 0) about (0, 0, 1), 0 to 360 degrees (part of Display) | 88640585071943 \| 81236571510393 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Product | (73, 0, 2.68) | 0 | on the turntable (Display); the cove behind it is 1.6 high, 1.56 wide inside |
+| Seat1 | (29.3, -2, 1.86) | 0 | left seat of the sofa: the sitter's hips, looking to -Y |
+| Seat2 | (32.7, -2, 1.86) | 0 | right seat of the sofa |
+| Top | (45, 0, 1.5) | 0 | middle of the filming table's top (5 x 3, kept clear) |
+| TopLeft | (43.5, 0, 1.5) | 0 | left third of the table top |
+| TopRight | (46.5, 0, 1.5) | 0 | right third of the table top |
+| Phone | (55, -0.2, 5.95) | 0 | the middle of the ring light, in its clamp |
+| Subject | (13, -5, 0.08) | 0 | on the paper sweep, where whoever is filmed stands or the sofa goes |
+
+### room-vlog-wall-v1 — Vlogging room: wall pieces
+
+- size 56.661 x 1.821 x 4.5; 6385 triangles; texture 1024; in Roblox
+- modules: LedSign: 4.6 wide, 3.8 high, 0.3 off the wall; hang its bottom 6.0 above the floor, beside the backdrop or over the sofa. Panels: 6.4 wide, 3.7 high, up to 0.34 thick; bottom 5.0 above the floor, behind where the microphone is used. Shelf: 7.0 wide, 0.95 deep, 2.3 high with what stands on it; bottom (the brackets' feet) 5.2 above the floor. WallArt: 5.0 wide, 3.5 high, 0.14 thick; bottom 5.0 above the floor. Plant: 1.5 wide, 4.5 high, 1.85 off the wall; origin 3.8 above the floor (the lowest leaf hangs about 0.2 above the origin), in a corner or beside the window. Main (the headphones on a peg): 2.0 wide, 2.2 high, 1.2 off the wall; bottom 3.4 above the floor, by the door or the filming table.
+- notes: A set: every module is its own mesh sharing one texture. ROOMD_NeonGlowA (the sign's tube) belongs to LedSign: put it in that Model. The board carries the tube's light in paint, so the sign reads with or without the Neon mesh. The pictures are the run's own designs: no words, no marks.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| ROOMD | main | 888 |  | 140031627312397 \| 86277145688249 |
+| ROOMD_WallArt | module | 300 | module, placement point (45, 0, 0) | 88800809305337 \| 86277145688249 |
+| ROOMD_NeonGlowA | neon | 802 | Neon, colour (255, 96, 132) | 121000988464742 \| none |
+| ROOMD_Panels | module | 720 | module, placement point (21, 0, 0) | 139210824869759 \| 86277145688249 |
+| ROOMD_Plant | module | 2287 | module, placement point (55, 0, 0) | 129371816425384 \| 86277145688249 |
+| ROOMD_Shelf | module | 920 | module, placement point (33, 0, 0) | 123843338571921 \| 86277145688249 |
+| ROOMD_LedSign | module | 468 | module, placement point (10, 0, 0) | 127249656004049 \| 86277145688249 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Shelf1 | (32.65, -0.48, 0.78) | 0 | a free place on the shelf (Shelf), between the products and the award: 0.6 wide |
+| Shelf2 | (34.25, -0.48, 0.78) | 0 | a free place on the shelf, between the award and the books: 0.6 wide |
 
 ## House kits
 

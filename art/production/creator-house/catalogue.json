@@ -4,7 +4,12 @@
   "creator-house-chairs-1": "94379829643001",
   "creator-house-stands-1": "80252780350028",
   "creator-house-kit-1": "72799042379293",
-  "creator-house-kitchen-1": "79389866543552"
+  "creator-house-kitchen-1": "79389866543552",
+  "creator-house-rooms-1": "103456785903193",
+  "creator-house-kitchen-2": "105138970963652",
+  "creator-house-kitchenware-1": "85772450197578",
+  "creator-house-foods-1": "119921987582376",
+  "creator-house-rooms-2": "100570151705829"
  },
  "assets": [
   {
@@ -1624,6 +1629,438 @@
    }
   },
   {
+   "slug": "oven-tier-02-v1",
+   "family": "ovens",
+   "info": {
+    "tier": 2,
+    "name": "Rented flat's cooker",
+    "category": "oven",
+    "slot": "4.0 x 2.6; hob at 3.20",
+    "notes": "OVEN02_Door turns about the x axis at its bottom edge (0 to 84 degrees); the tea towel is part of the door. The cavity is 3.0 wide, 2.2 deep, 1.7 high, with two racks."
+   },
+   "size": [
+    3.76,
+    2.998,
+    3.44
+   ],
+   "triangles": 2234,
+   "meshes": [
+    {
+     "name": "OVEN02",
+     "triangles": 1900,
+     "min": [
+      -1.88,
+      -2.822,
+      0.0
+     ],
+     "max": [
+      1.88,
+      0.0,
+      3.44
+     ],
+     "centre": [
+      0.0,
+      -1.411,
+      1.72
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "138695319210626",
+      "texture": "132039579195556"
+     }
+    },
+    {
+     "name": "OVEN02_Door",
+     "triangles": 334,
+     "min": [
+      -1.78,
+      -2.998,
+      0.74
+     ],
+     "max": [
+      1.78,
+      -2.544,
+      2.66
+     ],
+     "centre": [
+      0.0,
+      -2.771,
+      1.7
+     ],
+     "role": "moving",
+     "hinge": [
+      0.0,
+      -2.66,
+      0.74
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "range": [
+      0,
+      84
+     ],
+     "note": "drops forward and down",
+     "roblox": {
+      "mesh": "129465926591255",
+      "texture": "132039579195556"
+     }
+    }
+   ],
+   "attach": {
+    "Tray": {
+     "at": [
+      0.0,
+      -1.4500000000000002,
+      1.33
+     ],
+     "yaw": 0.0,
+     "note": "a tray's middle, on the lower rack"
+    },
+    "Tray2": {
+     "at": [
+      0.0,
+      -1.4500000000000002,
+      2.01
+     ],
+     "yaw": 0.0,
+     "note": "a tray's middle, on the upper rack (0.5 clear above)"
+    },
+    "Food": {
+     "at": [
+      0.0,
+      -1.4500000000000002,
+      1.36
+     ],
+     "yaw": 0.0,
+     "note": "food standing on the lower rack"
+    },
+    "Pan1": {
+     "at": [
+      -0.88,
+      -1.92,
+      3.2600000000000002
+     ],
+     "yaw": 0.0,
+     "note": "on a ring"
+    },
+    "Pan2": {
+     "at": [
+      0.88,
+      -1.92,
+      3.2600000000000002
+     ],
+     "yaw": 0.0,
+     "note": "on a ring"
+    },
+    "Pan3": {
+     "at": [
+      -0.88,
+      -0.9,
+      3.2600000000000002
+     ],
+     "yaw": 0.0,
+     "note": "on a ring"
+    },
+    "Pan4": {
+     "at": [
+      0.88,
+      -0.9,
+      3.2600000000000002
+     ],
+     "yaw": 0.0,
+     "note": "on a ring"
+    }
+   }
+  },
+  {
+   "slug": "oven-tier-03-v1",
+   "family": "ovens",
+   "info": {
+    "tier": 3,
+    "name": "Diner cooker",
+    "category": "oven",
+    "slot": "4.0 x 2.6; hob at 3.20; dome to 4.73",
+    "notes": "OVEN03_Door turns about the x axis at its bottom edge (0 to 84 degrees). The cavity is 3.0 wide, 2.2 deep, 1.56 high."
+   },
+   "size": [
+    3.91,
+    2.849,
+    4.745
+   ],
+   "triangles": 7681,
+   "meshes": [
+    {
+     "name": "OVEN03",
+     "triangles": 7042,
+     "min": [
+      -1.955,
+      -2.825,
+      0.0
+     ],
+     "max": [
+      1.955,
+      0.0,
+      4.745
+     ],
+     "centre": [
+      0.0,
+      -1.4125,
+      2.3725
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "108373210558783",
+      "texture": "111368129095759"
+     }
+    },
+    {
+     "name": "OVEN03_Door",
+     "triangles": 639,
+     "min": [
+      -1.72,
+      -2.849,
+      0.96
+     ],
+     "max": [
+      1.72,
+      -2.544,
+      2.66
+     ],
+     "centre": [
+      0.0,
+      -2.6965,
+      1.81
+     ],
+     "role": "moving",
+     "hinge": [
+      0.0,
+      -2.66,
+      0.96
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "range": [
+      0,
+      84
+     ],
+     "note": "drops forward and down",
+     "roblox": {
+      "mesh": "85347654296141",
+      "texture": "111368129095759"
+     }
+    }
+   ],
+   "attach": {
+    "Tray": {
+     "at": [
+      0.0,
+      -1.4500000000000002,
+      1.45
+     ],
+     "yaw": 0.0,
+     "note": "a tray's middle, on the rack"
+    },
+    "Tray2": {
+     "at": [
+      0.0,
+      -1.4500000000000002,
+      2.09
+     ],
+     "yaw": 0.0,
+     "note": "a second tray, slid onto the upper runners"
+    },
+    "Food": {
+     "at": [
+      0.0,
+      -1.4500000000000002,
+      1.48
+     ],
+     "yaw": 0.0,
+     "note": "food standing on the rack"
+    },
+    "Pan1": {
+     "at": [
+      -0.9,
+      -1.92,
+      3.3000000000000003
+     ],
+     "yaw": 0.0,
+     "note": "on a ring"
+    },
+    "Pan2": {
+     "at": [
+      0.9,
+      -1.92,
+      3.3000000000000003
+     ],
+     "yaw": 0.0,
+     "note": "on a ring"
+    },
+    "Pan3": {
+     "at": [
+      -0.9,
+      -0.88,
+      3.3000000000000003
+     ],
+     "yaw": 0.0,
+     "note": "on a ring"
+    },
+    "Pan4": {
+     "at": [
+      0.9,
+      -0.88,
+      3.3000000000000003
+     ],
+     "yaw": 0.0,
+     "note": "on a ring"
+    }
+   }
+  },
+  {
+   "slug": "oven-tier-04-v1",
+   "family": "ovens",
+   "info": {
+    "tier": 4,
+    "name": "Built-in oven and induction hob",
+    "category": "oven",
+    "slot": "4.0 x 2.6; hob at 3.20; tiled wall and hood to 6.8",
+    "notes": "OVEN04_Door turns about the x axis at its bottom edge (0 to 84 degrees). The cavity is 3.0 wide, 2.2 deep, 1.48 high. Four cooking zones on the hob."
+   },
+   "size": [
+    3.96,
+    2.76,
+    6.805
+   ],
+   "triangles": 2416,
+   "meshes": [
+    {
+     "name": "OVEN04",
+     "triangles": 2184,
+     "min": [
+      -1.98,
+      -2.74,
+      0.0
+     ],
+     "max": [
+      1.98,
+      0.0,
+      6.805
+     ],
+     "centre": [
+      0.0,
+      -1.37,
+      3.4025
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "76892122821979",
+      "texture": "128419733534141"
+     }
+    },
+    {
+     "name": "OVEN04_Door",
+     "triangles": 232,
+     "min": [
+      -1.95,
+      -2.76,
+      0.86
+     ],
+     "max": [
+      1.95,
+      -2.444,
+      2.56
+     ],
+     "centre": [
+      0.0,
+      -2.602,
+      1.71
+     ],
+     "role": "moving",
+     "hinge": [
+      0.0,
+      -2.54,
+      0.88
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "range": [
+      0,
+      84
+     ],
+     "note": "drops forward and down",
+     "roblox": {
+      "mesh": "91383849306995",
+      "texture": "128419733534141"
+     }
+    }
+   ],
+   "attach": {
+    "Tray": {
+     "at": [
+      0.0,
+      -1.35,
+      1.53
+     ],
+     "yaw": 0.0,
+     "note": "a tray's middle, on the rack"
+    },
+    "Food": {
+     "at": [
+      0.0,
+      -1.35,
+      1.56
+     ],
+     "yaw": 0.0,
+     "note": "food standing on the rack"
+    },
+    "Pan1": {
+     "at": [
+      -0.8,
+      -1.72,
+      3.23
+     ],
+     "yaw": 0.0,
+     "note": "on a cooking zone of the hob"
+    },
+    "Pan2": {
+     "at": [
+      0.8,
+      -1.72,
+      3.23
+     ],
+     "yaw": 0.0,
+     "note": "on a cooking zone of the hob"
+    },
+    "Pan3": {
+     "at": [
+      -0.8,
+      -0.88,
+      3.23
+     ],
+     "yaw": 0.0,
+     "note": "on a cooking zone of the hob"
+    },
+    "Pan4": {
+     "at": [
+      0.8,
+      -0.88,
+      3.23
+     ],
+     "yaw": 0.0,
+     "note": "on a cooking zone of the hob"
+    }
+   }
+  },
+  {
    "slug": "fridge-tier-01-v1",
    "family": "fridges",
    "info": {
@@ -1815,6 +2252,552 @@
      ],
      "yaw": 0.0,
      "note": "on the freezer box's floor"
+    }
+   }
+  },
+  {
+   "slug": "fridge-tier-02-v1",
+   "family": "fridges",
+   "info": {
+    "tier": 2,
+    "name": "Rented flat's fridge",
+    "category": "fridge",
+    "slot": "4.0 x 2.9; 7.0 tall",
+    "notes": "FRIDGE02_Door and FRIDGE02_Freezer turn about the vertical axis at their right edge (0 to 100 degrees). Inside 3.0 wide, 2.05 deep; three glass shelves."
+   },
+   "size": [
+    3.59,
+    2.84,
+    7.0
+   ],
+   "triangles": 1625,
+   "meshes": [
+    {
+     "name": "FRIDGE02",
+     "triangles": 801,
+     "min": [
+      -1.75,
+      -2.4,
+      0.0
+     ],
+     "max": [
+      1.75,
+      0.0,
+      7.0
+     ],
+     "centre": [
+      0.0,
+      -1.2,
+      3.5
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "107653844207301",
+      "texture": "87446900789021"
+     }
+    },
+    {
+     "name": "FRIDGE02_Door",
+     "triangles": 564,
+     "min": [
+      -1.73,
+      -2.84,
+      0.3
+     ],
+     "max": [
+      1.84,
+      -1.91,
+      5.18
+     ],
+     "centre": [
+      0.055,
+      -2.375,
+      2.74
+     ],
+     "role": "moving",
+     "hinge": [
+      1.75,
+      -2.4,
+      0.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      0,
+      100
+     ],
+     "note": "the fridge door; hinged on the right",
+     "roblox": {
+      "mesh": "105968325146044",
+      "texture": "87446900789021"
+     }
+    },
+    {
+     "name": "FRIDGE02_Freezer",
+     "triangles": 260,
+     "min": [
+      -1.73,
+      -2.84,
+      5.26
+     ],
+     "max": [
+      1.84,
+      -2.3,
+      6.94
+     ],
+     "centre": [
+      0.055,
+      -2.57,
+      6.1
+     ],
+     "role": "moving",
+     "hinge": [
+      1.75,
+      -2.4,
+      0.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      0,
+      100
+     ],
+     "note": "the freezer door; hinged on the right",
+     "roblox": {
+      "mesh": "119376247886393",
+      "texture": "87446900789021"
+     }
+    }
+   ],
+   "attach": {
+    "Shelf1": {
+     "at": [
+      0.0,
+      -1.11,
+      1.625
+     ],
+     "yaw": 0.0,
+     "note": "on a glass shelf; 2.9 wide, 1.45 deep, 0.95 clear"
+    },
+    "Shelf2": {
+     "at": [
+      0.0,
+      -1.11,
+      2.725
+     ],
+     "yaw": 0.0,
+     "note": "on a glass shelf; 2.9 wide, 1.45 deep, 0.95 clear"
+    },
+    "Shelf3": {
+     "at": [
+      0.0,
+      -1.11,
+      3.8249999999999997
+     ],
+     "yaw": 0.0,
+     "note": "on a glass shelf; 2.9 wide, 1.45 deep, 0.95 clear"
+    },
+    "Crisper": {
+     "at": [
+      0.0,
+      -1.11,
+      1.47
+     ],
+     "yaw": 0.0,
+     "note": "on the salad drawers' glass cover"
+    },
+    "Door1": {
+     "at": [
+      0.0,
+      -2.12,
+      1.0
+     ],
+     "yaw": 0.0,
+     "note": "in a bin of FRIDGE02_Door (given with the door shut; it moves with the door)"
+    },
+    "Door2": {
+     "at": [
+      0.0,
+      -2.12,
+      2.25
+     ],
+     "yaw": 0.0,
+     "note": "in a bin of FRIDGE02_Door (given with the door shut; it moves with the door)"
+    },
+    "Door3": {
+     "at": [
+      0.0,
+      -2.12,
+      3.5
+     ],
+     "yaw": 0.0,
+     "note": "in a bin of FRIDGE02_Door (given with the door shut; it moves with the door)"
+    },
+    "Freezer": {
+     "at": [
+      0.3,
+      -1.3,
+      5.46
+     ],
+     "yaw": 0.0,
+     "note": "on the freezer box's floor"
+    }
+   }
+  },
+  {
+   "slug": "fridge-tier-03-v1",
+   "family": "fridges",
+   "info": {
+    "tier": 3,
+    "name": "Bullet fridge",
+    "category": "fridge",
+    "slot": "4.0 x 2.9; 7.0 tall",
+    "notes": "FRIDGE03_Door turns about the vertical axis at its right edge (0 to 100 degrees). Inside 3.0 wide, 2.05 deep; three shelves; the freezer box is behind the same door."
+   },
+   "size": [
+    3.61,
+    2.849,
+    7.0
+   ],
+   "triangles": 3606,
+   "meshes": [
+    {
+     "name": "FRIDGE03",
+     "triangles": 1652,
+     "min": [
+      -1.77,
+      -2.445,
+      0.0
+     ],
+     "max": [
+      1.77,
+      0.0,
+      7.0
+     ],
+     "centre": [
+      0.0,
+      -1.2225,
+      3.5
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "107694271810374",
+      "texture": "125018196000840"
+     }
+    },
+    {
+     "name": "FRIDGE03_Door",
+     "triangles": 1954,
+     "min": [
+      -1.73,
+      -2.849,
+      0.66
+     ],
+     "max": [
+      1.84,
+      -1.94,
+      6.94
+     ],
+     "centre": [
+      0.055,
+      -2.3945,
+      3.8
+     ],
+     "role": "moving",
+     "hinge": [
+      1.75,
+      -2.4,
+      0.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      0,
+      100
+     ],
+     "note": "the door; hinged on the right",
+     "roblox": {
+      "mesh": "131914440707374",
+      "texture": "125018196000840"
+     }
+    }
+   ],
+   "attach": {
+    "Shelf1": {
+     "at": [
+      0.0,
+      -1.11,
+      2.1350000000000002
+     ],
+     "yaw": 0.0,
+     "note": "on a wire shelf; 2.9 wide, 1.45 deep, 0.9 clear"
+    },
+    "Shelf2": {
+     "at": [
+      0.0,
+      -1.11,
+      3.085
+     ],
+     "yaw": 0.0,
+     "note": "on a wire shelf; 2.9 wide, 1.45 deep, 0.9 clear"
+    },
+    "Shelf3": {
+     "at": [
+      0.0,
+      -1.11,
+      4.035
+     ],
+     "yaw": 0.0,
+     "note": "on a wire shelf; 2.9 wide, 1.45 deep, 0.9 clear"
+    },
+    "Crisper": {
+     "at": [
+      0.0,
+      -1.11,
+      1.57
+     ],
+     "yaw": 0.0,
+     "note": "on the salad drawer's cover; 0.5 clear"
+    },
+    "Door1": {
+     "at": [
+      -0.45,
+      -2.12,
+      1.1
+     ],
+     "yaw": 0.0,
+     "note": "in the free left half of a bin of FRIDGE03_Door (given with the door shut; it moves with the door)"
+    },
+    "Door2": {
+     "at": [
+      -0.45,
+      -2.12,
+      2.3499999999999996
+     ],
+     "yaw": 0.0,
+     "note": "in the free left half of a bin of FRIDGE03_Door (given with the door shut; it moves with the door)"
+    },
+    "Door3": {
+     "at": [
+      -0.45,
+      -2.12,
+      3.5999999999999996
+     ],
+     "yaw": 0.0,
+     "note": "in the free left half of a bin of FRIDGE03_Door (given with the door shut; it moves with the door)"
+    },
+    "Freezer": {
+     "at": [
+      0.3,
+      -1.3,
+      5.22
+     ],
+     "yaw": 0.0,
+     "note": "on the freezer box's floor"
+    }
+   }
+  },
+  {
+   "slug": "fridge-tier-04-v1",
+   "family": "fridges",
+   "info": {
+    "tier": 4,
+    "name": "Oak-fronted fridge freezer",
+    "category": "fridge",
+    "slot": "4.0 x 2.9; 7.55 tall (8.4 with its plant)",
+    "notes": "FRIDGE04_Door (upper) and FRIDGE04_Freezer (lower) turn about the vertical axis at their right edge (0 to 100 degrees). Inside 3.2 wide, 2.05 deep; three glass shelves and the glass over the salad drawers."
+   },
+   "size": [
+    3.794,
+    2.77,
+    8.3848
+   ],
+   "triangles": 1812,
+   "meshes": [
+    {
+     "name": "FRIDGE04",
+     "triangles": 1348,
+     "min": [
+      -1.954,
+      -2.44,
+      0.0
+     ],
+     "max": [
+      1.84,
+      0.0,
+      8.3848
+     ],
+     "centre": [
+      -0.057,
+      -1.22,
+      4.1924
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "140737365351392",
+      "texture": "140414272568166"
+     }
+    },
+    {
+     "name": "FRIDGE04_Door",
+     "triangles": 296,
+     "min": [
+      -1.82,
+      -2.77,
+      2.46
+     ],
+     "max": [
+      1.82,
+      -1.97,
+      7.51
+     ],
+     "centre": [
+      0.0,
+      -2.37,
+      4.985
+     ],
+     "role": "moving",
+     "hinge": [
+      1.82,
+      -2.44,
+      0.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      0,
+      100
+     ],
+     "note": "the fridge door (the upper one); hinged on the right",
+     "roblox": {
+      "mesh": "93949709469169",
+      "texture": "140414272568166"
+     }
+    },
+    {
+     "name": "FRIDGE04_Freezer",
+     "triangles": 168,
+     "min": [
+      -1.82,
+      -2.77,
+      0.44
+     ],
+     "max": [
+      1.82,
+      -2.34,
+      2.4
+     ],
+     "centre": [
+      0.0,
+      -2.555,
+      1.42
+     ],
+     "role": "moving",
+     "hinge": [
+      1.82,
+      -2.44,
+      0.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      0,
+      100
+     ],
+     "note": "the freezer door (the lower one); hinged on the right",
+     "roblox": {
+      "mesh": "77519218671065",
+      "texture": "140414272568166"
+     }
+    }
+   ],
+   "attach": {
+    "Shelf1": {
+     "at": [
+      0.0,
+      -1.16,
+      4.462
+     ],
+     "yaw": 0.0,
+     "note": "on a glass shelf; 3.1 wide, 1.5 deep, 0.9 clear"
+    },
+    "Shelf2": {
+     "at": [
+      0.0,
+      -1.16,
+      5.412
+     ],
+     "yaw": 0.0,
+     "note": "on a glass shelf; 3.1 wide, 1.5 deep, 0.9 clear"
+    },
+    "Shelf3": {
+     "at": [
+      0.0,
+      -1.16,
+      6.361999999999999
+     ],
+     "yaw": 0.0,
+     "note": "on a glass shelf; 3.1 wide, 1.5 deep, 0.9 clear"
+    },
+    "Crisper": {
+     "at": [
+      0.0,
+      -1.16,
+      3.512
+     ],
+     "yaw": 0.0,
+     "note": "on the glass over the salad drawers; 0.9 clear"
+    },
+    "Door1": {
+     "at": [
+      0.0,
+      -2.16,
+      3.8
+     ],
+     "yaw": 0.0,
+     "note": "in a bin of FRIDGE04_Door (given with the door shut; it moves with the door)"
+    },
+    "Door2": {
+     "at": [
+      0.0,
+      -2.16,
+      4.8999999999999995
+     ],
+     "yaw": 0.0,
+     "note": "in a bin of FRIDGE04_Door (given with the door shut; it moves with the door)"
+    },
+    "Door3": {
+     "at": [
+      0.0,
+      -2.16,
+      6.0
+     ],
+     "yaw": 0.0,
+     "note": "in a bin of FRIDGE04_Door (given with the door shut; it moves with the door)"
+    },
+    "Freezer": {
+     "at": [
+      0.45,
+      -1.3,
+      1.412
+     ],
+     "yaw": 0.0,
+     "note": "on the freezer's shelf; 0.8 clear"
     }
    }
   },
@@ -2146,6 +3129,996 @@
    }
   },
   {
+   "slug": "counter-tier-02-v1",
+   "family": "counters",
+   "info": {
+    "tier": 2,
+    "name": "Rented flat's kitchen units",
+    "category": "counters",
+    "slot": "modules 4.0 x 2.6 (corner 2.6 x 2.6, end 1.3 x 2.6); worktop at 3.20",
+    "notes": "Six modules, each its own mesh with its own placement point. The corner's two open sides face -Y and +X (a wall on its left). The main mesh COUNTER02 is a wall clock, drawn 5 studs to the left of the origin at the height it hangs (its middle 4.55 above the floor)."
+   },
+   "size": [
+    36.27,
+    2.705,
+    5.17
+   ],
+   "triangles": 2638,
+   "meshes": [
+    {
+     "name": "COUNTER02",
+     "triangles": 308,
+     "min": [
+      -5.62,
+      -0.16,
+      3.93
+     ],
+     "max": [
+      -4.38,
+      0.0,
+      5.17
+     ],
+     "centre": [
+      -5.0,
+      -0.08,
+      4.55
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "111106059841112",
+      "texture": "118958241244504"
+     }
+    },
+    {
+     "name": "COUNTER02_Corner",
+     "triangles": 58,
+     "min": [
+      22.7,
+      -2.6,
+      0.0
+     ],
+     "max": [
+      25.3,
+      0.0,
+      4.02
+     ],
+     "centre": [
+      24.0,
+      -1.3,
+      2.01
+     ],
+     "role": "module",
+     "place": [
+      22.7,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "107194597582161",
+      "texture": "118958241244504"
+     }
+    },
+    {
+     "name": "COUNTER02_Drawers",
+     "triangles": 332,
+     "min": [
+      4.0,
+      -2.705,
+      0.0
+     ],
+     "max": [
+      8.0,
+      0.0,
+      4.02
+     ],
+     "centre": [
+      6.0,
+      -1.3525,
+      2.01
+     ],
+     "role": "module",
+     "place": [
+      6.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "115305244593289",
+      "texture": "118958241244504"
+     }
+    },
+    {
+     "name": "COUNTER02_End",
+     "triangles": 486,
+     "min": [
+      29.35,
+      -2.66,
+      0.0
+     ],
+     "max": [
+      30.65,
+      0.0,
+      4.02
+     ],
+     "centre": [
+      30.0,
+      -1.33,
+      2.01
+     ],
+     "role": "module",
+     "place": [
+      30.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "109511662721905",
+      "texture": "118958241244504"
+     }
+    },
+    {
+     "name": "COUNTER02_Prep",
+     "triangles": 472,
+     "min": [
+      16.0,
+      -2.705,
+      0.0
+     ],
+     "max": [
+      20.0,
+      0.0,
+      4.02
+     ],
+     "centre": [
+      18.0,
+      -1.3525,
+      2.01
+     ],
+     "role": "module",
+     "place": [
+      18.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "130755983671556",
+      "texture": "118958241244504"
+     }
+    },
+    {
+     "name": "COUNTER02_Sink",
+     "triangles": 736,
+     "min": [
+      10.0,
+      -2.705,
+      0.0
+     ],
+     "max": [
+      14.0,
+      0.0,
+      4.3471
+     ],
+     "centre": [
+      12.0,
+      -1.3525,
+      2.1735
+     ],
+     "role": "module",
+     "place": [
+      12.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "138546956824823",
+      "texture": "118958241244504"
+     }
+    },
+    {
+     "name": "COUNTER02_Straight",
+     "triangles": 246,
+     "min": [
+      -2.0,
+      -2.705,
+      0.0
+     ],
+     "max": [
+      2.0,
+      0.0,
+      4.02
+     ],
+     "centre": [
+      0.0,
+      -1.3525,
+      2.01
+     ],
+     "role": "module",
+     "place": [
+      0.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "91488904999535",
+      "texture": "118958241244504"
+     }
+    }
+   ],
+   "attach": {
+    "Board": {
+     "at": [
+      18.0,
+      -1.06,
+      3.2600000000000002
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER02_Prep: on the beech chopping board (2.7 x 1.75)"
+    },
+    "Bowl": {
+     "at": [
+      11.28,
+      -1.28,
+      2.4
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER02_Sink: the bowl's floor (1.95 x 1.65 inside)"
+    },
+    "Drainer": {
+     "at": [
+      13.1,
+      -1.25,
+      3.2350000000000003
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER02_Sink: the ribbed drainer (1.3 x 1.8)"
+    },
+    "Work": {
+     "at": [
+      0.0,
+      -1.35,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER02_Straight: the middle of its worktop"
+    }
+   }
+  },
+  {
+   "slug": "island-tier-02-v1",
+   "family": "counters",
+   "info": {
+    "tier": 2,
+    "name": "Flat-pack breakfast bar",
+    "category": "island",
+    "slot": "8.0 x 3.6; top at 3.20",
+    "notes": "7.8 x 3.4, finished all round; doors and niche to -Y (the doors do not open), the bar with knee room at +X."
+   },
+   "size": [
+    7.8,
+    3.405,
+    4.0964
+   ],
+   "triangles": 1489,
+   "meshes": [
+    {
+     "name": "ISLAND02",
+     "triangles": 1489,
+     "min": [
+      -3.9,
+      -1.705,
+      0.0
+     ],
+     "max": [
+      3.9,
+      1.7,
+      4.0964
+     ],
+     "centre": [
+      0.0,
+      -0.0025,
+      2.0482
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "78508546247714",
+      "texture": "91090955257573"
+     }
+    }
+   ],
+   "attach": {
+    "Work1": {
+     "at": [
+      -2.0,
+      -0.2,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "the work place over the cabinet; 3.0 x 2.6 clear in front of the basil"
+    },
+    "Work2": {
+     "at": [
+      2.4,
+      0.0,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "the breakfast bar; 3.0 x 3.4 clear"
+    },
+    "Shelf": {
+     "at": [
+      0.38,
+      -0.55,
+      1.66
+     ],
+     "yaw": 0.0,
+     "note": "the free right half of the niche's shelf; 1.0 wide, 1.9 deep, 1.2 clear"
+    }
+   }
+  },
+  {
+   "slug": "counter-tier-03-v1",
+   "family": "counters",
+   "info": {
+    "tier": 3,
+    "name": "Diner kitchen units",
+    "category": "counters",
+    "slot": "modules 4.0 x 2.6 (corner 2.6 x 2.6, end 1.3 x 2.6); worktop at 3.20",
+    "notes": "Six modules, each its own mesh with its own placement point. The corner's two open sides face -Y and +X (a wall on its left). The main mesh COUNTER03 is a wall sign (an arrow that says EAT), 2.3 x 1.2, drawn 5 studs to the left of the origin with its middle 5.0 above the floor."
+   },
+   "size": [
+    36.7735,
+    2.684,
+    5.6071
+   ],
+   "triangles": 3095,
+   "meshes": [
+    {
+     "name": "COUNTER03",
+     "triangles": 387,
+     "min": [
+      -6.1235,
+      -0.155,
+      4.3929
+     ],
+     "max": [
+      -3.8368,
+      0.0,
+      5.6071
+     ],
+     "centre": [
+      -4.9801,
+      -0.0775,
+      5.0
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "99338199305169",
+      "texture": "118321460065926"
+     }
+    },
+    {
+     "name": "COUNTER03_Corner",
+     "triangles": 58,
+     "min": [
+      22.7,
+      -2.6,
+      0.0
+     ],
+     "max": [
+      25.3,
+      0.0,
+      4.02
+     ],
+     "centre": [
+      24.0,
+      -1.3,
+      2.01
+     ],
+     "role": "module",
+     "place": [
+      22.7,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "76498369474398",
+      "texture": "118321460065926"
+     }
+    },
+    {
+     "name": "COUNTER03_Drawers",
+     "triangles": 346,
+     "min": [
+      4.0,
+      -2.684,
+      0.0
+     ],
+     "max": [
+      8.0,
+      0.0,
+      4.02
+     ],
+     "centre": [
+      6.0,
+      -1.342,
+      2.01
+     ],
+     "role": "module",
+     "place": [
+      6.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "114304934998856",
+      "texture": "118321460065926"
+     }
+    },
+    {
+     "name": "COUNTER03_End",
+     "triangles": 733,
+     "min": [
+      29.35,
+      -2.66,
+      0.0
+     ],
+     "max": [
+      30.65,
+      0.0,
+      4.02
+     ],
+     "centre": [
+      30.0,
+      -1.33,
+      2.01
+     ],
+     "role": "module",
+     "place": [
+      30.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "85267519553614",
+      "texture": "118321460065926"
+     }
+    },
+    {
+     "name": "COUNTER03_Prep",
+     "triangles": 452,
+     "min": [
+      16.0,
+      -2.684,
+      0.0
+     ],
+     "max": [
+      20.0,
+      0.0,
+      4.02
+     ],
+     "centre": [
+      18.0,
+      -1.342,
+      2.01
+     ],
+     "role": "module",
+     "place": [
+      18.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "137628268314808",
+      "texture": "118321460065926"
+     }
+    },
+    {
+     "name": "COUNTER03_Sink",
+     "triangles": 863,
+     "min": [
+      10.0,
+      -2.684,
+      0.0
+     ],
+     "max": [
+      14.0,
+      0.0,
+      4.02
+     ],
+     "centre": [
+      12.0,
+      -1.342,
+      2.01
+     ],
+     "role": "module",
+     "place": [
+      12.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "97579316759365",
+      "texture": "118321460065926"
+     }
+    },
+    {
+     "name": "COUNTER03_Straight",
+     "triangles": 256,
+     "min": [
+      -2.0,
+      -2.684,
+      0.0
+     ],
+     "max": [
+      2.0,
+      0.0,
+      4.02
+     ],
+     "centre": [
+      0.0,
+      -1.342,
+      2.01
+     ],
+     "role": "module",
+     "place": [
+      0.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "115054065810225",
+      "texture": "118321460065926"
+     }
+    }
+   ],
+   "attach": {
+    "Board": {
+     "at": [
+      18.0,
+      -1.06,
+      3.216
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER03_Prep: a chopping board (2.6 x 1.7), on the maple block"
+    },
+    "Bowl": {
+     "at": [
+      11.28,
+      -1.28,
+      2.4
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER03_Sink: the bowl's floor (1.95 x 1.65 inside)"
+    },
+    "Drainer": {
+     "at": [
+      13.15,
+      -1.35,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER03_Sink: the ribbed drainer (1.4 x 1.7)"
+    },
+    "Work": {
+     "at": [
+      0.0,
+      -1.35,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER03_Straight: the middle of its worktop"
+    }
+   }
+  },
+  {
+   "slug": "island-tier-03-v1",
+   "family": "counters",
+   "info": {
+    "tier": 3,
+    "name": "Diner counter",
+    "category": "island",
+    "slot": "8.0 x 3.6; top at 3.20",
+    "notes": "7.87 x 3.47, finished all round; the doors face -Y (they do not open), the quilted panel faces +Y."
+   },
+   "size": [
+    7.87,
+    3.47,
+    3.81
+   ],
+   "triangles": 1550,
+   "meshes": [
+    {
+     "name": "ISLAND03",
+     "triangles": 1550,
+     "min": [
+      -3.935,
+      -1.735,
+      0.0
+     ],
+     "max": [
+      3.935,
+      1.735,
+      3.81
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      1.905
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "85591870769229",
+      "texture": "135023417730793"
+     }
+    }
+   ],
+   "attach": {
+    "Work1": {
+     "at": [
+      -2.4,
+      0.0,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "the work place left of the middle; 3.0 x 3.2 clear"
+    },
+    "Work2": {
+     "at": [
+      2.4,
+      0.0,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "the work place right of the middle; 3.0 x 3.2 clear"
+    },
+    "Shelf": {
+     "at": [
+      0.0,
+      -0.45,
+      0.8
+     ],
+     "yaw": 0.0,
+     "note": "the floor of the open bay; 1.6 wide, 1.9 deep, 0.95 clear"
+    },
+    "Shelf2": {
+     "at": [
+      0.0,
+      -0.45,
+      1.86
+     ],
+     "yaw": 0.0,
+     "note": "the bay's shelf; 1.6 wide, 1.9 deep, 0.85 clear"
+    }
+   }
+  },
+  {
+   "slug": "counter-tier-04-v1",
+   "family": "counters",
+   "info": {
+    "tier": 4,
+    "name": "Scandinavian kitchen units",
+    "category": "counters",
+    "slot": "modules 4.0 x 2.6 (corner 2.6 x 2.6, end 1.3 x 2.6); worktop at 3.20",
+    "notes": "Six modules, each its own mesh with its own placement point. The corner's two open sides face -Y and +X (a wall on its left). The main mesh COUNTER04 is a wall shelf (2.0 wide, its top at 4.62) with a vase, bowls and a plant: hang it above a unit."
+   },
+   "size": [
+    36.65,
+    2.7921,
+    5.45
+   ],
+   "triangles": 3710,
+   "meshes": [
+    {
+     "name": "COUNTER04",
+     "triangles": 1050,
+     "min": [
+      -6.0,
+      -0.6,
+      3.4655
+     ],
+     "max": [
+      -4.0,
+      0.0521,
+      5.45
+     ],
+     "centre": [
+      -5.0,
+      -0.274,
+      4.4578
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "72379017889211",
+      "texture": "76188188163146"
+     }
+    },
+    {
+     "name": "COUNTER04_Corner",
+     "triangles": 58,
+     "min": [
+      22.7,
+      -2.6,
+      0.0
+     ],
+     "max": [
+      25.3,
+      0.0,
+      4.02
+     ],
+     "centre": [
+      24.0,
+      -1.3,
+      2.01
+     ],
+     "role": "module",
+     "place": [
+      22.7,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "95204740767093",
+      "texture": "76188188163146"
+     }
+    },
+    {
+     "name": "COUNTER04_Drawers",
+     "triangles": 238,
+     "min": [
+      4.0,
+      -2.74,
+      0.0
+     ],
+     "max": [
+      8.0,
+      0.0,
+      4.02
+     ],
+     "centre": [
+      6.0,
+      -1.37,
+      2.01
+     ],
+     "role": "module",
+     "place": [
+      6.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "101003243231148",
+      "texture": "76188188163146"
+     }
+    },
+    {
+     "name": "COUNTER04_End",
+     "triangles": 494,
+     "min": [
+      29.35,
+      -2.62,
+      0.0
+     ],
+     "max": [
+      30.65,
+      0.0,
+      4.02
+     ],
+     "centre": [
+      30.0,
+      -1.31,
+      2.01
+     ],
+     "role": "module",
+     "place": [
+      30.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "90369055541002",
+      "texture": "76188188163146"
+     }
+    },
+    {
+     "name": "COUNTER04_Prep",
+     "triangles": 344,
+     "min": [
+      16.0,
+      -2.74,
+      0.0
+     ],
+     "max": [
+      20.0,
+      0.0,
+      4.02
+     ],
+     "centre": [
+      18.0,
+      -1.37,
+      2.01
+     ],
+     "role": "module",
+     "place": [
+      18.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "123655513221609",
+      "texture": "76188188163146"
+     }
+    },
+    {
+     "name": "COUNTER04_Sink",
+     "triangles": 726,
+     "min": [
+      10.0,
+      -2.74,
+      0.0
+     ],
+     "max": [
+      14.0,
+      0.0,
+      4.4316
+     ],
+     "centre": [
+      12.0,
+      -1.37,
+      2.2158
+     ],
+     "role": "module",
+     "place": [
+      12.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "83686818781045",
+      "texture": "76188188163146"
+     }
+    },
+    {
+     "name": "COUNTER04_Straight",
+     "triangles": 800,
+     "min": [
+      -2.0,
+      -2.74,
+      0.0
+     ],
+     "max": [
+      2.0,
+      0.0,
+      4.41
+     ],
+     "centre": [
+      0.0,
+      -1.37,
+      2.205
+     ],
+     "role": "module",
+     "place": [
+      0.0,
+      0,
+      0
+     ],
+     "roblox": {
+      "mesh": "129651085456732",
+      "texture": "76188188163146"
+     }
+    }
+   ],
+   "attach": {
+    "Board": {
+     "at": [
+      18.0,
+      -1.06,
+      3.216
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER04_Prep: a chopping board (2.6 x 1.7), on the stone slab"
+    },
+    "Bowl": {
+     "at": [
+      11.28,
+      -1.28,
+      2.4
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER04_Sink: the bowl's floor (1.95 x 1.65 inside)"
+    },
+    "Drainer": {
+     "at": [
+      13.15,
+      -1.35,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER04_Sink: the routed drainer (1.2 x 1.7)"
+    },
+    "Work": {
+     "at": [
+      0.0,
+      -1.45,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "COUNTER04_Straight: the free front of its worktop (4.0 x 1.9)"
+    }
+   }
+  },
+  {
+   "slug": "island-tier-04-v1",
+   "family": "counters",
+   "info": {
+    "tier": 4,
+    "name": "Slatted oak island",
+    "category": "island",
+    "slot": "8.0 x 3.6; top at 3.20",
+    "notes": "7.9 x 3.5, finished all round: drawers, doors and an open niche to -Y (they do not open), a breakfast bar 0.95 deep to +Y on two legs."
+   },
+   "size": [
+    7.9,
+    3.5,
+    3.6929
+   ],
+   "triangles": 1751,
+   "meshes": [
+    {
+     "name": "ISLAND04",
+     "triangles": 1751,
+     "min": [
+      -3.95,
+      -1.75,
+      0.0
+     ],
+     "max": [
+      3.95,
+      1.75,
+      3.6929
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      1.8465
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "119491265631798",
+      "texture": "139226623208305"
+     }
+    }
+   ],
+   "attach": {
+    "Work1": {
+     "at": [
+      -2.4,
+      0.0,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "the work place left of the bowl; 3.0 x 3.2 clear"
+    },
+    "Work2": {
+     "at": [
+      2.4,
+      0.0,
+      3.2
+     ],
+     "yaw": 0.0,
+     "note": "the work place right of the bowl; 3.0 x 3.2 clear"
+    },
+    "Shelf": {
+     "at": [
+      0.0,
+      -0.8,
+      1.62
+     ],
+     "yaw": 0.0,
+     "note": "the shelf in the open niche; 1.4 wide, 1.4 deep, 1.2 clear"
+    }
+   }
+  },
+  {
    "slug": "food-apple-v1",
    "family": "foods",
    "info": {
@@ -2209,7 +4182,10 @@
       0.5472
      ],
      "role": "main",
-     "roblox": null
+     "roblox": {
+      "mesh": "91316959861400",
+      "texture": "93137238535233"
+     }
     },
     {
      "name": "FOODAPPLE_P1",
@@ -2236,7 +4212,10 @@
       0.0
      ],
      "note": "cut piece 1 of 5: in place it completes the whole",
-     "roblox": null
+     "roblox": {
+      "mesh": "72605712449585",
+      "texture": "93137238535233"
+     }
     },
     {
      "name": "FOODAPPLE_P2",
@@ -2263,7 +4242,10 @@
       0.0
      ],
      "note": "cut piece 2 of 5: in place it completes the whole",
-     "roblox": null
+     "roblox": {
+      "mesh": "126993979211700",
+      "texture": "93137238535233"
+     }
     },
     {
      "name": "FOODAPPLE_P3",
@@ -2290,7 +4272,10 @@
       0.0
      ],
      "note": "cut piece 3 of 5: in place it completes the whole",
-     "roblox": null
+     "roblox": {
+      "mesh": "106377122174172",
+      "texture": "93137238535233"
+     }
     },
     {
      "name": "FOODAPPLE_P4",
@@ -2317,7 +4302,10 @@
       0.0
      ],
      "note": "cut piece 4 of 5: in place it completes the whole",
-     "roblox": null
+     "roblox": {
+      "mesh": "96322013732594",
+      "texture": "93137238535233"
+     }
     },
     {
      "name": "FOODAPPLE_P5",
@@ -2344,10 +4332,4344 @@
       0.0
      ],
      "note": "cut piece 5 of 5: in place it completes the whole",
-     "roblox": null
+     "roblox": {
+      "mesh": "111402064646368",
+      "texture": "93137238535233"
+     }
     }
    ],
    "attach": {}
+  },
+  {
+   "slug": "food-banana-v1",
+   "family": "foods",
+   "info": {
+    "name": "Banana",
+    "category": "food, choppable",
+    "cut": {
+     "pieces": 5,
+     "order": "P1 is freed first; show the whole mesh until the first cut, then the pieces in its place",
+     "planes": [
+      {
+       "point": [
+        0.0,
+        1.2814,
+        0.0
+       ],
+       "normal": [
+        0.925,
+        0.38,
+        0.0
+       ]
+      },
+      {
+       "point": [
+        0.0,
+        1.2814,
+        0.0
+       ],
+       "normal": [
+        0.9883,
+        0.1525,
+        0.0
+       ]
+      },
+      {
+       "point": [
+        0.0,
+        1.2814,
+        0.0
+       ],
+       "normal": [
+        0.9965,
+        -0.0834,
+        0.0
+       ]
+      },
+      {
+       "point": [
+        0.0,
+        1.2814,
+        0.0
+       ],
+       "normal": [
+        0.9492,
+        -0.3147,
+        0.0
+       ]
+      }
+     ]
+    },
+    "notes": "FOODBANANA is the whole banana; FOODBANANA_P1..P5 are its lengths, in place. P1 is the tip, P5 keeps the stem."
+   },
+   "size": [
+    1.9145,
+    0.5932,
+    0.4336
+   ],
+   "triangles": 3912,
+   "meshes": [
+    {
+     "name": "FOODBANANA",
+     "triangles": 1804,
+     "min": [
+      -0.9617,
+      -0.3862,
+      0.0015
+     ],
+     "max": [
+      0.9528,
+      0.207,
+      0.4351
+     ],
+     "centre": [
+      -0.0045,
+      -0.0896,
+      0.2183
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "113263045197872",
+      "texture": "71471894510505"
+     }
+    },
+    {
+     "name": "FOODBANANA_P1",
+     "triangles": 438,
+     "min": [
+      0.4815,
+      -0.2282,
+      0.0353
+     ],
+     "max": [
+      0.9528,
+      0.1963,
+      0.3968
+     ],
+     "centre": [
+      0.7171,
+      -0.016,
+      0.2161
+     ],
+     "role": "moving",
+     "note": "cut piece 1 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "136445669152699",
+      "texture": "71471894510505"
+     }
+    },
+    {
+     "name": "FOODBANANA_P2",
+     "triangles": 400,
+     "min": [
+      0.1887,
+      -0.3612,
+      0.0075
+     ],
+     "max": [
+      0.6201,
+      0.1093,
+      0.4282
+     ],
+     "centre": [
+      0.4044,
+      -0.126,
+      0.2179
+     ],
+     "role": "moving",
+     "note": "cut piece 2 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "124095660107606",
+      "texture": "71471894510505"
+     }
+    },
+    {
+     "name": "FOODBANANA_P3",
+     "triangles": 356,
+     "min": [
+      -0.1389,
+      -0.3862,
+      0.0015
+     ],
+     "max": [
+      0.2535,
+      0.0584,
+      0.4351
+     ],
+     "centre": [
+      0.0573,
+      -0.1639,
+      0.2183
+     ],
+     "role": "moving",
+     "note": "cut piece 3 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "74514108154682",
+      "texture": "71471894510505"
+     }
+    },
+    {
+     "name": "FOODBANANA_P4",
+     "triangles": 356,
+     "min": [
+      -0.5168,
+      -0.3784,
+      0.0039
+     ],
+     "max": [
+      -0.1029,
+      0.0875,
+      0.4323
+     ],
+     "centre": [
+      -0.3099,
+      -0.1454,
+      0.2181
+     ],
+     "role": "moving",
+     "note": "cut piece 4 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "124438293666756",
+      "texture": "71471894510505"
+     }
+    },
+    {
+     "name": "FOODBANANA_P5",
+     "triangles": 558,
+     "min": [
+      -0.9617,
+      -0.2773,
+      0.0262
+     ],
+     "max": [
+      -0.3958,
+      0.207,
+      0.4071
+     ],
+     "centre": [
+      -0.6788,
+      -0.0352,
+      0.2167
+     ],
+     "role": "moving",
+     "note": "cut piece 5 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "82846082647923",
+      "texture": "71471894510505"
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "food-carrot-v1",
+   "family": "foods",
+   "info": {
+    "name": "Carrot",
+    "category": "food, choppable",
+    "cut": {
+     "pieces": 5,
+     "order": "P1 is freed first; show the whole mesh until the first cut, then the pieces in its place",
+     "planes": [
+      {
+       "point": [
+        0.5887,
+        0.0,
+        0.1076
+       ],
+       "normal": [
+        0.993,
+        0.0,
+        -0.1184
+       ]
+      },
+      {
+       "point": [
+        0.2412,
+        0.0,
+        0.149
+       ],
+       "normal": [
+        0.993,
+        0.0,
+        -0.1184
+       ]
+      },
+      {
+       "point": [
+        -0.146,
+        0.0,
+        0.1952
+       ],
+       "normal": [
+        0.993,
+        0.0,
+        -0.1184
+       ]
+      },
+      {
+       "point": [
+        -0.5432,
+        0.0,
+        0.2425
+       ],
+       "normal": [
+        0.993,
+        0.0,
+        -0.1184
+       ]
+      }
+     ]
+    },
+    "notes": "FOODCARROT is the whole carrot; FOODCARROT_P1..P5 are its lengths, in place. P1 is the tip, P5 the crown with the greens."
+   },
+   "size": [
+    2.4386,
+    0.59,
+    0.5839
+   ],
+   "triangles": 2892,
+   "meshes": [
+    {
+     "name": "FOODCARROT",
+     "triangles": 1318,
+     "min": [
+      -1.4527,
+      -0.2928,
+      -0.0335
+     ],
+     "max": [
+      0.9859,
+      0.2971,
+      0.5504
+     ],
+     "centre": [
+      -0.2334,
+      0.0022,
+      0.2585
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "101771399439097",
+      "texture": "83738056203832"
+     }
+    },
+    {
+     "name": "FOODCARROT_P1",
+     "triangles": 172,
+     "min": [
+      0.5738,
+      -0.1553,
+      -0.0179
+     ],
+     "max": [
+      0.9859,
+      0.0973,
+      0.233
+     ],
+     "centre": [
+      0.7799,
+      -0.029,
+      0.1076
+     ],
+     "role": "moving",
+     "note": "cut piece 1 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "78044666357301",
+      "texture": "83738056203832"
+     }
+    },
+    {
+     "name": "FOODCARROT_P2",
+     "triangles": 192,
+     "min": [
+      0.2195,
+      -0.1909,
+      -0.0334
+     ],
+     "max": [
+      0.6037,
+      0.1765,
+      0.3314
+     ],
+     "centre": [
+      0.4116,
+      -0.0072,
+      0.149
+     ],
+     "role": "moving",
+     "note": "cut piece 2 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "79466540164640",
+      "texture": "83738056203832"
+     }
+    },
+    {
+     "name": "FOODCARROT_P3",
+     "triangles": 188,
+     "min": [
+      -0.1733,
+      -0.2092,
+      -0.0335
+     ],
+     "max": [
+      0.263,
+      0.2513,
+      0.4238
+     ],
+     "centre": [
+      0.0448,
+      0.0211,
+      0.1952
+     ],
+     "role": "moving",
+     "note": "cut piece 3 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "92935750486116",
+      "texture": "83738056203832"
+     }
+    },
+    {
+     "name": "FOODCARROT_P4",
+     "triangles": 284,
+     "min": [
+      -0.5729,
+      -0.2164,
+      -0.0335
+     ],
+     "max": [
+      -0.1188,
+      0.2845,
+      0.4912
+     ],
+     "centre": [
+      -0.3458,
+      0.0341,
+      0.2289
+     ],
+     "role": "moving",
+     "note": "cut piece 4 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "90812937947085",
+      "texture": "83738056203832"
+     }
+    },
+    {
+     "name": "FOODCARROT_P5",
+     "triangles": 738,
+     "min": [
+      -1.4527,
+      -0.2928,
+      -0.0062
+     ],
+     "max": [
+      -0.5136,
+      0.2971,
+      0.5504
+     ],
+     "centre": [
+      -0.9831,
+      0.0022,
+      0.2721
+     ],
+     "role": "moving",
+     "note": "cut piece 5 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "132351504753665",
+      "texture": "83738056203832"
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "food-cucumber-v1",
+   "family": "foods",
+   "info": {
+    "name": "Cucumber",
+    "category": "food, choppable",
+    "cut": {
+     "pieces": 5,
+     "order": "P1 is freed first; show the whole mesh until the first cut, then the pieces in its place",
+     "planes": [
+      {
+       "point": [
+        -0.63,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+       ]
+      },
+      {
+       "point": [
+        -0.21,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+       ]
+      },
+      {
+       "point": [
+        0.211,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+       ]
+      },
+      {
+       "point": [
+        0.631,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+       ]
+      }
+     ]
+    },
+    "notes": "FOODCUCUMBER is the whole cucumber; FOODCUCUMBER_P1..P5 are its chunks, in place, in order along x. P1 carries the stalk."
+   },
+   "size": [
+    2.1952,
+    0.561,
+    0.55
+   ],
+   "triangles": 1952,
+   "meshes": [
+    {
+     "name": "FOODCUCUMBER",
+     "triangles": 824,
+     "min": [
+      -1.1452,
+      -0.3044,
+      0.0
+     ],
+     "max": [
+      1.05,
+      0.2567,
+      0.55
+     ],
+     "centre": [
+      -0.0476,
+      -0.0238,
+      0.275
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "94038175896266",
+      "texture": "133010031264259"
+     }
+    },
+    {
+     "name": "FOODCUCUMBER_P1",
+     "triangles": 262,
+     "min": [
+      -1.1452,
+      -0.2627,
+      0.016
+     ],
+     "max": [
+      -0.63,
+      0.2567,
+      0.534
+     ],
+     "centre": [
+      -0.8876,
+      -0.003,
+      0.275
+     ],
+     "role": "moving",
+     "note": "cut piece 1 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "75117062890860",
+      "texture": "133010031264259"
+     }
+    },
+    {
+     "name": "FOODCUCUMBER_P2",
+     "triangles": 196,
+     "min": [
+      -0.63,
+      -0.3018,
+      0.0002
+     ],
+     "max": [
+      -0.21,
+      0.2553,
+      0.5498
+     ],
+     "centre": [
+      -0.42,
+      -0.0233,
+      0.275
+     ],
+     "role": "moving",
+     "note": "cut piece 2 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "139296928309101",
+      "texture": "133010031264259"
+     }
+    },
+    {
+     "name": "FOODCUCUMBER_P3",
+     "triangles": 236,
+     "min": [
+      -0.21,
+      -0.3044,
+      0.0
+     ],
+     "max": [
+      0.211,
+      0.2478,
+      0.55
+     ],
+     "centre": [
+      0.0005,
+      -0.0283,
+      0.275
+     ],
+     "role": "moving",
+     "note": "cut piece 3 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "135231785745205",
+      "texture": "133010031264259"
+     }
+    },
+    {
+     "name": "FOODCUCUMBER_P4",
+     "triangles": 196,
+     "min": [
+      0.211,
+      -0.2983,
+      0.0026
+     ],
+     "max": [
+      0.631,
+      0.2508,
+      0.5474
+     ],
+     "centre": [
+      0.421,
+      -0.0237,
+      0.275
+     ],
+     "role": "moving",
+     "note": "cut piece 4 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "80824254998042",
+      "texture": "133010031264259"
+     }
+    },
+    {
+     "name": "FOODCUCUMBER_P5",
+     "triangles": 238,
+     "min": [
+      0.631,
+      -0.2588,
+      0.0202
+     ],
+     "max": [
+      1.05,
+      0.2514,
+      0.5298
+     ],
+     "centre": [
+      0.8405,
+      -0.0037,
+      0.275
+     ],
+     "role": "moving",
+     "note": "cut piece 5 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "135258192313558",
+      "texture": "133010031264259"
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "food-orange-v1",
+   "family": "foods",
+   "info": {
+    "name": "Orange",
+    "category": "food, choppable",
+    "cut": {
+     "pieces": 5,
+     "order": "P1 is freed first; show the whole mesh until the first cut, then the pieces in its place",
+     "planes": [
+      {
+       "point": [
+        -0.28,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+       ]
+      },
+      {
+       "point": [
+        -0.095,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+       ]
+      },
+      {
+       "point": [
+        0.096,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+       ]
+      },
+      {
+       "point": [
+        0.281,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+       ]
+      }
+     ]
+    },
+    "notes": "FOODORANGE is the whole orange; FOODORANGE_P1..P5 are its wheels, in place, in order along x. P5 carries the stem button and the leaf."
+   },
+   "size": [
+    1.0707,
+    1.0,
+    1.0
+   ],
+   "triangles": 3104,
+   "meshes": [
+    {
+     "name": "FOODORANGE",
+     "triangles": 1336,
+     "min": [
+      -0.4463,
+      -0.5,
+      0.0
+     ],
+     "max": [
+      0.6244,
+      0.5,
+      1.0
+     ],
+     "centre": [
+      0.0891,
+      0.0,
+      0.5
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "136368522757328",
+      "texture": "121853786605643"
+     }
+    },
+    {
+     "name": "FOODORANGE_P1",
+     "triangles": 334,
+     "min": [
+      -0.4463,
+      -0.3992,
+      0.1008
+     ],
+     "max": [
+      -0.28,
+      0.3992,
+      0.8992
+     ],
+     "centre": [
+      -0.3631,
+      0.0,
+      0.5
+     ],
+     "role": "moving",
+     "note": "cut piece 1 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "125034880937631",
+      "texture": "121853786605643"
+     }
+    },
+    {
+     "name": "FOODORANGE_P2",
+     "triangles": 332,
+     "min": [
+      -0.28,
+      -0.4893,
+      0.0107
+     ],
+     "max": [
+      -0.095,
+      0.4893,
+      0.9893
+     ],
+     "centre": [
+      -0.1875,
+      0.0,
+      0.5
+     ],
+     "role": "moving",
+     "note": "cut piece 2 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "121361140358852",
+      "texture": "121853786605643"
+     }
+    },
+    {
+     "name": "FOODORANGE_P3",
+     "triangles": 388,
+     "min": [
+      -0.095,
+      -0.5,
+      0.0
+     ],
+     "max": [
+      0.096,
+      0.5,
+      1.0
+     ],
+     "centre": [
+      0.0005,
+      0.0,
+      0.5
+     ],
+     "role": "moving",
+     "note": "cut piece 3 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "135645645111459",
+      "texture": "121853786605643"
+     }
+    },
+    {
+     "name": "FOODORANGE_P4",
+     "triangles": 332,
+     "min": [
+      0.096,
+      -0.489,
+      0.011
+     ],
+     "max": [
+      0.281,
+      0.489,
+      0.989
+     ],
+     "centre": [
+      0.1885,
+      -0.0,
+      0.5
+     ],
+     "role": "moving",
+     "note": "cut piece 4 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "105602103911550",
+      "texture": "121853786605643"
+     }
+    },
+    {
+     "name": "FOODORANGE_P5",
+     "triangles": 382,
+     "min": [
+      0.281,
+      -0.3984,
+      0.1016
+     ],
+     "max": [
+      0.6244,
+      0.3984,
+      0.8984
+     ],
+     "centre": [
+      0.4527,
+      0.0,
+      0.5
+     ],
+     "role": "moving",
+     "note": "cut piece 5 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "132775110727956",
+      "texture": "121853786605643"
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "food-pear-v1",
+   "family": "foods",
+   "info": {
+    "name": "Pear",
+    "category": "food, choppable",
+    "cut": {
+     "pieces": 5,
+     "order": "P1 is freed first; show the whole mesh until the first cut, then the pieces in its place",
+     "planes": [
+      {
+       "point": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        0.0,
+        1.0,
+        0.0
+       ]
+      },
+      {
+       "point": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        0.9511,
+        -0.309,
+        0.0
+       ]
+      },
+      {
+       "point": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        0.5878,
+        0.809,
+        0.0
+       ]
+      },
+      {
+       "point": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -0.5878,
+        0.809,
+        0.0
+       ]
+      },
+      {
+       "point": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -0.9511,
+        -0.309,
+        -0.0
+       ]
+      }
+     ]
+    },
+    "notes": "FOODPEAR is the whole pear; FOODPEAR_P1..P5 are its wedges, in place. P5 keeps the stalk and the leaf."
+   },
+   "size": [
+    0.91,
+    0.91,
+    1.3521
+   ],
+   "triangles": 5575,
+   "meshes": [
+    {
+     "name": "FOODPEAR",
+     "triangles": 2470,
+     "min": [
+      -0.4589,
+      -0.4465,
+      0.0
+     ],
+     "max": [
+      0.4511,
+      0.4635,
+      1.3521
+     ],
+     "centre": [
+      -0.0039,
+      0.0085,
+      0.6761
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "89130137823053",
+      "texture": "130613504271621"
+     }
+    },
+    {
+     "name": "FOODPEAR_P1",
+     "triangles": 638,
+     "min": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "max": [
+      0.4511,
+      0.4393,
+      1.0998
+     ],
+     "centre": [
+      0.2255,
+      0.2197,
+      0.5499
+     ],
+     "role": "moving",
+     "note": "cut piece 1 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "88957730725211",
+      "texture": "130613504271621"
+     }
+    },
+    {
+     "name": "FOODPEAR_P2",
+     "triangles": 576,
+     "min": [
+      -0.3747,
+      -0.0,
+      0.0
+     ],
+     "max": [
+      0.1427,
+      0.4635,
+      1.0997
+     ],
+     "centre": [
+      -0.116,
+      0.2318,
+      0.5498
+     ],
+     "role": "moving",
+     "note": "cut piece 2 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "137719009218696",
+      "texture": "130613504271621"
+     }
+    },
+    {
+     "name": "FOODPEAR_P3",
+     "triangles": 582,
+     "min": [
+      -0.4589,
+      -0.2664,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.2722,
+      1.0997
+     ],
+     "centre": [
+      -0.2295,
+      0.0029,
+      0.5498
+     ],
+     "role": "moving",
+     "note": "cut piece 3 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "90789567200250",
+      "texture": "130613504271621"
+     }
+    },
+    {
+     "name": "FOODPEAR_P4",
+     "triangles": 638,
+     "min": [
+      -0.3666,
+      -0.4465,
+      0.0
+     ],
+     "max": [
+      0.1377,
+      0.0,
+      1.0998
+     ],
+     "centre": [
+      -0.1144,
+      -0.2232,
+      0.5499
+     ],
+     "role": "moving",
+     "note": "cut piece 4 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "138602650660185",
+      "texture": "130613504271621"
+     }
+    },
+    {
+     "name": "FOODPEAR_P5",
+     "triangles": 671,
+     "min": [
+      -0.0092,
+      -0.4239,
+      0.0
+     ],
+     "max": [
+      0.4511,
+      0.0152,
+      1.3521
+     ],
+     "centre": [
+      0.2209,
+      -0.2043,
+      0.6761
+     ],
+     "role": "moving",
+     "note": "cut piece 5 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "140700643946955",
+      "texture": "130613504271621"
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "food-potato-v1",
+   "family": "foods",
+   "info": {
+    "name": "Potato",
+    "category": "food, choppable",
+    "cut": {
+     "pieces": 5,
+     "order": "P1 is freed first; show the whole mesh until the first cut, then the pieces in its place",
+     "planes": [
+      {
+       "point": [
+        -0.39,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+       ]
+      },
+      {
+       "point": [
+        -0.13,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+       ]
+      },
+      {
+       "point": [
+        0.131,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+       ]
+      },
+      {
+       "point": [
+        0.391,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+       ]
+      }
+     ]
+    },
+    "notes": "FOODPOTATO is the whole potato; FOODPOTATO_P1..P5 are its slices, in place, in order along x. P5 carries the sprout."
+   },
+   "size": [
+    1.3,
+    0.9402,
+    0.707
+   ],
+   "triangles": 2520,
+   "meshes": [
+    {
+     "name": "FOODPOTATO",
+     "triangles": 1076,
+     "min": [
+      -0.65,
+      -0.4383,
+      0.0
+     ],
+     "max": [
+      0.65,
+      0.5019,
+      0.707
+     ],
+     "centre": [
+      0.0,
+      0.0318,
+      0.3535
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "77688871475230",
+      "texture": "110915046764543"
+     }
+    },
+    {
+     "name": "FOODPOTATO_P1",
+     "triangles": 238,
+     "min": [
+      -0.65,
+      -0.4064,
+      0.0528
+     ],
+     "max": [
+      -0.39,
+      0.3093,
+      0.6475
+     ],
+     "centre": [
+      -0.52,
+      -0.0486,
+      0.3502
+     ],
+     "role": "moving",
+     "note": "cut piece 1 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "132827417889267",
+      "texture": "110915046764543"
+     }
+    },
+    {
+     "name": "FOODPOTATO_P2",
+     "triangles": 284,
+     "min": [
+      -0.39,
+      -0.4383,
+      0.0019
+     ],
+     "max": [
+      -0.13,
+      0.4144,
+      0.6778
+     ],
+     "centre": [
+      -0.26,
+      -0.012,
+      0.3398
+     ],
+     "role": "moving",
+     "note": "cut piece 2 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "103003111122266",
+      "texture": "110915046764543"
+     }
+    },
+    {
+     "name": "FOODPOTATO_P3",
+     "triangles": 284,
+     "min": [
+      -0.13,
+      -0.4371,
+      0.0
+     ],
+     "max": [
+      0.131,
+      0.4953,
+      0.6947
+     ],
+     "centre": [
+      0.0005,
+      0.0291,
+      0.3474
+     ],
+     "role": "moving",
+     "note": "cut piece 3 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "87314545018620",
+      "texture": "110915046764543"
+     }
+    },
+    {
+     "name": "FOODPOTATO_P4",
+     "triangles": 284,
+     "min": [
+      0.131,
+      -0.3911,
+      0.0162
+     ],
+     "max": [
+      0.391,
+      0.5019,
+      0.6977
+     ],
+     "centre": [
+      0.261,
+      0.0554,
+      0.357
+     ],
+     "role": "moving",
+     "note": "cut piece 4 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "79349205715316",
+      "texture": "110915046764543"
+     }
+    },
+    {
+     "name": "FOODPOTATO_P5",
+     "triangles": 354,
+     "min": [
+      0.391,
+      -0.3118,
+      0.0787
+     ],
+     "max": [
+      0.65,
+      0.4568,
+      0.707
+     ],
+     "centre": [
+      0.5205,
+      0.0725,
+      0.3929
+     ],
+     "role": "moving",
+     "note": "cut piece 5 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "79611700531545",
+      "texture": "110915046764543"
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "food-strawberry-v1",
+   "family": "foods",
+   "info": {
+    "name": "Strawberry",
+    "category": "food, choppable",
+    "cut": {
+     "pieces": 5,
+     "order": "P1 is freed first; show the whole mesh until the first cut, then the pieces in its place",
+     "planes": [
+      {
+       "point": [
+        0.0,
+        -0.2,
+        0.0
+       ],
+       "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+       ]
+      },
+      {
+       "point": [
+        0.0,
+        -0.07,
+        0.0
+       ],
+       "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+       ]
+      },
+      {
+       "point": [
+        0.0,
+        0.071,
+        0.0
+       ],
+       "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+       ]
+      },
+      {
+       "point": [
+        0.0,
+        0.201,
+        0.0
+       ],
+       "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+       ]
+      }
+     ]
+    },
+    "notes": "FOODSTRAWBERRY is the whole strawberry; FOODSTRAWBERRY_P1..P5 are its lengthwise slices, in place, in order along y (P1 nearest the player). P3 carries the stalk."
+   },
+   "size": [
+    0.964,
+    0.7101,
+    0.82
+   ],
+   "triangles": 3624,
+   "meshes": [
+    {
+     "name": "FOODSTRAWBERRY",
+     "triangles": 1429,
+     "min": [
+      -0.45,
+      -0.3551,
+      -0.05
+     ],
+     "max": [
+      0.514,
+      0.3551,
+      0.77
+     ],
+     "centre": [
+      0.032,
+      0.0,
+      0.36
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "113866979626535",
+      "texture": "122509448493281"
+     }
+    },
+    {
+     "name": "FOODSTRAWBERRY_P1",
+     "triangles": 252,
+     "min": [
+      -0.2413,
+      -0.3551,
+      0.0698
+     ],
+     "max": [
+      0.414,
+      -0.2,
+      0.6502
+     ],
+     "centre": [
+      0.0863,
+      -0.2775,
+      0.36
+     ],
+     "role": "moving",
+     "note": "cut piece 1 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "129933718242446",
+      "texture": "122509448493281"
+     }
+    },
+    {
+     "name": "FOODSTRAWBERRY_P2",
+     "triangles": 498,
+     "min": [
+      -0.415,
+      -0.2,
+      0.0142
+     ],
+     "max": [
+      0.4275,
+      -0.07,
+      0.7058
+     ],
+     "centre": [
+      0.0063,
+      -0.135,
+      0.36
+     ],
+     "role": "moving",
+     "note": "cut piece 2 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "132420405261437",
+      "texture": "122509448493281"
+     }
+    },
+    {
+     "name": "FOODSTRAWBERRY_P3",
+     "triangles": 703,
+     "min": [
+      -0.45,
+      -0.07,
+      -0.05
+     ],
+     "max": [
+      0.514,
+      0.071,
+      0.77
+     ],
+     "centre": [
+      0.032,
+      0.0005,
+      0.36
+     ],
+     "role": "moving",
+     "note": "cut piece 3 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "128641135073322",
+      "texture": "122509448493281"
+     }
+    },
+    {
+     "name": "FOODSTRAWBERRY_P4",
+     "triangles": 498,
+     "min": [
+      -0.414,
+      0.071,
+      0.0143
+     ],
+     "max": [
+      0.4275,
+      0.201,
+      0.7057
+     ],
+     "centre": [
+      0.0067,
+      0.136,
+      0.36
+     ],
+     "role": "moving",
+     "note": "cut piece 4 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "113869397001179",
+      "texture": "122509448493281"
+     }
+    },
+    {
+     "name": "FOODSTRAWBERRY_P5",
+     "triangles": 244,
+     "min": [
+      -0.2395,
+      0.201,
+      0.0706
+     ],
+     "max": [
+      0.4138,
+      0.3551,
+      0.6494
+     ],
+     "centre": [
+      0.0872,
+      0.278,
+      0.36
+     ],
+     "role": "moving",
+     "note": "cut piece 5 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "131658196029945",
+      "texture": "122509448493281"
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "food-tomato-v1",
+   "family": "foods",
+   "info": {
+    "name": "Tomato",
+    "category": "food, choppable",
+    "cut": {
+     "pieces": 5,
+     "order": "P1 is freed first; show the whole mesh until the first cut, then the pieces in its place",
+     "planes": [
+      {
+       "point": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        0.0,
+        1.0,
+        0.0
+       ]
+      },
+      {
+       "point": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        0.9511,
+        -0.309,
+        0.0
+       ]
+      },
+      {
+       "point": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        0.5878,
+        0.809,
+        0.0
+       ]
+      },
+      {
+       "point": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -0.5878,
+        0.809,
+        0.0
+       ]
+      },
+      {
+       "point": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -0.9511,
+        -0.309,
+        -0.0
+       ]
+      }
+     ]
+    },
+    "notes": "FOODTOMATO is the whole tomato; FOODTOMATO_P1..P5 are its wedges, in place. Each keeps one sepal; P5 keeps the stalk."
+   },
+   "size": [
+    0.9585,
+    0.9591,
+    0.9025
+   ],
+   "triangles": 5604,
+   "meshes": [
+    {
+     "name": "FOODTOMATO",
+     "triangles": 2640,
+     "min": [
+      -0.4851,
+      -0.4795,
+      0.0
+     ],
+     "max": [
+      0.4734,
+      0.4795,
+      0.9025
+     ],
+     "centre": [
+      -0.0058,
+      0.0,
+      0.4513
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "123753331697873",
+      "texture": "87173680781543"
+     }
+    },
+    {
+     "name": "FOODTOMATO_P1",
+     "triangles": 597,
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.4734,
+      0.4502,
+      0.8196
+     ],
+     "centre": [
+      0.2367,
+      0.2251,
+      0.4098
+     ],
+     "role": "moving",
+     "note": "cut piece 1 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "89753870235400",
+      "texture": "87173680781543"
+     }
+    },
+    {
+     "name": "FOODTOMATO_P2",
+     "triangles": 598,
+     "min": [
+      -0.383,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.1463,
+      0.4795,
+      0.8196
+     ],
+     "centre": [
+      -0.1184,
+      0.2398,
+      0.4098
+     ],
+     "role": "moving",
+     "note": "cut piece 2 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "125490894928929",
+      "texture": "87173680781543"
+     }
+    },
+    {
+     "name": "FOODTOMATO_P3",
+     "triangles": 597,
+     "min": [
+      -0.4851,
+      -0.2783,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.2783,
+      0.8196
+     ],
+     "centre": [
+      -0.2425,
+      0.0,
+      0.4098
+     ],
+     "role": "moving",
+     "note": "cut piece 3 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "79810385142981",
+      "texture": "87173680781543"
+     }
+    },
+    {
+     "name": "FOODTOMATO_P4",
+     "triangles": 597,
+     "min": [
+      -0.383,
+      -0.4795,
+      0.0
+     ],
+     "max": [
+      0.1463,
+      0.0,
+      0.8196
+     ],
+     "centre": [
+      -0.1184,
+      -0.2398,
+      0.4098
+     ],
+     "role": "moving",
+     "note": "cut piece 4 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "108814774146015",
+      "texture": "87173680781543"
+     }
+    },
+    {
+     "name": "FOODTOMATO_P5",
+     "triangles": 575,
+     "min": [
+      -0.0097,
+      -0.4502,
+      0.0
+     ],
+     "max": [
+      0.4734,
+      0.0163,
+      0.9025
+     ],
+     "centre": [
+      0.2319,
+      -0.2169,
+      0.4513
+     ],
+     "role": "moving",
+     "note": "cut piece 5 of 5: in place it completes the whole",
+     "roblox": {
+      "mesh": "98827975983841",
+      "texture": "87173680781543"
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "food-watermelon-v1",
+   "family": "foods",
+   "info": {
+    "name": "Watermelon",
+    "category": "food, choppable",
+    "cut": {
+     "pieces": 5,
+     "order": "P1 is freed first; show the whole mesh until the first cut, then the pieces in its place",
+     "planes": [
+      {
+       "point": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        0.0,
+        1.0,
+        0.0
+       ]
+      },
+      {
+       "point": [
+        -0.65,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+       ]
+      },
+      {
+       "point": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+       ]
+      },
+      {
+       "point": [
+        0.651,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+       ]
+      }
+     ]
+    },
+    "notes": "FOODWATERMELON is the whole melon; P1 is the back half (y > 0), P2..P5 the front half's four half-moons in order along x. P1 carries the stalk."
+   },
+   "size": [
+    2.7543,
+    1.7,
+    1.7
+   ],
+   "triangles": 3506,
+   "meshes": [
+    {
+     "name": "FOODWATERMELON",
+     "triangles": 1627,
+     "min": [
+      -1.4543,
+      -0.85,
+      0.0
+     ],
+     "max": [
+      1.3,
+      0.85,
+      1.7
+     ],
+     "centre": [
+      -0.0771,
+      0.0,
+      0.85
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "115908972576266",
+      "texture": "87221107313790"
+     }
+    },
+    {
+     "name": "FOODWATERMELON_P1",
+     "triangles": 885,
+     "min": [
+      -1.4543,
+      0.0,
+      0.0
+     ],
+     "max": [
+      1.3,
+      0.85,
+      1.7
+     ],
+     "centre": [
+      -0.0771,
+      0.425,
+      0.85
+     ],
+     "role": "moving",
+     "note": "cut piece 1 of 5: the back half; in place it completes the whole",
+     "roblox": {
+      "mesh": "84558444012785",
+      "texture": "87221107313790"
+     }
+    },
+    {
+     "name": "FOODWATERMELON_P2",
+     "triangles": 268,
+     "min": [
+      -1.3,
+      -0.7554,
+      0.0946
+     ],
+     "max": [
+      -0.65,
+      -0.0,
+      1.6054
+     ],
+     "centre": [
+      -0.975,
+      -0.3777,
+      0.85
+     ],
+     "role": "moving",
+     "note": "cut piece 2 of 5: a half-moon of the front half; in place it completes the whole",
+     "roblox": {
+      "mesh": "84482765307163",
+      "texture": "87221107313790"
+     }
+    },
+    {
+     "name": "FOODWATERMELON_P3",
+     "triangles": 212,
+     "min": [
+      -0.65,
+      -0.85,
+      0.0
+     ],
+     "max": [
+      0.0,
+      -0.0,
+      1.7
+     ],
+     "centre": [
+      -0.325,
+      -0.425,
+      0.85
+     ],
+     "role": "moving",
+     "note": "cut piece 3 of 5: a half-moon of the front half; in place it completes the whole",
+     "roblox": {
+      "mesh": "70951134925035",
+      "texture": "87221107313790"
+     }
+    },
+    {
+     "name": "FOODWATERMELON_P4",
+     "triangles": 246,
+     "min": [
+      0.0,
+      -0.85,
+      0.0
+     ],
+     "max": [
+      0.651,
+      -0.0,
+      1.7
+     ],
+     "centre": [
+      0.3255,
+      -0.425,
+      0.85
+     ],
+     "role": "moving",
+     "note": "cut piece 4 of 5: a half-moon of the front half; in place it completes the whole",
+     "roblox": {
+      "mesh": "83280112584380",
+      "texture": "87221107313790"
+     }
+    },
+    {
+     "name": "FOODWATERMELON_P5",
+     "triangles": 268,
+     "min": [
+      0.651,
+      -0.755,
+      0.095
+     ],
+     "max": [
+      1.3,
+      -0.0,
+      1.605
+     ],
+     "centre": [
+      0.9755,
+      -0.3775,
+      0.85
+     ],
+     "role": "moving",
+     "note": "cut piece 5 of 5: a half-moon of the front half; in place it completes the whole",
+     "roblox": {
+      "mesh": "89297736099643",
+      "texture": "87221107313790"
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "kitchenware-table-v1",
+   "family": "kitchenware",
+   "info": {
+    "name": "Tableware, storage and small appliances",
+    "category": "kitchenware",
+    "notes": "Sixteen modules, each its own mesh with its placement point under the middle of its base. Sizes (w x d x h): Plate 1.56 across x 0.22; PlateStack 1.56 x 0.49; ServingDish 2.52 x 1.4 x 0.34; Mug 0.62 across (0.85 with handle) x 0.70; CupSaucer 1.02 across x 0.47; Glass 0.54 across x 0.80; Jar 0.84 across x 1.16; Container 1.68 x 0.98 x 0.63; ContainerLid 1.44 x 1.04 (1.18 with its tab) x 0.15; Mixer 2.3 x 1.25 x 2.27; MixerBowl 1.28 across (1.47 deep with its handle) x 0.86; Blender base 1.1 across (1.18 deep with its dial) x 0.86; BlenderJug 0.92 x 0.92 (1.3 with handle) x 1.34; Toaster 1.5 x 0.89 x 1.16 with its toast; Kettle 1.41 x 1.12 x 1.18. Main mesh KWAREB: salt and pepper on a pine tray, 1.0 x 0.52 x 0.62.",
+    "gameplay": "Plate, ServingDish (food is put on them: Serve, Dish); Mug, CupSaucer, Glass (held, filled: Drink); Container and ContainerLid (opened, filled: Lid, Store); Mixer and MixerBowl (the bowl comes off: Bowl, Mix); Blender and BlenderJug (the jug comes off: Jug, Blend).",
+    "decorative": "PlateStack, Jar (its cork is fixed), Toaster (its two slices are fixed), Kettle, the salt and pepper tray."
+   },
+   "size": [
+    23.56,
+    5.42,
+    2.27
+   ],
+   "triangles": 7791,
+   "meshes": [
+    {
+     "name": "KWAREB",
+     "triangles": 405,
+     "min": [
+      -0.5,
+      -0.26,
+      0.0
+     ],
+     "max": [
+      0.5,
+      0.26,
+      0.625
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      0.3125
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "91539413415384",
+      "texture": "119615825226810"
+     }
+    },
+    {
+     "name": "KWAREB_Blender",
+     "triangles": 458,
+     "min": [
+      12.95,
+      3.37,
+      0.0
+     ],
+     "max": [
+      14.05,
+      4.55,
+      0.86
+     ],
+     "centre": [
+      13.5,
+      3.96,
+      0.43
+     ],
+     "role": "module",
+     "place": [
+      13.5,
+      4.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "101186787635158",
+      "texture": "119615825226810"
+     }
+    },
+    {
+     "name": "KWAREB_MixerBowl",
+     "triangles": 520,
+     "min": [
+      9.86,
+      3.17,
+      0.0
+     ],
+     "max": [
+      11.14,
+      4.64,
+      0.86
+     ],
+     "centre": [
+      10.5,
+      3.905,
+      0.43
+     ],
+     "role": "module",
+     "place": [
+      10.5,
+      4.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "99602287020586",
+      "texture": "119615825226810"
+     }
+    },
+    {
+     "name": "KWAREB_CupSaucer",
+     "triangles": 520,
+     "min": [
+      14.49,
+      -0.51,
+      0.0
+     ],
+     "max": [
+      15.51,
+      0.51,
+      0.47
+     ],
+     "centre": [
+      15.0,
+      0.0,
+      0.235
+     ],
+     "role": "module",
+     "place": [
+      15.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "107238139242495",
+      "texture": "119615825226810"
+     }
+    },
+    {
+     "name": "KWAREB_ServingDish",
+     "triangles": 472,
+     "min": [
+      7.74,
+      -0.7,
+      0.0
+     ],
+     "max": [
+      10.26,
+      0.7,
+      0.34
+     ],
+     "centre": [
+      9.0,
+      0.0,
+      0.17
+     ],
+     "role": "module",
+     "place": [
+      9.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "132599008389323",
+      "texture": "119615825226810"
+     }
+    },
+    {
+     "name": "KWAREB_Jar",
+     "triangles": 352,
+     "min": [
+      20.58,
+      -0.42,
+      0.0
+     ],
+     "max": [
+      21.42,
+      0.42,
+      1.16
+     ],
+     "centre": [
+      21.0,
+      0.0,
+      0.58
+     ],
+     "role": "module",
+     "place": [
+      21.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "127885256139003",
+      "texture": "119615825226810"
+     }
+    },
+    {
+     "name": "KWAREB_BlenderJugGlass",
+     "triangles": 156,
+     "min": [
+      16.08,
+      3.58,
+      0.13
+     ],
+     "max": [
+      16.92,
+      4.42,
+      1.12
+     ],
+     "centre": [
+      16.5,
+      4.0,
+      0.625
+     ],
+     "role": "moving",
+     "note": "the jug's see-through wall; belongs to BlenderJug (same origin)",
+     "of": "BlenderJug",
+     "transparency": 0.45,
+     "roblox": {
+      "mesh": "96540498992213",
+      "texture": "119615825226810"
+     }
+    },
+    {
+     "name": "KWAREB_BlenderJug",
+     "triangles": 478,
+     "min": [
+      16.04,
+      3.54,
+      0.0
+     ],
+     "max": [
+      17.3,
+      4.46,
+      1.34
+     ],
+     "centre": [
+      16.67,
+      4.0,
+      0.67
+     ],
+     "role": "module",
+     "place": [
+      16.5,
+      4.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "84475944620280",
+      "texture": "119615825226810"
+     }
+    },
+    {
+     "name": "KWAREB_Kettle",
+     "triangles": 696,
+     "min": [
+      21.6496,
+      3.44,
+      0.0
+     ],
+     "max": [
+      23.06,
+      4.56,
+      1.175
+     ],
+     "centre": [
+      22.3548,
+      4.0,
+      0.5875
+     ],
+     "role": "module",
+     "place": [
+      22.5,
+      4.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "93500993869043",
+      "texture": "119615825226810"
+     }
+    },
+    {
+     "name": "KWAREB_ContainerLid",
+     "triangles": 230,
+     "min": [
+      3.78,
+      3.34,
+      0.0
+     ],
+     "max": [
+      5.22,
+      4.52,
+      0.15
+     ],
+     "centre": [
+      4.5,
+      3.93,
+      0.075
+     ],
+     "role": "module",
+     "place": [
+      4.5,
+      4.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "136803870304511",
+      "texture": "119615825226810"
+     }
+    },
+    {
+     "name": "KWAREB_Mixer",
+     "triangles": 1047,
+     "min": [
+      6.35,
+      3.375,
+      0.0
+     ],
+     "max": [
+      8.65,
+      4.625,
+      2.27
+     ],
+     "centre": [
+      7.5,
+      4.0,
+      1.135
+     ],
+     "role": "module",
+     "place": [
+      7.5,
+      4.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "104658272521860",
+      "texture": "119615825226810"
+     }
+    },
+    {
+     "name": "KWAREB_Mug",
+     "triangles": 244,
+     "min": [
+      11.69,
+      -0.3053,
+      0.0
+     ],
+     "max": [
+      12.53,
+      0.3053,
+      0.7
+     ],
+     "centre": [
+      12.11,
+      0.0,
+      0.35
+     ],
+     "role": "module",
+     "place": [
+      12.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "101221010638898",
+      "texture": "119615825226810"
+     }
+    },
+    {
+     "name": "KWAREB_Plate",
+     "triangles": 360,
+     "min": [
+      2.22,
+      -0.78,
+      0.0
+     ],
+     "max": [
+      3.78,
+      0.78,
+      0.22
+     ],
+     "centre": [
+      3.0,
+      0.0,
+      0.11
+     ],
+     "role": "module",
+     "place": [
+      3.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "140362747728782",
+      "texture": "119615825226810"
+     }
+    },
+    {
+     "name": "KWAREB_PlateStack",
+     "triangles": 912,
+     "min": [
+      5.22,
+      -0.78,
+      0.0
+     ],
+     "max": [
+      6.78,
+      0.78,
+      0.49
+     ],
+     "centre": [
+      6.0,
+      0.0,
+      0.245
+     ],
+     "role": "module",
+     "place": [
+      6.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "101724608695138",
+      "texture": "119615825226810"
+     }
+    },
+    {
+     "name": "KWAREB_Toaster",
+     "triangles": 437,
+     "min": [
+      18.82,
+      3.51,
+      0.0
+     ],
+     "max": [
+      20.32,
+      4.4,
+      1.16
+     ],
+     "centre": [
+      19.57,
+      3.955,
+      0.58
+     ],
+     "role": "module",
+     "place": [
+      19.5,
+      4.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "108357230042461",
+      "texture": "119615825226810"
+     }
+    },
+    {
+     "name": "KWAREB_Container",
+     "triangles": 280,
+     "min": [
+      0.66,
+      3.51,
+      0.0
+     ],
+     "max": [
+      2.34,
+      4.49,
+      0.63
+     ],
+     "centre": [
+      1.5,
+      4.0,
+      0.315
+     ],
+     "role": "module",
+     "place": [
+      1.5,
+      4.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "125383497702463",
+      "texture": "119615825226810"
+     }
+    },
+    {
+     "name": "KWAREB_Glass",
+     "triangles": 224,
+     "min": [
+      17.73,
+      -0.27,
+      0.0
+     ],
+     "max": [
+      18.27,
+      0.27,
+      0.8
+     ],
+     "centre": [
+      18.0,
+      0.0,
+      0.4
+     ],
+     "role": "module",
+     "place": [
+      18.0,
+      0.0,
+      0.0
+     ],
+     "transparency": 0.45,
+     "roblox": {
+      "mesh": "82646951526834",
+      "texture": "119615825226810"
+     }
+    }
+   ],
+   "attach": {
+    "Bowl": {
+     "at": [
+      7.05,
+      4.0,
+      0.22
+     ],
+     "yaw": 0.0,
+     "note": "KWAREB_Mixer: the MixerBowl's placement point when it is on the mixer"
+    },
+    "Jug": {
+     "at": [
+      13.5,
+      4.0,
+      0.86
+     ],
+     "yaw": 0.0,
+     "note": "KWAREB_Blender: the BlenderJug's placement point when it is on the base"
+    },
+    "Lid": {
+     "at": [
+      1.5,
+      4.0,
+      0.63
+     ],
+     "yaw": 0.0,
+     "note": "KWAREB_Container: the ContainerLid's placement point when the tub is shut"
+    },
+    "Store": {
+     "at": [
+      1.5,
+      4.0,
+      0.09
+     ],
+     "yaw": 0.0,
+     "note": "KWAREB_Container: the tub's floor (1.0 x 0.6 inside, 0.5 deep)"
+    },
+    "Mix": {
+     "at": [
+      10.5,
+      4.0,
+      0.1
+     ],
+     "yaw": 0.0,
+     "note": "KWAREB_MixerBowl: the bowl's floor (1.1 across at the rim, 0.75 deep)"
+    },
+    "Blend": {
+     "at": [
+      16.5,
+      4.0,
+      0.22
+     ],
+     "yaw": 0.0,
+     "note": "KWAREB_BlenderJug: the jug's floor (0.7 across at the top, 0.9 deep)"
+    },
+    "Serve": {
+     "at": [
+      3.0,
+      0.0,
+      0.1
+     ],
+     "yaw": 0.0,
+     "note": "KWAREB_Plate: the middle of the plate (0.9 across inside the rim)"
+    },
+    "Dish": {
+     "at": [
+      9.0,
+      0.0,
+      0.1
+     ],
+     "yaw": 0.0,
+     "note": "KWAREB_ServingDish: the dish's floor (1.3 x 0.8)"
+    },
+    "Drink": {
+     "at": [
+      12.0,
+      0.0,
+      0.09
+     ],
+     "yaw": 0.0,
+     "note": "KWAREB_Mug: the mug's floor (0.47 across inside, 0.6 deep)"
+    }
+   }
+  },
+  {
+   "slug": "kitchenware-tools-v1",
+   "family": "kitchenware",
+   "info": {
+    "name": "Kitchenware: tools and cookware",
+    "category": "kitchenware",
+    "gameplay": "Board, Knife, Bowl, Whisk, Spatula, Spoon, RollingPin, FryingPan, Saucepan, Lid, Tray, Tin, Jug, Scales",
+    "decorative": "the main mesh KWAREA (an oven glove)",
+    "notes": "Fourteen modules, each its own mesh with its placement point at the middle of its base. Held tools lie along y, handle to -Y. The board is 2.6 x 1.7 (the Prep counter's Board point), the tray 2.4 x 1.4 (an oven's Tray point); the frying pan and the saucepan stand on a hob ring by their placement points; KWAREA_Lid sits on the saucepan's Lid point."
+   },
+   "size": [
+    57.0,
+    2.955,
+    0.99
+   ],
+   "triangles": 4798,
+   "meshes": [
+    {
+     "name": "KWAREA",
+     "triangles": 196,
+     "min": [
+      -4.4,
+      -0.73,
+      0.0
+     ],
+     "max": [
+      -3.38,
+      0.72,
+      0.19
+     ],
+     "centre": [
+      -3.89,
+      -0.005,
+      0.095
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "86581023698114",
+      "texture": "133806748759215"
+     }
+    },
+    {
+     "name": "KWAREA_Board",
+     "triangles": 250,
+     "min": [
+      -1.29,
+      -0.85,
+      0.0
+     ],
+     "max": [
+      1.3,
+      0.85,
+      0.194
+     ],
+     "centre": [
+      0.005,
+      0.0,
+      0.097
+     ],
+     "role": "module",
+     "place": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "105879989985855",
+      "texture": "133806748759215"
+     }
+    },
+    {
+     "name": "KWAREA_Bowl",
+     "triangles": 518,
+     "min": [
+      7.07,
+      -0.93,
+      0.0
+     ],
+     "max": [
+      8.93,
+      0.93,
+      0.99
+     ],
+     "centre": [
+      8.0,
+      0.0,
+      0.495
+     ],
+     "role": "module",
+     "place": [
+      8.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "123216605479455",
+      "texture": "133806748759215"
+     }
+    },
+    {
+     "name": "KWAREA_FryingPan",
+     "triangles": 330,
+     "min": [
+      27.1,
+      -1.975,
+      0.0
+     ],
+     "max": [
+      28.9,
+      0.9,
+      0.3942
+     ],
+     "centre": [
+      28.0,
+      -0.5375,
+      0.1971
+     ],
+     "role": "module",
+     "place": [
+      28.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "87254959802100",
+      "texture": "133806748759215"
+     }
+    },
+    {
+     "name": "KWAREA_Jug",
+     "triangles": 338,
+     "min": [
+      47.6,
+      -0.7391,
+      0.0
+     ],
+     "max": [
+      48.4,
+      0.55,
+      0.9
+     ],
+     "centre": [
+      48.0,
+      -0.0945,
+      0.45
+     ],
+     "role": "module",
+     "place": [
+      48.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "82475402725908",
+      "texture": "133806748759215"
+     }
+    },
+    {
+     "name": "KWAREA_Knife",
+     "triangles": 218,
+     "min": [
+      3.69,
+      -0.96,
+      0.0
+     ],
+     "max": [
+      4.125,
+      0.95,
+      0.17
+     ],
+     "centre": [
+      3.9075,
+      -0.005,
+      0.085
+     ],
+     "role": "module",
+     "place": [
+      4.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "135385714722766",
+      "texture": "133806748759215"
+     }
+    },
+    {
+     "name": "KWAREA_Lid",
+     "triangles": 270,
+     "min": [
+      35.34,
+      -0.65,
+      0.0
+     ],
+     "max": [
+      36.66,
+      0.65,
+      0.42
+     ],
+     "centre": [
+      36.0,
+      0.0,
+      0.21
+     ],
+     "role": "module",
+     "place": [
+      36.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "70524255782822",
+      "texture": "133806748759215"
+     }
+    },
+    {
+     "name": "KWAREA_RollingPin",
+     "triangles": 248,
+     "min": [
+      22.68,
+      -0.23,
+      0.0058
+     ],
+     "max": [
+      25.32,
+      0.23,
+      0.4542
+     ],
+     "centre": [
+      24.0,
+      0.0,
+      0.23
+     ],
+     "role": "module",
+     "place": [
+      24.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "105763418420507",
+      "texture": "133806748759215"
+     }
+    },
+    {
+     "name": "KWAREA_Saucepan",
+     "triangles": 340,
+     "min": [
+      31.37,
+      -1.6483,
+      0.0
+     ],
+     "max": [
+      32.63,
+      0.6204,
+      0.77
+     ],
+     "centre": [
+      32.0,
+      -0.5139,
+      0.385
+     ],
+     "role": "module",
+     "place": [
+      32.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "129242156885716",
+      "texture": "133806748759215"
+     }
+    },
+    {
+     "name": "KWAREA_Scales",
+     "triangles": 454,
+     "min": [
+      51.4,
+      -0.56,
+      0.0
+     ],
+     "max": [
+      52.6,
+      0.8715,
+      0.95
+     ],
+     "centre": [
+      52.0,
+      0.1557,
+      0.475
+     ],
+     "role": "module",
+     "place": [
+      52.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "96337002768934",
+      "texture": "133806748759215"
+     }
+    },
+    {
+     "name": "KWAREA_Spatula",
+     "triangles": 137,
+     "min": [
+      15.7,
+      -1.0,
+      0.0
+     ],
+     "max": [
+      16.3,
+      0.95,
+      0.1756
+     ],
+     "centre": [
+      16.0,
+      -0.025,
+      0.0878
+     ],
+     "role": "module",
+     "place": [
+      16.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "73048012224296",
+      "texture": "133806748759215"
+     }
+    },
+    {
+     "name": "KWAREA_Spoon",
+     "triangles": 265,
+     "min": [
+      19.7,
+      -1.0,
+      0.0
+     ],
+     "max": [
+      20.3,
+      0.98,
+      0.16
+     ],
+     "centre": [
+      20.0,
+      -0.01,
+      0.08
+     ],
+     "role": "module",
+     "place": [
+      20.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "136699875765351",
+      "texture": "133806748759215"
+     }
+    },
+    {
+     "name": "KWAREA_Tin",
+     "triangles": 300,
+     "min": [
+      43.22,
+      -0.85,
+      0.0
+     ],
+     "max": [
+      44.78,
+      0.78,
+      0.63
+     ],
+     "centre": [
+      44.0,
+      -0.035,
+      0.315
+     ],
+     "role": "module",
+     "place": [
+      44.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "121067383412256",
+      "texture": "133806748759215"
+     }
+    },
+    {
+     "name": "KWAREA_Tray",
+     "triangles": 212,
+     "min": [
+      38.765,
+      -0.7,
+      0.0
+     ],
+     "max": [
+      41.235,
+      0.7,
+      0.185
+     ],
+     "centre": [
+      40.0,
+      0.0,
+      0.0925
+     ],
+     "role": "module",
+     "place": [
+      40.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "97228209251809",
+      "texture": "133806748759215"
+     }
+    },
+    {
+     "name": "KWAREA_Whisk",
+     "triangles": 722,
+     "min": [
+      11.6769,
+      -1.0102,
+      0.0137
+     ],
+     "max": [
+      12.3231,
+      0.9587,
+      0.5939
+     ],
+     "centre": [
+      12.0,
+      -0.0257,
+      0.3038
+     ],
+     "role": "module",
+     "place": [
+      12.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "90436621691270",
+      "texture": "133806748759215"
+     }
+    }
+   ],
+   "attach": {
+    "On_Board": {
+     "at": [
+      -0.15,
+      0.0,
+      0.18
+     ],
+     "yaw": 0.0,
+     "note": "KWAREA_Board: the middle of the bare wood, where food is cut"
+    },
+    "Grip_Knife": {
+     "at": [
+      4.0,
+      -0.55,
+      0.085
+     ],
+     "yaw": 180.0,
+     "note": "KWAREA_Knife: the hand's place; looks from the handle towards the working end (+Y); the edge is on the -x side"
+    },
+    "In_Bowl": {
+     "at": [
+      8.0,
+      0.0,
+      0.13
+     ],
+     "yaw": 0.0,
+     "note": "KWAREA_Bowl: the bowl's floor (0.9 across; 1.7 across at the rim, 0.9 deep)"
+    },
+    "Grip_Whisk": {
+     "at": [
+      12.0,
+      -0.6442286968231201,
+      0.15501618385314941
+     ],
+     "yaw": 180.0,
+     "note": "KWAREA_Whisk: the hand's place; looks from the handle towards the working end (+Y); the whisk leans up 9 degrees"
+    },
+    "Grip_Spatula": {
+     "at": [
+      16.0,
+      -0.62,
+      0.09
+     ],
+     "yaw": 180.0,
+     "note": "KWAREA_Spatula: the hand's place; looks from the handle towards the working end (+Y)"
+    },
+    "Grip_Spoon": {
+     "at": [
+      20.0,
+      -0.6,
+      0.075
+     ],
+     "yaw": 180.0,
+     "note": "KWAREA_Spoon: the hand's place; looks from the handle towards the working end (+Y)"
+    },
+    "Grip_RollingPin": {
+     "at": [
+      24.0,
+      0.0,
+      0.23
+     ],
+     "yaw": 90.0,
+     "note": "KWAREA_RollingPin: the middle of the barrel, on its axis (the pin lies along x; a handle at each end, 1.1 from here)"
+    },
+    "Grip_FryingPan": {
+     "at": [
+      28.0,
+      -1.5,
+      0.27
+     ],
+     "yaw": 180.0,
+     "note": "KWAREA_FryingPan: the hand's place; looks from the handle towards the working end (+Y)"
+    },
+    "In_FryingPan": {
+     "at": [
+      28.0,
+      0.0,
+      0.075
+     ],
+     "yaw": 0.0,
+     "note": "KWAREA_FryingPan: the pan's floor (1.3 across)"
+    },
+    "Grip_Saucepan": {
+     "at": [
+      32.0,
+      -1.2,
+      0.63
+     ],
+     "yaw": 180.0,
+     "note": "KWAREA_Saucepan: the hand's place; looks from the handle towards the working end (+Y)"
+    },
+    "In_Saucepan": {
+     "at": [
+      32.0,
+      0.0,
+      0.085
+     ],
+     "yaw": 0.0,
+     "note": "KWAREA_Saucepan: the pan's floor (1.06 across, 0.68 deep)"
+    },
+    "Lid": {
+     "at": [
+      32.0,
+      0.0,
+      0.77
+     ],
+     "yaw": 0.0,
+     "note": "KWAREA_Saucepan: where KWAREA_Lid's placement point goes when the lid is on"
+    },
+    "Grip_Lid": {
+     "at": [
+      36.0,
+      0.0,
+      0.42
+     ],
+     "yaw": 0.0,
+     "note": "KWAREA_Lid: the top of the knob"
+    },
+    "On_Tray": {
+     "at": [
+      40.0,
+      0.0,
+      0.066
+     ],
+     "yaw": 0.0,
+     "note": "KWAREA_Tray: the tray's floor (2.24 x 1.24)"
+    },
+    "In_Tin": {
+     "at": [
+      44.0,
+      0.0,
+      0.07
+     ],
+     "yaw": 0.0,
+     "note": "KWAREA_Tin: the tin's floor (1.38 across, 0.56 deep)"
+    },
+    "Grip_Jug": {
+     "at": [
+      48.0,
+      -0.68,
+      0.51
+     ],
+     "yaw": 180.0,
+     "note": "KWAREA_Jug: the handle; the spout is at +Y"
+    },
+    "In_Jug": {
+     "at": [
+      48.0,
+      0.0,
+      0.085
+     ],
+     "yaw": 0.0,
+     "note": "KWAREA_Jug: the jug's floor (0.6 across, 0.8 deep)"
+    },
+    "On_Scales": {
+     "at": [
+      52.0,
+      0.32,
+      0.8
+     ],
+     "yaw": 0.0,
+     "note": "KWAREA_Scales: the middle of the weighing pan (1.0 across inside)"
+    }
+   }
+  },
+  {
+   "slug": "room-recording-floor-v1",
+   "family": "furnishings",
+   "info": {
+    "name": "Recording-room furnishings: floor pieces",
+    "category": "furnishings",
+    "modules": "Rug: 14.0 x 10.0 x 0.11 with its fringes, origin at its middle on the floor (lay it under the desk and chair). Bookcase: 5.0 wide (top 5.2), 1.4 deep, 8.05 tall, plant on top to 9.2; origin at the middle of its back edge on the floor, front to -Y. Bed: 5.0 wide, 9.0 long, headboard 4.2 tall, mattress top at 2.05; origin at the middle of the headboard's back on the floor; the foot is to -Y. FloorLamp: feet on a circle of radius 1.15, shade 2.24 across, 6.9 tall; origin at the middle of its feet. Plant: pot 1.84 across, leaves reach 2.0 from the middle, 5.0 tall; origin at the middle of the pot's foot. BeanBag: 3.2 across, 2.65 tall, the seat faces -Y; origin at the middle of its foot. Bedside: 2.0 wide, 1.6 deep, 2.14 to its top, the lamp to 3.62; origin at the middle of its back edge on the floor, front to -Y. Games (the main mesh): 1.6 x 1.1, 1.12 tall; origin at the middle of its foot.",
+    "notes": "A set: every module is its own mesh sharing one texture. The two lamp shades are painted lit and opaque (no Neon, no light)."
+   },
+   "size": [
+    81.8,
+    14.0,
+    9.2702
+   ],
+   "triangles": 5190,
+   "meshes": [
+    {
+     "name": "ROOMA",
+     "triangles": 266,
+     "min": [
+      -0.8,
+      -0.55,
+      0.0
+     ],
+     "max": [
+      0.8,
+      0.55,
+      1.12
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      0.56
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "121884781529499",
+      "texture": "71080437754715"
+     }
+    },
+    {
+     "name": "ROOMA_BeanBag",
+     "triangles": 292,
+     "min": [
+      70.4,
+      -1.6,
+      0.0
+     ],
+     "max": [
+      73.6,
+      1.6,
+      2.84
+     ],
+     "centre": [
+      72.0,
+      0.0,
+      1.42
+     ],
+     "role": "module",
+     "place": [
+      72.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "72244068257289",
+      "texture": "71080437754715"
+     }
+    },
+    {
+     "name": "ROOMA_Bed",
+     "triangles": 692,
+     "min": [
+      40.48,
+      -9.0,
+      0.0
+     ],
+     "max": [
+      45.52,
+      0.0,
+      4.2
+     ],
+     "centre": [
+      43.0,
+      -4.5,
+      2.1
+     ],
+     "role": "module",
+     "place": [
+      43.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "125618431573986",
+      "texture": "71080437754715"
+     }
+    },
+    {
+     "name": "ROOMA_Bookcase",
+     "triangles": 1704,
+     "min": [
+      27.4,
+      -1.73,
+      0.0
+     ],
+     "max": [
+      32.6,
+      0.0,
+      9.25
+     ],
+     "centre": [
+      30.0,
+      -0.865,
+      4.625
+     ],
+     "role": "module",
+     "place": [
+      30.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "131278458515759",
+      "texture": "71080437754715"
+     }
+    },
+    {
+     "name": "ROOMA_FloorLamp",
+     "triangles": 508,
+     "min": [
+      53.88,
+      -1.103,
+      -0.0202
+     ],
+     "max": [
+      56.12,
+      1.2377,
+      6.9
+     ],
+     "centre": [
+      55.0,
+      0.0674,
+      3.4399
+     ],
+     "role": "module",
+     "place": [
+      55.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "115319919847198",
+      "texture": "71080437754715"
+     }
+    },
+    {
+     "name": "ROOMA_Bedside",
+     "triangles": 598,
+     "min": [
+      79.0,
+      -1.72,
+      0.0
+     ],
+     "max": [
+      81.0,
+      0.0,
+      3.62
+     ],
+     "centre": [
+      80.0,
+      -0.86,
+      1.81
+     ],
+     "role": "module",
+     "place": [
+      80.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "83648085140365",
+      "texture": "71080437754715"
+     }
+    },
+    {
+     "name": "ROOMA_Plant",
+     "triangles": 574,
+     "min": [
+      61.709,
+      -1.4654,
+      0.0
+     ],
+     "max": [
+      64.352,
+      1.1889,
+      4.9908
+     ],
+     "centre": [
+      63.0305,
+      -0.1382,
+      2.4954
+     ],
+     "role": "module",
+     "place": [
+      63.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "91271709336681",
+      "texture": "71080437754715"
+     }
+    },
+    {
+     "name": "ROOMA_Rug",
+     "triangles": 556,
+     "min": [
+      7.0,
+      -5.0,
+      0.0
+     ],
+     "max": [
+      21.0,
+      5.0,
+      0.11
+     ],
+     "centre": [
+      14.0,
+      0.0,
+      0.055
+     ],
+     "role": "module",
+     "place": [
+      14.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "72350903903948",
+      "texture": "71080437754715"
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "room-recording-wall-v1",
+   "family": "furnishings",
+   "info": {
+    "name": "Recording-room furnishings: wall pieces",
+    "category": "furnishings",
+    "modules": "Every origin is on the wall plane at the middle of the piece's bottom edge; hang heights are of that origin above the floor. Foam: 6.0 x 4.0, 0.42 deep; hang at 4.5 (beside or behind the desk, on the side walls). Shelf: 6.0 wide, 1.05 deep, its things reach 2.0; hang at 6.0. Posters: 6.3 wide, 3.2 tall; hang at 5.5. Board: 4.6 x 3.0, the pen tray 0.36 deep; hang at 4.0. Clock: 1.9 across; hang at 9.5. Bunting: 10.2 long, the pins at 2.0 above the origin, the lowest flag's tip at the origin; hang at 10.5. Curtains: for the house's window opening (8 wide, 6 high, sill 4.0 above the floor): origin at the middle of the opening's bottom edge on the inside wall face; rod 10.6 long at 6.75 above the sill and 0.55 from the wall; each curtain covers 0.65 of the opening's width and hangs to 0.6 below the sill. Hook (the main mesh): 1.2 wide, 1.45 tall, 0.7 deep; hang at 4.5 by the door.",
+    "notes": "A set: every module is its own mesh sharing one texture. The awards are invented: a gold star on a column and a silver frame with a star; no real platform's mark. The posters are original designs: a sun over hills, three arches, a ringed planet."
+   },
+   "size": [
+    88.16,
+    1.2,
+    7.5022
+   ],
+   "triangles": 4728,
+   "meshes": [
+    {
+     "name": "ROOMB",
+     "triangles": 922,
+     "min": [
+      -0.64,
+      -0.7,
+      0.0185
+     ],
+     "max": [
+      0.64,
+      0.0,
+      1.45
+     ],
+     "centre": [
+      0.0,
+      -0.35,
+      0.7343
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "140259932830047",
+      "texture": "106926034342780"
+     }
+    },
+    {
+     "name": "ROOMB_Board",
+     "triangles": 424,
+     "min": [
+      41.7,
+      -0.36,
+      0.0
+     ],
+     "max": [
+      46.3,
+      0.0,
+      3.0
+     ],
+     "centre": [
+      44.0,
+      -0.18,
+      1.5
+     ],
+     "role": "module",
+     "place": [
+      44.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "70969222353008",
+      "texture": "106926034342780"
+     }
+    },
+    {
+     "name": "ROOMB_Bunting",
+     "triangles": 438,
+     "min": [
+      60.9,
+      -0.13,
+      0.0
+     ],
+     "max": [
+      71.1,
+      0.0,
+      2.0951
+     ],
+     "centre": [
+      66.0,
+      -0.065,
+      1.0476
+     ],
+     "role": "module",
+     "place": [
+      66.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "121312160591213",
+      "texture": "106926034342780"
+     }
+    },
+    {
+     "name": "ROOMB_Clock",
+     "triangles": 346,
+     "min": [
+      53.05,
+      -0.17,
+      0.0
+     ],
+     "max": [
+      54.95,
+      0.0,
+      1.9
+     ],
+     "centre": [
+      54.0,
+      -0.085,
+      0.95
+     ],
+     "role": "module",
+     "place": [
+      54.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "94930448577310",
+      "texture": "106926034342780"
+     }
+    },
+    {
+     "name": "ROOMB_Curtains",
+     "triangles": 852,
+     "min": [
+      76.48,
+      -0.6987,
+      -0.6
+     ],
+     "max": [
+      87.52,
+      0.0,
+      6.9022
+     ],
+     "centre": [
+      82.0,
+      -0.3493,
+      3.1511
+     ],
+     "role": "module",
+     "place": [
+      82.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "133772117760619",
+      "texture": "106926034342780"
+     }
+    },
+    {
+     "name": "ROOMB_Foam",
+     "triangles": 240,
+     "min": [
+      5.0,
+      -0.42,
+      0.0
+     ],
+     "max": [
+      11.0,
+      0.0,
+      4.0
+     ],
+     "centre": [
+      8.0,
+      -0.21,
+      2.0
+     ],
+     "role": "module",
+     "place": [
+      8.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "109036361196163",
+      "texture": "106926034342780"
+     }
+    },
+    {
+     "name": "ROOMB_Posters",
+     "triangles": 108,
+     "min": [
+      28.9,
+      -0.13,
+      0.0
+     ],
+     "max": [
+      35.1,
+      0.0,
+      3.2
+     ],
+     "centre": [
+      32.0,
+      -0.065,
+      1.6
+     ],
+     "role": "module",
+     "place": [
+      32.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "85699220861259",
+      "texture": "106926034342780"
+     }
+    },
+    {
+     "name": "ROOMB_Shelf",
+     "triangles": 1398,
+     "min": [
+      17.0,
+      -1.2,
+      0.0
+     ],
+     "max": [
+      23.0,
+      0.0,
+      1.9515
+     ],
+     "centre": [
+      20.0,
+      -0.6,
+      0.9758
+     ],
+     "role": "module",
+     "place": [
+      20.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "134386036254286",
+      "texture": "106926034342780"
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "room-vlog-floor-v1",
+   "family": "furnishings",
+   "info": {
+    "name": "Vlogging room: floor pieces",
+    "category": "studio furnishings",
+    "modules": "Backdrop: 12.1 wide, 9.0 high, back at y = 0; the blue paper is 10.4 wide and lies on the floor from y = -2.6 to y = -8.6; stand it against the middle of the back wall. Sofa: 8.0 wide, 3.4 deep, 3.5 high, back at y = 0; stand it on the paper about 4.5 in front of the wall, or against a side wall. Table: 5.0 x 3.0, top at 1.5, centred on its origin; in front of the sofa or under the softbox as a filming table. RingLight: 7.2 high, feet within a radius of 1.6, centred on its origin, faces -Y; beside the camera, facing the subject. Softbox: 8.0 high, feet within 1.8, centred, its face (3.1 x 2.4) looks to -Y and 12 degrees down; to one side of the backdrop, turned towards the subject. Display: plinth 2.04 across, turntable top at 2.68, cove to 4.3, centred, faces -Y; beside the table or in front of the backdrop. Parcels: 3.1 x 2.3, 2.75 high, centred on its origin; beside the table. Main (the microphone): 0.92 across, 1.82 high; on the table.",
+    "notes": "A set: every module is its own mesh sharing one texture. ROOMC_NeonGlowA (the ring light's tube) belongs to RingLight: put it in that Model. ROOMC_Turntable turns about the plinth's axis. The softbox, the ring's diffuser and the microphone's lamp are painted lit."
+   },
+   "size": [
+    83.862,
+    10.5541,
+    9.0129
+   ],
+   "triangles": 8243,
+   "meshes": [
+    {
+     "name": "ROOMC",
+     "triangles": 606,
+     "min": [
+      -0.53,
+      -0.46,
+      0.0
+     ],
+     "max": [
+      0.53,
+      0.46,
+      1.82
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      0.91
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "139516269327232",
+      "texture": "81236571510393"
+     }
+    },
+    {
+     "name": "ROOMC_Backdrop",
+     "triangles": 1016,
+     "min": [
+      6.76,
+      -8.74,
+      0.0
+     ],
+     "max": [
+      19.24,
+      0.0,
+      8.96
+     ],
+     "centre": [
+      13.0,
+      -4.37,
+      4.48
+     ],
+     "role": "module",
+     "place": [
+      13.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "112651991933741",
+      "texture": "81236571510393"
+     }
+    },
+    {
+     "name": "ROOMC_Display",
+     "triangles": 422,
+     "min": [
+      71.98,
+      -1.02,
+      0.0
+     ],
+     "max": [
+      74.02,
+      1.02,
+      4.3
+     ],
+     "centre": [
+      73.0,
+      0.0,
+      2.15
+     ],
+     "role": "module",
+     "place": [
+      73.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "81629235488317",
+      "texture": "81236571510393"
+     }
+    },
+    {
+     "name": "ROOMC_RingLight",
+     "triangles": 1155,
+     "min": [
+      53.581,
+      -0.8641,
+      0.0
+     ],
+     "max": [
+      56.419,
+      1.6141,
+      7.17
+     ],
+     "centre": [
+      55.0,
+      0.375,
+      3.585
+     ],
+     "role": "module",
+     "place": [
+      55.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "107982226882041",
+      "texture": "81236571510393"
+     }
+    },
+    {
+     "name": "ROOMC_Softbox",
+     "triangles": 885,
+     "min": [
+      62.4078,
+      -1.9759,
+      0.0
+     ],
+     "max": [
+      65.5922,
+      1.8141,
+      7.9989
+     ],
+     "centre": [
+      64.0,
+      -0.0809,
+      3.9995
+     ],
+     "role": "module",
+     "place": [
+      64.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "72228107530798",
+      "texture": "81236571510393"
+     }
+    },
+    {
+     "name": "ROOMC_NeonGlowA",
+     "triangles": 168,
+     "min": [
+      53.93,
+      -0.165,
+      4.88
+     ],
+     "max": [
+      56.07,
+      -0.11,
+      7.02
+     ],
+     "centre": [
+      55.0,
+      -0.1375,
+      5.95
+     ],
+     "role": "neon",
+     "colour": [
+      255,
+      240,
+      214
+     ],
+     "roblox": {
+      "mesh": "132543843358890",
+      "texture": ""
+     }
+    },
+    {
+     "name": "ROOMC_Parcels",
+     "triangles": 264,
+     "min": [
+      80.4664,
+      -1.08,
+      -0.0154
+     ],
+     "max": [
+      83.332,
+      1.08,
+      2.75
+     ],
+     "centre": [
+      81.8992,
+      0.0,
+      1.3673
+     ],
+     "role": "module",
+     "place": [
+      82.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "110632073909467",
+      "texture": "81236571510393"
+     }
+    },
+    {
+     "name": "ROOMC_Sofa",
+     "triangles": 2911,
+     "min": [
+      27.0,
+      -3.4,
+      0.0
+     ],
+     "max": [
+      35.055,
+      0.0,
+      3.4862
+     ],
+     "centre": [
+      31.0275,
+      -1.7,
+      1.7431
+     ],
+     "role": "module",
+     "place": [
+      31.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "77322438538013",
+      "texture": "81236571510393"
+     }
+    },
+    {
+     "name": "ROOMC_Table",
+     "triangles": 630,
+     "min": [
+      42.5,
+      -1.5,
+      -0.0529
+     ],
+     "max": [
+      47.5,
+      1.5,
+      1.5
+     ],
+     "centre": [
+      45.0,
+      0.0,
+      0.7236
+     ],
+     "role": "module",
+     "place": [
+      45.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "74780920511947",
+      "texture": "81236571510393"
+     }
+    },
+    {
+     "name": "ROOMC_Turntable",
+     "triangles": 186,
+     "min": [
+      72.21,
+      -0.79,
+      2.5
+     ],
+     "max": [
+      73.79,
+      0.79,
+      2.68
+     ],
+     "centre": [
+      73.0,
+      0.0,
+      2.59
+     ],
+     "role": "moving",
+     "hinge": [
+      73.0,
+      0.0,
+      0.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "range": [
+      0,
+      360
+     ],
+     "note": "the plinth's top turns about the vertical axis through the plinth's middle",
+     "of": "Display",
+     "roblox": {
+      "mesh": "88640585071943",
+      "texture": "81236571510393"
+     }
+    }
+   ],
+   "attach": {
+    "Product": {
+     "at": [
+      73.0,
+      0.0,
+      2.68
+     ],
+     "yaw": 0.0,
+     "note": "on the turntable (Display); the cove behind it is 1.6 high, 1.56 wide inside"
+    },
+    "Seat1": {
+     "at": [
+      29.3,
+      -2.0,
+      1.86
+     ],
+     "yaw": 0.0,
+     "note": "left seat of the sofa: the sitter's hips, looking to -Y"
+    },
+    "Seat2": {
+     "at": [
+      32.7,
+      -2.0,
+      1.86
+     ],
+     "yaw": 0.0,
+     "note": "right seat of the sofa"
+    },
+    "Top": {
+     "at": [
+      45.0,
+      0.0,
+      1.5
+     ],
+     "yaw": 0.0,
+     "note": "middle of the filming table's top (5 x 3, kept clear)"
+    },
+    "TopLeft": {
+     "at": [
+      43.5,
+      0.0,
+      1.5
+     ],
+     "yaw": 0.0,
+     "note": "left third of the table top"
+    },
+    "TopRight": {
+     "at": [
+      46.5,
+      0.0,
+      1.5
+     ],
+     "yaw": 0.0,
+     "note": "right third of the table top"
+    },
+    "Phone": {
+     "at": [
+      55.0,
+      -0.2,
+      5.95
+     ],
+     "yaw": 0.0,
+     "note": "the middle of the ring light, in its clamp"
+    },
+    "Subject": {
+     "at": [
+      13.0,
+      -5.0,
+      0.08
+     ],
+     "yaw": 0.0,
+     "note": "on the paper sweep, where whoever is filmed stands or the sofa goes"
+    }
+   }
+  },
+  {
+   "slug": "room-vlog-wall-v1",
+   "family": "furnishings",
+   "info": {
+    "name": "Vlogging room: wall pieces",
+    "category": "studio furnishings",
+    "modules": "LedSign: 4.6 wide, 3.8 high, 0.3 off the wall; hang its bottom 6.0 above the floor, beside the backdrop or over the sofa. Panels: 6.4 wide, 3.7 high, up to 0.34 thick; bottom 5.0 above the floor, behind where the microphone is used. Shelf: 7.0 wide, 0.95 deep, 2.3 high with what stands on it; bottom (the brackets' feet) 5.2 above the floor. WallArt: 5.0 wide, 3.5 high, 0.14 thick; bottom 5.0 above the floor. Plant: 1.5 wide, 4.5 high, 1.85 off the wall; origin 3.8 above the floor (the lowest leaf hangs about 0.2 above the origin), in a corner or beside the window. Main (the headphones on a peg): 2.0 wide, 2.2 high, 1.2 off the wall; bottom 3.4 above the floor, by the door or the filming table.",
+    "notes": "A set: every module is its own mesh sharing one texture. ROOMD_NeonGlowA (the sign's tube) belongs to LedSign: put it in that Model. The board carries the tube's light in paint, so the sign reads with or without the Neon mesh. The pictures are the run's own designs: no words, no marks."
+   },
+   "size": [
+    56.6607,
+    1.8214,
+    4.5
+   ],
+   "triangles": 6385,
+   "meshes": [
+    {
+     "name": "ROOMD",
+     "triangles": 888,
+     "min": [
+      -0.98,
+      -1.18,
+      0.05
+     ],
+     "max": [
+      0.98,
+      0.0,
+      2.2242
+     ],
+     "centre": [
+      0.0,
+      -0.59,
+      1.1371
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "140031627312397",
+      "texture": "86277145688249"
+     }
+    },
+    {
+     "name": "ROOMD_WallArt",
+     "triangles": 300,
+     "min": [
+      42.55,
+      -0.14,
+      0.0
+     ],
+     "max": [
+      47.55,
+      0.0,
+      3.5
+     ],
+     "centre": [
+      45.05,
+      -0.07,
+      1.75
+     ],
+     "role": "module",
+     "place": [
+      45.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "88800809305337",
+      "texture": "86277145688249"
+     }
+    },
+    {
+     "name": "ROOMD_NeonGlowA",
+     "triangles": 802,
+     "min": [
+      8.1963,
+      -0.282,
+      0.4533
+     ],
+     "max": [
+      11.8037,
+      -0.158,
+      3.2737
+     ],
+     "centre": [
+      10.0,
+      -0.22,
+      1.8635
+     ],
+     "role": "neon",
+     "colour": [
+      255,
+      96,
+      132
+     ],
+     "roblox": {
+      "mesh": "121000988464742",
+      "texture": ""
+     }
+    },
+    {
+     "name": "ROOMD_Panels",
+     "triangles": 720,
+     "min": [
+      17.7887,
+      -0.34,
+      0.023
+     ],
+     "max": [
+      24.2113,
+      0.0,
+      3.677
+     ],
+     "centre": [
+      21.0,
+      -0.17,
+      1.85
+     ],
+     "role": "module",
+     "place": [
+      21.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "139210824869759",
+      "texture": "86277145688249"
+     }
+    },
+    {
+     "name": "ROOMD_Plant",
+     "triangles": 2287,
+     "min": [
+      54.2953,
+      -1.8214,
+      0.1725
+     ],
+     "max": [
+      55.6807,
+      0.0,
+      4.5
+     ],
+     "centre": [
+      54.988,
+      -0.9107,
+      2.3362
+     ],
+     "role": "module",
+     "place": [
+      55.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "129371816425384",
+      "texture": "86277145688249"
+     }
+    },
+    {
+     "name": "ROOMD_Shelf",
+     "triangles": 920,
+     "min": [
+      29.5,
+      -0.95,
+      0.0
+     ],
+     "max": [
+      36.5,
+      0.0,
+      2.2732
+     ],
+     "centre": [
+      33.0,
+      -0.475,
+      1.1366
+     ],
+     "role": "module",
+     "place": [
+      33.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "123843338571921",
+      "texture": "86277145688249"
+     }
+    },
+    {
+     "name": "ROOMD_LedSign",
+     "triangles": 468,
+     "min": [
+      7.7,
+      -0.25,
+      -0.0
+     ],
+     "max": [
+      12.3,
+      0.0,
+      3.8
+     ],
+     "centre": [
+      10.0,
+      -0.125,
+      1.9
+     ],
+     "role": "module",
+     "place": [
+      10.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "127249656004049",
+      "texture": "86277145688249"
+     }
+    }
+   ],
+   "attach": {
+    "Shelf1": {
+     "at": [
+      32.65,
+      -0.48,
+      0.78
+     ],
+     "yaw": 0.0,
+     "note": "a free place on the shelf (Shelf), between the products and the award: 0.6 wide"
+    },
+    "Shelf2": {
+     "at": [
+      34.25,
+      -0.48,
+      0.78
+     ],
+     "yaw": 0.0,
+     "note": "a free place on the shelf, between the award and the books: 0.6 wide"
+    }
+   }
   },
   {
    "slug": "house-openings-v1",

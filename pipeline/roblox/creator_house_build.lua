@@ -279,12 +279,12 @@ function Builder:core(house)
 		{ outside(NZ), inside(PZ) }, { PZ })
 	-- back wall: the accent wall behind the desk
 	self:wall(shell, "Back", "x", -21, 21, 18, 19, 0, TOP,
-		{ { at = -13.5, w = 8, y = 5, h = 6 }, { at = 13.5, w = 8, y = 5, h = 6 } },
+		{ { at = -14.5, w = 8, y = 5, h = 6 }, { at = 14.5, w = 8, y = 5, h = 6 } },
 		{ outside(PZ), inside(NZ, COL.accent) }, { NZ })
 	self:window(shell, -14.5, 5, -18.5, NZ, "FrontWindowL", true)
 	self:window(shell, 14.5, 5, -18.5, NZ, "FrontWindowR", true)
-	self:window(shell, -13.5, 5, 18.5, PZ, "BackWindowL")
-	self:window(shell, 13.5, 5, 18.5, PZ, "BackWindowR")
+	self:window(shell, -14.5, 5, 18.5, PZ, "BackWindowL")
+	self:window(shell, 14.5, 5, 18.5, PZ, "BackWindowR")
 	self:module(shell, "FrontDoor", facing(V(0, FLOOR, -18.5), NZ), "FrontDoor")
 	self:module(shell, "Lantern", facing(V(-4.7, 7.6, -19), NZ), "LanternL")
 	self:module(shell, "Lantern", facing(V(4.7, 7.6, -19), NZ), "LanternR")
@@ -350,6 +350,27 @@ function Builder:core(house)
 	self:place(g, "CameraStand", facing(V(-9, FLOOR, 8), (V(0, 0, 12.6) - V(-9, 0, 8)).Unit) * CFrame.Angles(0, -math.pi / 2, 0),
 		"camera stand: the camera looks at the chair")
 	self:place(g, "Spawn", facing(V(0, FLOOR, -12), PZ), "where a player arrives, facing the desk")
+	-- furnishings, by the module's name in the furnishing sets (see creator_house_furnish.lua): Room_<Module>[_n]
+	local PX, NX = V(1, 0, 0), V(-1, 0, 0)
+	local function onFront(x, h) return facing(V(x, FLOOR + h, -18), PZ) end      -- on the front wall's inside face
+	local function onBack(x, h) return facing(V(x, FLOOR + h, 18), NZ) end        -- on the back (teal) wall
+	self:place(g, "Room_Rug", facing(V(0, FLOOR, 10.5), NZ), "under the desk and chair")
+	self:place(g, "Room_Bed", facing(V(-20, FLOOR, -15.5), PX), "headboard to the side wall, in the front corner")
+	self:place(g, "Room_Bedside", facing(V(-20, FLOOR, -11.8), PX))
+	self:place(g, "Room_Bookcase", onFront(7.5, 0))
+	self:place(g, "Room_BeanBag", facing(V(14, FLOOR, -12.5), (V(0, 0, 2) - V(14, 0, -12.5)).Unit))
+	self:place(g, "Room_FloorLamp", facing(V(17.8, FLOOR, -16), PZ))
+	self:place(g, "Room_Plant", facing(V(17.6, FLOOR, 15.6), NZ))
+	self:place(g, "Room_Games", facing(V(10.5, FLOOR, -10), NZ))
+	self:place(g, "Room_Foam", onBack(0, 7), "above the desk's screen")
+	self:place(g, "Room_Bunting", onBack(0, 11.2))
+	self:place(g, "Room_Posters", onBack(-6.3, 5.5))
+	self:place(g, "Room_Shelf", onBack(6.3, 6))
+	self:place(g, "Room_Board", onFront(-7.3, 4))
+	self:place(g, "Room_Hook", onFront(-4.1, 4.5))
+	self:place(g, "Room_Clock", facing(V(20, FLOOR + 11.3, 0), NX), "above the kitchen side's doorway")
+	for i, x in ipairs({ -14.5, 14.5 }) do self:place(g, "Room_Curtains_F" .. i, onFront(x, 4)) end
+	-- (no curtains on the back wall: the shelf and the posters hang between the desk and its windows)
 	return g
 end
 
@@ -367,6 +388,7 @@ function Builder:sideWall(house, side)
 	self:gable(g, "Gable", x0, x1, 19, 15, 19 * SLOPE, side)
 	self:window(g, 20.5 * side, 5, -9, out, "WindowA")
 	self:window(g, 20.5 * side, 5, 9, out, "WindowB")
+	for i, z in ipairs({ -9, 9 }) do self:place(g, "Room_Curtains_S" .. i, facing(V(20 * side, FLOOR + 4, z), -out)) end
 	local bx0, bx1 = math.min(21 * side, 21.4 * side), math.max(21 * side, 21.4 * side)
 	self:wall(g, "Base", "z", -19, 19, bx0, bx1, 0, 3, {}, { { dir = out, tex = TEX.stone } })      -- the front and back bases own the corners
 	self:box(g, "Base_Ledge", math.min(21 * side, 21.55 * side), math.max(21 * side, 21.55 * side), 3, 3.3, -19, 19, COL.trim)
@@ -413,6 +435,7 @@ function Builder:wing(house, side)
 		{ { dir = NZ, tex = TEX.siding }, { dir = PZ, tex = TEX.plaster, tint = tint } }, { PZ })
 	self:window(shell, X(31), 5, -17.5, NZ, "FrontWindowA", true)
 	self:window(shell, X(51), 5, -17.5, NZ, "FrontWindowB", true)
+	for i, d in ipairs({ 31, 51 }) do self:place(g, "Room_Curtains_F" .. i, facing(V(X(d), FLOOR + 4, -17), PZ)) end
 
 	-- back wall: the kitchen has one window, over the sink; the vlogging room keeps the wall whole for its backdrop
 	local backWindows = kitchen and { { at = X(52.4), w = 8, y = 5, h = 6 } } or {}
@@ -478,10 +501,26 @@ function Builder:wing(house, side)
 		self:place(g, "CameraStand", facing(V(X(31), FLOOR, -9), (V(X(44), 0, 1) - V(X(31), 0, -9)).Unit) * CFrame.Angles(0, -math.pi / 2, 0),
 			"camera stand: the camera looks at the island")
 	else
-		self:place(g, "Backdrop", facing(V(X(41), FLOOR, 17), NZ), "backdrop against the back wall")
-		self:place(g, "Sofa", facing(V(X(41), FLOOR, 9), NZ))
-		self:place(g, "CameraStand", facing(V(X(41), FLOOR, -4), PZ) * CFrame.Angles(0, -math.pi / 2, 0), "camera stand: the camera looks at the backdrop")
-		self:place(g, "Table", facing(V(X(52), FLOOR, -8), NZ))
+		-- the set: backdrop on the back wall, sofa on its paper, low table before it; camera and lights face it
+		local function onBack(d, h) return facing(V(X(d), FLOOR + h, 17), NZ) end
+		local function onEnd(z, h) return facing(V(X(61), FLOOR + h, z), -out) end
+		local function at(d, z, to) return facing(V(X(d), FLOOR, z), (to - V(X(d), 0, z)).Unit) end
+		local subject = V(X(41), 0, 12)
+		self:place(g, "Room_Backdrop", onBack(41, 0), "backdrop against the back wall; its paper runs 8.7 forward")
+		self:place(g, "Room_Sofa", facing(V(X(41), FLOOR, 14.2), NZ), "on the paper")
+		self:place(g, "Room_Table", facing(V(X(41), FLOOR, 6.6), NZ), "low table before the sofa")
+		self:place(g, "Room_Microphone", facing(V(X(42.2), FLOOR + 1.5, 6.6), NZ), "on the table")
+		self:place(g, "CameraStand", facing(V(X(41), FLOOR, -3), PZ) * CFrame.Angles(0, -math.pi / 2, 0), "camera stand: the camera looks at the backdrop")
+		self:place(g, "Room_RingLight", at(36.2, -0.5, subject))
+		self:place(g, "Room_Softbox", at(47.5, 1.5, subject))
+		self:place(g, "Room_Display", at(52.5, 9.5, V(X(41), 0, -3)), "product stand beside the set, turned to the camera")
+		self:place(g, "Room_Parcels", at(55.5, -12, V(X(41), 0, 0)), "the post, in the front corner")
+		self:place(g, "Room_LedSign", onBack(53.5, 6.4))
+		self:place(g, "Room_Panels", onBack(28.2, 5))
+		self:place(g, "Room_HangingPlant", onBack(58.6, 4.6))
+		self:place(g, "Room_VlogShelf", onEnd(0, 5.2), "between the end wall's windows")
+		self:place(g, "Room_WallArt", facing(V(X(41), FLOOR + 5, -17), PZ), "between the front windows")
+		self:place(g, "Room_Headphones", facing(V(X(58), FLOOR + 3.6, -17), PZ), "front wall, by the corner")
 	end
 	return g
 end

@@ -12,7 +12,7 @@
 --
 -- A set (an asset with modules): every module is its own Model inside the asset's, pivot on its
 -- placement point; the main mesh becomes a module too, called Main, with its placement point under
--- its middle on the wall plane at floor level; an attach point goes on the module it is nearest to.
+-- its middle on the wall plane at floor level; an attach point goes on the module it is nearest to on plan.
 return function(json, batch, at)
 	local DATA = game:GetService("HttpService"):JSONDecode(json)
 	local root = workspace.CreatorHouse
@@ -66,6 +66,14 @@ return function(json, batch, at)
 		for _, m in ipairs(a.meshes) do             -- a module's own moving parts go into its Model
 			local part = parts[m.name]
 			if part and m.of and model:FindFirstChild(m.of) then part.Parent = model[m.of] end
+			if part and isSet and not m.of and (m.role == "neon" or m.role == "glass") then   -- a set's glow: the nearest module's
+				local best, far
+				for _, o in ipairs(a.meshes) do
+					local d = math.sqrt((o.centre[1] - m.centre[1]) ^ 2 + (o.centre[2] - m.centre[2]) ^ 2)
+					if (o.role == "module" or o.role == "main") and (not far or d < far) then best, far = o, d end
+				end
+				if best and best.role == "module" then part.Parent = model[best.name:sub(#a.prefix + 2)] end
+			end
 		end
 		for name, p in pairs(a.attach) do
 			local att = Instance.new("Attachment")
@@ -77,7 +85,7 @@ return function(json, batch, at)
 			local host, best = main, math.huge
 			if isSet then
 				for _, m in ipairs(a.meshes) do
-					local d = math.abs(m.centre[1] - p.at[1])
+					local d = math.sqrt((m.centre[1] - p.at[1]) ^ 2 + (m.centre[2] - p.at[2]) ^ 2)
 					if parts[m.name] and (m.role == "module" or m.role == "main") and d < best then host, best = parts[m.name], d end
 				end
 			end

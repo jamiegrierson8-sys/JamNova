@@ -25,6 +25,7 @@ return function(house, tier)
 	local fridge = from("Fridges", "fridge-tier-" .. t .. "-v1")
 	local counters = from("Counters", "counter-tier-" .. t .. "-v1")
 	local island = from("Counters", "island-tier-" .. t .. "-v1")
+	local furnishings = root:FindFirstChild("Furnishings")
 	local placed = {}
 	for _, group in ipairs(house:GetChildren()) do
 		local places = group:FindFirstChild("Places")
@@ -57,6 +58,11 @@ return function(house, tier)
 				elseif a.Name == "Oven" then put(oven, cf, "Oven")
 				elseif a.Name == "Fridge" then put(fridge, cf, "Fridge")
 				elseif a.Name == "Island" then put(island, cf, "Island")
+				elseif a.Name:match("^Room_") then               -- a furnishing: the module of that name in any furnishing set
+					local key = a.Name:match("^Room_(%a+)")
+					for _, set in ipairs(furnishings and furnishings:GetChildren() or {}) do
+						if set:FindFirstChild(key) then put(set[key], cf, a.Name) break end
+					end
 				elseif counters and a.Name:match("^Counter_") then
 					put(counters:FindFirstChild(a.Name:match("^Counter_(%a+)")), cf, a.Name)
 					if a.Name == "Counter_Drawers" then put(counters:FindFirstChild("Main"), cf, "Counter_Extra") end
