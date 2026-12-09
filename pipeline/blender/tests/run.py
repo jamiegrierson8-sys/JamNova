@@ -52,7 +52,9 @@ def main(argv):
         if out:
             cmd += ["--", "--out", out]
         began = time.time()
-        run = subprocess.run(cmd, capture_output=True, text=True)
+        env = dict(os.environ)
+        env.setdefault("JAMNOVA_UV_CACHE", "off")      # tests unwrap and pack for real (test_uvcache sets its own cache)
+        run = subprocess.run(cmd, capture_output=True, text=True, env=env)
         lines = [l for l in run.stdout.splitlines() if l.startswith(f"[{name}]") or "Error" in l or "Traceback" in l]
         shown = [l for l in lines if "FAIL" in l or " ok: " in l or "Error" in l or "Traceback" in l]
         print("\n".join(shown) if shown else f"[{name}] no result line")

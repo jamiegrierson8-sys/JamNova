@@ -19,6 +19,8 @@ It stands on `jamnova_bake` (join, unwrap, bake, Canvas, export) and adds no bak
 """
 import contextlib
 import fnmatch
+import hashlib
+import inspect
 import math
 import os
 
@@ -215,10 +217,13 @@ class Painter:
             mesh.vertices.foreach_set("co", co.astype(np.float32).ravel())
             mesh.update()
         try:
-            bake.unwrap(self.ob, "angle", angle=angle, margin=margin)
-            with Workshop(self.ob) as shop:                # pack again by true outline: pieces nest, and far less is wasted
-                shop.run(lambda: bpy.ops.uv.pack_islands(rotate=True, rotate_method="CARDINAL", scale=True, margin_method="FRACTION",
-                                                         margin=margin, shape_method="CONCAVE"), self.ob, edit=True)
+            key = _uv_key(mesh, angle, margin)
+            if not _uv_restore(self.ob, key):
+                bake.unwrap(self.ob, "angle", angle=angle, margin=margin)
+                with Workshop(self.ob) as shop:                # pack again by true outline: pieces nest, and far less is wasted
+                    shop.run(lambda: bpy.ops.uv.pack_islands(rotate=True, rotate_method="CARDINAL", scale=True, margin_method="FRACTION",
+                                                             margin=margin, shape_method="CONCAVE"), self.ob, edit=True)
+                _uv_store(mesh, key)
             return bake.uv_report(self.ob)
         finally:
             if kept is not None:
@@ -601,3 +606,128 @@ def streaks(p, mask, fr, cx, cy, bands):
 def bounce(p, mask, colour=(1.0, 0.60, 0.30), amount=0.25):
     """Warm light thrown up from below onto whatever faces down."""
     p.add(mask, colour, amount * np.clip(-p.N[..., 2], 0.0, 1.0) ** 1.2)
+
+
+# ---------------------------------------------------------------------- the unwrap cache
+# Packing by true outline (CONCAVE) is most of a painted build's time and gives the same UVs for
+# the same surface every time. So the packed UVs are kept on disk under a key made of everything
+# they depend on: the mesh exactly as it is unwrapped (vertex positions after `weights`, every
+# face as its cycle of vertices, hidden faces and vertices, seams), the angle and margin, the
+# Blender build, and the source of the code that unwraps and packs. Any change to one of those is
+# a new key; nothing is ever looked up by name.
+#
+# A join gives the same vertices in the same order every time, but not always its faces and
+# corners in the same order (the finished texture and GLB do not depend on that order). So faces
+# are put in a canonical order, each by its cycle of vertices starting from the lowest, and the
+# UVs are stored per canonical corner: a hit gives every corner of every face the UV a fresh
+# unwrap gives it, whatever order the join chose. A mesh with two faces on the same cycle of
+# vertices cannot be keyed that way and is never cached. On a hit the mesh goes through the same
+# edit-mode round trip as on a miss and takes the stored selection, so everything after the
+# unwrap sees the same mesh either way (tests/test_uvcache.py).
+#   JAMNOVA_UV_CACHE=off      do not use it;   JAMNOVA_UV_CACHE=DIR   keep it in DIR
+UV_CACHE_FORMAT = 2
+
+
+def _uv_cache_dir():
+    where = os.environ.get("JAMNOVA_UV_CACHE", "")
+    if where.lower() in ("off", "0", "no"):
+        return None
+    return where or os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                                 "assets", "generated", "uv-cache")
+
+
+def _code_fingerprint():
+    from jamnova_workshop import Workshop as W
+    parts = [inspect.getsource(f) for f in (Painter._unwrap, bake.unwrap, W, _canonical, _uv_key, _uv_store, _uv_restore)]
+    return hashlib.sha256("\n".join(parts).encode()).hexdigest()
+
+
+def _get(collection, attr, dtype, width=1):
+    a = np.empty(len(collection) * width, dtype=dtype)
+    collection.foreach_get(attr, a)
+    return a
+
+
+def _canonical(mesh):
+    """(faces in canonical order as vertex cycles, corner indices in canonical order, edge order by
+    vertex pair) or None when two faces share a cycle of vertices."""
+    corner_vert = _get(mesh.loops, "vertex_index", np.int64)
+    starts = _get(mesh.polygons, "loop_start", np.int64)
+    totals = _get(mesh.polygons, "loop_total", np.int64)
+    cycles, corners = [], []
+    for start, total in zip(starts.tolist(), totals.tolist()):
+        verts = corner_vert[start:start + total].tolist()
+        r = verts.index(min(verts))
+        cycles.append(tuple(verts[r:] + verts[:r]))
+        corners.append([start + (r + j) % total for j in range(total)])
+    order = sorted(range(len(cycles)), key=cycles.__getitem__)
+    if any(cycles[a] == cycles[b] for a, b in zip(order, order[1:])):
+        return None
+    edge_verts = np.sort(_get(mesh.edges, "vertices", np.int64, 2).reshape(-1, 2), axis=1)
+    edge_order = np.lexsort((edge_verts[:, 1], edge_verts[:, 0]))
+    return ([cycles[i] for i in order], order, np.array([c for i in order for c in corners[i]], dtype=np.int64),
+            edge_verts[edge_order], edge_order)
+
+
+def _uv_key(mesh, angle, margin):
+    """The key the packed UVs of `mesh` are kept under, or None if it cannot be cached."""
+    canon = _canonical(mesh)
+    if canon is None:
+        return None
+    cycles, order, _, edges, edge_order = canon
+    h = hashlib.sha256()
+    h.update(f"format {UV_CACHE_FORMAT}|blender {bpy.app.version_string} {bpy.app.build_hash!r}|angle {angle!r}|margin {margin!r}|".encode())
+    h.update(_code_fingerprint().encode())
+    h.update(_get(mesh.vertices, "co", np.float32, 3).tobytes())
+    h.update(_get(mesh.vertices, "hide", bool).tobytes())
+    h.update(repr(cycles).encode())
+    h.update(_get(mesh.polygons, "hide", bool)[order].tobytes())
+    h.update(edges.tobytes())
+    h.update(_get(mesh.edges, "use_seam", bool)[edge_order].tobytes())
+    return h.hexdigest()
+
+
+def _uv_store(mesh, key):
+    folder = _uv_cache_dir()
+    if folder is None or key is None:
+        return
+    _, order, corners, _, edge_order = _canonical(mesh)
+    os.makedirs(folder, exist_ok=True)
+    uv = _get(mesh.uv_layers.active.uv, "vector", np.float32, 2).reshape(-1, 2)
+    data = dict(uv=uv[corners], vertices=_get(mesh.vertices, "select", bool),
+                edges=_get(mesh.edges, "select", bool)[edge_order], polygons=_get(mesh.polygons, "select", bool)[order])
+    tmp = os.path.join(folder, f".{key}.{os.getpid()}.npz")
+    with open(tmp, "wb") as fh:
+        np.savez(fh, **data)
+    os.replace(tmp, os.path.join(folder, key + ".npz"))
+
+
+def _uv_restore(ob, key):
+    folder = _uv_cache_dir()
+    path = os.path.join(folder, key + ".npz") if folder and key else None
+    if not path or not os.path.exists(path):
+        return False
+    mesh = ob.data
+    try:
+        with np.load(path) as f:
+            data = {k: f[k] for k in f.files}
+    except Exception:
+        return False                                          # unreadable: unwrap it again
+    want = dict(uv=(len(mesh.loops), 2), vertices=(len(mesh.vertices),), edges=(len(mesh.edges),), polygons=(len(mesh.polygons),))
+    if any(k not in data or data[k].shape != shape for k, shape in want.items()):
+        return False
+    _, order, corners, _, edge_order = _canonical(mesh)
+    with Workshop(ob) as shop:                                 # the same edit-mode round trip a fresh unwrap makes
+        shop.run(lambda: None, ob, edit=True)
+    uv = np.empty((len(mesh.loops), 2), dtype=np.float32)
+    uv[corners] = data["uv"]
+    mesh.uv_layers.active.uv.foreach_set("vector", uv.ravel())
+    mesh.vertices.foreach_set("select", data["vertices"])
+    edges = np.empty(len(mesh.edges), dtype=bool)
+    edges[edge_order] = data["edges"]
+    mesh.edges.foreach_set("select", edges)
+    polys = np.empty(len(mesh.polygons), dtype=bool)
+    polys[order] = data["polygons"]
+    mesh.polygons.foreach_set("select", polys)
+    mesh.update()
+    return True

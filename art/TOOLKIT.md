@@ -262,13 +262,20 @@ asset are printed. `--status` says what would run and why; `--verify DIR` compar
 manifest byte for byte with another checkout's (builds are deterministic, so this is a
 reproducibility check). State is per module in `assets/generated/build-state/`, written only on
 success, so an interrupted run resumes by running the same command.
+Painted builds keep their packed UVs in `assets/generated/uv-cache/` (`jamnova_paint`, C80):
+packing by true outline is most of a painted build's time, and the same surface always packs the
+same way. The key is everything the UVs depend on (vertex positions after `weights`, every face
+as its cycle of vertices, hidden faces, seams, angle, margin, the Blender build and the source of
+the unwrapping code), so any change is a new key and a stale entry is never used; outputs are
+identical with the cache on or off (`tests/test_uvcache.py`, and the chairs byte for byte).
+`JAMNOVA_UV_CACHE=off` turns it off; `=DIR` keeps it elsewhere; deleting the folder is always safe.
 `bin/jamnova context FAMILY|MODULE` prints what a builder needs (contract, API card read from
 the code, standards, examples). `bin/jamnova cost SESSION.jsonl` measures what a session cost.
 How a production uses them: [PRODUCTION.md](PRODUCTION.md).
 
 ## Tests
 
-    python3 pipeline/blender/tests/run.py                  all seven in background Blender, then `tools`
+    python3 pipeline/blender/tests/run.py                  all eight in background Blender, then `tools`
     python3 pipeline/blender/tests/run.py tools            the production tools only (plain Python, a second)
     python3 pipeline/blender/tests/run.py surface bake     only these
     python3 pipeline/blender/tests/run.py --out DIR        also save each test's pieces
@@ -283,6 +290,7 @@ How a production uses them: [PRODUCTION.md](PRODUCTION.md).
 | `inspect` | Each defect made on purpose with boxes and found: tops in one plane or a hair apart (and not those clear of each other, crossing at an angle or back to back), an open box and a face turned inside out (and not a closed box), thin texture by the figure, a part in the air (and not one a hair off its seat); the one-sided picture shows an opening red. |
 | `reproduce` | The kit's self-test, then every approved build script is run and each asset compared, point for point, with the export stored when it was approved. |
 | `session` | Surfaces and clay opened again and written back in place. Steps: failure without trace, undo, checkpoints, alternatives, a file changed outside a step, an edited journal. That a journal replayed in a clean Blender reproduces geometry, materials, images and object state, and that `verify` says so when it does not. Pictures, and that the scene on screen is left alone. |
+| `uvcache` | The unwrap cache changes nothing: the same asset painted in fresh Blender processes with the cache off, empty and filled gives the same UV for every corner, the same UV report, faces removed, texture and GLB, and the filled run really is served from the cache; a moved vertex, another margin or angle, a hidden face, weights or a moved part each make a new key; an unreadable or mismatched entry is a miss, never used. The other tests run with the cache off, so they unwrap and pack for real. |
 | `tools` | The production tools outside Blender (`pipeline/tools/tests`): `session_cost` counts a streamed request once and prices main thread and sub-agents apart; `jn_build` follows imports through local modules (and `H.module("name")`), goes stale when anything in a module's closure or its art script changes and only then, and when an output is missing; `context_pack` resolves every helper `props_v1` re-exports, so the API card cannot drift from the code. |
 | `cameras` (slow; only when named) | The ten painted cameras, made again from their scripts, are the stored collection exactly: atlases, pictures, finished textures, geometry, normals, UVs, and one mesh each but for tier 9's pipe. Each is then inspected and must show no defect. |
 
