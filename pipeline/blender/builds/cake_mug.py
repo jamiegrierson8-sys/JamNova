@@ -31,7 +31,7 @@ RIM = [(0.415 + 0.031 * math.cos(math.radians(a)), 1.069 + 0.031 * math.sin(math
 PROFILE = [(0.0, 0.0), (0.345, 0.0), (0.385, 0.035), (0.425, 0.50)] + RIM + [(0.382, 1.0), (0.0, 1.0)]
 TEAL, DEEP, STONE = np.array([0.07, 0.56, 0.60]), np.array([0.03, 0.36, 0.45]), np.array([0.95, 0.89, 0.76])
 BANDS = [(0.26, (0.40, 0.22, 0.12), "sponge"), (0.325, (1.0, 0.95, 0.84), "fill"), (0.59, (0.40, 0.22, 0.12), "sponge"),
-         (0.645, (0.90, 0.56, 0.16), "fill"), (0.915, (0.40, 0.22, 0.12), "sponge"), (9.0, (0.20, 0.10, 0.06), "fill")]
+         (0.645, (0.90, 0.56, 0.16), "fill"), (0.905, (0.40, 0.22, 0.12), "sponge"), (9.0, (0.20, 0.10, 0.06), "fill")]
 
 
 def cake(P, depth, bands, skin, skin_t=0.024, coat_t=0.014, coat=(1.0, 0.96, 0.86), crumb=None, axis=2, seed=3, wave=0.007):
@@ -97,7 +97,7 @@ def coffee(P):
     r = np.hypot(x, y)
     col = np.tile(np.array([0.70, 0.45, 0.24]), (len(P), 1)) * (0.96 + 0.08 * jp.noise(P, 0.09, 4))[:, None]
     col = S.mix(col, (0.46, 0.25, 0.11), S.smooth(0.28, 0.37, r))
-    u, v = x / 0.185, -(y + 0.035) / 0.185                                                 # the heart points to the front
+    u, v = x / 0.185, (y - 0.035) / 0.185                                                 # the heart points to the front
     v = v + 0.25
     f = (u * u + v * v - 1) ** 3 - u * u * v ** 3
     col = S.mix(col, (1.0, 0.95, 0.84), S.smooth(0.05, -0.05, f))
@@ -114,7 +114,7 @@ def skin(P, N):
     col = S.mix(col, STONE, band)
     arc = ((ang / (2 * math.pi) * 10.0 + 0.5) % 1.0 - 0.5) * 2 * math.pi * r / 10.0
     col = S.mix(col, (0.96, 0.40, 0.28), S.smooth(0.056, 0.048, np.hypot(arc, z - 0.72)) * (r > 0.40))
-    col = S.mix(col, STONE, S.smooth(0.585, 0.58, np.abs(z - 0.56) * 0 + z) * S.smooth(0.565, 0.57, z))   # a pinstripe under the band
+    col = S.mix(col, STONE, S.smooth(0.585, 0.58, z) * S.smooth(0.565, 0.57, z))   # a pinstripe under the band
     col = S.mix(col, STONE * 0.93, S.smooth(0.048, 0.040, z))                              # the unglazed foot
     col = S.sheen(col, N, broad=0.14, spot=0.36)
     inner = (r < 0.40) & (z > 0.99)
