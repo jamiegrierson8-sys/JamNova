@@ -1,6 +1,6 @@
 # Creator house: production report (C77 and C78), 2026-12-09
 
-Branch `experiment/creator-house` (26 commits on `bddcfca`, not pushed, not merged). Private test
+Branch `experiment/creator-house` (checkpoint commits on `bddcfca`, not pushed, not merged). Private test
 place 76060754118731, saved at version 59. Catalogue: `CATALOGUE.md` (91 assets, all in Roblox, with
 mesh and texture ids); backlog and resume notes: `BACKLOG.md`; house system: `HOUSE.md`.
 
