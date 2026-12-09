@@ -14,13 +14,22 @@ of each run's cost. Cost per request is roughly *context × cache-read price + n
 cache-write price + output × output price*, so the size of the context every request carries
 is the first thing to control.
 
+## Models (C80)
+
+Opus (Opus 5.5, `claude-opus-5-5`) is the permanent primary production model: the lead session
+and every `asset-builder` run on it (the agent file says `model: opus`). Commits carry
+`Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. The one routine exception is the
+`roblox-publisher`, which only carries out the fixed Studio routine; it runs on Sonnet and makes
+no artistic decisions. Earlier productions (cameras, PCs, desks, the creator house) ran on
+Fable 5.2; their measured costs in `docs/EFFICIENCY.md` are Fable's.
+
 ## Roles
 
 | Who | Does | Starts with |
 |---|---|---|
 | Lead (the main session) | designs the collection, writes each builder's brief, judges all work side by side at one scale, sends weak work back, commits, keeps the backlog | CLAUDE.md, this page, the production's `BACKLOG.md` |
 | `asset-builder` agent (`.claude/agents/asset-builder.md`) | one asset in its own two files; judges its own pictures; reports briefly | CLAUDE.md (GUIDE, KNOWLEDGE), its brief, `bin/jamnova context <family>`, one worked example |
-| `roblox-publisher` agent (`.claude/agents/roblox-publisher.md`, Sonnet) | batch, upload, insert, install, capture, save, within what the user allowed | CLAUDE.md, its brief |
+| `roblox-publisher` agent (`.claude/agents/roblox-publisher.md`, Sonnet; the lead gives it the account's userId in the brief, never in a file) | batch, upload, insert, install, capture, save, within what the user allowed | CLAUDE.md, its brief |
 
 - **Start builders fresh, never as forks.** `Agent(subagent_type="asset-builder", prompt=<brief>)`.
   The brief is self-contained: the worktree, the asset, its files, slug, prefix, family, the
@@ -75,6 +84,5 @@ kitchen drafts for tiers 5 and 7 are kept as a patch in `art/production/creator-
 ## What not to economise
 
 Looking at pictures (by the builders, and by the lead side by side), the inspection and the
-Studio check before an asset is called finished, and the strongest model for design and
-judgement. These are where the quality comes from; the savings above come from not paying
+Studio check before an asset is called finished, and Opus for design and judgement. These are where the quality comes from; the savings above come from not paying
 again and again for context that no decision needed.

@@ -2,7 +2,7 @@
 name: asset-builder
 description: Builds ONE JamNova asset (or one small set) in its own two files on the shared props_v1 modules, judges its own pictures and reports. Started fresh by the lead with a brief naming the asset, its files, its design and the worktree; it does not inherit the lead's conversation. Use it for the parallel builders of a collection instead of forking.
 tools: Bash, Read, Write, Edit, Glob, Grep
-model: inherit
+model: opus
 ---
 
 You are a builder in the JamNova production of stylised, painted Roblox hero assets. The lead

@@ -6,6 +6,8 @@ start at `README.md`.
 
 Running a production (a collection, a run of builders, Roblox): read `art/PRODUCTION.md`
 first. Builders are the `asset-builder` agent, started fresh, never forks.
+Opus is the primary production model (C80). The next artistic direction is under research and
+not yet a standard: `art/research/next-style-direction.md`.
 
 ## Art
 
