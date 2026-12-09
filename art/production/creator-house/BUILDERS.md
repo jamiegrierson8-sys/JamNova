@@ -8,8 +8,9 @@ its asset and its design.
 
 ## Rules
 
-- Work only in `$JAMNOVA/.claude/worktrees/creator-house` (cd there in every
-  command). Create and edit ONLY your own files, named in your message (usually
+- Work only in the worktree your brief names (cd there in every command). Builders are started
+  as the `asset-builder` agent (`.claude/agents/asset-builder.md`), fresh, never as forks of the
+  lead. Create and edit ONLY your own files, named in your message (usually
   `pipeline/blender/builds/<name>.py` and `<name>_art.py`). Never edit a shared module
   (`props_v1.py`, `props_run.py`, `props_artlib.py`, `soft_v1.py`, `cut_v1.py`, anything
   `desk_*`, `pc_*`, `camera_*`, `jamnova_*`), another builder's files, tests, documents or
@@ -22,27 +23,31 @@ its asset and its design.
 
 ## Read first
 
-1. `art/production/creator-house/STANDARDS.md`: the sizes, axes and interfaces of your family.
-2. `pipeline/blender/builds/props_v1.py`, its opening comment: what a module declares.
-3. The worked example of your family, both files: `chair_t01.py` (furniture, a cushion,
-   `WITH`), `food_apple.py` (a cuttable), and for richer work the desk and PC of your tier
-   (`desk_v3_tNN.py`, `pc_v3_tNN.py`, read only): they show the helpers in use, glowing parts,
-   screens and pictures, and they are the look you are matching.
-4. `art/GUIDE.md` for how work is judged, `art/TOOLKIT.md` for the helpers by name.
-5. Upholstery in earnest (bucket seats, bolsters, piping, stitches): `soft_v1.py`, and how the
-   two gaming chairs used it: `/private/tmp/claude-501/s/472963489923/scratchpad/opus_chair_v4.py`
-   (read only; a reference, not a module).
+1. `bin/jamnova context <family>`: the asset contract, an API card of every helper (signature,
+   first docstring line, line number), your family's standards (from `STANDARDS.md`) and the
+   worked examples. It replaces printing the shared modules: read one function by its line
+   number when a signature is not enough.
+2. ONE worked example in full, both files: the first the card lists for your family, or the
+   one your brief names (`chair_t01.py` for furniture with a cushion and `WITH`, `food_apple.py`
+   for a cuttable). The desk and PC of your tier are the look you are matching: look at their
+   pictures; open their scripts only for a specific technique.
+3. Upholstery in earnest (bucket seats, bolsters, piping, stitches): `soft_v1.py` is in the
+   card; the two gaming chairs that proved it are `pipeline/blender/builds/chair_v3.py` and
+   `chair_v4.py` (read only; references, not modules).
 
 ## Commands (from the worktree root)
 
-- Art (swatch atlas and pictures): `cd pipeline/blender/builds && uv run -q <name>_art.py`
-- Build: `/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python pipeline/blender/builds/props_run.py -- <name> [flags] 2>&1 | grep -v "^Info\|render  \|^Read\|^Blender \|^$\|INFO\|Draco\|Saved:" | tail -20`
+- `bin/jamnova build <name> [flags]` runs the art script when it changed, builds in background
+  Blender (log in `assets/generated/build-logs/<name>.log`) and prints only triangles, time,
+  inspection findings and the export. An up-to-date build is skipped (`--force` to insist).
   - `--source` the unpainted parts in studio light, then stop (seconds: use it to get the form right)
   - `--fast` painted at half size
   - `--open` a sheet with moving parts open; `--cut` a cuttable's sheets; `--studio` a sheet in studio light
   - `--with` a sheet beside the approved assets it is used with (module-level `WITH`, `VIEWS_WITH`)
   - `--inspect` the inspection and the export (GLB and manifest)
 - Pictures: `assets/generated/props-run/<slug>*.png`. LOOK at them (Read tool) at every stage.
+- Underneath (only if the tool is unavailable): `/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python pipeline/blender/builds/props_run.py -- <name> [flags]`;
+  art: `cd pipeline/blender/builds && uv run -q <name>_art.py`.
 
 ## What a module looks like
 

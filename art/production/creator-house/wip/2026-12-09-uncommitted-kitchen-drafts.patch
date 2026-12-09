@@ -1,0 +1,123 @@
+diff --git a/pipeline/blender/builds/counter_t05.py b/pipeline/blender/builds/counter_t05.py
+index e71d7a3..9483dd6 100644
+--- a/pipeline/blender/builds/counter_t05.py
++++ b/pipeline/blender/builds/counter_t05.py
+@@ -212,7 +212,7 @@ def make():
+     ox, oy, oz = PHONE
+     fr = Frame(PHONE, PHONE_N)
+     add("Prep_Phone", dark, chamfer(prism(fr, kit.rrect(0, 0, 0.44, 0.80, 0.06, 2), -0.035, 0.03), width=0.012))
+-    add("Lit_PrepScreen", kit.flat(LED, 0.5), prism(fr, kit.rrect(0, 0, 0.37, 0.72, 0.04, 2), 0.02, 0.038))
++    add("Lit_PrepScreen", kit.flat(LED, 0.5), prism(fr, kit.rrect(0, 0, 0.37, 0.72, 0.04, 2), 0.02, 0.048))
+     hub = (ox + 0.03, oy + 0.10, TOP + 0.40)
+     add("Prep_Tripod", dark, v1.rod(hub, (ox + 0.012, oy + 0.035, oz - 0.10), 0.035, sides=6), lathe(UP, hub[0], hub[1], [(0.0, hub[2] - 0.06), (0.06, hub[2] - 0.04), (0.06, hub[2] + 0.04), (0.0, hub[2] + 0.06)], sides=8))
+     for k in range(3):
+@@ -264,8 +264,8 @@ def make():
+     co, si = math.cos(a), math.sin(a)
+     hx, hz = sx - 1.14, sz + 0.80
+     stick = [(hx + x * co - z * si, hz + x * si + z * co) for x, z in ((-0.06, -0.04), (2.34, -0.04), (2.34, 0.16), (-0.06, 0.16))]
+-    add("Clapper", cream, prism(FA, stick, 0.012, 0.115))
+-    add("ClapperPin", copper_, lathe(FA, hx, hz + 0.02, [(0.075, 0.10), (0.075, 0.135), (0.04, 0.15), (0.0, 0.15)], sides=10))
++    add("Clapper", cream, prism(FA, stick, 0.03, 0.135))
++    add("ClapperPin", copper_, lathe(FA, hx, hz + 0.02, [(0.075, 0.12), (0.075, 0.155), (0.04, 0.17), (0.0, 0.17)], sides=10))
+     c.clap = (hx, hz, co, si)
+     c.picture("colour", "Slate", FA, sx, sz - 0.15, 2.20, 1.22, "recipe", depth=0.06, tol=0.01, cos=0.9)
+     return c.done()
+diff --git a/pipeline/blender/builds/island_t05.py b/pipeline/blender/builds/island_t05.py
+index 353d6d8..9bed3ba 100644
+--- a/pipeline/blender/builds/island_t05.py
++++ b/pipeline/blender/builds/island_t05.py
+@@ -91,7 +91,7 @@ def make():
+     add("Bowls", cream, lathe(UP, 0.55, py, prof, sides=16))
+     z = SHELF - 0.01
+     for i, (w, d, h, cell, dx) in enumerate(((0.92, 0.70, 0.14, BRICK, 0.0), (0.84, 0.64, 0.12, CREAM, 0.03), (0.78, 0.60, 0.13, MUSTARD, -0.02))):
+-        add(f"Book{i + 1}", c.t(cell, 0.45, 0.92), box(-0.56 + dx - w / 2, -0.56 + dx + w / 2, Y0 + 0.12, Y0 + 0.12 + d, z, z + h, e=0.0))
++        add(f"Book{i + 1}", c.t(cell, 0.45, 0.92), box(-0.56 + dx - w / 2, -0.56 + dx + w / 2, Y0 + 0.12 + abs(dx), Y0 + 0.12 + d, z, z + h, e=0.0))
+         z += h - 0.01
+ 
+     # the ends and the back: shaker panels
+diff --git a/pipeline/blender/builds/island_t07.py b/pipeline/blender/builds/island_t07.py
+index 3b8ed9a..e308801 100644
+--- a/pipeline/blender/builds/island_t07.py
++++ b/pipeline/blender/builds/island_t07.py
+@@ -54,7 +54,7 @@ def cup(x, z, yb, w=0.46, d=0.12, h=0.15):
+ 
+ def tub(cx, cy, w0, d0, w1, d1, z0, z1, r=0.16):
+     """A basket's body: a rounded box, wider at the rim."""
+-    return kit.loft(UP, [(kit.rrect(cx, cy, w0, d0, r, 2), z0), (kit.rrect(cx, cy, (w0 + w1) / 2 + 0.03, (d0 + d1) / 2 + 0.03, r, 3), (z0 + z1) / 2), (kit.rrect(cx, cy, w1, d1, r, 2), z1)])
++    return kit.loft(UP, [(kit.rrect(cx, cy, w0, d0, r, 2), z0), (kit.rrect(cx, cy, (w0 + w1) / 2 + 0.03, (d0 + d1) / 2 + 0.03, r, 2), (z0 + z1) / 2), (kit.rrect(cx, cy, w1, d1, r, 2), z1)])
+ 
+ 
+ def loaf(a, b, r, sides=8):
+@@ -81,7 +81,7 @@ def make():
+         apron.seat("Drawer", FA, AY, rect(dx, (D0 + D1) / 2, w, D1 - D0), green, depth=0.06, proud=-0.012)
+         c.fronts.append((dx - w / 2, dx + w / 2, D0, D1))
+         add("Pull", brass, cup(dx, (D0 + D1) / 2 - 0.07, -AY + 0.012))
+-    add("Bead", green, chamfer(box(-AX - 0.02, AX + 0.02, -AY - 0.02, AY + 0.02, A0 - 0.01, A0 + 0.06, e=0.0), width=0.02))
++    add("Bead", green, chamfer(box(-AX - 0.035, AX + 0.035, -AY - 0.035, AY + 0.035, A0 - 0.01, A0 + 0.06, e=0.0), width=0.02))
+ 
+     # four turned legs: a square block at the frame and another at the shelf, a vase between them, a bun in a brass cup below
+     h = LEG / 2
+diff --git a/pipeline/blender/builds/oven_t05.py b/pipeline/blender/builds/oven_t05.py
+index ec7f441..19a894a 100644
+--- a/pipeline/blender/builds/oven_t05.py
++++ b/pipeline/blender/builds/oven_t05.py
+@@ -36,7 +36,7 @@ ROW, ROWS, PITCH = 0.40, 7, 0.38                                 # the tiles beh
+ HOOD0, HOOD1, FLUE = HOB + ROW * ROWS, 7.22, 8.0                 # the hood's mouth, its shoulder, the top of its flue
+ RAIL = 5.25
+ RINGS = [(-0.88, -1.92), (0.88, -1.92), (-0.88, -0.90), (0.88, -0.90)]
+-GRATE = HOB + 0.085                                              # the top of the grates
++GRATE = HOB + 0.10                                               # the top of the grates
+ MOVING = {"Door": dict(parts=["Door*"], at=HINGE, axis=(1, 0, 0), open=84, range=(0, 84), note="drops forward and down")}
+ ATTACH = {"Tray": dict(at=(0.0, FRONT + 1.15, RACK + 0.03), yaw=0.0, note="a tray's middle, on the rack"),
+           "Tray2": dict(at=(0.0, FRONT + 1.15, UPPER + 0.05), yaw=0.0, note="a second tray, slid onto the upper runners"),
+@@ -89,26 +89,26 @@ def make():
+     for sx in (-1, 1):
+         cx = sx * 0.88
+         for dx in (-0.66, 0.66):                                         # the long bars, front to back
+-            add("Grate", dark, box(cx + dx - 0.035, cx + dx + 0.035, -2.44, -0.38, g0 - 0.02, g1, e=0.0))
++            add("Grate", dark, box(cx + dx - 0.035, cx + dx + 0.035, -2.46, -0.36, g0 - 0.02, g1, e=0.0))
+         for y in (-2.40, -1.41, -0.42):                                  # the cross bars, a hair lower
+-            add("Grate", dark, box(cx - 0.69, cx + 0.69, y - 0.035, y + 0.035, g0 + 0.02, g1 - 0.006, e=0.0))
++            add("Grate", dark, box(cx - 0.69, cx + 0.69, y - 0.035, y + 0.035, g0 + 0.005, g1 - 0.012, e=0.0))
+         for y in (-1.92, -0.90):                                         # four fingers over each burner
+             for dx in (-1, 1):
+-                add("Grate", dark, box(cx + dx * 0.14, cx + dx * 0.63, y - 0.03, y + 0.03, g0 + 0.035, g1 - 0.012, e=0.0) if dx > 0
+-                    else box(cx - 0.63, cx - 0.14, y - 0.03, y + 0.03, g0 + 0.035, g1 - 0.012, e=0.0))
++                add("Grate", dark, box(cx + dx * 0.14, cx + dx * 0.63, y - 0.03, y + 0.03, g0 + 0.015, g1 - 0.024, e=0.0) if dx > 0
++                    else box(cx - 0.63, cx - 0.14, y - 0.03, y + 0.03, g0 + 0.015, g1 - 0.024, e=0.0))
+             for dy in (-1, 1):
+                 a, b = sorted((y + dy * 0.14, y + dy * 0.46))
+-                add("Grate", dark, box(cx - 0.03, cx + 0.03, a, b, g0 + 0.035, g1 - 0.018, e=0.0))
++                add("Grate", dark, box(cx - 0.03, cx + 0.03, a, b, g0 + 0.025, g1 - 0.036, e=0.0))
+ 
+     # the tiled back, up to the hood
+     add("Splash", cream, box(-HW, HW, -0.144, -0.09, HOB - 0.01, HOOD0 + 0.01, e=0.0))
+     add("SplashBack", cream, box(-HW, HW, -0.09, -0.03, HOB - 0.01, HOOD0 + 0.01, e=0.0))
+ 
+     # the hood: a band round its mouth, a hammered canopy, a flue; a strip of light inside its front edge
+-    mouth, neck = rect(0, -0.96, 3.84, 1.92), rect(0, -0.62, 1.50, 1.24)
++    mouth, neck = rect(0, -0.9515, 3.782, 1.879), rect(0, -0.626, 1.50, 1.228)           # a hair off the wall, so no two backs share a plane
+     add("HoodBand", copper_, box(-1.92, 1.92, -1.92, 0.0, HOOD0, HOOD0 + 0.20, e=0.0))
+-    add("Hood", copper_, kit.loft(UP, [(kit.scaled(mouth, 0.985, 0.985, about=(0, 0)), HOOD0 + 0.19), (neck, HOOD1)]))
+-    add("Flue", copper_, box(-0.52, 0.52, -0.98, 0.0, HOOD1 - 0.03, FLUE, e=0.0))
++    add("Hood", copper_, kit.loft(UP, [(mouth, HOOD0 + 0.19), (neck, HOOD1)]))
++    add("Flue", copper_, box(-0.52, 0.52, -0.98, -0.03, HOOD1 - 0.03, FLUE, e=0.0))
+     add("FlueBand", copper_, box(-0.56, 0.56, -1.02, 0.0, HOOD1 + 0.30, HOOD1 + 0.42, e=0.0))
+     add("HoodFilter", dark, box(-1.50, 1.50, -1.25, -0.40, HOOD0 - 0.02, HOOD0 + 0.01, e=0.0))
+     add("Lit_Hood", kit.flat(LED, 0.95), box(-1.50, 1.50, -1.62, -1.50, HOOD0 - 0.025, HOOD0 + 0.01, e=0.0))
+diff --git a/pipeline/blender/builds/oven_t07.py b/pipeline/blender/builds/oven_t07.py
+index f3a8282..aed8019 100644
+--- a/pipeline/blender/builds/oven_t07.py
++++ b/pipeline/blender/builds/oven_t07.py
+@@ -111,9 +111,9 @@ def make():
+     # the back: iron, panelled with glazed tiles; a warming shelf on two brackets with a brass gallery
+     add("Back", iron, chamfer(box(-HW, HW, -0.25, 0.0, HOB - 0.05, BACK + 0.02, e=0.0), width=0.03))
+     add("BackTiles", cream, box(-1.20, HW - 0.22, -0.285, -0.24, HOB + 0.22, BACK - 0.20, e=0.0))
+-    add("Shelf", iron, chamfer(box(-HW - 0.06, HW + 0.06, -0.78, 0.0, SHELF - 0.10, SHELF, e=0.0), width=0.025))
++    add("Shelf", iron, chamfer(box(-HW - 0.06, HW + 0.06, -0.78, -0.012, SHELF - 0.10, SHELF, e=0.0), width=0.025))
+     for sx in (-1, 1):
+-        br = [(0.0, SHELF - 0.09), (0.70, SHELF - 0.09), (0.70, SHELF - 0.15), (0.34, SHELF - 0.30), (0.26, SHELF - 0.62), (0.24, SHELF - 0.62), (0.0, SHELF - 0.62)]
++        br = [(0.03, SHELF - 0.09), (0.70, SHELF - 0.09), (0.70, SHELF - 0.15), (0.34, SHELF - 0.30), (0.26, SHELF - 0.62), (0.24, SHELF - 0.62), (0.03, SHELF - 0.62)]
+         add("Bracket", iron, prism(FX, [(-a, b) for a, b in br][::-1], sx * (HW - 0.10) - 0.04, sx * (HW - 0.10) + 0.04))
+     gz = SHELF + 0.20
+     posts = [(-HW + 0.02, -0.72), (-0.64, -0.72), (0.64, -0.72), (HW - 0.02, -0.72), (-HW + 0.02, -0.06), (HW - 0.02, -0.06)]

@@ -13,6 +13,10 @@
   jamnova list                        show the asset registry
   jamnova test [--only NAME ...]      run the MCP smoke tests
   jamnova paths                       print workspace paths as JSON (for agents)
+
+  jamnova build MODULE ... [flags]    build assets incrementally and in parallel; skips what is up to date (pipeline/tools/jn_build.py)
+  jamnova context FAMILY|MODULE       the short context a builder needs: API, standards, examples (pipeline/tools/context_pack.py)
+  jamnova cost SESSION.jsonl ...      what a Claude session cost: tokens, context, tools, sub-agents (pipeline/tools/session_cost.py)
 """
 from __future__ import annotations
 
@@ -497,7 +501,13 @@ def cmd_paths(_args) -> int:
     return 0
 
 
+TOOLS = {"build": "jn_build.py", "context": "context_pack.py", "cost": "session_cost.py"}
+
+
 def main() -> int:
+    if len(sys.argv) > 1 and sys.argv[1] in TOOLS:          # stand-alone tools: their own arguments, passed through
+        tool = HOME / "pipeline" / "tools" / TOOLS[sys.argv[1]]
+        return subprocess.call([sys.executable, str(tool)] + sys.argv[2:], env=env_with_path())
     ap = argparse.ArgumentParser(prog="jamnova", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="command", required=True)
     sub.add_parser("doctor").set_defaults(fn=cmd_doctor)
