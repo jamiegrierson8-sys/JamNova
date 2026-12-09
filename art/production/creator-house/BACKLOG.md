@@ -14,6 +14,45 @@ wrong. **Read this first when resuming.** Then `STANDARDS.md` (sizes and interfa
 - The user's steer (second text of C77): fewer exceptional assets rather than a rushed
   backlog; leave the rest documented for another run.
 
+## Close of the C78 run (2026-12-09, 17:35): read this before the older checkpoint below
+
+C78 gave a 100 dollar allowance to finish the brief with what already existed. Every collection in
+the brief now has a complete first version in the private test place (saved at version 59).
+The checkpoint table and the collection notes below were written earlier; where they disagree
+with this section, this section is right.
+
+| Collection | In Roblox | Where (`Workspace.CreatorHouse`) |
+|---|---|---|
+| Chairs x10, camera stands x10 (approved cameras untouched) | yes | `Chairs`, `Stands`, `StandsWithCameras` |
+| House kit, three stages | yes | `House`; `RebuildShow({t1,t2,t3})` rebuilds the show houses at Z -200/-300/-400; now {5, 9, 10} |
+| Ovens, fridges, counter sets, islands, tiers 1 to 10 | yes, all 40 | bays at Z -90 (tier n: fridge X = 60 + 200(n-1)); batches kitchen-1 to kitchen-4 |
+| Kitchen finish per tier (walls, floor) | yes | `FINISH` in `creator_house_furnish.lua`; tier 8 dark boards, 9 graphite, 10 pale walls and a dark floor |
+| Choppable foods x10 | yes | `Foods`, `FoodsShow` |
+| Kitchenware, two sets | yes | `Kitchenware` |
+| Baking: ingredients and mixtures; unbaked and baked goods | yes | `Baking` at X 140 and X 70, Z -40 |
+| Real or Cake x10 (whole = the real object, two cut halves = cake) | yes | `Cakes` at X 87..33, Z -70; cut copies in `CakesShow` |
+| Furnishings: recording room (2 sets), vlogging room (2 sets), room extras | yes | `Furnishings`; extras at X -600 (its `Main` is `Pouf`, its `FloorLamp` is `VlogLamp`) |
+
+Outstanding, for a later run (none blocks use of what exists):
+
+- One kitchenware set and one furnishing set serve all ten tiers; the pastel kitchenware and the
+  wooden dining set look out of place in the luxury, laboratory and cosmic kitchens.
+- Counter sets are the plainest part of each kitchen (14 to 31 texels a stud typical); tier 9 and
+  tier 10 counters are boxy.
+- The house kit's own textures are thin; the tile floor picture is mint, so dark or grey tile
+  floors cannot be made from it (tiers 8 to 10 use boards or plain floors instead).
+- Real or Cake: the phone's and the controller's cut faces are small; the sneaker is a simple loft.
+  Catalogue names of the two groups differ in form ("Mug (real or cake)" and "Real or Cake: hamburger").
+- Baking: the flour pile and the turned-out loaf are plain; tins read slate, not dark.
+- Not looked at in Roblox: oven and fridge doors of tiers 5 to 10 opened (their hinges come from
+  the same data as tiers 1 to 4, which were tested); the baking fills seated in the mixing bowl.
+- Showroom bays of tiers 2 to 10 and the Real or Cake plinths stand beyond the baseplate (a floor
+  slab was added under the plinths only).
+- Shared-module findings from the builders were recorded, not fixed (C78 asked for no framework
+  work): `Cut.planes` merges a cut on a symmetric pair of planes; a one-piece object is flagged as
+  "touching nothing" and `FLOATING` is not read by the inspection; `Frame` degenerates when its
+  normal is parallel to the default up; lathe sides must be a multiple of the wedge count.
+
 ## Where the run stands (checkpoint 2026-12-09, late evening)
 
 | Collection | State |

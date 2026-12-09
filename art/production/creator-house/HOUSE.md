@@ -107,3 +107,18 @@ Vlogging room: backdrop on the outer wall, a camera stand facing it.
 A garden and planting; re-upload of the long-board floor textures; denser textures for the two kits; a neutral (grey) tile texture, so
 dark and coloured kitchen floors do not inherit the mint of the tile picture; a rug and second seating group
 for the vlogging room and a dining table for the kitchen, to fill the front halves of those rooms.
+
+## Room extras and kitchen finishes (2026-12-09, close of the C78 run)
+
+- `room-extras-v1` adds, by place name: `Room_VlogRug`, `Room_Armchair_1/2`, `Room_SideTable`,
+  `Room_Pouf`, `Room_VlogLamp`, `Room_Cabinet` (vlogging room: a second seating group in the front
+  half and storage against the wall shared with the recording room); `Room_KitchenRug`,
+  `Room_DiningTable`, `Room_DiningChair_1..4` (kitchen, front half); `Room_Awards` (recording
+  room, above the trinket shelf). Furniture standing on a rug is placed 0.12 above the floor.
+- The recording room's back wall has windows at X about +-15: nothing tall goes there (the
+  cabinet and awards were first placed over them and moved).
+- A furnishing is found by its module name in the first set that has it, so names must be unique
+  across sets: the extras set's `FloorLamp` was renamed `VlogLamp` and its `Main` `Pouf` in the place.
+- Kitchen finishes: tiers 1 to 4 keep the mint tiles; 5 and 7 boards; 6 pale tiles; 8 dark boards;
+  9 a graphite plain floor; 10 pale lilac walls with a dark plain floor (the navy units vanished
+  against navy walls).

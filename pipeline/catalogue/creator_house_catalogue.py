@@ -18,10 +18,10 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DOCS = os.path.join(ROOT, "art", "production", "creator-house")
-ORDER = ["chairs", "stands", "ovens", "fridges", "counters", "foods", "kitchenware", "baking", "furnishings", "house"]
+ORDER = ["chairs", "stands", "ovens", "fridges", "counters", "foods", "kitchenware", "baking", "cakes", "furnishings", "house"]
 TITLES = {"chairs": "Chairs", "stands": "Camera stands", "ovens": "Ovens", "fridges": "Fridges",
           "counters": "Counter collections and islands", "foods": "Choppable foods", "kitchenware": "Kitchenware",
-          "baking": "Baking", "furnishings": "Furnishings", "house": "House kits"}
+          "baking": "Baking", "cakes": "Real or Cake", "furnishings": "Furnishings", "house": "House kits"}
 
 
 def installs():

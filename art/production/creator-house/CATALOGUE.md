@@ -6,7 +6,7 @@ origin; in its Roblox Model, (x, y, z) here is (-x, z, y) and the front faces th
 `mesh | texture` on the personal account; every asset is installed in the private test place under
 `Workspace.CreatorHouse.<Family>.<slug>`.
 
-Uploaded batches: creator-house-proto-1 = 134463038646503, creator-house-chairs-1 = 94379829643001, creator-house-stands-1 = 80252780350028, creator-house-kit-1 = 72799042379293, creator-house-kitchen-1 = 79389866543552, creator-house-rooms-1 = 103456785903193, creator-house-kitchen-2 = 105138970963652, creator-house-kitchenware-1 = 85772450197578, creator-house-foods-1 = 119921987582376, creator-house-rooms-2 = 100570151705829, creator-house-kitchen-3 = 88254769882859, creator-house-kitchen-4 = 86387488712690.
+Uploaded batches: creator-house-proto-1 = 134463038646503, creator-house-chairs-1 = 94379829643001, creator-house-stands-1 = 80252780350028, creator-house-kit-1 = 72799042379293, creator-house-kitchen-1 = 79389866543552, creator-house-rooms-1 = 103456785903193, creator-house-kitchen-2 = 105138970963652, creator-house-kitchenware-1 = 85772450197578, creator-house-foods-1 = 119921987582376, creator-house-rooms-2 = 100570151705829, creator-house-kitchen-3 = 88254769882859, creator-house-kitchen-4 = 86387488712690, creator-house-baking-1 = 128072842564110, creator-house-cakes-1 = 74962440620186, creator-house-rooms-3 = 98316882821099.
 
 ## Chairs
 
@@ -1381,29 +1381,73 @@ Uploaded batches: creator-house-proto-1 = 134463038646503, creator-house-chairs-
 
 ## Baking
 
+### baking-goods-v1 — Baking: unbaked and baked goods
+
+- size 27.942 x 6.19 x 1.254; 10544 triangles; texture 1024; in Roblox
+- notes: Fifteen modules and the main mesh, each with its placement point under the middle of its base. Sizes (w x d x h): CakeRaw, CakeBaked: a tin 1.56 across x 0.63 (sponge to 0.80); CakeIced, CakeCut: board 1.94 across, cake 1.47 across x 0.95, berries to 1.25; CakeSlice: plate 1.44 across, wedge 0.74 long; CupcakesRaw, CupcakesBaked: tray 2.4 x 1.4 x 0.54 (0.75 baked); Cupcake 0.62 across x 1.25; CookiesRaw, CookiesBaked: paper 2.16 x 1.16 (lies in the Tray); LoafRaw, LoafBaked: tin 1.94 x 1.06 x 0.62 (loaf to 1.07); Loaf 1.72 x 1.01 x 1.04; LoafSliced 2.83 long; BreadSlice 1.04 x 1.01 x 0.14. Main mesh BAKEB: Cookie, 0.6 across x 0.155, a bite out of it.
+- gameplay: Pairs to swap in the oven: CakeRaw > CakeBaked, CupcakesRaw > CupcakesBaked, CookiesRaw > CookiesBaked, LoafRaw > LoafBaked. After: CakeBaked > CakeIced > CakeCut + CakeSlice; CupcakesBaked > Cupcake; CookiesBaked > Cookie; LoafBaked > Loaf > LoafSliced + BreadSlice.
+- decorative: Any of them, set out on a counter or a table.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| BAKEB | main | 490 |  | 95137057596034 \| 83076585876526 |
+| BAKEB_BreadSlice | module | 64 | module, placement point (21, 0, 0) | 84523549898682 \| 83076585876526 |
+| BAKEB_CakeBaked | module | 410 | module, placement point (5.25, 4.5, 0) | 106066916032509 \| 83076585876526 |
+| BAKEB_CakeCut | module | 1134 | module, placement point (12.25, 4.5, 0) | 134465328729517 \| 83076585876526 |
+| BAKEB_CakeIced | module | 1296 | module, placement point (8.75, 4.5, 0) | 105643220092673 \| 83076585876526 |
+| BAKEB_CakeRaw | module | 330 | module, placement point (1.75, 4.5, 0) | 89330335058911 \| 83076585876526 |
+| BAKEB_CakeSlice | module | 502 | module, placement point (24.5, 0, 0) | 110871291282315 \| 83076585876526 |
+| BAKEB_CookiesBaked | module | 1148 | module, placement point (7, 0, 0) | 127766760950685 \| 83076585876526 |
+| BAKEB_CookiesRaw | module | 941 | module, placement point (3.5, 0, 0) | 99029643261923 \| 83076585876526 |
+| BAKEB_Cupcake | module | 481 | module, placement point (10.5, 0, 0) | 118053619209379 \| 83076585876526 |
+| BAKEB_CupcakesBaked | module | 1368 | module, placement point (17.5, 0, 0) | 86986147465616 \| 83076585876526 |
+| BAKEB_CupcakesRaw | module | 1090 | module, placement point (14, 0, 0) | 139156118354674 \| 83076585876526 |
+| BAKEB_LoafBaked | module | 380 | module, placement point (19.25, 4.5, 0) | 102494381649867 \| 83076585876526 |
+| BAKEB_LoafRaw | module | 284 | module, placement point (15.75, 4.5, 0) | 137083920828348 \| 83076585876526 |
+| BAKEB_LoafSliced | module | 358 | module, placement point (26.25, 4.5, 0) | 87076672755431 \| 83076585876526 |
+| BAKEB_Loaf | module | 268 | module, placement point (22.75, 4.5, 0) | 71826872478676 \| 83076585876526 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| On_CakeBaked | (5.25, 4.5, 0.8) | 0 | BAKEB_CakeBaked: the crown of the sponge (icing, a topping) |
+| On_CakeIced | (8.75, 4.5, 0.95) | 0 | BAKEB_CakeIced: the middle of the top, inside the ring of berries (a candle; 0.7 across is free) |
+| On_CakeCut | (12.25, 4.72, 0.95) | 0 | BAKEB_CakeCut: the top, behind the missing wedge (a candle) |
+| On_CakeSlice | (24.34, -0.09, 0.95) | 0 | BAKEB_CakeSlice: the top of the slice, in front of its berry (a candle) |
+| Under_CakeSlice | (24.1, -0.23, 0.08) | 0 | BAKEB_CakeSlice: the wedge's point on the plate; the wedge spans 0 to 60 degrees from +x (it fills CakeCut's gap) |
+| On_Cupcake | (10.5, 0, 0.98) | 0 | BAKEB_Cupcake: the tip of the icing, where the cherry sits (a candle, a topping) |
+| On_Cookie | (-0.03, -0.02, 0.125) | 0 | BAKEB (the main mesh, the bitten cookie): the middle of its top |
+| On_Loaf | (22.75, 4.5, 1.035) | 0 | BAKEB_Loaf: the top of the crust |
+| On_BreadSlice | (21.05, 0, 0.16) | 0 | BAKEB_BreadSlice: the middle of the slice's upper face (butter, a topping; 0.6 across) |
+| On_CupcakesBaked1 | (16.76, -0.33, 0.75) | 0 | BAKEB_CupcakesBaked: the crown of cupcake 1 (icing) |
+| On_CupcakesBaked2 | (17.5, -0.33, 0.75) | 0 | BAKEB_CupcakesBaked: the crown of cupcake 2 (icing) |
+| On_CupcakesBaked3 | (18.24, -0.33, 0.75) | 0 | BAKEB_CupcakesBaked: the crown of cupcake 3 (icing) |
+| On_CupcakesBaked4 | (16.76, 0.33, 0.75) | 0 | BAKEB_CupcakesBaked: the crown of cupcake 4 (icing) |
+| On_CupcakesBaked5 | (17.5, 0.33, 0.75) | 0 | BAKEB_CupcakesBaked: the crown of cupcake 5 (icing) |
+| On_CupcakesBaked6 | (18.24, 0.33, 0.75) | 0 | BAKEB_CupcakesBaked: the crown of cupcake 6 (icing) |
+
 ### baking-ingredients-v1 — Baking: ingredients and mixtures
 
-- size 20.41 x 5.399 x 1.591; 6276 triangles; texture 1024; **not yet in Roblox**
+- size 20.41 x 5.399 x 1.591; 6260 triangles; texture 1024; in Roblox
 - notes: Thirteen modules and the main mesh (one egg), each its own mesh with its placement point under the middle of its base. Sizes (w x d x h): Egg 0.56 x 0.40 x 0.40; EggCracked 1.25 x 0.75 x 0.35; EggBox 1.5 x 1.0 x 0.64 (1.27 with its open lid, 1.3 deep); Butter 1.6 x 1.2 x 0.42; Chocolate 1.52 x 0.73 x 0.17 (its sleeve reaches 0.022 below the placement point); ChocChips 0.94 across x 0.64; FlourPile 1.5 across x 0.32 (the heap 1.2); Flour 1.2 x 0.82 x 1.49; Sugar 1.03 x 0.73 x 1.53 with its scoop; Milk 0.62 x 0.62 x 1.47; DoughBall 1.0 across x 0.64; CookieDough 0.66 across x 0.52; BatterFill 1.41 across x 0.58; DoughFill 1.3 across x 0.72 (both shaped to the inside of KWAREA_Bowl).
 - gameplay: Egg, EggCracked, Flour, Sugar, Butter, Milk, Chocolate, ChocChips (ingredients, held: Grip_*); DoughBall, CookieDough (mixtures, held or put down); BatterFill, DoughFill (shown inside the mixing bowl: their placement point on KWAREA In_Bowl); FlourPile (on the worktop: On_FlourPile).
 - decorative: EggBox (its six eggs and open lid are fixed); the scoop in the sugar is fixed.
 
 | Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
 |---|---|---|---|---|
-| BAKEA | main | 304 |  |  |
-| BAKEA_BatterFill | module | 340 | module, placement point (16.5, 4, 0) |  |
-| BAKEA_DoughBall | module | 358 | module, placement point (10.5, 4, 0) |  |
-| BAKEA_EggBox | module | 704 | module, placement point (6, 0, 0) |  |
-| BAKEA_Butter | module | 169 | module, placement point (9, 0, 0) |  |
-| BAKEA_ChocChips | module | 788 | module, placement point (15, 0, 0) |  |
-| BAKEA_Chocolate | module | 400 | module, placement point (12, 0, 0) |  |
-| BAKEA_CookieDough | module | 542 | module, placement point (13.5, 4, 0) |  |
-| BAKEA_EggCracked | module | 644 | module, placement point (3, 0, 0) |  |
-| BAKEA_DoughFill | module | 427 | module, placement point (19.5, 4, 0) |  |
-| BAKEA_Milk | module | 206 | module, placement point (7.5, 4, 0) |  |
-| BAKEA_FlourPile | module | 392 | module, placement point (18, 0, 0) |  |
-| BAKEA_Flour | module | 540 | module, placement point (1.5, 4, 0) |  |
-| BAKEA_Sugar | module | 462 | module, placement point (4.5, 4, 0) |  |
+| BAKEA | main | 288 |  | 92714816319877 \| 101095649410337 |
+| BAKEA_BatterFill | module | 340 | module, placement point (16.5, 4, 0) | 96633303427787 \| 101095649410337 |
+| BAKEA_DoughBall | module | 358 | module, placement point (10.5, 4, 0) | 96764286055046 \| 101095649410337 |
+| BAKEA_EggBox | module | 704 | module, placement point (6, 0, 0) | 131310549847280 \| 101095649410337 |
+| BAKEA_Butter | module | 169 | module, placement point (9, 0, 0) | 127220393915940 \| 101095649410337 |
+| BAKEA_ChocChips | module | 788 | module, placement point (15, 0, 0) | 138159373609933 \| 101095649410337 |
+| BAKEA_Chocolate | module | 400 | module, placement point (12, 0, 0) | 74797445597393 \| 101095649410337 |
+| BAKEA_CookieDough | module | 542 | module, placement point (13.5, 4, 0) | 124730577268119 \| 101095649410337 |
+| BAKEA_EggCracked | module | 644 | module, placement point (3, 0, 0) | 94460219818554 \| 101095649410337 |
+| BAKEA_DoughFill | module | 427 | module, placement point (19.5, 4, 0) | 80798436643637 \| 101095649410337 |
+| BAKEA_Milk | module | 206 | module, placement point (7.5, 4, 0) | 126732539571937 \| 101095649410337 |
+| BAKEA_FlourPile | module | 392 | module, placement point (18, 0, 0) | 83234171497700 \| 101095649410337 |
+| BAKEA_Flour | module | 540 | module, placement point (1.5, 4, 0) | 91585170493485 \| 101095649410337 |
+| BAKEA_Sugar | module | 462 | module, placement point (4.5, 4, 0) | 101688347624967 \| 101095649410337 |
 
 | Placement point | At | Faces (yaw) | Note |
 |---|---|---|---|
@@ -1421,7 +1465,145 @@ Uploaded batches: creator-house-proto-1 = 134463038646503, creator-house-chairs-
 | On_DoughFill | (19.5, 4, 0.72) | 0 | BAKEA_DoughFill: the top of the dough; the module's own placement point goes on KWAREA_Bowl's In_Bowl |
 | On_FlourPile | (18, 0, 0.32) | 0 | BAKEA_FlourPile: the top of the heap (1.2 across, its dusting 1.5), where dough is put down |
 
+## Real or Cake
+
+### cake-book-v1 — Book (real or cake)
+
+- size 1.5 x 1.11 x 0.35; 420 triangles; texture 512; in Roblox
+- notes: CAKEBOOK is the whole book (the real object and the uncut cake alike); CAKEBOOK_P1, _P2 are its halves, in place. Inside: vanilla sponge, strawberry jam, cream.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| CAKEBOOK | main | 188 |  | 92051524175014 \| 74915022235149 |
+| CAKEBOOK_P1 | moving | 116 |  | 113640633738168 \| 74915022235149 |
+| CAKEBOOK_P2 | moving | 116 |  | 103403272915758 \| 74915022235149 |
+
+### cake-burger-v1 — Real or Cake: hamburger
+
+- size 1.596 x 1.596 x 0.98; 2584 triangles; texture 512; in Roblox
+- notes: CAKEBURGER is the whole burger (the real object and the uncut cake alike); CAKEBURGER_P1, P2 are its halves, in place. Inside: vanilla sponge, whipped cream, strawberry jam.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| CAKEBURGER | main | 1256 |  | 85453893014028 \| 130097240357128 |
+| CAKEBURGER_P1 | moving | 664 |  | 77169499095041 \| 130097240357128 |
+| CAKEBURGER_P2 | moving | 664 |  | 79086927824458 \| 130097240357128 |
+
+### cake-camera-v1 — Real or Cake: compact camera
+
+- size 1.3 x 0.595 x 0.875; 1228 triangles; texture 512; in Roblox
+- notes: CAKECAMERA is the whole camera (the real object and the uncut cake alike); CAKECAMERA_P1 (grip) and P2 (lens) are its halves, in place. Inside: chocolate sponge, orange curd, dark ganache.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| CAKECAMERA | main | 592 |  | 111735773779752 \| 104287262229080 |
+| CAKECAMERA_P1 | moving | 240 |  | 70997867821182 \| 104287262229080 |
+| CAKECAMERA_P2 | moving | 396 |  | 111061187817129 \| 104287262229080 |
+
+### cake-controller-v1 — Real or Cake: game controller
+
+- size 1.6 x 1.089 x 0.512; 2144 triangles; texture 512; in Roblox
+- notes: CAKECONTROLLER is the whole controller (the real object and the uncut cake alike); CAKECONTROLLER_P1 (left) and P2 (right) are its halves, in place. Inside: red velvet sponge, cream-cheese frosting.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| CAKECONTROLLER | main | 1042 |  | 118088207690196 \| 102015988111712 |
+| CAKECONTROLLER_P1 | moving | 468 |  | 102115876749085 \| 102015988111712 |
+| CAKECONTROLLER_P2 | moving | 634 |  | 108415494056437 \| 102015988111712 |
+
+### cake-duck-v1 — Real or Cake: rubber duck
+
+- size 1.21 x 0.804 x 0.95; 1316 triangles; texture 512; in Roblox
+- notes: CAKEDUCK is the whole duck (the real object and the uncut cake alike); CAKEDUCK_P1 (tail) and P2 (head) are its halves, in place. Inside: pistachio sponge, vanilla cream, raspberry jam.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| CAKEDUCK | main | 628 |  | 96926883607965 \| 121648363304811 |
+| CAKEDUCK_P1 | moving | 220 |  | 91132207797457 \| 121648363304811 |
+| CAKEDUCK_P2 | moving | 468 |  | 85657644899996 \| 121648363304811 |
+
+### cake-mug-v1 — Mug (real or cake)
+
+- size 1.183 x 0.892 x 1.1; 2188 triangles; texture 512; in Roblox
+- notes: CAKEMUG is the whole mug (the real object and the uncut cake alike); CAKEMUG_P1, _P2 are its halves, in place. P2 carries the handle. Inside: chocolate sponge, vanilla cream, salted caramel, ganache.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| CAKEMUG | main | 1072 |  | 79217534110766 \| 89041533524933 |
+| CAKEMUG_P1 | moving | 478 |  | 120348377459904 \| 89041533524933 |
+| CAKEMUG_P2 | moving | 638 |  | 130074082678565 \| 89041533524933 |
+
+### cake-phone-v1 — Phone (real or cake)
+
+- size 0.828 x 1.6 x 0.14; 492 triangles; texture 512; in Roblox
+- notes: CAKEPHONE is the whole phone (the real object and the uncut cake alike); CAKEPHONE_P1 (the lower half) and _P2 (the upper half, with the side buttons) are its halves, in place. Inside: red velvet sponge, cream cheese.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| CAKEPHONE | main | 232 |  | 114854713678149 \| 100373575586504 |
+| CAKEPHONE_P1 | moving | 108 |  | 113296589387489 \| 100373575586504 |
+| CAKEPHONE_P2 | moving | 152 |  | 101328754045913 \| 100373575586504 |
+
+### cake-pot-v1 — Plant pot (real or cake)
+
+- size 1.11 x 1.11 x 1.356; 2378 triangles; texture 512; in Roblox
+- notes: CAKEPOT is the whole pot and cactus (the real object and the uncut cake alike); CAKEPOT_P1, _P2 are its halves, in place. P1 carries the pup, P2 the flower. Inside: pistachio sponge, raspberry jam, cream.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| CAKEPOT | main | 1149 |  | 74349187500995 \| 96013675293786 |
+| CAKEPOT_P1 | moving | 612 |  | 81692428815719 \| 96013675293786 |
+| CAKEPOT_P2 | moving | 617 |  | 100911185845206 \| 96013675293786 |
+
+### cake-sneaker-v1 — Real or Cake: sneaker
+
+- size 1.8 x 0.72 x 0.78; 888 triangles; texture 512; in Roblox
+- notes: CAKESNEAKER is the whole shoe (the real object and the uncut cake alike); CAKESNEAKER_P1 (heel) and P2 (toe) are its halves, in place. Inside: confetti sponge, strawberry buttercream.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| CAKESNEAKER | main | 416 |  | 87374051269964 \| 100944050748876 |
+| CAKESNEAKER_P1 | moving | 236 |  | 93100521582300 \| 100944050748876 |
+| CAKESNEAKER_P2 | moving | 236 |  | 116898938933638 \| 100944050748876 |
+
+### cake-soap-v1 — Soap (real or cake)
+
+- size 1.12 x 0.7 x 0.44; 1640 triangles; texture 512; in Roblox
+- notes: CAKESOAP is the whole bar (the real object and the uncut cake alike); CAKESOAP_P1, _P2 are its halves, in place. P2 carries the bubbles. Inside: lemon sponge, blueberry jam, cream.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| CAKESOAP | main | 774 |  | 91255307291662 \| 84489311717481 |
+| CAKESOAP_P1 | moving | 332 |  | 130526581316942 \| 84489311717481 |
+| CAKESOAP_P2 | moving | 534 |  | 121016743444474 \| 84489311717481 |
+
 ## Furnishings
+
+### room-extras-v1 — Room extras
+
+- size 131.675 x 11 x 6.875; 8947 triangles; texture 2048; in Roblox
+- modules: VlogRug: 16.0 x 10.0 with its fringes, 0.12 thick, centred on its origin; under the sofa and table of the vlogging room. Armchair: 4.3 wide, 3.5 deep, 3.4 high, centred, faces -Y, seat at 1.86. SideTable: 2.2 across, top at 2.4, lamp to 3.84, centred; beside the armchair. FloorLamp: 4.2 x 1.7, 6.9 high, centred between its base (at -1.25 in x) and its shade (at +1.3). DiningTable: 7.0 x 4.0, top at 3.0, centred. DiningChair: 2.0 x 1.95, seat 1.9, back to 4.15, centred, faces -Y; four copies round the table. KitchenRug: 11.0 across, 0.12 thick, centred. Cabinet: 7.2 wide, 1.7 deep (knobs 0.1 more), 6.5 high, centred, its back at y = +0.85 against a wall. Awards: 5.0 wide, 0.72 deep, 2.2 high; its back is the plane y = 0 and its origin the middle of that back (the shelf's top is 0.4 below it). Main (the pouf): 2.3 across, 1.35 high.
+- notes: A set: every module is its own mesh sharing one texture. The lamp shades are painted lit (no Neon parts).
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| ROOME | main | 412 |  | 102430564012697 \| 134021497103160 |
+| ROOME_Armchair | module | 2354 | module, placement point (30, 0, 0) | 133100883076090 \| 134021497103160 |
+| ROOME_Awards | module | 501 | module, placement point (128, 0, 4.6) | 129268797643832 \| 134021497103160 |
+| ROOME_Cabinet | module | 1399 | module, placement point (114, 0, 0) | 86988534490136 \| 134021497103160 |
+| ROOME_DiningChair | module | 930 | module, placement point (84, 0, 0) | 101251372353498 \| 134021497103160 |
+| ROOME_DiningTable | module | 1015 | module, placement point (70, 0, 0) | 91472009832335 \| 134021497103160 |
+| ROOME_KitchenRug | module | 330 | module, placement point (98, 0, 0) | 75588224223222 \| 134021497103160 |
+| ROOME_FloorLamp | module | 658 | module, placement point (56, 0, 0) | 131012811806305 \| 134021497103160 |
+| ROOME_SideTable | module | 782 | module, placement point (43, 0, 0) | 84188407056702 \| 134021497103160 |
+| ROOME_VlogRug | module | 566 | module, placement point (14, 0, 0) | 97880328858151 \| 134021497103160 |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| ArmSeat | (30, -0.35, 1.86) | 0 | the armchair's seat: the sitter's hips, looking to -Y |
+| ChairSeat | (84, 0, 1.92) | 0 | the dining chair's seat, looking to -Y |
+| DiningTop | (70, 0, 3) | 0 | middle of the dining table's top (7 x 4); the fruit bowl stands here |
+| SideTop | (43, 0, 2.4) | 0 | middle of the side table's top |
 
 ### room-recording-floor-v1 — Recording-room furnishings: floor pieces
 

@@ -11,7 +11,10 @@
   "creator-house-foods-1": "119921987582376",
   "creator-house-rooms-2": "100570151705829",
   "creator-house-kitchen-3": "88254769882859",
-  "creator-house-kitchen-4": "86387488712690"
+  "creator-house-kitchen-4": "86387488712690",
+  "creator-house-baking-1": "128072842564110",
+  "creator-house-cakes-1": "74962440620186",
+  "creator-house-rooms-3": "98316882821099"
  },
  "assets": [
   {
@@ -11867,6 +11870,621 @@
    }
   },
   {
+   "slug": "baking-goods-v1",
+   "family": "baking",
+   "info": {
+    "name": "Baking: unbaked and baked goods",
+    "category": "baking",
+    "notes": "Fifteen modules and the main mesh, each with its placement point under the middle of its base. Sizes (w x d x h): CakeRaw, CakeBaked: a tin 1.56 across x 0.63 (sponge to 0.80); CakeIced, CakeCut: board 1.94 across, cake 1.47 across x 0.95, berries to 1.25; CakeSlice: plate 1.44 across, wedge 0.74 long; CupcakesRaw, CupcakesBaked: tray 2.4 x 1.4 x 0.54 (0.75 baked); Cupcake 0.62 across x 1.25; CookiesRaw, CookiesBaked: paper 2.16 x 1.16 (lies in the Tray); LoafRaw, LoafBaked: tin 1.94 x 1.06 x 0.62 (loaf to 1.07); Loaf 1.72 x 1.01 x 1.04; LoafSliced 2.83 long; BreadSlice 1.04 x 1.01 x 0.14. Main mesh BAKEB: Cookie, 0.6 across x 0.155, a bite out of it.",
+    "gameplay": "Pairs to swap in the oven: CakeRaw > CakeBaked, CupcakesRaw > CupcakesBaked, CookiesRaw > CookiesBaked, LoafRaw > LoafBaked. After: CakeBaked > CakeIced > CakeCut + CakeSlice; CupcakesBaked > Cupcake; CookiesBaked > Cookie; LoafBaked > Loaf > LoafSliced + BreadSlice.",
+    "decorative": "Any of them, set out on a counter or a table."
+   },
+   "size": [
+    27.9423,
+    6.19,
+    1.2544
+   ],
+   "triangles": 10544,
+   "meshes": [
+    {
+     "name": "BAKEB",
+     "triangles": 490,
+     "min": [
+      -0.2953,
+      -0.3148,
+      0.0
+     ],
+     "max": [
+      0.3144,
+      0.2952,
+      0.153
+     ],
+     "centre": [
+      0.0095,
+      -0.0098,
+      0.0765
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "95137057596034",
+      "texture": "83076585876526"
+     }
+    },
+    {
+     "name": "BAKEB_BreadSlice",
+     "triangles": 64,
+     "min": [
+      20.4825,
+      -0.505,
+      -0.0
+     ],
+     "max": [
+      21.5175,
+      0.505,
+      0.14
+     ],
+     "centre": [
+      21.0,
+      0.0,
+      0.07
+     ],
+     "role": "module",
+     "place": [
+      21.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "84523549898682",
+      "texture": "83076585876526"
+     }
+    },
+    {
+     "name": "BAKEB_CakeBaked",
+     "triangles": 410,
+     "min": [
+      4.47,
+      3.7,
+      0.0
+     ],
+     "max": [
+      6.03,
+      5.28,
+      0.8
+     ],
+     "centre": [
+      5.25,
+      4.49,
+      0.4
+     ],
+     "role": "module",
+     "place": [
+      5.25,
+      4.5,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "106066916032509",
+      "texture": "83076585876526"
+     }
+    },
+    {
+     "name": "BAKEB_CakeCut",
+     "triangles": 1134,
+     "min": [
+      11.28,
+      3.53,
+      0.0
+     ],
+     "max": [
+      13.22,
+      5.47,
+      1.245
+     ],
+     "centre": [
+      12.25,
+      4.5,
+      0.6225
+     ],
+     "role": "module",
+     "place": [
+      12.25,
+      4.5,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "134465328729517",
+      "texture": "83076585876526"
+     }
+    },
+    {
+     "name": "BAKEB_CakeIced",
+     "triangles": 1296,
+     "min": [
+      7.78,
+      3.53,
+      0.0
+     ],
+     "max": [
+      9.72,
+      5.47,
+      1.245
+     ],
+     "centre": [
+      8.75,
+      4.5,
+      0.6225
+     ],
+     "role": "module",
+     "place": [
+      8.75,
+      4.5,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "105643220092673",
+      "texture": "83076585876526"
+     }
+    },
+    {
+     "name": "BAKEB_CakeRaw",
+     "triangles": 330,
+     "min": [
+      0.97,
+      3.7,
+      0.0
+     ],
+     "max": [
+      2.53,
+      5.28,
+      0.63
+     ],
+     "centre": [
+      1.75,
+      4.49,
+      0.315
+     ],
+     "role": "module",
+     "place": [
+      1.75,
+      4.5,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "89330335058911",
+      "texture": "83076585876526"
+     }
+    },
+    {
+     "name": "BAKEB_CakeSlice",
+     "triangles": 502,
+     "min": [
+      23.78,
+      -0.72,
+      0.0
+     ],
+     "max": [
+      25.22,
+      0.72,
+      1.245
+     ],
+     "centre": [
+      24.5,
+      0.0,
+      0.6225
+     ],
+     "role": "module",
+     "place": [
+      24.5,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "110871291282315",
+      "texture": "83076585876526"
+     }
+    },
+    {
+     "name": "BAKEB_CookiesBaked",
+     "triangles": 1148,
+     "min": [
+      5.92,
+      -0.58,
+      0.0
+     ],
+     "max": [
+      8.08,
+      0.58,
+      0.146
+     ],
+     "centre": [
+      7.0,
+      0.0,
+      0.073
+     ],
+     "role": "module",
+     "place": [
+      7.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "127766760950685",
+      "texture": "83076585876526"
+     }
+    },
+    {
+     "name": "BAKEB_CookiesRaw",
+     "triangles": 941,
+     "min": [
+      2.42,
+      -0.58,
+      0.0
+     ],
+     "max": [
+      4.58,
+      0.58,
+      0.2874
+     ],
+     "centre": [
+      3.5,
+      0.0,
+      0.1437
+     ],
+     "role": "module",
+     "place": [
+      3.5,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "99029643261923",
+      "texture": "83076585876526"
+     }
+    },
+    {
+     "name": "BAKEB_Cupcake",
+     "triangles": 481,
+     "min": [
+      10.17,
+      -0.33,
+      0.0
+     ],
+     "max": [
+      10.83,
+      0.33,
+      1.2544
+     ],
+     "centre": [
+      10.5,
+      0.0,
+      0.6272
+     ],
+     "role": "module",
+     "place": [
+      10.5,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "118053619209379",
+      "texture": "83076585876526"
+     }
+    },
+    {
+     "name": "BAKEB_CupcakesBaked",
+     "triangles": 1368,
+     "min": [
+      16.3,
+      -0.7,
+      0.0
+     ],
+     "max": [
+      18.7,
+      0.7,
+      0.75
+     ],
+     "centre": [
+      17.5,
+      0.0,
+      0.375
+     ],
+     "role": "module",
+     "place": [
+      17.5,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "86986147465616",
+      "texture": "83076585876526"
+     }
+    },
+    {
+     "name": "BAKEB_CupcakesRaw",
+     "triangles": 1090,
+     "min": [
+      12.8,
+      -0.7,
+      0.0
+     ],
+     "max": [
+      15.2,
+      0.7,
+      0.54
+     ],
+     "centre": [
+      14.0,
+      0.0,
+      0.27
+     ],
+     "role": "module",
+     "place": [
+      14.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "139156118354674",
+      "texture": "83076585876526"
+     }
+    },
+    {
+     "name": "BAKEB_LoafBaked",
+     "triangles": 380,
+     "min": [
+      18.28,
+      3.97,
+      0.0
+     ],
+     "max": [
+      20.22,
+      5.03,
+      1.065
+     ],
+     "centre": [
+      19.25,
+      4.5,
+      0.5325
+     ],
+     "role": "module",
+     "place": [
+      19.25,
+      4.5,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "102494381649867",
+      "texture": "83076585876526"
+     }
+    },
+    {
+     "name": "BAKEB_LoafRaw",
+     "triangles": 284,
+     "min": [
+      14.78,
+      3.97,
+      0.0
+     ],
+     "max": [
+      16.72,
+      5.03,
+      0.62
+     ],
+     "centre": [
+      15.75,
+      4.5,
+      0.31
+     ],
+     "role": "module",
+     "place": [
+      15.75,
+      4.5,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "137083920828348",
+      "texture": "83076585876526"
+     }
+    },
+    {
+     "name": "BAKEB_LoafSliced",
+     "triangles": 358,
+     "min": [
+      24.815,
+      3.995,
+      0.0
+     ],
+     "max": [
+      27.647,
+      5.005,
+      1.035
+     ],
+     "centre": [
+      26.231,
+      4.5,
+      0.5175
+     ],
+     "role": "module",
+     "place": [
+      26.25,
+      4.5,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "87076672755431",
+      "texture": "83076585876526"
+     }
+    },
+    {
+     "name": "BAKEB_Loaf",
+     "triangles": 268,
+     "min": [
+      21.89,
+      3.995,
+      0.0
+     ],
+     "max": [
+      23.61,
+      5.005,
+      1.035
+     ],
+     "centre": [
+      22.75,
+      4.5,
+      0.5175
+     ],
+     "role": "module",
+     "place": [
+      22.75,
+      4.5,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "71826872478676",
+      "texture": "83076585876526"
+     }
+    }
+   ],
+   "attach": {
+    "On_CakeBaked": {
+     "at": [
+      5.25,
+      4.5,
+      0.8
+     ],
+     "yaw": 0.0,
+     "note": "BAKEB_CakeBaked: the crown of the sponge (icing, a topping)"
+    },
+    "On_CakeIced": {
+     "at": [
+      8.75,
+      4.5,
+      0.9500000000000001
+     ],
+     "yaw": 0.0,
+     "note": "BAKEB_CakeIced: the middle of the top, inside the ring of berries (a candle; 0.7 across is free)"
+    },
+    "On_CakeCut": {
+     "at": [
+      12.25,
+      4.72,
+      0.9500000000000001
+     ],
+     "yaw": 0.0,
+     "note": "BAKEB_CakeCut: the top, behind the missing wedge (a candle)"
+    },
+    "On_CakeSlice": {
+     "at": [
+      24.34,
+      -0.09,
+      0.9500000000000001
+     ],
+     "yaw": 0.0,
+     "note": "BAKEB_CakeSlice: the top of the slice, in front of its berry (a candle)"
+    },
+    "Under_CakeSlice": {
+     "at": [
+      24.1,
+      -0.23,
+      0.08
+     ],
+     "yaw": 0.0,
+     "note": "BAKEB_CakeSlice: the wedge's point on the plate; the wedge spans 0 to 60 degrees from +x (it fills CakeCut's gap)"
+    },
+    "On_Cupcake": {
+     "at": [
+      10.5,
+      0.0,
+      0.98
+     ],
+     "yaw": 0.0,
+     "note": "BAKEB_Cupcake: the tip of the icing, where the cherry sits (a candle, a topping)"
+    },
+    "On_Cookie": {
+     "at": [
+      -0.03,
+      -0.02,
+      0.125
+     ],
+     "yaw": 0.0,
+     "note": "BAKEB (the main mesh, the bitten cookie): the middle of its top"
+    },
+    "On_Loaf": {
+     "at": [
+      22.75,
+      4.5,
+      1.035
+     ],
+     "yaw": 0.0,
+     "note": "BAKEB_Loaf: the top of the crust"
+    },
+    "On_BreadSlice": {
+     "at": [
+      21.05,
+      0.0,
+      0.16
+     ],
+     "yaw": 0.0,
+     "note": "BAKEB_BreadSlice: the middle of the slice's upper face (butter, a topping; 0.6 across)"
+    },
+    "On_CupcakesBaked1": {
+     "at": [
+      16.76,
+      -0.33,
+      0.75
+     ],
+     "yaw": 0.0,
+     "note": "BAKEB_CupcakesBaked: the crown of cupcake 1 (icing)"
+    },
+    "On_CupcakesBaked2": {
+     "at": [
+      17.5,
+      -0.33,
+      0.75
+     ],
+     "yaw": 0.0,
+     "note": "BAKEB_CupcakesBaked: the crown of cupcake 2 (icing)"
+    },
+    "On_CupcakesBaked3": {
+     "at": [
+      18.24,
+      -0.33,
+      0.75
+     ],
+     "yaw": 0.0,
+     "note": "BAKEB_CupcakesBaked: the crown of cupcake 3 (icing)"
+    },
+    "On_CupcakesBaked4": {
+     "at": [
+      16.76,
+      0.33,
+      0.75
+     ],
+     "yaw": 0.0,
+     "note": "BAKEB_CupcakesBaked: the crown of cupcake 4 (icing)"
+    },
+    "On_CupcakesBaked5": {
+     "at": [
+      17.5,
+      0.33,
+      0.75
+     ],
+     "yaw": 0.0,
+     "note": "BAKEB_CupcakesBaked: the crown of cupcake 5 (icing)"
+    },
+    "On_CupcakesBaked6": {
+     "at": [
+      18.24,
+      0.33,
+      0.75
+     ],
+     "yaw": 0.0,
+     "note": "BAKEB_CupcakesBaked: the crown of cupcake 6 (icing)"
+    }
+   }
+  },
+  {
    "slug": "baking-ingredients-v1",
    "family": "baking",
    "info": {
@@ -11881,11 +12499,11 @@
     5.3985,
     1.5913
    ],
-   "triangles": 6276,
+   "triangles": 6260,
    "meshes": [
     {
      "name": "BAKEA",
-     "triangles": 304,
+     "triangles": 288,
      "min": [
       -0.28,
       -0.2043,
@@ -11902,7 +12520,10 @@
       0.2
      ],
      "role": "main",
-     "roblox": null
+     "roblox": {
+      "mesh": "92714816319877",
+      "texture": "101095649410337"
+     }
     },
     {
      "name": "BAKEA_BatterFill",
@@ -11928,7 +12549,10 @@
       4.0,
       0.0
      ],
-     "roblox": null
+     "roblox": {
+      "mesh": "96633303427787",
+      "texture": "101095649410337"
+     }
     },
     {
      "name": "BAKEA_DoughBall",
@@ -11954,7 +12578,10 @@
       4.0,
       0.0
      ],
-     "roblox": null
+     "roblox": {
+      "mesh": "96764286055046",
+      "texture": "101095649410337"
+     }
     },
     {
      "name": "BAKEA_EggBox",
@@ -11980,7 +12607,10 @@
       0.0,
       0.0
      ],
-     "roblox": null
+     "roblox": {
+      "mesh": "131310549847280",
+      "texture": "101095649410337"
+     }
     },
     {
      "name": "BAKEA_Butter",
@@ -12006,7 +12636,10 @@
       0.0,
       0.0
      ],
-     "roblox": null
+     "roblox": {
+      "mesh": "127220393915940",
+      "texture": "101095649410337"
+     }
     },
     {
      "name": "BAKEA_ChocChips",
@@ -12032,7 +12665,10 @@
       0.0,
       0.0
      ],
-     "roblox": null
+     "roblox": {
+      "mesh": "138159373609933",
+      "texture": "101095649410337"
+     }
     },
     {
      "name": "BAKEA_Chocolate",
@@ -12058,7 +12694,10 @@
       0.0,
       0.0
      ],
-     "roblox": null
+     "roblox": {
+      "mesh": "74797445597393",
+      "texture": "101095649410337"
+     }
     },
     {
      "name": "BAKEA_CookieDough",
@@ -12084,7 +12723,10 @@
       4.0,
       0.0
      ],
-     "roblox": null
+     "roblox": {
+      "mesh": "124730577268119",
+      "texture": "101095649410337"
+     }
     },
     {
      "name": "BAKEA_EggCracked",
@@ -12110,7 +12752,10 @@
       0.0,
       0.0
      ],
-     "roblox": null
+     "roblox": {
+      "mesh": "94460219818554",
+      "texture": "101095649410337"
+     }
     },
     {
      "name": "BAKEA_DoughFill",
@@ -12136,7 +12781,10 @@
       4.0,
       0.0
      ],
-     "roblox": null
+     "roblox": {
+      "mesh": "80798436643637",
+      "texture": "101095649410337"
+     }
     },
     {
      "name": "BAKEA_Milk",
@@ -12162,7 +12810,10 @@
       4.0,
       0.0
      ],
-     "roblox": null
+     "roblox": {
+      "mesh": "126732539571937",
+      "texture": "101095649410337"
+     }
     },
     {
      "name": "BAKEA_FlourPile",
@@ -12188,7 +12839,10 @@
       0.0,
       0.0
      ],
-     "roblox": null
+     "roblox": {
+      "mesh": "83234171497700",
+      "texture": "101095649410337"
+     }
     },
     {
      "name": "BAKEA_Flour",
@@ -12214,7 +12868,10 @@
       4.0,
       0.0
      ],
-     "roblox": null
+     "roblox": {
+      "mesh": "91585170493485",
+      "texture": "101095649410337"
+     }
     },
     {
      "name": "BAKEA_Sugar",
@@ -12240,7 +12897,10 @@
       4.0,
       0.0
      ],
-     "roblox": null
+     "roblox": {
+      "mesh": "101688347624967",
+      "texture": "101095649410337"
+     }
     }
    ],
    "attach": {
@@ -12360,6 +13020,1447 @@
      ],
      "yaw": 0.0,
      "note": "BAKEA_FlourPile: the top of the heap (1.2 across, its dusting 1.5), where dough is put down"
+    }
+   }
+  },
+  {
+   "slug": "cake-book-v1",
+   "family": "cakes",
+   "info": {
+    "name": "Book (real or cake)",
+    "category": "real or cake, choppable",
+    "cut": {
+     "pieces": 2,
+     "order": "P1 is freed first; show the whole mesh until the first cut, then the pieces in its place",
+     "planes": [
+      {
+       "point": [
+        0.001,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+       ]
+      }
+     ]
+    },
+    "notes": "CAKEBOOK is the whole book (the real object and the uncut cake alike); CAKEBOOK_P1, _P2 are its halves, in place. Inside: vanilla sponge, strawberry jam, cream."
+   },
+   "size": [
+    1.5,
+    1.11,
+    0.35
+   ],
+   "triangles": 420,
+   "meshes": [
+    {
+     "name": "CAKEBOOK",
+     "triangles": 188,
+     "min": [
+      -0.75,
+      -0.56,
+      0.0
+     ],
+     "max": [
+      0.75,
+      0.55,
+      0.35
+     ],
+     "centre": [
+      0.0,
+      -0.005,
+      0.175
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "92051524175014",
+      "texture": "74915022235149"
+     }
+    },
+    {
+     "name": "CAKEBOOK_P1",
+     "triangles": 116,
+     "min": [
+      -0.75,
+      -0.56,
+      0.0
+     ],
+     "max": [
+      0.001,
+      0.55,
+      0.35
+     ],
+     "centre": [
+      -0.3745,
+      -0.005,
+      0.175
+     ],
+     "role": "moving",
+     "note": "cut piece 1 of 2: in place it completes the whole",
+     "roblox": {
+      "mesh": "113640633738168",
+      "texture": "74915022235149"
+     }
+    },
+    {
+     "name": "CAKEBOOK_P2",
+     "triangles": 116,
+     "min": [
+      0.001,
+      -0.56,
+      0.0
+     ],
+     "max": [
+      0.75,
+      0.55,
+      0.35
+     ],
+     "centre": [
+      0.3755,
+      -0.005,
+      0.175
+     ],
+     "role": "moving",
+     "note": "cut piece 2 of 2: in place it completes the whole",
+     "roblox": {
+      "mesh": "103403272915758",
+      "texture": "74915022235149"
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "cake-burger-v1",
+   "family": "cakes",
+   "info": {
+    "name": "Real or Cake: hamburger",
+    "category": "real or cake, cuttable",
+    "cut": {
+     "pieces": 2,
+     "order": "P1 is freed first; show the whole mesh until the first cut, then the pieces in its place",
+     "planes": [
+      {
+       "point": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+       ]
+      }
+     ]
+    },
+    "notes": "CAKEBURGER is the whole burger (the real object and the uncut cake alike); CAKEBURGER_P1, P2 are its halves, in place. Inside: vanilla sponge, whipped cream, strawberry jam."
+   },
+   "size": [
+    1.5962,
+    1.5962,
+    0.98
+   ],
+   "triangles": 2584,
+   "meshes": [
+    {
+     "name": "CAKEBURGER",
+     "triangles": 1256,
+     "min": [
+      -0.7981,
+      -0.7981,
+      0.0
+     ],
+     "max": [
+      0.7981,
+      0.7981,
+      0.98
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      0.49
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "85453893014028",
+      "texture": "130097240357128"
+     }
+    },
+    {
+     "name": "CAKEBURGER_P1",
+     "triangles": 664,
+     "min": [
+      -0.7981,
+      -0.7981,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.748,
+      0.98
+     ],
+     "centre": [
+      -0.399,
+      -0.025,
+      0.49
+     ],
+     "role": "moving",
+     "note": "cut piece 1 of 2: in place it completes the whole",
+     "roblox": {
+      "mesh": "77169499095041",
+      "texture": "130097240357128"
+     }
+    },
+    {
+     "name": "CAKEBURGER_P2",
+     "triangles": 664,
+     "min": [
+      -0.0,
+      -0.7664,
+      0.0
+     ],
+     "max": [
+      0.7981,
+      0.7981,
+      0.98
+     ],
+     "centre": [
+      0.399,
+      0.0159,
+      0.49
+     ],
+     "role": "moving",
+     "note": "cut piece 2 of 2: in place it completes the whole",
+     "roblox": {
+      "mesh": "79086927824458",
+      "texture": "130097240357128"
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "cake-camera-v1",
+   "family": "cakes",
+   "info": {
+    "name": "Real or Cake: compact camera",
+    "category": "real or cake, cuttable",
+    "cut": {
+     "pieces": 2,
+     "order": "P1 is freed first; show the whole mesh until the first cut, then the pieces in its place",
+     "planes": [
+      {
+       "point": [
+        0.001,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+       ]
+      }
+     ]
+    },
+    "notes": "CAKECAMERA is the whole camera (the real object and the uncut cake alike); CAKECAMERA_P1 (grip) and P2 (lens) are its halves, in place. Inside: chocolate sponge, orange curd, dark ganache."
+   },
+   "size": [
+    1.3,
+    0.595,
+    0.875
+   ],
+   "triangles": 1228,
+   "meshes": [
+    {
+     "name": "CAKECAMERA",
+     "triangles": 592,
+     "min": [
+      -0.65,
+      -0.385,
+      0.0
+     ],
+     "max": [
+      0.65,
+      0.21,
+      0.875
+     ],
+     "centre": [
+      0.0,
+      -0.0875,
+      0.4375
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "111735773779752",
+      "texture": "104287262229080"
+     }
+    },
+    {
+     "name": "CAKECAMERA_P1",
+     "triangles": 240,
+     "min": [
+      -0.65,
+      -0.285,
+      0.0
+     ],
+     "max": [
+      0.001,
+      0.21,
+      0.85
+     ],
+     "centre": [
+      -0.3245,
+      -0.0375,
+      0.425
+     ],
+     "role": "moving",
+     "note": "cut piece 1 of 2: in place it completes the whole",
+     "roblox": {
+      "mesh": "70997867821182",
+      "texture": "104287262229080"
+     }
+    },
+    {
+     "name": "CAKECAMERA_P2",
+     "triangles": 396,
+     "min": [
+      0.001,
+      -0.385,
+      0.0
+     ],
+     "max": [
+      0.65,
+      0.21,
+      0.875
+     ],
+     "centre": [
+      0.3255,
+      -0.0875,
+      0.4375
+     ],
+     "role": "moving",
+     "note": "cut piece 2 of 2: in place it completes the whole",
+     "roblox": {
+      "mesh": "111061187817129",
+      "texture": "104287262229080"
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "cake-controller-v1",
+   "family": "cakes",
+   "info": {
+    "name": "Real or Cake: game controller",
+    "category": "real or cake, cuttable",
+    "cut": {
+     "pieces": 2,
+     "order": "P1 is freed first; show the whole mesh until the first cut, then the pieces in its place",
+     "planes": [
+      {
+       "point": [
+        0.001,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+       ]
+      }
+     ]
+    },
+    "notes": "CAKECONTROLLER is the whole controller (the real object and the uncut cake alike); CAKECONTROLLER_P1 (left) and P2 (right) are its halves, in place. Inside: red velvet sponge, cream-cheese frosting."
+   },
+   "size": [
+    1.6,
+    1.0888,
+    0.5124
+   ],
+   "triangles": 2144,
+   "meshes": [
+    {
+     "name": "CAKECONTROLLER",
+     "triangles": 1042,
+     "min": [
+      -0.8,
+      -0.6734,
+      0.0026
+     ],
+     "max": [
+      0.8,
+      0.4154,
+      0.515
+     ],
+     "centre": [
+      0.0,
+      -0.129,
+      0.2588
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "118088207690196",
+      "texture": "102015988111712"
+     }
+    },
+    {
+     "name": "CAKECONTROLLER_P1",
+     "triangles": 468,
+     "min": [
+      -0.8,
+      -0.6734,
+      0.0026
+     ],
+     "max": [
+      0.001,
+      0.4154,
+      0.515
+     ],
+     "centre": [
+      -0.3995,
+      -0.129,
+      0.2588
+     ],
+     "role": "moving",
+     "note": "cut piece 1 of 2: in place it completes the whole",
+     "roblox": {
+      "mesh": "102115876749085",
+      "texture": "102015988111712"
+     }
+    },
+    {
+     "name": "CAKECONTROLLER_P2",
+     "triangles": 634,
+     "min": [
+      0.001,
+      -0.6734,
+      0.0026
+     ],
+     "max": [
+      0.8,
+      0.4154,
+      0.515
+     ],
+     "centre": [
+      0.4005,
+      -0.129,
+      0.2588
+     ],
+     "role": "moving",
+     "note": "cut piece 2 of 2: in place it completes the whole",
+     "roblox": {
+      "mesh": "108415494056437",
+      "texture": "102015988111712"
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "cake-duck-v1",
+   "family": "cakes",
+   "info": {
+    "name": "Real or Cake: rubber duck",
+    "category": "real or cake, cuttable",
+    "cut": {
+     "pieces": 2,
+     "order": "P1 is freed first; show the whole mesh until the first cut, then the pieces in its place",
+     "planes": [
+      {
+       "point": [
+        0.001,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+       ]
+      }
+     ]
+    },
+    "notes": "CAKEDUCK is the whole duck (the real object and the uncut cake alike); CAKEDUCK_P1 (tail) and P2 (head) are its halves, in place. Inside: pistachio sponge, vanilla cream, raspberry jam."
+   },
+   "size": [
+    1.21,
+    0.8042,
+    0.95
+   ],
+   "triangles": 1316,
+   "meshes": [
+    {
+     "name": "CAKEDUCK",
+     "triangles": 628,
+     "min": [
+      -0.55,
+      -0.4021,
+      0.0
+     ],
+     "max": [
+      0.66,
+      0.4021,
+      0.95
+     ],
+     "centre": [
+      0.055,
+      -0.0,
+      0.475
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "96926883607965",
+      "texture": "121648363304811"
+     }
+    },
+    {
+     "name": "CAKEDUCK_P1",
+     "triangles": 220,
+     "min": [
+      -0.55,
+      -0.4021,
+      0.0
+     ],
+     "max": [
+      0.001,
+      0.4021,
+      0.6443
+     ],
+     "centre": [
+      -0.2745,
+      0.0,
+      0.3222
+     ],
+     "role": "moving",
+     "note": "cut piece 1 of 2: in place it completes the whole",
+     "roblox": {
+      "mesh": "91132207797457",
+      "texture": "121648363304811"
+     }
+    },
+    {
+     "name": "CAKEDUCK_P2",
+     "triangles": 468,
+     "min": [
+      0.001,
+      -0.4021,
+      0.0
+     ],
+     "max": [
+      0.66,
+      0.4021,
+      0.95
+     ],
+     "centre": [
+      0.3305,
+      0.0,
+      0.475
+     ],
+     "role": "moving",
+     "note": "cut piece 2 of 2: in place it completes the whole",
+     "roblox": {
+      "mesh": "85657644899996",
+      "texture": "121648363304811"
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "cake-mug-v1",
+   "family": "cakes",
+   "info": {
+    "name": "Mug (real or cake)",
+    "category": "real or cake, choppable",
+    "cut": {
+     "pieces": 2,
+     "order": "P1 is freed first; show the whole mesh until the first cut, then the pieces in its place",
+     "planes": [
+      {
+       "point": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+       ]
+      }
+     ]
+    },
+    "notes": "CAKEMUG is the whole mug (the real object and the uncut cake alike); CAKEMUG_P1, _P2 are its halves, in place. P2 carries the handle. Inside: chocolate sponge, vanilla cream, salted caramel, ganache."
+   },
+   "size": [
+    1.183,
+    0.892,
+    1.1
+   ],
+   "triangles": 2188,
+   "meshes": [
+    {
+     "name": "CAKEMUG",
+     "triangles": 1072,
+     "min": [
+      -0.446,
+      -0.446,
+      0.0
+     ],
+     "max": [
+      0.737,
+      0.446,
+      1.1
+     ],
+     "centre": [
+      0.1455,
+      0.0,
+      0.55
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "79217534110766",
+      "texture": "89041533524933"
+     }
+    },
+    {
+     "name": "CAKEMUG_P1",
+     "triangles": 478,
+     "min": [
+      -0.446,
+      -0.446,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.446,
+      1.1
+     ],
+     "centre": [
+      -0.223,
+      0.0,
+      0.55
+     ],
+     "role": "moving",
+     "note": "cut piece 1 of 2: in place it completes the whole",
+     "roblox": {
+      "mesh": "120348377459904",
+      "texture": "89041533524933"
+     }
+    },
+    {
+     "name": "CAKEMUG_P2",
+     "triangles": 638,
+     "min": [
+      0.0,
+      -0.446,
+      0.0
+     ],
+     "max": [
+      0.737,
+      0.446,
+      1.1
+     ],
+     "centre": [
+      0.3685,
+      0.0,
+      0.55
+     ],
+     "role": "moving",
+     "note": "cut piece 2 of 2: in place it completes the whole",
+     "roblox": {
+      "mesh": "130074082678565",
+      "texture": "89041533524933"
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "cake-phone-v1",
+   "family": "cakes",
+   "info": {
+    "name": "Phone (real or cake)",
+    "category": "real or cake, choppable",
+    "cut": {
+     "pieces": 2,
+     "order": "P1 is freed first; show the whole mesh until the first cut, then the pieces in its place",
+     "planes": [
+      {
+       "point": [
+        0.0,
+        0.001,
+        0.0
+       ],
+       "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+       ]
+      }
+     ]
+    },
+    "notes": "CAKEPHONE is the whole phone (the real object and the uncut cake alike); CAKEPHONE_P1 (the lower half) and _P2 (the upper half, with the side buttons) are its halves, in place. Inside: red velvet sponge, cream cheese."
+   },
+   "size": [
+    0.828,
+    1.6,
+    0.14
+   ],
+   "triangles": 492,
+   "meshes": [
+    {
+     "name": "CAKEPHONE",
+     "triangles": 232,
+     "min": [
+      -0.414,
+      -0.8,
+      0.0
+     ],
+     "max": [
+      0.414,
+      0.8,
+      0.14
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      0.07
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "114854713678149",
+      "texture": "100373575586504"
+     }
+    },
+    {
+     "name": "CAKEPHONE_P1",
+     "triangles": 108,
+     "min": [
+      -0.4,
+      -0.8,
+      0.0
+     ],
+     "max": [
+      0.4,
+      0.001,
+      0.14
+     ],
+     "centre": [
+      0.0,
+      -0.3995,
+      0.07
+     ],
+     "role": "moving",
+     "note": "cut piece 1 of 2: in place it completes the whole",
+     "roblox": {
+      "mesh": "113296589387489",
+      "texture": "100373575586504"
+     }
+    },
+    {
+     "name": "CAKEPHONE_P2",
+     "triangles": 152,
+     "min": [
+      -0.414,
+      0.001,
+      0.0
+     ],
+     "max": [
+      0.414,
+      0.8,
+      0.14
+     ],
+     "centre": [
+      0.0,
+      0.4005,
+      0.07
+     ],
+     "role": "moving",
+     "note": "cut piece 2 of 2: in place it completes the whole",
+     "roblox": {
+      "mesh": "101328754045913",
+      "texture": "100373575586504"
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "cake-pot-v1",
+   "family": "cakes",
+   "info": {
+    "name": "Plant pot (real or cake)",
+    "category": "real or cake, choppable",
+    "cut": {
+     "pieces": 2,
+     "order": "P1 is freed first; show the whole mesh until the first cut, then the pieces in its place",
+     "planes": [
+      {
+       "point": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+       ]
+      }
+     ]
+    },
+    "notes": "CAKEPOT is the whole pot and cactus (the real object and the uncut cake alike); CAKEPOT_P1, _P2 are its halves, in place. P1 carries the pup, P2 the flower. Inside: pistachio sponge, raspberry jam, cream."
+   },
+   "size": [
+    1.11,
+    1.11,
+    1.3562
+   ],
+   "triangles": 2378,
+   "meshes": [
+    {
+     "name": "CAKEPOT",
+     "triangles": 1149,
+     "min": [
+      -0.555,
+      -0.555,
+      0.0
+     ],
+     "max": [
+      0.555,
+      0.555,
+      1.3562
+     ],
+     "centre": [
+      -0.0,
+      0.0,
+      0.6781
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "74349187500995",
+      "texture": "96013675293786"
+     }
+    },
+    {
+     "name": "CAKEPOT_P1",
+     "triangles": 612,
+     "min": [
+      -0.555,
+      -0.555,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.555,
+      1.31
+     ],
+     "centre": [
+      -0.2775,
+      0.0,
+      0.655
+     ],
+     "role": "moving",
+     "note": "cut piece 1 of 2: in place it completes the whole",
+     "roblox": {
+      "mesh": "81692428815719",
+      "texture": "96013675293786"
+     }
+    },
+    {
+     "name": "CAKEPOT_P2",
+     "triangles": 617,
+     "min": [
+      0.0,
+      -0.555,
+      0.0
+     ],
+     "max": [
+      0.555,
+      0.555,
+      1.3562
+     ],
+     "centre": [
+      0.2775,
+      0.0,
+      0.6781
+     ],
+     "role": "moving",
+     "note": "cut piece 2 of 2: in place it completes the whole",
+     "roblox": {
+      "mesh": "100911185845206",
+      "texture": "96013675293786"
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "cake-sneaker-v1",
+   "family": "cakes",
+   "info": {
+    "name": "Real or Cake: sneaker",
+    "category": "real or cake, cuttable",
+    "cut": {
+     "pieces": 2,
+     "order": "P1 is freed first; show the whole mesh until the first cut, then the pieces in its place",
+     "planes": [
+      {
+       "point": [
+        0.001,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+       ]
+      }
+     ]
+    },
+    "notes": "CAKESNEAKER is the whole shoe (the real object and the uncut cake alike); CAKESNEAKER_P1 (heel) and P2 (toe) are its halves, in place. Inside: confetti sponge, strawberry buttercream."
+   },
+   "size": [
+    1.8,
+    0.72,
+    0.78
+   ],
+   "triangles": 888,
+   "meshes": [
+    {
+     "name": "CAKESNEAKER",
+     "triangles": 416,
+     "min": [
+      -0.9,
+      -0.36,
+      0.0
+     ],
+     "max": [
+      0.9,
+      0.36,
+      0.78
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      0.39
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "87374051269964",
+      "texture": "100944050748876"
+     }
+    },
+    {
+     "name": "CAKESNEAKER_P1",
+     "triangles": 236,
+     "min": [
+      -0.9,
+      -0.3437,
+      0.0
+     ],
+     "max": [
+      0.001,
+      0.3437,
+      0.78
+     ],
+     "centre": [
+      -0.4495,
+      0.0,
+      0.39
+     ],
+     "role": "moving",
+     "note": "cut piece 1 of 2: in place it completes the whole",
+     "roblox": {
+      "mesh": "93100521582300",
+      "texture": "100944050748876"
+     }
+    },
+    {
+     "name": "CAKESNEAKER_P2",
+     "triangles": 236,
+     "min": [
+      0.001,
+      -0.36,
+      0.0
+     ],
+     "max": [
+      0.9,
+      0.36,
+      0.5905
+     ],
+     "centre": [
+      0.4505,
+      0.0,
+      0.2953
+     ],
+     "role": "moving",
+     "note": "cut piece 2 of 2: in place it completes the whole",
+     "roblox": {
+      "mesh": "116898938933638",
+      "texture": "100944050748876"
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "cake-soap-v1",
+   "family": "cakes",
+   "info": {
+    "name": "Soap (real or cake)",
+    "category": "real or cake, choppable",
+    "cut": {
+     "pieces": 2,
+     "order": "P1 is freed first; show the whole mesh until the first cut, then the pieces in its place",
+     "planes": [
+      {
+       "point": [
+        0.001,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        -1.0,
+        -0.0,
+        -0.0
+       ]
+      }
+     ]
+    },
+    "notes": "CAKESOAP is the whole bar (the real object and the uncut cake alike); CAKESOAP_P1, _P2 are its halves, in place. P2 carries the bubbles. Inside: lemon sponge, blueberry jam, cream."
+   },
+   "size": [
+    1.12,
+    0.7,
+    0.44
+   ],
+   "triangles": 1640,
+   "meshes": [
+    {
+     "name": "CAKESOAP",
+     "triangles": 774,
+     "min": [
+      -0.56,
+      -0.35,
+      0.0
+     ],
+     "max": [
+      0.56,
+      0.35,
+      0.44
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      0.22
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "91255307291662",
+      "texture": "84489311717481"
+     }
+    },
+    {
+     "name": "CAKESOAP_P1",
+     "triangles": 332,
+     "min": [
+      -0.56,
+      -0.35,
+      0.0
+     ],
+     "max": [
+      0.001,
+      0.35,
+      0.34
+     ],
+     "centre": [
+      -0.2795,
+      0.0,
+      0.17
+     ],
+     "role": "moving",
+     "note": "cut piece 1 of 2: in place it completes the whole",
+     "roblox": {
+      "mesh": "130526581316942",
+      "texture": "84489311717481"
+     }
+    },
+    {
+     "name": "CAKESOAP_P2",
+     "triangles": 534,
+     "min": [
+      0.001,
+      -0.35,
+      0.0
+     ],
+     "max": [
+      0.56,
+      0.35,
+      0.44
+     ],
+     "centre": [
+      0.2805,
+      0.0,
+      0.22
+     ],
+     "role": "moving",
+     "note": "cut piece 2 of 2: in place it completes the whole",
+     "roblox": {
+      "mesh": "121016743444474",
+      "texture": "84489311717481"
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "room-extras-v1",
+   "family": "furnishings",
+   "info": {
+    "name": "Room extras",
+    "category": "room furnishings",
+    "modules": "VlogRug: 16.0 x 10.0 with its fringes, 0.12 thick, centred on its origin; under the sofa and table of the vlogging room. Armchair: 4.3 wide, 3.5 deep, 3.4 high, centred, faces -Y, seat at 1.86. SideTable: 2.2 across, top at 2.4, lamp to 3.84, centred; beside the armchair. FloorLamp: 4.2 x 1.7, 6.9 high, centred between its base (at -1.25 in x) and its shade (at +1.3). DiningTable: 7.0 x 4.0, top at 3.0, centred. DiningChair: 2.0 x 1.95, seat 1.9, back to 4.15, centred, faces -Y; four copies round the table. KitchenRug: 11.0 across, 0.12 thick, centred. Cabinet: 7.2 wide, 1.7 deep (knobs 0.1 more), 6.5 high, centred, its back at y = +0.85 against a wall. Awards: 5.0 wide, 0.72 deep, 2.2 high; its back is the plane y = 0 and its origin the middle of that back (the shelf's top is 0.4 below it). Main (the pouf): 2.3 across, 1.35 high.",
+    "notes": "A set: every module is its own mesh sharing one texture. The lamp shades are painted lit (no Neon parts)."
+   },
+   "size": [
+    131.675,
+    11.0,
+    6.8749
+   ],
+   "triangles": 8947,
+   "meshes": [
+    {
+     "name": "ROOME",
+     "triangles": 412,
+     "min": [
+      -1.175,
+      -1.175,
+      0.0
+     ],
+     "max": [
+      1.175,
+      1.175,
+      1.42
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      0.71
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "102430564012697",
+      "texture": "134021497103160"
+     }
+    },
+    {
+     "name": "ROOME_Armchair",
+     "triangles": 2354,
+     "min": [
+      27.7971,
+      -1.7896,
+      0.0
+     ],
+     "max": [
+      32.2029,
+      1.8029,
+      3.5075
+     ],
+     "centre": [
+      30.0,
+      0.0066,
+      1.7538
+     ],
+     "role": "module",
+     "place": [
+      30.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "133100883076090",
+      "texture": "134021497103160"
+     }
+    },
+    {
+     "name": "ROOME_Awards",
+     "triangles": 501,
+     "min": [
+      125.5,
+      -0.72,
+      3.5
+     ],
+     "max": [
+      130.5,
+      0.0,
+      5.7
+     ],
+     "centre": [
+      128.0,
+      -0.36,
+      4.6
+     ],
+     "role": "module",
+     "place": [
+      128.0,
+      0.0,
+      4.6
+     ],
+     "roblox": {
+      "mesh": "129268797643832",
+      "texture": "134021497103160"
+     }
+    },
+    {
+     "name": "ROOME_Cabinet",
+     "triangles": 1399,
+     "min": [
+      110.42,
+      -0.95,
+      0.0
+     ],
+     "max": [
+      117.58,
+      0.85,
+      6.5
+     ],
+     "centre": [
+      114.0,
+      -0.05,
+      3.25
+     ],
+     "role": "module",
+     "place": [
+      114.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "86988534490136",
+      "texture": "134021497103160"
+     }
+    },
+    {
+     "name": "ROOME_DiningChair",
+     "triangles": 930,
+     "min": [
+      83.0,
+      -0.9547,
+      -0.0097
+     ],
+     "max": [
+      85.0,
+      1.0,
+      4.14
+     ],
+     "centre": [
+      84.0,
+      0.0227,
+      2.0652
+     ],
+     "role": "module",
+     "place": [
+      84.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "101251372353498",
+      "texture": "134021497103160"
+     }
+    },
+    {
+     "name": "ROOME_DiningTable",
+     "triangles": 1015,
+     "min": [
+      66.5,
+      -2.0,
+      -0.0172
+     ],
+     "max": [
+      73.5,
+      2.0,
+      4.11
+     ],
+     "centre": [
+      70.0,
+      0.0,
+      2.0464
+     ],
+     "role": "module",
+     "place": [
+      70.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "91472009832335",
+      "texture": "134021497103160"
+     }
+    },
+    {
+     "name": "ROOME_KitchenRug",
+     "triangles": 330,
+     "min": [
+      92.5,
+      -5.5,
+      0.0
+     ],
+     "max": [
+      103.5,
+      5.5,
+      0.12
+     ],
+     "centre": [
+      98.0,
+      0.0,
+      0.06
+     ],
+     "role": "module",
+     "place": [
+      98.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "75588224223222",
+      "texture": "134021497103160"
+     }
+    },
+    {
+     "name": "ROOME_FloorLamp",
+     "triangles": 658,
+     "min": [
+      53.9,
+      -0.95,
+      0.0
+     ],
+     "max": [
+      58.15,
+      0.95,
+      6.854
+     ],
+     "centre": [
+      56.025,
+      0.0,
+      3.427
+     ],
+     "role": "module",
+     "place": [
+      56.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "131012811806305",
+      "texture": "134021497103160"
+     }
+    },
+    {
+     "name": "ROOME_SideTable",
+     "triangles": 782,
+     "min": [
+      41.9,
+      -1.1,
+      -0.0209
+     ],
+     "max": [
+      44.1,
+      1.1,
+      3.84
+     ],
+     "centre": [
+      43.0,
+      0.0,
+      1.9095
+     ],
+     "role": "module",
+     "place": [
+      43.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "84188407056702",
+      "texture": "134021497103160"
+     }
+    },
+    {
+     "name": "ROOME_VlogRug",
+     "triangles": 566,
+     "min": [
+      6.0,
+      -5.0,
+      0.0
+     ],
+     "max": [
+      22.0,
+      5.0,
+      0.12
+     ],
+     "centre": [
+      14.0,
+      0.0,
+      0.06
+     ],
+     "role": "module",
+     "place": [
+      14.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "97880328858151",
+      "texture": "134021497103160"
+     }
+    }
+   ],
+   "attach": {
+    "ArmSeat": {
+     "at": [
+      30.0,
+      -0.35,
+      1.86
+     ],
+     "yaw": 0.0,
+     "note": "the armchair's seat: the sitter's hips, looking to -Y"
+    },
+    "ChairSeat": {
+     "at": [
+      84.0,
+      0.0,
+      1.92
+     ],
+     "yaw": 0.0,
+     "note": "the dining chair's seat, looking to -Y"
+    },
+    "DiningTop": {
+     "at": [
+      70.0,
+      0.0,
+      3.0
+     ],
+     "yaw": 0.0,
+     "note": "middle of the dining table's top (7 x 4); the fruit bowl stands here"
+    },
+    "SideTop": {
+     "at": [
+      43.0,
+      0.0,
+      2.4
+     ],
+     "yaw": 0.0,
+     "note": "middle of the side table's top"
     }
    }
   },

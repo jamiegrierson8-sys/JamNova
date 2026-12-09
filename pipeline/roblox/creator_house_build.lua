@@ -370,8 +370,7 @@ function Builder:core(house)
 	self:place(g, "Room_Hook", onFront(-4.1, 4.5))
 	self:place(g, "Room_Clock", facing(V(20, FLOOR + 11.3, 0), NX), "above the kitchen side's doorway")
 	for i, x in ipairs({ -14.5, 14.5 }) do self:place(g, "Room_Curtains_F" .. i, onFront(x, 4)) end
-	self:place(g, "Room_Cabinet", facing(V(-14.6, FLOOR, 16.1), NZ), "storage, its back to the back wall")
-	self:place(g, "Room_Awards", onBack(13.6, 6.8), "creator awards")
+	self:place(g, "Room_Awards", onBack(6.3, 9.2), "creator awards, above the shelf")
 	-- (no curtains on the back wall: the shelf and the posters hang between the desk and its windows)
 	return g
 end
@@ -534,7 +533,8 @@ function Builder:wing(house, side)
 		self:place(g, "Room_Armchair_2", facing(V(X(42.4), FLOOR + 0.12, -11), -out))
 		self:place(g, "Room_SideTable", facing(V(X(37), FLOOR + 0.12, -14.6), PZ))
 		self:place(g, "Room_Pouf", facing(V(X(37), FLOOR + 0.12, -9.2), NZ))
-		self:place(g, "Room_VlogLamp", facing(V(X(26.5), FLOOR, -14.6), PZ))
+		self:place(g, "Room_VlogLamp", facing(V(X(27.6), FLOOR, -15.2), PZ))
+		self:place(g, "Room_Cabinet", facing(V(X(22), FLOOR, -10), out), "storage, its back to the wall shared with the recording room")
 	end
 	return g
 end
