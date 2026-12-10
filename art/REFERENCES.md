@@ -40,8 +40,9 @@ third-party pack's licence allows. The reasoning behind the weights is in [GUIDE
 7. **The C93 packs** (Sweet Land, Inferno World, Asgart's wooden furniture, Quaternius's
    furniture; local, licences below). They show how a stylised world holds together, colour
    by context, soft forms on a small budget, and drawn material. They are read in
-   [the C93 study](research/reference-pack-study-c93.md). Studied, never copied; pictures of
-   them stay in `references/restricted/`.
+   [the C93 study](research/reference-pack-study-c93.md). 47 were studied in full, and the
+   remaining 284 were surveyed by contact sheet in C95. Studied, never copied; pictures of
+   them stay in `references/restricted/` (`pack-study-c93/`, `pack-survey-c95/`).
    - `pipeline/blender/ref_study.py` measures any model the same way: ours or a pack's.
      It opens pack files read-only, with `--disable-autoexec`. It reports triangles, shading,
      edges, texels a stud, and colours by area and value range, and makes one sheet.

@@ -257,6 +257,10 @@ A skull, icing, rock, creatures.
   value. Featured ones stretch it with a small bright accent, usually the lightest thing on
   them. The weak gaming chair v4 measures as background. The question to ask is where the
   lightest, most saturated thing is, and whether it deserves to be there. (C93 study)
+- **Convention.** In both ithappy worlds a scene is composed like a featured prop. The walkable
+  top is the lightest, warmest face, the sides fall darker toward the ground, and the colour is
+  kept for the floor's one material and a few focal pieces. Not yet tried in our rooms. (C95
+  survey)
 
 ## Collections, scale and presentation
 
@@ -266,6 +270,10 @@ A skull, icing, rock, creatures.
   palette system, one texture density and painting method, and one degree of exaggeration;
   hue, silhouette and proportion stay free. Parts of one kind made three ways look amateur;
   parts of different kinds still differ (C50). (The four packs, C93 study)
+- **Principle.** A themed collection can be built from its own objects: Sweet Land's balloon is
+  a truffle on a cone, its boats donuts and cookies, its mountains soft-serve. This is the lava
+  desk's idea at the scale of a family. The theme is carried into the category, not stuck on.
+  (C95 survey)
 - **Convention.** Mice are sized from the approved desk's hand-corrected mouse, and the size is
   checked by measurement. (C44)
 - **Convention.** Each asset stays a separate, reusable model. A collection is shown together
@@ -291,6 +299,9 @@ A skull, icing, rock, creatures.
    C73). The earlier approved versions are never edited: a painted version is built beside.
 6. The three C93 heroes and their methods (tailored upholstery, sheen, hue-shifted light,
    drawn grain and figure) were judged well (C94) but are unseen in Roblox and on phones.
+7. For the triangle-efficiency investigation: the packs' rounded props cost one chamfer and
+   weighted normals (28 to 200 triangles), and flat faces take any triangulation. How far this
+   carries to a hero, and what it does in Roblox, is untested. (C95 survey)
 
 ## No longer in force
 

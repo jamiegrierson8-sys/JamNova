@@ -14,7 +14,8 @@ my interpretation. Measurements are evidence to look at, never targets.
 
 Four packs the user supplied (licences and provenance: `REFERENCES.md`, "Licences"):
 ithappy's *Sweet Land* and *Inferno World* (free), Asgart's *Wooden Furniture Pack*, and
-Quaternius's *Ultimate Furniture* (CC0). Fifty-four pack assets and seven of ours were opened in
+Quaternius's *Ultimate Furniture* (CC0). Forty-seven pack assets (of about 350 distinct meshes in
+the four packs) and seven of ours were opened in
 Blender with `pipeline/blender/ref_study.py`, which draws one sheet per asset (as painted, lit,
 its form with its own normals, plain smooth and flat, its wire, its texture with the UVs over
 it, its back, its colours by area) and measures:
@@ -251,6 +252,75 @@ What each showed about the questions above:
   - The hue-shifted light kept coral rich in shade, but turned turquoise mint under a warm
     target: cool colours need their own.
   - A generic turned foot was the weakest part until it took the shell's ribs.
+
+## The survey of the remaining assets (C95)
+
+The first pass studied 47 of the packs' assets. C95 asked for the rest to be looked at, by
+contact sheet rather than by full analysis. Every remaining asset was drawn once, painted and
+lit beside its wire, with its triangle count: 208 from Sweet Land (all its sweets, platforms,
+scenery, interaction pieces, characters and weapons), 59 from Inferno World, 15 from
+Quaternius, 2 from Asgart. That makes 331 assets seen in all. Each ithappy demonstration scene
+was also drawn whole and close up. Nine assets that showed something new were then measured
+with `ref_study.py`. Sheets, close-ups and measurements are in
+`references/restricted/pack-survey-c95/` (git-ignored). The sheets were drawn by a scratch
+script that reuses `ref_study.py`'s loading and pictures, and nothing was added to the toolkit.
+
+**What was new.**
+
+1. **Roundness costs a chamfer, not a grid** (*Measured*, *Seen*). Sweet Land's platforms
+   (180 triangles), fence pillars (66), a bridge slab (28) and Inferno's stones (62 to 160)
+   read as soft, chunky, rounded forms. Each is a box or an extruded outline with one chamfer
+   ring, shaded smooth with weighted (custom) normals, so the flat faces stay flat and the
+   chamfer carries the whole curve. Inferno's rocks (280 to 1,500) are the same move stacked:
+   upright extruded prisms with one rounded top edge, the lava desk's basalt columns as
+   scenery. The bridge slab is chamfered on one edge only, the edge a player walks off. Our
+   kit has had `bake_weighted_normals` since the desks, so the method is not new to us. The
+   scale is: a whole world of rounded props at a median of about 500 triangles, against our
+   approved heroes' thousands. *Judgement:* this is the first evidence for the coming
+   investigation of triangle efficiency, not a budget (C92).
+2. **Topology on a flat face does not matter** (*Seen*). The tops of stones and platforms are
+   fans and slivers (Stone_002, Platform_01, the quarter-round platforms). Shaded smooth with
+   custom normals, they show nothing. Edge loops sit only where the surface or silhouette
+   turns. Also for the next investigation.
+3. **A world made of its own objects** (*Seen*). Sweet Land builds every category from
+   recognisable confections. The hot-air balloon is a truffle on a waffle cone. The boats have
+   donut and cookie hulls, wafer and candy-cane masts and a marshmallow cargo. Mountains are
+   soft-serve swirls and iced cupcakes, towers are capped with soft-serve, trees are dipped
+   chocolate cones. The characters wear the props: a snail with a cupcake shell, a knight in a
+   cream cap. This is the lava desk's "a desk grown out of a volcano" at the scale of a whole
+   collection. The joke is the theme carried into an unexpected category, never a decoration
+   added to it.
+4. **The walkable surface is the lightest** (*Seen*, in both demonstration scenes). Sweet
+   Land's platforms put a pale caramel or lilac top on deep, saturated sides whose gradient
+   darkens toward the ground, so the path reads instantly from above. Inferno's scenery is
+   near-black stone (value about 0.45). Its colour is all in the lava floor (two flat values
+   of red-brown, drawn as cel shapes, not noise) and in small focal pieces: gold, gems, the
+   brazier's fire. The environment is composed the way a featured prop is: a calm field, the
+   lightest thing where the player should look or walk.
+5. **Each world is painted from one or two 1,024 palette textures** (*Measured*). 242 of Sweet
+   Land's 243 meshes sample its two gradient palettes. The exception is a portal's plasma. 69
+   of Inferno's 76 sample only its palette. The rest add a small texture of their own: two
+   special pieces and the coins. The coin is a flat 36-triangle disc whose skull emblem and
+   raised rim exist only in a 256-pixel normal map. A pickup seen small and often gets a
+   picture in its normals rather than geometry.
+6. **One mesh, many colourways** (*Seen*). Peppermints, gumdrops, jellies, macarons, gummy
+   bears and most of the platforms are one mesh each, recoloured by moving their UVs on the palette. In
+   the demonstration scene the variety comes from colour and arrangement, not from more
+   models.
+
+**Seen and confirming, not new:**
+- The cream swirl and the swirled mountains are a twisted star section, a sweep `jamnova_soft`
+  already makes.
+- The cupcake wrappers' pleats and the jelly moulds' lobes are what the scallop's ribs became.
+- The characters' faces are pictures in the texture on simple bodies, as GUIDE asks of
+  displays.
+- The Quaternius bedroom set (beds, wardrobes, doors, bookcases, sofas, 524 to 10,948
+  triangles) is realistic in proportion, flat-coloured and dense where it is detailed: the
+  modelled books alone add 8,000 triangles. Its leather armchair's coarse, blotchy texture is
+  the stain effect our first velvet had. It is a weaker reference than the other three, and
+  it confirms that triangles are not quality.
+- Asgart's two remaining pieces (a table of 288 triangles, a shelf of 144) use the same drawn
+  wood as the rest.
 
 ## Where this refines earlier guidance
 
