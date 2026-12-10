@@ -85,8 +85,18 @@ The hard-surface kit is lean already: little to take from chair 10, as C96 found
 
 ## In Roblox
 
-Built for the test (`assets/roblox-ready/c97-topology-test/`, git-ignored): the four rims, the
-pad and welt before and after, and three probes (identical flat grids with true, tilted and
-domed stored normals) that tell whether Roblox draws the normals in the file or makes its own.
-Blender pictures: `c97-blender-{rims,pads,welts,probes}.png`. Result: see TOOLKIT, "Roblox
-facts", once the import has been seen; until then "Not yet tested" holds it.
+The test model (`roblox_c97.py`; Roblox model 71715947629907, in the private test place
+76060754118731, away from the house) holds the four rims, the pad and welt before and after,
+and three probes: identical flat grids with true, tilted and domed stored normals. Captures in
+`art/references/renders/topology-c96/roblox/`, beside the Blender pictures
+`c97-blender-{rims,pads,welts,probes}.png`.
+
+- **Roblox draws the stored normals.** The domed probe, flat in shape, shades like a cushion
+  with a highlight; the tilted one is a shade off the true one, as in Blender. Seen close and
+  at 40 studs, so the automatic level of detail did not undo it there.
+- **Edges arrive as built.** The machined chamfer keeps its crisp line; the soft chamfer, held
+  or not, and the 2-segment bevel read as rolled.
+- **Lean parts match.** The lean seat pad and welt cannot be told from the existing ones.
+- The default Plastic material lays a grain over the light; the rims were captured with it,
+  the rest on SmoothPlastic.
+- Not tested: phones and low graphics settings; a painted texture on a lean part.

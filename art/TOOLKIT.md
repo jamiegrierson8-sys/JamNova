@@ -298,7 +298,9 @@ part's flats and dissolvable loops; it is a list of places to look, never of fau
 - **Vertices are the hard-surface cost.** A painted hard-surface asset stores about two GLB
   vertices per position, because hard edges and UV seams split them. That is the price of crisp
   edges, not waste; a soft chamfer is one way to spend less where an edge may be soft.
-- Roblox: whether stored normals are drawn as stored is in "Roblox facts" once tested.
+- In Roblox the normals stored in the file are what is drawn, hard edges and weighted
+  normals included ("Roblox facts", C97), so what `lean` and the soft chamfer keep in Blender
+  holds there.
 
 ## Things that are easy to get wrong
 
@@ -413,6 +415,15 @@ From Roblox's documentation and from test pieces built in memory in an empty, un
 `art/references/renders/toolkit-tests/`), and from the real import of the ten painted cameras
 into a private test place the next day (C66), which the user then inspected (C67).
 
+- **Roblox draws the normals stored in the file; it does not make its own** (C97, a real
+  import, place 76060754118731, model 71715947629907). Three identical flat grids with true,
+  tilted and domed normals: the domed one shades like a cushion, near and at 40 studs. So
+  weighted normals, hard edges kept by `sharp`, a soft chamfer's roll and a lean soft part
+  look as they do in Blender: the machined chamfer kept its line, the soft chamfer and the
+  bevel their roll, the lean seat pad and welt matched the existing ones.
+  The default Plastic material lays a grain over the light that hides fine shading; judge
+  shading on SmoothPlastic or a painted texture. Captures:
+  `art/references/renders/topology-c96/roblox/`.
 - A mesh may have up to 20,000 triangles. `prep` reduces to 10,000 unless told otherwise.
 - One material and one UV set per mesh. A part that needs its own colour, transparency or
   light is its own mesh.
@@ -452,12 +463,6 @@ into a private test place the next day (C66), which the user then inspected (C67
   user's yes and an upload folder approved in Studio, and goes only into a separate place.
 
 ## Not yet tested
-
-- **Stored normals through a real import (C97).** Weighted normals, a soft chamfer's rolled
-  edge and the lean pad depend on Roblox drawing the normals in the file. Built and waiting for
-  the publisher: `roblox_c97.py`'s test model, with three probes that tell stored normals from
-  normals Roblox makes. Until it is seen, judge those parts' shading in Roblox before relying
-  on it.
 
 - **What an import does to anything but a colour texture.** The ten cameras are imported:
   one mesh, one painted texture each. Unknown: whether the importer keeps the tangents
