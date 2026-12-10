@@ -54,7 +54,9 @@ arithmetic on those facts. (C62; first used on `camera-tiers-v10`.)
   `wood`, `leather`, `brushed`, `turned`, `ribs`, `patina` (anything that gathers in hollows),
   `seam` (a panel line with no geometry), and as light `gloss`, `streaks` (reflections round a
   turned part) and `bounce` (warm light from below). They are starting points to tune by
-  looking. Something new is written in the asset's own file first and moved here once a
+  looking. `jamnova_material` (Modules) adds painters that know their density and a light
+  that shifts hue: on wood, cloth and strong colour, `M.ramp` takes the place of `light`
+  (the C93 heroes). Something new is written in the asset's own file first and moved here once a
   second asset wants it.
 - **Room in the texture.** `weights` gives a part more or less of it; pictures need about 2.5.
   Paint at 2048 and write 1024 (`out=`): Roblox carries 1024, and the reduction smooths it.
@@ -211,6 +213,26 @@ steps are taken, in the Blender that is open. (C58)
   shape with `grab`, `inflate`, `draw`, `flatten`, `smooth`, `ridge`, `crease`, `pinch`, `noise`,
   `taper`, `bend`, `twist`; change the mass with `add`, `cut`, `slice`, `remesh`. Brushes are
   calls with numbers, so a sculpt is repeatable.
+- **`jamnova_soft.py`** (C93): soft forms from low cages, returned as Surfaces.
+  - `pillow` is a cushion, boxed or not, with `rounding`, `crown`, `belly` and a held `seam`;
+    it also returns its seam lines, for piping.
+  - `sweep` carries a section along a path. `shape(i, s, j, a, b)` moves section points for
+    channels, flutes or a lip; `ends` is round or flat.
+  - `shell(fn, nu, nv, thickness)` thickens a parametric sheet (a shell, a fan).
+  - Also `plan_rect`, `plan_round`, `plan_d`, `spline`, `circle` and `frames`.
+  - Not to be confused with `jamnova_forms.py`, the older route the form studies and the fifth
+    to eighth cameras import.
+- **`jamnova_material.py`** (C93): painters beside `jamnova_paint`, each a call on the
+  Painter's arrays and a mask.
+  - `density`, `legible`, `drawable`: what can be drawn at a part's texels a stud.
+  - `ramp`: a key light that shifts hue as well as value. Set `warm` and `cool` per colour
+    family: a warm target turns turquoise mint.
+  - `carved`: drawn grain along any field. `breaks` sets how often lines stop; `lip` is near 0
+    for a smooth finish and high for rustic.
+  - `cathedral`: the flat-sawn arch figure, book-matched with `offset`.
+  - `fabric` (velvet, linen and others) and `crease`.
+  - `convexity`: how sharply the form turns, per texel, skipping hard edges.
+  - `sheen`: cloth's light along its turns.
 - **`jamnova_bake.py`**: `reduce` (collapse to a triangle count), `requad` (even quads),
   `wrap` (a mesh I designed, snapped onto the dense form), `deviation`; `unwrap` by angle or
   along seams, `uv_report`; `bake` normal, occlusion, curvature, colour, glow; `shading_error`
@@ -243,6 +265,14 @@ steps are taken, in the Blender that is open. (C58)
   right (flat faces, hard edges) is the safe use. Correcting a much lighter smooth mesh works
   only if the renderer builds its tangents exactly as the bake did; `shading_error` without the
   map says how much correcting there is. In Roblox that second use is unproven: see below.
+- **A new module's name.** Check that it is free (`ls pipeline/blender`) before writing it.
+  Writing replaces a file without a word: a C93 module first went over `jamnova_forms.py`,
+  which judged cameras import, and was caught and restored.
+- **Caps on smooth parts.** A flat end cap on a smooth-shaded part streaks the faces round
+  it. Mark the cap's edges sharp, or make the end a flat panel with piping round it.
+- **Splines on what is already smooth.** A seam taken from a subdivided cushion is smooth
+  already. Splining it again doubled a welt's triangles for nothing; take every third point
+  instead.
 - **Counts.** Triangles are read (`bake.triangles`, `Surface.triangles`, `Clay.check`), never
   estimated.
 - **Steps.** A step may use only what the journal's own steps make; what was in the file
@@ -275,7 +305,7 @@ How a production uses them: [PRODUCTION.md](PRODUCTION.md).
 
 ## Tests
 
-    python3 pipeline/blender/tests/run.py                  all eight in background Blender, then `tools`
+    python3 pipeline/blender/tests/run.py                  all ten in background Blender, then `tools`
     python3 pipeline/blender/tests/run.py tools            the production tools only (plain Python, a second)
     python3 pipeline/blender/tests/run.py surface bake     only these
     python3 pipeline/blender/tests/run.py --out DIR        also save each test's pieces
@@ -288,6 +318,8 @@ How a production uses them: [PRODUCTION.md](PRODUCTION.md).
 | `bake` | Reduction, quads, wrapping, UV quality, each bake (the normal map is decoded and compared with the dense form's true surface), `shading_error`, painting, glow, merging, export; that the scene on screen is left exactly as it was. |
 | `paint` | Painting down, on four boxes: which buried faces go (and that a face showing only down a seam stays whole), what each texel starts as and where it lies, where a projected picture lands, where shadow, caught edges and spilled light fall, that a part named as see-through hides and shadows nothing, the split mesh, the written texture, the export. Each material: that it changes what it is given and nothing else, and does what it says (grain along its axis, patina only in hollows, a seam's dark and light lines). |
 | `inspect` | Each defect made on purpose with boxes and found: tops in one plane or a hair apart (and not those clear of each other, crossing at an angle or back to back), an open box and a face turned inside out (and not a closed box), thin texture by the figure, a part in the air (and not one a hair off its seat); the one-sided picture shows an opening red. |
+| `soft` | Each soft form, by measured fact: closed and facing out, where it lies, what it holds and costs, a seam held, a crown raised, a side pinched, a belly swelling at the middle and not at the seams, an end domed, a section kept upright or tapered. |
+| `material` | Density read from neighbouring texels (half at half the size); a mark too thin is widened or left out, never blotched. A light that moves shade away from yellow (yellow to orange, cyan to blue) and leaves grey grey. Each painter changes what it is given and nothing else: grain along its field, broader and fainter on a thinner texture; a cathedral's arches; a crease dark along its line, fading at its ends; convexity near 1/r on a ball and a roll and 0 on a flat face; sheen that lights turning forms and leaves flat ones. |
 | `reproduce` | The kit's self-test, then every approved build script is run and each asset compared, point for point, with the export stored when it was approved. |
 | `session` | Surfaces and clay opened again and written back in place. Steps: failure without trace, undo, checkpoints, alternatives, a file changed outside a step, an edited journal. That a journal replayed in a clean Blender reproduces geometry, materials, images and object state, and that `verify` says so when it does not. Pictures, and that the scene on screen is left alone. |
 | `uvcache` | The unwrap cache changes nothing: the same asset painted in fresh Blender processes with the cache off, empty and filled gives the same UV for every corner, the same UV report, faces removed, texture and GLB, and the filled run really is served from the cache; a moved vertex, another margin or angle, a hidden face, weights or a moved part each make a new key; an unreadable or mismatched entry is a miss, never used. The other tests run with the cache off, so they unwrap and pack for real. |
@@ -391,15 +423,20 @@ into a private test place the next day (C66), which the user then inspected (C67
   Desks and other equipment are untried with it. The other
   routes' test pieces are technical, and no hero asset has been made by them. Sculpting by
   numbers is the least proven: it made a believable grip, and nothing more demanding.
-- **Upholstery and soft furniture** (a priority, C92). Cushions, padding, piping, buttoning
-  and fabric have no proven construction, and `jamnova_paint` has no fabric, carpet or foam
-  material. The earlier chair's lofted, subdivided back cost 47,808 triangles. To be worked
-  out on the next assignment that needs it (the chairs), not in a separate study: a soft
-  form from a low cage subdivided with creased seams is the first thing to try.
-- **Materials at different texture scales** (investigation approved, not to be implemented
-  yet, C92). The proven materials were tuned at camera scale: `brushed` and `leather` turn
-  to blotches below about 60 texels a stud, and the desks needed a calmer wood (`D.wood`).
-  Each collection has corrected this by hand.
+- **Upholstery and soft furniture** (a priority, C92; first built C93).
+  - What exists: low-cage cushions, channels, welts and piping (`jamnova_soft`), velvet,
+    creases and sheen (`jamnova_material`).
+  - Where it is used: one unjudged chair, `c93-hero-b-tubchair-v1`, at 7,529 triangles
+    against the earlier chair's 47,808.
+  - Still missing: buttoning, carpet and foam.
+  - Unseen in Roblox.
+- **Materials at different texture scales** (C92; built C93).
+  - The proven materials were tuned at camera scale: `brushed` and `leather` turn to blotches
+    below about 60 texels a stud, and the desks needed a calmer wood (`D.wood`).
+  - `jamnova_material` sizes its marks by the density it is told (`M.density`,
+    `M.legible`).
+  - The old painters still need correcting by hand.
+  - The hue-shifting `ramp` and the drawn grain are unseen in Roblox.
 - **Glow on a painted asset** (deferred, C92). Lit parts are paint and are shaded by the game's light;
   `Painter` writes no glow mask yet.
 - **Not built:** the Roblox form of glow (a one-channel mask, with the glow colour painted into

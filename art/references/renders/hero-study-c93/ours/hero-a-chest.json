@@ -1,0 +1,113 @@
+{
+ "triangles": 2178,
+ "size_m": [
+  1.008,
+  0.507,
+  0.92
+ ],
+ "size_studs": [
+  3.6,
+  1.81,
+  3.29
+ ],
+ "surface_m2": 6.289,
+ "shading": {
+  "smooth_share": 0.528,
+  "custom_normals": true,
+  "lean_large_faces_deg": 2.1,
+  "lean_small_faces_deg": 11.4
+ },
+ "edges_by_length": {
+  "flowing": 0.545,
+  "soft turn": 0.322,
+  "corner": 0.133,
+  "sharp": 0.0
+ },
+ "face_kinds_by_area": {
+  "swatch": 0.0,
+  "strip": 0.016,
+  "painted": 0.983
+ },
+ "colours": [
+  {
+   "hex": "#996143",
+   "share": 0.215,
+   "h": 21,
+   "s": 0.57,
+   "v": 0.6
+  },
+  {
+   "hex": "#74503c",
+   "share": 0.196,
+   "h": 21,
+   "s": 0.48,
+   "v": 0.46
+  },
+  {
+   "hex": "#9c7454",
+   "share": 0.188,
+   "h": 26,
+   "s": 0.46,
+   "v": 0.61
+  },
+  {
+   "hex": "#762b0e",
+   "share": 0.157,
+   "h": 17,
+   "s": 0.88,
+   "v": 0.46
+  },
+  {
+   "hex": "#d1a871",
+   "share": 0.143,
+   "h": 34,
+   "s": 0.46,
+   "v": 0.82
+  },
+  {
+   "hex": "#9f7d56",
+   "share": 0.056,
+   "h": 32,
+   "s": 0.46,
+   "v": 0.62
+  },
+  {
+   "hex": "#784631",
+   "share": 0.039,
+   "h": 18,
+   "s": 0.59,
+   "v": 0.47
+  },
+  {
+   "hex": "#863712",
+   "share": 0.004,
+   "h": 19,
+   "s": 0.87,
+   "v": 0.53
+  }
+ ],
+ "texels_per_stud_painted_median": 96.4,
+ "texels_per_stud_painted_p10_p90": [
+  84.1,
+  159.8
+ ],
+ "images": {
+  "c93-hero-a-chest-v1": [
+   [
+    1024,
+    1024
+   ],
+   1.0
+  ]
+ },
+ "saturation_mean": 0.56,
+ "value_mean": 0.58,
+ "value_p10_p90": [
+  0.45,
+  0.77
+ ],
+ "name": "hero-a-chest",
+ "objects": [
+  "C93A"
+ ]
+}

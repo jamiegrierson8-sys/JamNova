@@ -1,0 +1,113 @@
+{
+ "triangles": 7529,
+ "size_m": [
+  1.019,
+  0.956,
+  0.987
+ ],
+ "size_studs": [
+  3.64,
+  3.41,
+  3.53
+ ],
+ "surface_m2": 6.336,
+ "shading": {
+  "smooth_share": 0.839,
+  "custom_normals": true,
+  "lean_large_faces_deg": 8.9,
+  "lean_small_faces_deg": 20.9
+ },
+ "edges_by_length": {
+  "flowing": 0.817,
+  "soft turn": 0.089,
+  "corner": 0.094,
+  "sharp": 0.0
+ },
+ "face_kinds_by_area": {
+  "swatch": 0.006,
+  "strip": 0.099,
+  "painted": 0.894
+ },
+ "colours": [
+  {
+   "hex": "#cea751",
+   "share": 0.265,
+   "h": 41,
+   "s": 0.61,
+   "v": 0.81
+  },
+  {
+   "hex": "#9b793c",
+   "share": 0.191,
+   "h": 39,
+   "s": 0.61,
+   "v": 0.61
+  },
+  {
+   "hex": "#ae700e",
+   "share": 0.14,
+   "h": 37,
+   "s": 0.92,
+   "v": 0.68
+  },
+  {
+   "hex": "#e0bf77",
+   "share": 0.114,
+   "h": 41,
+   "s": 0.47,
+   "v": 0.88
+  },
+  {
+   "hex": "#675044",
+   "share": 0.078,
+   "h": 21,
+   "s": 0.34,
+   "v": 0.4
+  },
+  {
+   "hex": "#64322b",
+   "share": 0.059,
+   "h": 8,
+   "s": 0.57,
+   "v": 0.39
+  },
+  {
+   "hex": "#9c8665",
+   "share": 0.036,
+   "h": 36,
+   "s": 0.35,
+   "v": 0.61
+  },
+  {
+   "hex": "#783e00",
+   "share": 0.035,
+   "h": 31,
+   "s": 1.0,
+   "v": 0.47
+  }
+ ],
+ "texels_per_stud_painted_median": 91.4,
+ "texels_per_stud_painted_p10_p90": [
+  78.7,
+  98.8
+ ],
+ "images": {
+  "c93-hero-b-tubchair-v1": [
+   [
+    1024,
+    1024
+   ],
+   1.0
+  ]
+ },
+ "saturation_mean": 0.61,
+ "value_mean": 0.67,
+ "value_p10_p90": [
+  0.44,
+  0.9
+ ],
+ "name": "hero-b-tubchair",
+ "objects": [
+  "C93B"
+ ]
+}

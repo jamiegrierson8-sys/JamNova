@@ -14,7 +14,9 @@ third-party pack's licence allows. The reasoning behind the weights is in [GUIDE
 2. **The lava desk and its chair** (`desk-tier-10-v3`, `chair-tier-10-v1`): the absolute
    benchmark for how an individual asset is designed and judged, in every category and tier,
    and the deciding reference where other guidance is ambiguous (C90). Take their judgement,
-   restraint, colour confidence and coherence; not their theme, glow or palette.
+   restraint, colour confidence and coherence; not their theme, glow or palette. The cyber
+   and luxury desks (`desk-tier-09-v3`, `desk-tier-08-v3`) are exceptional beside them, each
+   in its own way (C93; read one by one in the C93 study).
 3. **The painted cameras** (`camera-tier-NN-v10`, below): "our new artistic benchmark" (C63).
    The standard for geometry, painting, material and fidelity to a reference.
 4. **The sci-fi pack.** The strongest reference for how well a thing is designed and made
@@ -35,9 +37,18 @@ third-party pack's licence allows. The reasoning behind the weights is in [GUIDE
    not the ceiling.
 6. **The Pet Simulator picture** (`references/user/investigation-2026-12-07/`): how a top
    simulator signals value through colour, painted pattern, glow and thick trim.
-7. **KayKit and Quaternius packs**: designed bodies on a small budget, the gradient atlas,
+7. **The C93 packs** (Sweet Land, Inferno World, Asgart's wooden furniture, Quaternius's
+   furniture; local, licences below). They show how a stylised world holds together, colour
+   by context, soft forms on a small budget, and drawn material. They are read in
+   [the C93 study](research/reference-pack-study-c93.md). Studied, never copied; pictures of
+   them stay in `references/restricted/`.
+   - `pipeline/blender/ref_study.py` measures any model the same way: ours or a pack's.
+     It opens pack files read-only, with `--disable-autoexec`. It reports triangles, shading,
+     edges, texels a stud, and colours by area and value range, and makes one sheet.
+   - Pass `--metres 0.28` for our exports, which are in studs.
+8. **KayKit and Quaternius packs**: designed bodies on a small budget, the gradient atlas,
    trim sheets with normal maps. Background and gameplay-prop level.
-8. **Three Roblox games and the first KayKit study**
+9. **Three Roblox games and the first KayKit study**
    ([ROBLOX_GAMES.md](archive/studies/ROBLOX_GAMES.md), [MODELS.md](archive/studies/MODELS.md)):
    for background and environment props only.
 
@@ -64,6 +75,7 @@ backed up in `2026-12-08-painted-pcs/`; the painted desks' likewise (`desks.blen
 | Ten painted cameras `camera-tier-NN-v10` | C63 "This is our new artistic benchmark"; C64 "extremely happy with the final camera collection" (tier 10 in its second version). C67, seen in Roblox: "The artistic direction, colours, silhouettes and overall designs are approved"; slits, flicker and the radioactive camera's texture were corrected in a quality pass. C68, after the corrected import: "now considered artistically and technically approved" | `camera_v10_tNN.py` and `_art.py`, on `camera_tiers_v10.py` and `jamnova_paint.py` | Each built after a picture, with its own construction; one mesh with one painted texture (the radioactive camera's pipe apart, for Neon); material told by painted light, edges and wear; displays and marks as pictures. Review in `references/renders/camera-tiers-v10/` |
 | Ten painted PCs `pc-tier-NN-v3` | C71 "I'm very happy with the PC collection", after seeing them presented and placed in the private Roblox test place | `pc_v3_tNN.py` and `_art.py`, on `pc_tiers_v3.py`, `pc_v3_parts.py`, `pc_v3_artlib.py` and `jamnova_paint.py`; all rebuilt by `pc_v3_collect.py` | Each built after its own concept picture (C70), with its own silhouette and construction, not ten variations of one case; one painted mesh each, with a glass pane and glowing parts apart only where Roblox must treat them differently; internals seen through the glass are painted detail on simple parts. Review, asset IDs and Studio settings in `references/renders/pc-tiers-v3/` |
 | Ten painted desks `desk-tier-NN-v3` | C73 "I am extremely happy with the entire desk collection. All ten are artistically approved", after seeing them presented with their weaknesses and placed in the private Roblox test place | `desk_v3_tNN.py` and `_art.py`, on `desk_tiers_v3.py`, `desk_v3_parts.py`, `desk_v3_artlib.py` and `jamnova_paint.py`; all rebuilt by `desk_v3_collect.py` | Each tier keeps its theme but is redesigned, not repainted: its own construction, materials and equipment, growing in size and spectacle up the ladder, the top tiers leaving realism; two painted meshes each (furniture, equipment) so a large setup stays sharp; faint edge highlights and natural material definition (C72). Review, asset IDs, Studio settings and accepted weaknesses in `references/renders/desk-tiers-v3/` |
+| Three experimental heroes (C93): `c93-hero-a-chest-v1` (honey chest), `c93-hero-b-tubchair-v1` (mustard tub chair), `c93-hero-c-scallop-v1` (pearl scallop throne) | C94 "I am pleased with all three experimental heroes. They demonstrate genuinely valuable artistic and technical progress." Not yet seen in Roblox | `c93_hero_a.py`, `c93_hero_b.py`, `c93_hero_c.py` and their `_art.py`, on `jamnova_soft.py`, `jamnova_material.py` and `jamnova_paint.py` | Each one idea, from study rather than a tracing: the chest's arched, exaggerated grain ("appropriate for our stylised aesthetic"); the tub chair's tailored upholstery, soft by silhouette and shading at 7,529 triangles; the scallop throne's "creative interpretation and geometry". One painted mesh and one 1024 texture each. Review and weaknesses in `references/renders/hero-study-c93/` |
 | Benchmark PC `gaming-pc-hs-v3` | C33 "perfect… officially approved" | `gaming_pc_hs_v3.py` | A frame with cut corners and large openings; a rich, well-seated middle layer (fans, card, handle, side screen); crisp chamfers; value steps between neighbours |
 | PC `gaming-pc-hs-v2` | C32, refined into the benchmark | `gaming_pc_hs_v2.py` | The balance of angular structure and round working parts |
 | Nine PC tiers `pc-tier-NN-v2` | C36 | `pc_tiers_v2.py` | One chassis grammar; each tier adds light, openings and one silhouette idea |
@@ -115,6 +127,10 @@ The repository is public. Pack files sit in `assets/reference/packs/`, which git
 | KayKit packs in `references/models/kaykit/` | Kay Lousberg, CC0 | Anything | Already in git |
 | Fantasy Weapons, free sample (`fantasy-weapons-sample/`) | Arkast Studio. No sharing, no public repositories, no use to train AI | Use in the buyer's own projects | Yes. **No longer used** as a reference or as test input |
 | Nature pack (`blends-nature/`) | No licence in the download. Probably Quaternius' "Ultimate Stylized Nature Pack" (CC0); not confirmed | Unknown until confirmed | Yes, until confirmed |
+| Sweet Land (`ithappy-sweet-land/`, textures in `ithappy-tex-a/`), supplied by the user for the C93 study | ithappy studios. The user states the owners gave explicit permission for AI use, including training, and that the bundled terms are boilerplate (2026-12-10). The written one-time purchase agreement also permits AI assistants such as Claude Code to inspect and analyse the assets | Study, measurement and pictures for our own work | Yes: the pack, and every capture of it (the user's standing rule for a public repository) |
+| Inferno World, free version (`ithappy-inferno-world-free/`, textures in `ithappy-tex-b/`), C93 | ithappy studios, free asset policy; the user's statement as above | As above | Yes, likewise |
+| Stylized Wooden Furniture (`asgart-wooden-furniture/`), C93 | Asgart, custom licence 1.0 (commercial use and modification; no sale, NFTs or AI training); the user's statement as above | As above | Yes, likewise |
+| Ultimate Furniture (`quaternius-ultimate-furniture/`), C93 | Quaternius, CC0 (from the listing; the download carries no licence file) | Anything | Not required; kept beside the others |
 | The Pet Simulator picture, and the user's other reference pictures | Third parties | Looking at them | Yes for new ones. Earlier ones are already on the public remote: the user's decision |
 
 Nothing from any pack is copied into an asset: no mesh, no texture. Captures that show a

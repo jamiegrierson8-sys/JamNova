@@ -25,6 +25,9 @@ Nothing here is a number to hit or a treatment to apply everywhere.
   design. One idea, executed exceptionally well. What transfers is that judgement, not the
   volcano, the glow or the palette: a cheap wooden chair should show the same quality of
   decision, at its own tier. Where other guidance is ambiguous, these two decide. (C90)
+  The cyber and luxury desks are also exceptional, and these two are "not the only acceptable
+  expressions of excellent artwork": each of the four succeeds in its own way, read one by
+  one in [the C93 study](research/reference-pack-study-c93.md), not as a formula. (C93)
   The decisions behind it, as questions for any asset: *What is the one idea, and does it
   read in silhouette at thumbnail size?* (the desk leaves the furniture outline and reads as a
   volcano). *Does that idea carry construction, material, light and colour together?* (basalt
@@ -121,7 +124,7 @@ PC cases, rigs, camera bodies and fittings, desk frames.
 
 ## Moulded and soft shells
 
-A mouse, a housing, a cushion.
+A mouse, a housing, a cushion, upholstery.
 
 - **Preference.** A mouse has "a smooth, organic outer shell with defined panel separation". A
   chair cushion is softer and rounder than its frame. (C50; the chair, C26 and C27)
@@ -132,6 +135,15 @@ A mouse, a housing, a cushion.
 - **Principle.** Curvature, bevel width, mesh resolution and smooth shading are four different
   controls for four different problems. A chamfer shaded hard reads as cut or machined; the same
   chamfer shaded smooth reads as moulded. (C50; investigation, section 3.7)
+- **Principle.** Soft is a silhouette and a shading, not a density: rounded outlines, smooth
+  normals over a modest grid, separate masses with a dark gap or welt between them, faces that
+  dome. The packs' cushions (a few hundred to 2,400 triangles) read softer than our
+  47,808-triangle gaming chair v4. Hard against soft explains both. (C93 study)
+- **Open.** Upholstery built as it is tailored: panels meeting at welts, channels as valleys,
+  a cushion that bellies, flat piped panels where a domed end would pinch, velvet as deep
+  colour on its faces and light along its turns. Tried once, on the tub chair, which the user
+  was pleased with (C94); one example, not yet seen in Roblox (`hero-study-c93`; how:
+  TOOLKIT, `jamnova_soft`, `jamnova_material`). (C93)
 
 ## Organic and flowing forms
 
@@ -175,6 +187,14 @@ A skull, icing, rock, creatures.
   black and red tier 3, the white and oak studio; among the cameras a yellow box, a black
   reflex, a long grey camcorder and a cream instant camera beside a red and a blue one; and
   the near-black and orange of the inferno desk. (C55, C92; C39)
+- **Principle.** Restrained natural colour is a saturated dark, not a grey. Asgart's woods,
+  our walnut and Quaternius's wood keep their hue (saturation 0.4 to 0.7); the weak gaming
+  chair went grey (0.15). Darkening keeps a material calm. Greying makes it dull. (C93 study)
+- **Principle.** Shade changes hue as well as value: away from yellow in shadow (yellow to
+  orange, cyan to blue, red to crimson), and towards it in light. A value-only shade turns
+  yellow olive and orange muddy. The hue a colour family moves towards is chosen for that
+  family: the warm light that kept mustard rich turned turquoise mint. (C93 study and heroes;
+  how: TOOLKIT, `M.ramp`)
 - **Convention.** On the third-version cameras: one dominant base, a supporting secondary and a
   restrained accent; clear contrast between kinds of component (shell, grip, barrel, rings,
   controls, screen, mount); no colour placed without a reason. (C39, approved by C40)
@@ -203,13 +223,10 @@ A skull, icing, rock, creatures.
 - **Convention.** The gradient atlas (one swatch per part, mapped by height) suits simple parts
   and whole families. All approved work before the painted cameras uses it. (C25; the approved families)
 - **Principle.** A hero has its own unwrapped, painted texture: light and shadow, occlusion,
-  caught edges, glass, marks, displays, and wear where the design is worn. The first camera
-  painted this way after a picture was "a substantial improvement" and the direction for the
-  whole collection (C62); the collection of ten is "our new artistic benchmark" (C63), is
-  accepted (C64), imported "translates very well into Roblox" (C67), and is "artistically and
-  technically approved" (C68). A normal map and
-  baked detail remain available where they help.
-  (C55, C62, C63, C64, C67; how: TOOLKIT, "Painting an asset down")
+  caught edges, glass, marks, displays, and wear where the design is worn. The painted cameras
+  proved it: "a substantial improvement" (C62), "our new artistic benchmark" (C63), and in
+  Roblox "artistically and technically approved" (C68). A normal map and baked detail remain
+  available where they help. (C55, C62 to C68; how: TOOLKIT, "Painting an asset down")
 - **Convention.** Seen in Roblox on pieces built in memory, not yet on an import: a normal
   map adds detail cleanly to a mesh whose own shading is already right (bevels and surface
   detail on flat-faced, hard-edged shells), and glow is the colour texture, painted in its
@@ -219,6 +236,15 @@ A skull, icing, rock, creatures.
   Roblox. Built in memory it came out blotchy; an import has not been tried. Until it has, a
   sculpted part is a moderately light mesh with no normal map. Phones and low settings are
   also unseen. (TOOLKIT, "Not yet tested")
+- **Principle.** What is painted follows the density the player will see, not the asset's
+  importance. At our desks' 31 to 54 texels a stud only broad things read (light, occlusion,
+  glow, colour zones, a caught edge); from about 100 a material can be drawn (grain, figure,
+  weave). The lava desk is rich at 31 because its richness is form and light; a wooden chest's
+  identity is its wood. (C93 study; how: TOOLKIT, `M.density`)
+- **Principle, refining "never noisy" (GUIDE).** Stylised material is a few legible, drawn
+  marks with tapered ends. Noise-driven streaks and mottles read as dirt or stains, as the tub
+  chair's first velvet did. Never noisy does not mean never textured. (C93) Exaggerated,
+  drawn grain is "appropriate for our stylised aesthetic" (C94, the honey chest).
 
 ## Background and environment props
 
@@ -226,11 +252,20 @@ A skull, icing, rock, creatures.
   background props: few features, plain surfaces, restraint. That restraint is right for
   background props and the wrong measure for a hero. (C54;
   [the study](archive/studies/ROBLOX_GAMES.md))
+- **Convention.** Packs and benchmark tell a background prop from a featured one by value
+  range and a focal accent, and then by silhouette. Background props sit in a narrow band of
+  value. Featured ones stretch it with a small bright accent, usually the lightest thing on
+  them. The weak gaming chair v4 measures as background. The question to ask is where the
+  lightest, most saturated thing is, and whether it deserves to be there. (C93 study)
 
 ## Collections, scale and presentation
 
 - **Convention.** The approved PC ladder rations one shared vocabulary across its tiers (light,
   openings, one new silhouette idea each), so the row reads as a ladder. (PC tiers, C36)
+- **Principle.** A family holds together through one construction and edge language, one
+  palette system, one texture density and painting method, and one degree of exaggeration;
+  hue, silhouette and proportion stay free. Parts of one kind made three ways look amateur;
+  parts of different kinds still differ (C50). (The four packs, C93 study)
 - **Convention.** Mice are sized from the approved desk's hand-corrected mouse, and the size is
   checked by measurement. (C44)
 - **Convention.** Each asset stays a separate, reusable model. A collection is shown together
@@ -254,6 +289,8 @@ A skull, icing, rock, creatures.
 5. The earlier equipment collections are being revisited with the painted workflow: the PCs
    are done (`pc-tier-NN-v3`, approved C71) and so are the desks (`desk-tier-NN-v3`, approved
    C73). The earlier approved versions are never edited: a painted version is built beside.
+6. The three C93 heroes and their methods (tailored upholstery, sheen, hue-shifted light,
+   drawn grain and figure) were judged well (C94) but are unseen in Roblox and on phones.
 
 ## No longer in force
 

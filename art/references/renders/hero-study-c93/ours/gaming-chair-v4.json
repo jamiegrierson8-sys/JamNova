@@ -1,0 +1,117 @@
+{
+ "triangles": 47808,
+ "size_m": [
+  0.911,
+  1.005,
+  1.456
+ ],
+ "size_studs": [
+  3.25,
+  3.59,
+  5.2
+ ],
+ "surface_m2": 5.123,
+ "shading": {
+  "smooth_share": 0.799,
+  "custom_normals": true,
+  "lean_large_faces_deg": 4.5,
+  "lean_small_faces_deg": 6.4
+ },
+ "edges_by_length": {
+  "flowing": 0.77,
+  "soft turn": 0.195,
+  "corner": 0.035,
+  "sharp": 0.0
+ },
+ "face_kinds_by_area": {
+  "swatch": 0.0,
+  "strip": 0.053,
+  "painted": 0.947
+ },
+ "colours": [
+  {
+   "hex": "#5c5d65",
+   "share": 0.43,
+   "h": 238,
+   "s": 0.09,
+   "v": 0.4
+  },
+  {
+   "hex": "#4b4a58",
+   "share": 0.248,
+   "h": 246,
+   "s": 0.16,
+   "v": 0.35
+  },
+  {
+   "hex": "#81828b",
+   "share": 0.097,
+   "h": 236,
+   "s": 0.07,
+   "v": 0.55
+  },
+  {
+   "hex": "#2f2c39",
+   "share": 0.058,
+   "h": 254,
+   "s": 0.22,
+   "v": 0.22
+  },
+  {
+   "hex": "#525662",
+   "share": 0.047,
+   "h": 225,
+   "s": 0.16,
+   "v": 0.38
+  },
+  {
+   "hex": "#515e64",
+   "share": 0.016,
+   "h": 198,
+   "s": 0.19,
+   "v": 0.39
+  },
+  {
+   "hex": "#434a5e",
+   "share": 0.006,
+   "h": 225,
+   "s": 0.29,
+   "v": 0.37
+  },
+  {
+   "hex": "#49435e",
+   "share": 0.006,
+   "h": 253,
+   "s": 0.29,
+   "v": 0.37
+  }
+ ],
+ "texels_per_stud_painted_median": 195.3,
+ "texels_per_stud_painted_p10_p90": [
+  142.1,
+  237.5
+ ],
+ "images": {
+  "gaming-chair-v4": [
+   [
+    2048,
+    2048
+   ],
+   1.0
+  ]
+ },
+ "saturation_mean": 0.15,
+ "value_mean": 0.41,
+ "value_p10_p90": [
+  0.3,
+  0.61
+ ],
+ "name": "gaming-chair-v4",
+ "objects": [
+  "CHAIRv4",
+  "CHAIRv4_Back",
+  "CHAIRv4_Base",
+  "CHAIRv4_Light",
+  "CHAIRv4_Seat"
+ ]
+}

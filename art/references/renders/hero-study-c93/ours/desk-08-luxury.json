@@ -1,0 +1,121 @@
+{
+ "triangles": 7814,
+ "size_m": [
+  3.489,
+  1.31,
+  1.763
+ ],
+ "size_studs": [
+  12.46,
+  4.68,
+  6.3
+ ],
+ "surface_m2": 32.454,
+ "shading": {
+  "smooth_share": 0.14,
+  "custom_normals": true,
+  "lean_large_faces_deg": 0.8,
+  "lean_small_faces_deg": 9.3
+ },
+ "edges_by_length": {
+  "flowing": 0.585,
+  "soft turn": 0.17,
+  "corner": 0.244,
+  "sharp": 0.0
+ },
+ "face_kinds_by_area": {
+  "swatch": 0.006,
+  "strip": 0.073,
+  "painted": 0.921
+ },
+ "colours": [
+  {
+   "hex": "#67493a",
+   "share": 0.381,
+   "h": 20,
+   "s": 0.43,
+   "v": 0.4
+  },
+  {
+   "hex": "#a07a5d",
+   "share": 0.19,
+   "h": 26,
+   "s": 0.42,
+   "v": 0.63
+  },
+  {
+   "hex": "#d1b381",
+   "share": 0.114,
+   "h": 37,
+   "s": 0.38,
+   "v": 0.82
+  },
+  {
+   "hex": "#aa9066",
+   "share": 0.084,
+   "h": 37,
+   "s": 0.4,
+   "v": 0.67
+  },
+  {
+   "hex": "#65656e",
+   "share": 0.039,
+   "h": 242,
+   "s": 0.09,
+   "v": 0.43
+  },
+  {
+   "hex": "#4b4958",
+   "share": 0.037,
+   "h": 248,
+   "s": 0.17,
+   "v": 0.35
+  },
+  {
+   "hex": "#6b6357",
+   "share": 0.031,
+   "h": 36,
+   "s": 0.19,
+   "v": 0.42
+  },
+  {
+   "hex": "#4ea18d",
+   "share": 0.028,
+   "h": 166,
+   "s": 0.52,
+   "v": 0.63
+  }
+ ],
+ "texels_per_stud_painted_median": 54.4,
+ "texels_per_stud_painted_p10_p90": [
+  45.6,
+  69.8
+ ],
+ "images": {
+  "desk-tier-08-v3": [
+   [
+    1024,
+    1024
+   ],
+   0.615
+  ],
+  "desk-tier-08-v3-gear": [
+   [
+    1024,
+    1024
+   ],
+   0.385
+  ]
+ },
+ "saturation_mean": 0.38,
+ "value_mean": 0.55,
+ "value_p10_p90": [
+  0.48,
+  0.91
+ ],
+ "name": "desk-08-luxury",
+ "objects": [
+  "DESK08v3",
+  "DESK08v3_Gear"
+ ]
+}
