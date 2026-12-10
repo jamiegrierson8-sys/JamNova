@@ -25,6 +25,16 @@ Nothing here is a number to hit or a treatment to apply everywhere.
   design. One idea, executed exceptionally well. What transfers is that judgement, not the
   volcano, the glow or the palette: a cheap wooden chair should show the same quality of
   decision, at its own tier. Where other guidance is ambiguous, these two decide. (C90)
+  The decisions behind it, as questions for any asset: *What is the one idea, and does it
+  read in silhouette at thumbnail size?* (the desk leaves the furniture outline and reads as a
+  volcano). *Does that idea carry construction, material, light and colour together?* (basalt
+  is the structure, rock the material, lava the light and the colour). *Where are the darkest
+  and brightest values, and is the bright thing the thing that matters?* (near-black mass
+  holding hot orange). *Is the geometry the material's own?* (its facets are basalt columns,
+  not decoration). *Is it committed?* (it does not hedge with a second theme). *Is every part
+  thick and purposeful?* Its triangle count is what that design needed, not a budget:
+  geometry is proportionate to what each asset requires. (C90, C92; the reading in
+  [the research](research/next-style-direction.md), "Why the lava desk works")
 
 - **Principle.** The primary forms carry the asset: their proportions, their hierarchy and the
   product they add up to. A few well-proportioned components beat many dull ones, and identity
@@ -54,6 +64,13 @@ Nothing here is a number to hit or a treatment to apply everywhere.
 - **Principle.** A tier must look worth more than the one below through the object itself: its
   shape, added physical components, material and light. Colour alone does not do it, and
   neither do accessories. (C37, C44; the approved PC and desk ladders)
+- **Principle.** Cheap is told by what a cheap thing is made of and how: ordinary materials
+  (pine, laminate, pressed steel, moulded plastic, plywood), simple manufacture (stamped,
+  bent, screwed, moulded in one), fewer and plainer parts, standard proportions and flatter
+  finishes, and ordinary product design that works. Cheap does not mean broken; age and use
+  belong where they make sense for that object, by judgement, with no count. A cheap asset is
+  still well designed and well modelled: the approved tier 1 desk is a pine table with a beige
+  tube monitor and a lamp. (C89, C92)
 - **Principle.** Colour does not make up for uninteresting geometry, and geometry does not make
   up for flat colour. (C53; C39)
 - **Principle.** Refining and designing are different jobs. On a refinement pass, change what
@@ -145,6 +162,19 @@ A skull, icing, rock, creatures.
 ## Colour, material and light
 
 - **Principle.** Colour is chosen for this asset: its identity and its role in the game. (C55)
+- **Principle, which the user holds particularly important.** Colour follows the object's
+  identity, materials, age, purpose and theme. Vibrancy is intentional, not universal: muted
+  colour is actively encouraged where it is right, and saturation is not a virtue in itself;
+  pastel is neither good nor bad, only right or wrong for the object. A yellowed beige
+  computer, a dark brown wooden desk, a black office chair, a grey industrial appliance can be
+  excellent Roblox assets; the lava desk's extreme colour is right because it serves its theme.
+  Age changes colour as well as surface: plastic yellows, varnish darkens, paint fades.
+  Components need not match: each takes the colour of what it is, and the hierarchy comes from
+  value and from where the one strong colour sits. The approved work shows the range: the
+  pine and beige tier 1 desk, the walnut, burr and tooled leather of the luxury desk, the
+  black and red tier 3, the white and oak studio; among the cameras a yellow box, a black
+  reflex, a long grey camcorder and a cream instant camera beside a red and a blue one; and
+  the near-black and orange of the inferno desk. (C55, C92; C39)
 - **Convention.** On the third-version cameras: one dominant base, a supporting secondary and a
   restrained accent; clear contrast between kinds of component (shell, grip, barrel, rings,
   controls, screen, mount); no colour placed without a reason. (C39, approved by C40)

@@ -102,6 +102,12 @@ None of this is a procedure to complete. It is what has separated our good work 
   ([Blind study](archive/studies/blind-judgement-2026-12-07/README.md), 2026-12-07) I then
   ranked three faceted camera shells above the approved third-version camera because they
   were more elaborate; the user preferred that camera to all three. (C60)
+- **Ask what could go.** Before showing an asset, look at its secondary details and ask, as a
+  judgement, whether each adds to the design and whether the asset would be stronger without
+  it; then act on the answer. I tend to add: the blind study, C60 and the tier 1 candidates
+  (C89) all erred that way. This is not a procedure of removing parts one by one and
+  rendering each; an alternative version is made only where the choice is genuinely
+  uncertain. (C92)
 - **Find the weakest component and fix it.** A serious weakness that can reasonably be
   corrected is corrected before the asset is shown. If it cannot be, because it needs the
   user's decision or is beyond what I can yet do, the asset is presented as unresolved, with

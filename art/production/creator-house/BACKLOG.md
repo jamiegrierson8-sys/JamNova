@@ -140,6 +140,9 @@ commit.
 
 ### Chairs (10) — each against its desk tier
 
+Priority (C92): the chairs are where upholstery and soft furniture are to be worked out, as
+part of the production and not as a separate study (TOOLKIT, "Not yet tested").
+
 | Tier | Desk | Chair | State |
 |---|---|---|---|
 | 1 | Starter: pine table, beige tube monitor, red lamp | A hand-me-down wooden kitchen chair: turned legs, spindle back, a tied-on red seat pad | todo |
@@ -215,6 +218,10 @@ commit.
 | Vlogging equipment: sofa, tables, ring light, softbox, microphone, backdrop, display stand, shelving, acoustic panels, plants, LED sign, wall art, parcels | todo |
 
 ## Issues and decisions log
+
+- 2026-12-10 (C92). Upholstery and soft furniture: a priority for the next suitable
+  assignment (the chairs). Material behaviour at different texture scales: investigation
+  approved, not implemented. Glow masks and other technical additions deferred.
 
 - 2026-12-09. The joined mesh a `Painter` makes takes the first part's origin. With a moved
   first part every texel was offset; `props_v1.finish` now bakes that into the mesh and the

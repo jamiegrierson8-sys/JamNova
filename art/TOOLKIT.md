@@ -391,7 +391,16 @@ into a private test place the next day (C66), which the user then inspected (C67
   Desks and other equipment are untried with it. The other
   routes' test pieces are technical, and no hero asset has been made by them. Sculpting by
   numbers is the least proven: it made a believable grip, and nothing more demanding.
-- **Glow on a painted asset.** Lit parts are paint and are shaded by the game's light;
+- **Upholstery and soft furniture** (a priority, C92). Cushions, padding, piping, buttoning
+  and fabric have no proven construction, and `jamnova_paint` has no fabric, carpet or foam
+  material. The earlier chair's lofted, subdivided back cost 47,808 triangles. To be worked
+  out on the next assignment that needs it (the chairs), not in a separate study: a soft
+  form from a low cage subdivided with creased seams is the first thing to try.
+- **Materials at different texture scales** (investigation approved, not to be implemented
+  yet, C92). The proven materials were tuned at camera scale: `brushed` and `leather` turn
+  to blotches below about 60 texels a stud, and the desks needed a calmer wood (`D.wood`).
+  Each collection has corrected this by hand.
+- **Glow on a painted asset** (deferred, C92). Lit parts are paint and are shaded by the game's light;
   `Painter` writes no glow mask yet.
 - **Not built:** the Roblox form of glow (a one-channel mask, with the glow colour painted into
   the colour texture); roughness and metalness maps (`material` takes one value for each);
