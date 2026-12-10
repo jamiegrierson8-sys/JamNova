@@ -24,9 +24,10 @@ and roughness maps, flat normal map), which removes the plastic glare on large s
   (triangular) faces runs boards level.
 - Siding repeats every 0.5 stud of height and stone every 1.0, so wall pieces whose heights and
   levels are multiples of 0.5 (stone: 1.0) line up without texture offsets.
-- The place's lighting is the game's own (white ambient, pink colour shift, bright sun): sunlit
-  level surfaces come out bright and saturated. Tint with `Texture.Color3` if needed; do not
-  change the place's Lighting.
+- The place's lighting is the game's own. Until C85 it was white ambient, a pink colour shift and
+  +0.4 saturation; since C85 it is the softer preset in `pipeline/roblox/jamnova_game_lighting.luau`
+  (described in `production/asset-library/HANDOVER.md`). Judge colours under it, and do not
+  change it per room.
 
 ## Decisions
 
