@@ -1,0 +1,144 @@
+{
+ "c97-seatpad": [
+  {
+   "label": "A existing (moulded, smoothed once)",
+   "triangles": 3008,
+   "glb_vertices": 1506,
+   "diff_close_mean_p99": [
+    0.0,
+    0.0
+   ],
+   "diff_gameplay_mean_p99": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "label": "B flats merged, unguarded (C96)",
+   "triangles": 1820,
+   "glb_vertices": 912,
+   "diff_close_mean_p99": [
+    0.7,
+    5.0
+   ],
+   "diff_gameplay_mean_p99": [
+    0.6,
+    3.9
+   ]
+  },
+  {
+   "label": "C lean, strict: 2 deg",
+   "triangles": 2096,
+   "glb_vertices": 1050,
+   "diff_close_mean_p99": [
+    0.15,
+    1.0
+   ],
+   "diff_gameplay_mean_p99": [
+    0.15,
+    1.0
+   ]
+  },
+  {
+   "label": "D lean, default: 4 deg",
+   "triangles": 1516,
+   "glb_vertices": 760,
+   "diff_close_mean_p99": [
+    0.25,
+    2.0
+   ],
+   "diff_gameplay_mean_p99": [
+    0.24,
+    1.0
+   ]
+  },
+  {
+   "label": "E rebuilt: smoothed twice, then lean",
+   "triangles": 4808,
+   "glb_vertices": 2406,
+   "diff_close_mean_p99": [
+    1.98,
+    13.0
+   ],
+   "diff_gameplay_mean_p99": [
+    1.79,
+    10.0
+   ]
+  },
+  {
+   "label": "F coarser cage, smoothed once",
+   "triangles": 1216,
+   "glb_vertices": 610,
+   "diff_close_mean_p99": [
+    6.91,
+    68.7
+   ],
+   "diff_gameplay_mean_p99": [
+    6.21,
+    41.8
+   ]
+  }
+ ],
+ "c97-seatpad-glb": [
+  {
+   "label": "A existing (moulded, smoothed once)",
+   "blender_triangles": 3008,
+   "glb": {
+    "triangles": 3008,
+    "vertices": 1783,
+    "blender_triangles": 3008
+   },
+   "build_s": 0.007
+  },
+  {
+   "label": "B flats merged, unguarded (C96)",
+   "blender_triangles": 1820,
+   "glb": {
+    "triangles": 1820,
+    "vertices": 1182,
+    "blender_triangles": 1820
+   },
+   "build_s": 0.009
+  },
+  {
+   "label": "C lean, strict: 2 deg",
+   "blender_triangles": 2096,
+   "glb": {
+    "triangles": 2096,
+    "vertices": 1275,
+    "blender_triangles": 2096
+   },
+   "build_s": 0.294
+  },
+  {
+   "label": "D lean, default: 4 deg",
+   "blender_triangles": 1516,
+   "glb": {
+    "triangles": 1516,
+    "vertices": 972,
+    "blender_triangles": 1516
+   },
+   "build_s": 0.297
+  },
+  {
+   "label": "E rebuilt: smoothed twice, then lean",
+   "blender_triangles": 4808,
+   "glb": {
+    "triangles": 4808,
+    "vertices": 2779,
+    "blender_triangles": 4808
+   },
+   "build_s": 3.114
+  },
+  {
+   "label": "F coarser cage, smoothed once",
+   "blender_triangles": 1216,
+   "glb": {
+    "triangles": 1216,
+    "vertices": 756,
+    "blender_triangles": 1216
+   },
+   "build_s": 0.003
+  }
+ ]
+}

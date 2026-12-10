@@ -1,0 +1,110 @@
+{
+ "e3-rim": [
+  {
+   "label": "existing: bevel, 2 segments",
+   "triangles": 124,
+   "glb_vertices": 96,
+   "diff_close_mean_p99": [
+    0.0,
+    0.0
+   ],
+   "diff_gameplay_mean_p99": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "label": "soft chamfer",
+   "triangles": 92,
+   "glb_vertices": 64,
+   "diff_close_mean_p99": [
+    4.15,
+    23.0
+   ],
+   "diff_gameplay_mean_p99": [
+    4.09,
+    22.0
+   ]
+  },
+  {
+   "label": "soft chamfer, held",
+   "triangles": 124,
+   "glb_vertices": 80,
+   "diff_close_mean_p99": [
+    4.08,
+    20.0
+   ],
+   "diff_gameplay_mean_p99": [
+    3.98,
+    20.0
+   ]
+  },
+  {
+   "label": "machined chamfer (hard borders)",
+   "triangles": 92,
+   "glb_vertices": 96,
+   "diff_close_mean_p99": [
+    3.95,
+    34.0
+   ],
+   "diff_gameplay_mean_p99": [
+    3.74,
+    31.0
+   ]
+  }
+ ],
+ "e3-rim-whole": [
+  {
+   "label": "existing: bevel, 2 segments",
+   "triangles": 124,
+   "glb_vertices": 96,
+   "diff_close_mean_p99": [
+    0.0,
+    0.0
+   ],
+   "diff_gameplay_mean_p99": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "label": "soft chamfer",
+   "triangles": 92,
+   "glb_vertices": 64,
+   "diff_close_mean_p99": [
+    4.29,
+    39.0
+   ],
+   "diff_gameplay_mean_p99": [
+    4.03,
+    25.4
+   ]
+  },
+  {
+   "label": "soft chamfer, held",
+   "triangles": 124,
+   "glb_vertices": 80,
+   "diff_close_mean_p99": [
+    4.76,
+    52.4
+   ],
+   "diff_gameplay_mean_p99": [
+    4.29,
+    27.5
+   ]
+  },
+  {
+   "label": "machined chamfer (hard borders)",
+   "triangles": 92,
+   "glb_vertices": 96,
+   "diff_close_mean_p99": [
+    3.93,
+    41.3
+   ],
+   "diff_gameplay_mean_p99": [
+    3.25,
+    24.0
+   ]
+  }
+ ]
+}

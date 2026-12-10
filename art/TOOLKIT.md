@@ -222,6 +222,12 @@ steps are taken, in the Blender that is open. (C58)
   - Also `plan_rect`, `plan_round`, `plan_d`, `spline`, `circle` and `frames`.
   - Not to be confused with `jamnova_forms.py`, the older route the form studies and the fifth
     to eighth cameras import.
+- **`jamnova_lean.py`** (C97): economical topology, beside the kit and `jamnova_soft`:
+  `sweep`/`loft` keep only the rings a path needs, `dissolve_loops` and `merge_flats` (or
+  both, `lean`) take a built form's spare rows, `soft_chamfer` and `soft_piece` give a rolled
+  edge on one facet. When each is right: "Economical topology", below.
+- **`jamnova_topo.py`** (C96, C97): where a mesh's geometry goes, to consider; reads only.
+  `bin/jamnova topo FILE|SLUG` on exports, `--module M` on a build's parts.
 - **`jamnova_material.py`** (C93): painters beside `jamnova_paint`, each a call on the
   Painter's arrays and a mask.
   - `density`, `legible`, `drawable`: what can be drawn at a part's texels a stud.
@@ -248,6 +254,51 @@ steps are taken, in the Blender that is open. (C58)
   It reads meshes and changes nothing. `inspect_models.py` runs it on files.
 - **`jamnova_workshop.py`**: the temporary scene the last three modules do their Blender work in.
   Nothing in the scene on screen is selected, activated, added or re-rendered.
+
+## Economical topology
+
+Geometry earns its place by serving the outline, the light, a material or colour boundary, a
+deformation, or a technical need (a cut that lets the painter drop a buried face, a ring a
+taper needs). Anything else is spare, and spare rows are best never made. None of this is a
+budget: a form that needs density gets it. (C96, C97; the evidence, with pictures:
+`art/research/topology-c96.md`)
+
+**Seeing it.** On the wire, look for rows that cross a surface in a direction it does not curve
+(a seat curved front to back, gridded side to side), rings along a straight run of a tube or a
+sweep, a grid on a face that stays flat, and rows doubled by smoothing where the form is
+gentle. Then look for the rows that hold something: a support loop beside a turn keeps its
+gradient there (remove it and the shading of the whole face drifts: the tub chair's shell went
+dark when one went), and a cut may serve the painter. `bin/jamnova topo --module M` lists each
+part's flats and dissolvable loops; it is a list of places to look, never of faults.
+
+| Move | What it does | Right for | Prefer something else when |
+|---|---|---|---|
+| `L.sweep(path, section, ..., tolerance=None)` | a ring only where the path, a taper or `shape` bends the surface by more than the tolerance; the kept rings are the full sweep's own | welts, piping, rails, cables, trims: anything swept along runs and bends (half the triangles on a seat's piping) | the section must carry texture evenly along a long straight run (painting wants rings there); then `jamnova_soft.sweep` |
+| `L.loft(rings, ...)` | the same choice for any loft | lathe-like or lofted parts with many profile rows | — |
+| `L.lean(surface)` = `dissolve_loops` then `merge_flats` | removes whole edge loops, then merges flat regions, each tried and kept only if the part stays within the tolerance of its original form *and* within `angle` degrees of its shading, as the build will shade it | cushions, pads, mouldings, pillows, anything smoothed by subdivision: chair 5's seat pad 3,008 → 1,516 triangles, the whole chair −22%, no visible change | the part deforms or will be sculpted (it wants even quads); a flat must carry even texels (leave `flats=False`); the part is hard-surface from the kit (it is lean already: nothing to take) |
+| `L.dissolve_loops(s, keep=...)` | loops only; `keep(edge)` protects loops with a purpose | when the flats must stay gridded | — |
+| `L.merge_flats(s)` | a flat region as one face, where the shading allows | static flat backs and undersides | painted or baked flats, which want even triangles |
+| `L.soft_chamfer(bm, w, where, hold=None)` + `L.soft_piece(bm)` | one chamfer facet left soft: weighted normals carry a rolled edge, corners over 60° stay hard; splits no vertices | the packs' rounded prop: a rolled rim, a soft block, a pillar, a stone (a quarter fewer triangles and a third fewer vertices than a 2-segment bevel) | a machined edge (the kit's `chamfer`: a crisp line of light); a true round seen close in silhouette (the kit's `bevel`, more segments) |
+
+**What to know.**
+- `angle` (default 4°) is how far the shading may move anywhere on the part. At 4° no picture
+  we made changed visibly; 2° keeps more; wider opens more and must be judged by looking. The
+  tolerance (default half a pixel at 3 studs, `L.seen()`) is the same for the outline.
+- Merging a flat after the normals are made, or without the shading check, is not safe: on a
+  ruled shell each strip is flat, and merged it becomes slivers whose weighted normals drift
+  (C97, the tub chair). The checks in `lean` exist for that; do not bypass them.
+- A large flat beside a soft chamfer is cut into fans at export, and a vertex that keeps only a
+  sliver of it leans with the chamfer: a soft smudge by a corner. `hold=` sets a flat ring that
+  keeps the lean at the edge.
+- Making a cage coarser changes the form (the seat pad's bolsters softened); reduce after
+  smoothing, or build a leaner cage on purpose and judge it as a new design.
+- Run it before normals are made (on the Surface or bmesh, before `c.soft` / `kit.to_mesh`).
+  `lean` is greedy: two builds of the same form in a different face order can keep different
+  loops. Both stay within the tolerance.
+- **Vertices are the hard-surface cost.** A painted hard-surface asset stores about two GLB
+  vertices per position, because hard edges and UV seams split them. That is the price of crisp
+  edges, not waste; a soft chamfer is one way to spend less where an edge may be soft.
+- Roblox: whether stored normals are drawn as stored is in "Roblox facts" once tested.
 
 ## Things that are easy to get wrong
 
@@ -305,7 +356,7 @@ How a production uses them: [PRODUCTION.md](PRODUCTION.md).
 
 ## Tests
 
-    python3 pipeline/blender/tests/run.py                  all ten in background Blender, then `tools`
+    python3 pipeline/blender/tests/run.py                  all in background Blender, then `tools`
     python3 pipeline/blender/tests/run.py tools            the production tools only (plain Python, a second)
     python3 pipeline/blender/tests/run.py surface bake     only these
     python3 pipeline/blender/tests/run.py --out DIR        also save each test's pieces
@@ -320,6 +371,7 @@ How a production uses them: [PRODUCTION.md](PRODUCTION.md).
 | `inspect` | Each defect made on purpose with boxes and found: tops in one plane or a hair apart (and not those clear of each other, crossing at an angle or back to back), an open box and a face turned inside out (and not a closed box), thin texture by the figure, a part in the air (and not one a hair off its seat); the one-sided picture shows an opening red. |
 | `soft` | Each soft form, by measured fact: closed and facing out, where it lies, what it holds and costs, a seam held, a crown raised, a side pinched, a belly swelling at the middle and not at the seams, an end domed, a section kept upright or tapered. |
 | `material` | Density read from neighbouring texels (half at half the size); a mark too thin is widened or left out, never blotched. A light that moves shade away from yellow (yellow to orange, cyan to blue) and leaves grey grey. Each painter changes what it is given and nothing else: grain along its field, broader and fainter on a thinner texture; a cathedral's arches; a crease dark along its line, fading at its ends; convexity near 1/r on a ball and a roll and 0 on a flat face; sheen that lights turning forms and leaves flat ones. |
+| `lean` | Economical topology (`jamnova_lean`, `jamnova_topo`): a sweep keeps two rings on a straight run, more on a taper and its domed ends, and stays within tolerance; loops are found whole; a straight bar sheds its rows and a smoothed cube keeps its rounded corners within tolerance; support loops that hold a gradient stay; `keep` protects loops; a gridded box with hard corners merges to six faces; a soft chamfer costs the machined chamfer's triangles with fewer GLB vertices, keeps its corners hard, and with `hold` leaves its flat exactly flat; the inspection's GLB counts are a cube's 24 and 12, and its report says it gives no verdicts. |
 | `reproduce` | The kit's self-test, then every approved build script is run and each asset compared, point for point, with the export stored when it was approved. |
 | `session` | Surfaces and clay opened again and written back in place. Steps: failure without trace, undo, checkpoints, alternatives, a file changed outside a step, an edited journal. That a journal replayed in a clean Blender reproduces geometry, materials, images and object state, and that `verify` says so when it does not. Pictures, and that the scene on screen is left alone. |
 | `uvcache` | The unwrap cache changes nothing: the same asset painted in fresh Blender processes with the cache off, empty and filled gives the same UV for every corner, the same UV report, faces removed, texture and GLB, and the filled run really is served from the cache; a moved vertex, another margin or angle, a hidden face, weights or a moved part each make a new key; an unreadable or mismatched entry is a miss, never used. The other tests run with the cache off, so they unwrap and pack for real. |
@@ -400,6 +452,12 @@ into a private test place the next day (C66), which the user then inspected (C67
   user's yes and an upload folder approved in Studio, and goes only into a separate place.
 
 ## Not yet tested
+
+- **Stored normals through a real import (C97).** Weighted normals, a soft chamfer's rolled
+  edge and the lean pad depend on Roblox drawing the normals in the file. Built and waiting for
+  the publisher: `roblox_c97.py`'s test model, with three probes that tell stored normals from
+  normals Roblox makes. Until it is seen, judge those parts' shading in Roblox before relying
+  on it.
 
 - **What an import does to anything but a colour texture.** The ten cameras are imported:
   one mesh, one painted texture each. Unknown: whether the importer keeps the tangents

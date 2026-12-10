@@ -139,6 +139,15 @@ A mouse, a housing, a cushion, upholstery.
   normals over a modest grid, separate masses with a dark gap or welt between them, faces that
   dome. The packs' cushions (a few hundred to 2,400 triangles) read softer than our
   47,808-triangle gaming chair v4. Hard against soft explains both. (C93 study)
+- **Principle.** Geometry earns its place through the outline, the light, a boundary, a
+  deformation or a technical cut; on a soft form that means rows where it turns and few where
+  it is flat, not an even grid. A row that changes no outline may still hold the light: a
+  support loop beside a roll keeps the face beside it from darkening. So spare rows are found
+  by trying a removal and comparing with the original, as `jamnova_lean.lean` does, never by
+  their look on the wire; reduce after smoothing rather than coarsening a cage, which changes
+  the form. Chair 5's seat pad: 3,008 to 1,516 triangles, no visible change. Hard surfaces
+  cost vertices more than triangles (hard edges and seams split them), which is the price of
+  a crisp edge. None of this is a budget. (C96, C97; [research](research/topology-c97.md))
 - **Open.** Upholstery built as it is tailored: panels meeting at welts, channels as valleys,
   a cushion that bellies, flat piped panels where a domed end would pinch, velvet as deep
   colour on its faces and light along its turns. Tried once, on the tub chair, which the user
@@ -299,9 +308,8 @@ A skull, icing, rock, creatures.
    C73). The earlier approved versions are never edited: a painted version is built beside.
 6. The three C93 heroes and their methods (tailored upholstery, sheen, hue-shifted light,
    drawn grain and figure) were judged well (C94) but are unseen in Roblox and on phones.
-7. For the triangle-efficiency investigation: the packs' rounded props cost one chamfer and
-   weighted normals (28 to 200 triangles), and flat faces take any triangulation. How far this
-   carries to a hero, and what it does in Roblox, is untested. (C95 survey)
+7. Do Roblox imports keep stored normals, so that weighted normals, soft chamfers and lean
+   soft parts look there as they do in Blender? Test model built (C97); not yet seen in Roblox.
 
 ## No longer in force
 

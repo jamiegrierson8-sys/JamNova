@@ -41,6 +41,8 @@ API = [
     ("builds/props_v1.py", "H (props_v1): the asset", None),
     ("REEXPORTS", "helpers re-exported by props_v1 (call as H.box, H.lathe, ...; frames UP FA FF FX FK)", None),
     ("builds/soft_v1.py", "soft (soft_v1): upholstery", None),
+    ("jamnova_lean.py", "L (jamnova_lean): economical topology, C97 (TOOLKIT, 'Economical topology')",
+     ["sweep", "loft", "dissolve_loops", "merge_flats", "lean", "soft_chamfer", "soft_piece", "seen"]),
     ("builds/cut_v1.py", "cut (cut_v1): cuttables", None),
     ("jamnova_paint.py", "jp / p (jamnova_paint): painting; p is a Painter", None),
     ("builds/props_artlib.py", "A (props_artlib): art scripts (Pillow)", None),

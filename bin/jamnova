@@ -11,6 +11,7 @@
   jamnova prep INPUT --slug S [...]   clean, decimate, scale to studs, export FBX+GLB
   jamnova measure FILE|DIR|SLUG ...   bevels, detail density and construction, as ratios (art/archive/studies/MODELS.md)
   jamnova inspect FILE|DIR|SLUG ...   what a game shows and Blender does not: surfaces in one plane, back faces in view, thin texture
+  jamnova topo FILE|DIR|SLUG ... [--module M ...]   where the geometry goes, to consider: GLB vertices, flats, loops that could go, dense curves
   jamnova record SLUG --asset-id N    note the Roblox asset ID after an upload
   jamnova list                        show the asset registry
   jamnova test [--only NAME ...]      run the MCP smoke tests
@@ -449,6 +450,29 @@ def cmd_inspect(args) -> int:
     return 1 if findings or data["failed"] else 0
 
 
+def cmd_topo(args) -> int:
+    """Where models' geometry goes (pipeline/blender/topo_models.py, jamnova_topo). Figures to consider; never fails on them."""
+    if not BLENDER_BIN.exists():
+        raise SystemExit(f"{BLENDER_APP} not found")
+    files = model_files(args.targets) if args.targets else []
+    PATHS["logs"].mkdir(exist_ok=True)
+    out = Path(args.out).expanduser().resolve() if args.out else PATHS["logs"] / "topo.json"
+    cmd = [str(BLENDER_BIN), "-b", "--factory-startup", "--python-exit-code", "1",
+           "--python", str(HOME / "pipeline/blender/topo_models.py"), "--", "--out", str(out)]
+    if args.no_loops:
+        cmd.append("--no-loops")
+    if args.module:
+        cmd += ["--module", *args.module]
+    proc = subprocess.run(cmd + [str(f.resolve()) for f in files], capture_output=True, text=True, env=env_with_path())
+    if proc.returncode != 0 or not out.exists():
+        tail = "\n".join((proc.stdout + proc.stderr).splitlines()[-15:])
+        print(f"topo FAILED (exit {proc.returncode})\n{tail}", file=sys.stderr)
+        return 1
+    print("\n".join(l.removeprefix("[topo] ") for l in proc.stdout.splitlines() if l.startswith("[topo] ")))
+    print(f"full figures: {os.path.relpath(out, HOME) if str(out).startswith(str(HOME)) else out}")
+    return 0
+
+
 def cmd_list(_args) -> int:
     if not PATHS["registry"].exists():
         print("registry is empty")
@@ -619,6 +643,12 @@ def main() -> int:
     p.add_argument("--thin", type=float, help="report pieces with less than this share of the typical texel density (default 0.5)")
     p.add_argument("--out", help="where to write the full figures (JSON)")
     p.set_defaults(fn=cmd_inspect)
+    p = sub.add_parser("topo", help="where models' geometry goes, to consider: GLB vertices, flats, loops that could go, dense curves")
+    p.add_argument("targets", nargs="*")
+    p.add_argument("--module", nargs="+", help="build these modules' parts (nothing written) and read them part by part")
+    p.add_argument("--no-loops", action="store_true", help="skip the loop analysis (slow on dense meshes)")
+    p.add_argument("--out", help="where to write the full figures (JSON)")
+    p.set_defaults(fn=cmd_topo)
     sub.add_parser("list").set_defaults(fn=cmd_list)
     p = sub.add_parser("record")
     p.add_argument("slug")
