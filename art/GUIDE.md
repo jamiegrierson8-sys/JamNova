@@ -22,7 +22,9 @@ Direction comes from the user. Their words are kept in the
   recesses and worked surfaces are tools for that. They are never aims, and they are not a sign
   of quality: a simple rectangular body can be the more sophisticated one. Geometry is added
   where it serves the design, and never to be distinctive or to show what I can model. (C60)
-- **The sci-fi pack is the strongest reference for how well a thing is designed and made:**
+  The same holds for character: restraint, coherent construction and intentional simplicity,
+  with one clear idea in place of stacked details. (C89)
+- **The sci-fi pack is the strongest external reference for how well a thing is designed and made (the lava desk and chair lead it, C90):**
   deliberate shells, considered transitions, substance, features that belong to the form. It
   outweighs the other references on that. It is not a shape vocabulary to apply, and we do not
   take its subject matter. (C55, read with C60)

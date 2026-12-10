@@ -11,9 +11,13 @@ third-party pack's licence allows. The reasoning behind the weights is in [GUIDE
    described in the C61 request file), and beside them the concept sheet for tiers 1 to 4
    sent with C62 (its licence is not known, so it is kept there too; described in the C62
    request file).
-2. **The painted cameras** (`camera-tier-NN-v10`, below): "our new artistic benchmark" (C63).
+2. **The lava desk and its chair** (`desk-tier-10-v3`, `chair-tier-10-v1`): the absolute
+   benchmark for how an individual asset is designed and judged, in every category and tier,
+   and the deciding reference where other guidance is ambiguous (C90). Take their judgement,
+   restraint, colour confidence and coherence; not their theme, glow or palette.
+3. **The painted cameras** (`camera-tier-NN-v10`, below): "our new artistic benchmark" (C63).
    The standard for geometry, painting, material and fidelity to a reference.
-3. **The sci-fi pack.** The strongest reference for how well a thing is designed and made
+4. **The sci-fi pack.** The strongest reference for how well a thing is designed and made
    (C55, read with C60), and the picture when the user has sent none. Study how its bodies
    are built; leave its subject matter and its muted palette. Good places to start:
    - terminal 014: one console surface holding a deck, a rolled lip, a leaning screen wall with
@@ -27,13 +31,13 @@ third-party pack's licence allows. The reasoning behind the weights is in [GUIDE
    It is a local file, `assets/reference/packs/scifi-props/Sci-Fi_Props.blend`. Open it in a
    scene of its own (`pipeline/blender/ref_view.py`), look at the mesh and its wireframe as
    well as the picture, and close it again without saving.
-4. **Our other approved assets** (below): what the user has accepted. Successful examples,
+5. **Our other approved assets** (below): what the user has accepted. Successful examples,
    not the ceiling.
-5. **The Pet Simulator picture** (`references/user/investigation-2026-12-07/`): how a top
+6. **The Pet Simulator picture** (`references/user/investigation-2026-12-07/`): how a top
    simulator signals value through colour, painted pattern, glow and thick trim.
-6. **KayKit and Quaternius packs**: designed bodies on a small budget, the gradient atlas,
+7. **KayKit and Quaternius packs**: designed bodies on a small budget, the gradient atlas,
    trim sheets with normal maps. Background and gameplay-prop level.
-7. **Three Roblox games and the first KayKit study**
+8. **Three Roblox games and the first KayKit study**
    ([ROBLOX_GAMES.md](archive/studies/ROBLOX_GAMES.md), [MODELS.md](archive/studies/MODELS.md)):
    for background and environment props only.
 

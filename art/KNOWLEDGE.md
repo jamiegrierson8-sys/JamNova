@@ -17,6 +17,15 @@ Nothing here is a number to hit or a treatment to apply everywhere.
 
 ## Any hero asset
 
+- **Preference, the benchmark.** The lava desk (`desk-tier-10-v3`) and its inferno throne
+  (`chair-tier-10-v1`) are the user's "absolute artistic benchmark": strong, exaggerated,
+  stylised geometry; excellent silhouettes and proportions; simple without looking basic or
+  unfinished; every piece of geometry purposeful; vibrant, confident colour; dark structure set
+  against bright colour; one coherent theme with no excess decoration; detail that serves the
+  design. One idea, executed exceptionally well. What transfers is that judgement, not the
+  volcano, the glow or the palette: a cheap wooden chair should show the same quality of
+  decision, at its own tier. Where other guidance is ambiguous, these two decide. (C90)
+
 - **Principle.** The primary forms carry the asset: their proportions, their hierarchy and the
   product they add up to. A few well-proportioned components beat many dull ones, and identity
   belongs in the shape, not in decoration attached to it. A well-proportioned simple body is a
@@ -29,7 +38,15 @@ Nothing here is a number to hit or a treatment to apply everywhere.
   and 7; C48, C50; C60)
 - **Principle.** Detail is welcome where it has a purpose and sits on a good form: an area that
   feels empty gets a seam, a recess or a working feature. Detail is not a substitute for shape.
-  (C39, C47; C52)
+  Know when an asset has enough, and stop. (C39, C47; C52; C89)
+- **Principle.** Personality, damage and humour come from one strong, coherent concept, told
+  by silhouette, proportion and identity, and not from many unrelated details. Every component
+  has a believable purpose; damage and improvised repairs make logical sense; one idea is said
+  once, not again by a second and third gimmick. Cheap furniture still looks like furniture
+  that works. Colourful and cartoonish does not mean heavily decorated. This is restraint by
+  judgement for each asset, never a count or a limit on detail. The first tier 1 candidates
+  overdid it: a desk on crates, a sawhorse and books with tape on its monitor; a chair with
+  missing legs, tape and an elaborate cushion. (C89, refining C81 and C87; read with C84)
 - **Principle.** Exaggerate what identifies the object and keep it recognisable. Too little
   exaggeration and distortion are both failures. (C38, C53, C54)
 - **Principle.** Thin, fragile parts read as weak. Thickness is judged part by part (structure,
