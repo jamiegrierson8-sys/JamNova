@@ -30,3 +30,11 @@ Weaknesses, as I see them:
 - Tier 2 is deliberately plain; whether it is too plain beside the approved tier 3 has not been
   looked at side by side.
 - None has been seen in Roblox, which is required before any is called finished.
+
+## The user's verdict on tier 1 (C89)
+
+Overdesigned. The desk carries books under it, several improvised supports and tape on the
+monitor all at once; the chair has more than one missing leg, taped parts and an elaborate
+cushion. Each says the same thing again. A revision keeps one coherent idea for each, makes
+every repair make sense, and stays recognisably a working desk and chair. The candidates are
+left as they are until a revision is asked for.
