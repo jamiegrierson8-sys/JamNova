@@ -11,13 +11,15 @@ not yet a standard: `art/research/next-style-direction.md`.
 
 ## Art
 
-The working art framework is four short documents. The first two are part of these instructions:
+The working art framework is four short documents. The guide is part of these instructions:
 
 @art/GUIDE.md
-@art/KNOWLEDGE.md
 
 - `art/GUIDE.md` — direction, how to work, how to judge, how knowledge is kept.
-- `art/KNOWLEDGE.md` — what we have learned, by context, with open questions.
+- `art/KNOWLEDGE.md` — what we have learned, by context, with open questions. **Read it in full
+  before any artistic work**: designing, modelling, painting, briefing a builder or judging an
+  asset (the lead, and every `asset-builder`). Purely technical work (publishing, installing,
+  verification, tooling, catalogues, backups) does not need it.
 - `art/REFERENCES.md` — what to look at and how much it weighs; the state of every asset; the
   licence of every third-party pack. Read it when starting an asset.
 - `art/TOOLKIT.md` — the modelling routes, modules, commands, checks and Roblox facts. Read the

@@ -14,9 +14,4092 @@
   "creator-house-kitchen-4": "86387488712690",
   "creator-house-baking-1": "128072842564110",
   "creator-house-cakes-1": "74962440620186",
-  "creator-house-rooms-3": "98316882821099"
+  "creator-house-rooms-3": "98316882821099",
+  "arch-study-c82": "117067058341086",
+  "arch-study-c82-b2": "127540655541649",
+  "garage-room-c83": "94312936623145",
+  "garage-room-c83-b2": "98271519297216",
+  "garage-room-c84": "130583794808442",
+  "desks-split-c85-a": "91303620426196",
+  "desks-split-c85-b": "101073458637286"
  },
  "assets": [
+  {
+   "slug": "desk-tier-01-v3-split",
+   "family": "desks",
+   "info": {
+    "tier": 1,
+    "name": "Desk tier 1 (furniture and items apart)",
+    "category": "desk",
+    "notes": "The approved desk-tier-01-v3, its equipment split into one module per item (C85). Geometry, UVs and paint are the approved export's, unchanged. DeskFixtures stays with the desk."
+   },
+   "size": [
+    6.2,
+    3.3623,
+    5.17
+   ],
+   "triangles": 1904,
+   "meshes": [
+    {
+     "name": "DESK01S_Lamp",
+     "triangles": 370,
+     "min": [
+      1.1749,
+      0.1814,
+      2.938
+     ],
+     "max": [
+      2.82,
+      1.26,
+      5.0472
+     ],
+     "centre": [
+      1.9974,
+      0.7207,
+      3.9926
+     ],
+     "role": "module",
+     "place": [
+      1.9974,
+      0.7207,
+      2.938
+     ],
+     "roblox": {
+      "mesh": "118089924967297",
+      "texture": "89810127799708"
+     }
+    },
+    {
+     "name": "DESK01S_PencilMug",
+     "triangles": 198,
+     "min": [
+      -2.68,
+      0.52,
+      2.938
+     ],
+     "max": [
+      -2.09,
+      0.96,
+      3.7352
+     ],
+     "centre": [
+      -2.385,
+      0.74,
+      3.3366
+     ],
+     "role": "module",
+     "place": [
+      -2.385,
+      0.74,
+      2.938
+     ],
+     "roblox": {
+      "mesh": "109183362842727",
+      "texture": "89810127799708"
+     }
+    },
+    {
+     "name": "DESK01S",
+     "triangles": 494,
+     "min": [
+      -3.1,
+      -1.45,
+      0.0
+     ],
+     "max": [
+      3.1,
+      1.45,
+      2.95
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      1.475
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "72734200297673",
+      "texture": "89810127799708"
+     }
+    },
+    {
+     "name": "DESK01S_DeskMat",
+     "triangles": 46,
+     "min": [
+      1.0195,
+      -1.4106,
+      2.95
+     ],
+     "max": [
+      2.7005,
+      0.0106,
+      2.98
+     ],
+     "centre": [
+      1.86,
+      -0.7,
+      2.965
+     ],
+     "role": "module",
+     "place": [
+      1.86,
+      -0.7,
+      2.95
+     ],
+     "roblox": {
+      "mesh": "111287012295154",
+      "texture": "87415663973930"
+     }
+    },
+    {
+     "name": "DESK01S_Keyboard",
+     "triangles": 208,
+     "min": [
+      -1.81,
+      -1.33,
+      2.95
+     ],
+     "max": [
+      0.81,
+      -0.31,
+      3.2914
+     ],
+     "centre": [
+      -0.5,
+      -0.82,
+      3.1207
+     ],
+     "role": "module",
+     "place": [
+      -0.5,
+      -0.82,
+      2.95
+     ],
+     "roblox": {
+      "mesh": "119759122425016",
+      "texture": "87415663973930"
+     }
+    },
+    {
+     "name": "DESK01S_Monitor",
+     "triangles": 280,
+     "min": [
+      -1.7785,
+      0.2486,
+      2.95
+     ],
+     "max": [
+      0.6175,
+      1.9123,
+      5.17
+     ],
+     "centre": [
+      -0.5805,
+      1.0805,
+      4.06
+     ],
+     "role": "module",
+     "place": [
+      -0.5805,
+      1.0805,
+      2.95
+     ],
+     "roblox": {
+      "mesh": "105904990677974",
+      "texture": "87415663973930"
+     }
+    },
+    {
+     "name": "DESK01S_Mouse",
+     "triangles": 308,
+     "min": [
+      0.4862,
+      -1.1672,
+      2.9606
+     ],
+     "max": [
+      2.0854,
+      1.2244,
+      3.31
+     ],
+     "centre": [
+      1.2858,
+      0.0286,
+      3.1353
+     ],
+     "role": "module",
+     "place": [
+      1.2858,
+      0.0286,
+      2.9606
+     ],
+     "roblox": {
+      "mesh": "113977287694772",
+      "texture": "87415663973930"
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "desk-tier-02-v3-split",
+   "family": "desks",
+   "info": {
+    "tier": 2,
+    "name": "Desk tier 2 (furniture and items apart)",
+    "category": "desk",
+    "notes": "The approved desk-tier-02-v3, its equipment split into one module per item (C85). Geometry, UVs and paint are the approved export's, unchanged. DeskFixtures stays with the desk."
+   },
+   "size": [
+    7.2,
+    3.12,
+    5.7477
+   ],
+   "triangles": 3071,
+   "meshes": [
+    {
+     "name": "DESK02S_Lamp",
+     "triangles": 282,
+     "min": [
+      -2.78,
+      0.03,
+      4.83
+     ],
+     "max": [
+      -1.62,
+      1.57,
+      5.7477
+     ],
+     "centre": [
+      -2.2,
+      0.8,
+      5.2889
+     ],
+     "role": "module",
+     "place": [
+      -2.2,
+      0.8,
+      4.83
+     ],
+     "roblox": {
+      "mesh": "102612497196159",
+      "texture": "95234534186063"
+     }
+    },
+    {
+     "name": "DESK02S",
+     "triangles": 1016,
+     "min": [
+      -3.6,
+      -1.55,
+      0.0
+     ],
+     "max": [
+      3.6,
+      1.55,
+      5.0
+     ],
+     "centre": [
+      0.0,
+      0.0,
+      2.5
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "122353599754095",
+      "texture": "95234534186063"
+     }
+    },
+    {
+     "name": "DESK02S_Books",
+     "triangles": 188,
+     "min": [
+      -3.04,
+      -0.7,
+      0.912
+     ],
+     "max": [
+      3.02,
+      1.33,
+      4.47
+     ],
+     "centre": [
+      -0.01,
+      0.315,
+      2.691
+     ],
+     "role": "module",
+     "place": [
+      -0.01,
+      0.315,
+      0.912
+     ],
+     "roblox": {
+      "mesh": "110072355233165",
+      "texture": "80750681896996"
+     }
+    },
+    {
+     "name": "DESK02S_Cactus",
+     "triangles": 302,
+     "min": [
+      2.53,
+      0.73,
+      3.542
+     ],
+     "max": [
+      3.065,
+      1.23,
+      4.62
+     ],
+     "centre": [
+      2.7975,
+      0.98,
+      4.081
+     ],
+     "role": "module",
+     "place": [
+      2.7975,
+      0.98,
+      3.542
+     ],
+     "roblox": {
+      "mesh": "133423070727637",
+      "texture": "80750681896996"
+     }
+    },
+    {
+     "name": "DESK02S_DeskMat",
+     "triangles": 46,
+     "min": [
+      1.8344,
+      -1.4026,
+      2.95
+     ],
+     "max": [
+      3.4456,
+      -0.0374,
+      2.98
+     ],
+     "centre": [
+      2.64,
+      -0.72,
+      2.965
+     ],
+     "role": "module",
+     "place": [
+      2.64,
+      -0.72,
+      2.95
+     ],
+     "roblox": {
+      "mesh": "73765584026077",
+      "texture": "80750681896996"
+     }
+    },
+    {
+     "name": "DESK02S_Keyboard",
+     "triangles": 114,
+     "min": [
+      -1.03,
+      -1.3,
+      2.95
+     ],
+     "max": [
+      1.75,
+      -0.3,
+      3.2386
+     ],
+     "centre": [
+      0.36,
+      -0.8,
+      3.0943
+     ],
+     "role": "module",
+     "place": [
+      0.36,
+      -0.8,
+      2.95
+     ],
+     "roblox": {
+      "mesh": "89430542246789",
+      "texture": "80750681896996"
+     }
+    },
+    {
+     "name": "DESK02S_Monitor",
+     "triangles": 272,
+     "min": [
+      -1.04,
+      0.7,
+      3.542
+     ],
+     "max": [
+      1.88,
+      1.4,
+      5.702
+     ],
+     "centre": [
+      0.42,
+      1.05,
+      4.622
+     ],
+     "role": "module",
+     "place": [
+      0.42,
+      1.05,
+      3.542
+     ],
+     "roblox": {
+      "mesh": "129044236971404",
+      "texture": "80750681896996"
+     }
+    },
+    {
+     "name": "DESK02S_Mouse",
+     "triangles": 149,
+     "min": [
+      2.3132,
+      -1.1969,
+      2.976
+     ],
+     "max": [
+      2.9009,
+      -0.2791,
+      3.311
+     ],
+     "centre": [
+      2.6071,
+      -0.738,
+      3.1435
+     ],
+     "role": "module",
+     "place": [
+      2.6071,
+      -0.738,
+      2.976
+     ],
+     "roblox": {
+      "mesh": "113662526564158",
+      "texture": "80750681896996"
+     }
+    },
+    {
+     "name": "DESK02S_Notebook",
+     "triangles": 80,
+     "min": [
+      -3.0928,
+      -1.0705,
+      2.942
+     ],
+     "max": [
+      -1.6272,
+      0.0705,
+      3.027
+     ],
+     "centre": [
+      -2.36,
+      -0.5,
+      2.9845
+     ],
+     "role": "module",
+     "place": [
+      -2.36,
+      -0.5,
+      2.942
+     ],
+     "roblox": {
+      "mesh": "71333143827030",
+      "texture": "80750681896996"
+     }
+    },
+    {
+     "name": "DESK02S_PencilCup",
+     "triangles": 166,
+     "min": [
+      -3.26,
+      -1.0052,
+      2.942
+     ],
+     "max": [
+      -1.2943,
+      1.0676,
+      3.7546
+     ],
+     "centre": [
+      -2.2771,
+      0.0312,
+      3.3483
+     ],
+     "role": "module",
+     "place": [
+      -2.2771,
+      0.0312,
+      2.942
+     ],
+     "roblox": {
+      "mesh": "74926176130897",
+      "texture": "80750681896996"
+     }
+    },
+    {
+     "name": "DESK02S_Phone",
+     "triangles": 386,
+     "min": [
+      1.88,
+      0.8298,
+      3.542
+     ],
+     "max": [
+      2.56,
+      1.2102,
+      4.4245
+     ],
+     "centre": [
+      2.22,
+      1.02,
+      3.9832
+     ],
+     "role": "module",
+     "place": [
+      2.22,
+      1.02,
+      3.542
+     ],
+     "roblox": {
+      "mesh": "71979652935489",
+      "texture": "80750681896996"
+     }
+    },
+    {
+     "name": "DESK02S_StorageBox",
+     "triangles": 70,
+     "min": [
+      -1.17,
+      0.72,
+      2.942
+     ],
+     "max": [
+      -0.07,
+      1.12,
+      3.19
+     ],
+     "centre": [
+      -0.62,
+      0.92,
+      3.066
+     ],
+     "role": "module",
+     "place": [
+      -0.62,
+      0.92,
+      2.942
+     ],
+     "roblox": {
+      "mesh": "108487899561869",
+      "texture": "80750681896996"
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "desk-tier-03-v3-split",
+   "family": "desks",
+   "info": {
+    "tier": 3,
+    "name": "Desk tier 3 (furniture and items apart)",
+    "category": "desk",
+    "notes": "The approved desk-tier-03-v3, its equipment split into one module per item (C85). Geometry, UVs and paint are the approved export's, unchanged. DeskFixtures stays with the desk."
+   },
+   "size": [
+    9.61,
+    3.504,
+    5.63
+   ],
+   "triangles": 3574,
+   "meshes": [
+    {
+     "name": "DESK03S_CanHolder",
+     "triangles": 321,
+     "min": [
+      4.12,
+      -0.91,
+      2.43
+     ],
+     "max": [
+      4.96,
+      -0.19,
+      3.25
+     ],
+     "centre": [
+      4.54,
+      -0.55,
+      2.84
+     ],
+     "role": "module",
+     "place": [
+      4.54,
+      -0.55,
+      2.43
+     ],
+     "roblox": {
+      "mesh": "128688245246780",
+      "texture": "128876037758305"
+     }
+    },
+    {
+     "name": "DESK03S",
+     "triangles": 1242,
+     "min": [
+      -4.56,
+      -1.75,
+      0.0
+     ],
+     "max": [
+      4.23,
+      1.75,
+      2.95
+     ],
+     "centre": [
+      -0.165,
+      0.0,
+      1.475
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "104459637415858",
+      "texture": "128876037758305"
+     }
+    },
+    {
+     "name": "DESK03S_Controller",
+     "triangles": 402,
+     "min": [
+      2.9725,
+      -0.4919,
+      2.94
+     ],
+     "max": [
+      4.2017,
+      0.5387,
+      3.23
+     ],
+     "centre": [
+      3.5871,
+      0.0234,
+      3.085
+     ],
+     "role": "module",
+     "place": [
+      3.5871,
+      0.0234,
+      2.94
+     ],
+     "roblox": {
+      "mesh": "104613517428009",
+      "texture": "112752870395548"
+     }
+    },
+    {
+     "name": "DESK03S_DeskMat",
+     "triangles": 93,
+     "min": [
+      -3.03,
+      -1.54,
+      2.92
+     ],
+     "max": [
+      3.03,
+      0.3,
+      2.98
+     ],
+     "centre": [
+      0.0,
+      -0.62,
+      2.95
+     ],
+     "role": "module",
+     "place": [
+      0.0,
+      -0.62,
+      2.92
+     ],
+     "roblox": {
+      "mesh": "78055638036842",
+      "texture": "112752870395548"
+     }
+    },
+    {
+     "name": "DESK03S_Headset",
+     "triangles": 604,
+     "min": [
+      -4.65,
+      -0.905,
+      1.7
+     ],
+     "max": [
+      -4.01,
+      0.205,
+      2.77
+     ],
+     "centre": [
+      -4.33,
+      -0.35,
+      2.235
+     ],
+     "role": "module",
+     "place": [
+      -4.33,
+      -0.35,
+      1.7
+     ],
+     "roblox": {
+      "mesh": "137857785859646",
+      "texture": "112752870395548"
+     }
+    },
+    {
+     "name": "DESK03S_Keyboard",
+     "triangles": 192,
+     "min": [
+      -2.11,
+      -1.16,
+      2.97
+     ],
+     "max": [
+      1.01,
+      -0.04,
+      3.3074
+     ],
+     "centre": [
+      -0.55,
+      -0.6,
+      3.1387
+     ],
+     "role": "module",
+     "place": [
+      -0.55,
+      -0.6,
+      2.97
+     ],
+     "roblox": {
+      "mesh": "84293000834165",
+      "texture": "112752870395548"
+     }
+    },
+    {
+     "name": "DESK03S_Monitor",
+     "triangles": 269,
+     "min": [
+      -1.72,
+      0.42,
+      2.938
+     ],
+     "max": [
+      1.72,
+      1.34,
+      5.63
+     ],
+     "centre": [
+      0.0,
+      0.88,
+      4.284
+     ],
+     "role": "module",
+     "place": [
+      0.0,
+      0.88,
+      2.938
+     ],
+     "roblox": {
+      "mesh": "91240202267073",
+      "texture": "112752870395548"
+     }
+    },
+    {
+     "name": "DESK03S_Mouse",
+     "triangles": 167,
+     "min": [
+      1.763,
+      -1.0769,
+      2.97
+     ],
+     "max": [
+      2.3568,
+      -0.1591,
+      3.305
+     ],
+     "centre": [
+      2.0599,
+      -0.618,
+      3.1375
+     ],
+     "role": "module",
+     "place": [
+      2.0599,
+      -0.618,
+      2.97
+     ],
+     "roblox": {
+      "mesh": "91026660075194",
+      "texture": "112752870395548"
+     }
+    },
+    {
+     "name": "DESK03S_SpeakerLeft",
+     "triangles": 100,
+     "min": [
+      -3.88,
+      0.8797,
+      2.94
+     ],
+     "max": [
+      -2.9722,
+      1.7267,
+      4.14
+     ],
+     "centre": [
+      -3.4261,
+      1.3032,
+      3.54
+     ],
+     "role": "module",
+     "place": [
+      -3.4261,
+      1.3032,
+      2.94
+     ],
+     "roblox": {
+      "mesh": "97123878867689",
+      "texture": "112752870395548"
+     }
+    },
+    {
+     "name": "DESK03S_SpeakerRight",
+     "triangles": 98,
+     "min": [
+      2.9722,
+      0.8797,
+      2.94
+     ],
+     "max": [
+      3.88,
+      1.7267,
+      4.14
+     ],
+     "centre": [
+      3.4261,
+      1.3032,
+      3.54
+     ],
+     "role": "module",
+     "place": [
+      3.4261,
+      1.3032,
+      2.94
+     ],
+     "roblox": {
+      "mesh": "87437400802498",
+      "texture": "112752870395548"
+     }
+    },
+    {
+     "name": "DESK03S_MonitorNeonGlowA",
+     "triangles": 36,
+     "min": [
+      -1.3,
+      0.935,
+      3.55
+     ],
+     "max": [
+      1.3,
+      1.152,
+      5.2
+     ],
+     "centre": [
+      0.0,
+      1.0435,
+      4.375
+     ],
+     "role": "neon",
+     "of": "Monitor",
+     "colour": [
+      255,
+      40,
+      40
+     ],
+     "roblox": {
+      "mesh": "78444351951525",
+      "texture": ""
+     }
+    },
+    {
+     "name": "DESK03S_DeskNeonGlowA",
+     "triangles": 50,
+     "min": [
+      -3.684,
+      -1.754,
+      0.6051
+     ],
+     "max": [
+      3.684,
+      0.6709,
+      2.8525
+     ],
+     "centre": [
+      0.0,
+      -0.5415,
+      1.7288
+     ],
+     "role": "neon",
+     "colour": [
+      255,
+      40,
+      40
+     ],
+     "of": "Main",
+     "roblox": {
+      "mesh": "72110998703550",
+      "texture": ""
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "desk-tier-04-v3-split",
+   "family": "desks",
+   "info": {
+    "tier": 4,
+    "name": "Desk tier 4 (furniture and items apart)",
+    "category": "desk",
+    "notes": "The approved desk-tier-04-v3, its equipment split into one module per item (C85). Geometry, UVs and paint are the approved export's, unchanged. DeskFixtures stays with the desk."
+   },
+   "size": [
+    9.52,
+    4.06,
+    6.72
+   ],
+   "triangles": 4548,
+   "meshes": [
+    {
+     "name": "DESK04S",
+     "triangles": 1875,
+     "min": [
+      -4.58,
+      -2.03,
+      0.0
+     ],
+     "max": [
+      4.915,
+      2.03,
+      3.55
+     ],
+     "centre": [
+      0.1675,
+      0.0,
+      1.775
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "101101573133287",
+      "texture": "98623838659742"
+     }
+    },
+    {
+     "name": "DESK04S_Amp",
+     "triangles": 110,
+     "min": [
+      -2.25,
+      0.735,
+      2.94
+     ],
+     "max": [
+      -1.25,
+      1.42,
+      3.23
+     ],
+     "centre": [
+      -1.75,
+      1.0775,
+      3.085
+     ],
+     "role": "module",
+     "place": [
+      -1.75,
+      1.0775,
+      2.94
+     ],
+     "roblox": {
+      "mesh": "72389276109887",
+      "texture": "102092787541736"
+     }
+    },
+    {
+     "name": "DESK04S_ControlPad",
+     "triangles": 80,
+     "min": [
+      -3.783,
+      -1.323,
+      2.94
+     ],
+     "max": [
+      -3.057,
+      -0.597,
+      3.078
+     ],
+     "centre": [
+      -3.42,
+      -0.96,
+      3.009
+     ],
+     "role": "module",
+     "place": [
+      -3.42,
+      -0.96,
+      2.94
+     ],
+     "roblox": {
+      "mesh": "110251715457753",
+      "texture": "102092787541736"
+     }
+    },
+    {
+     "name": "DESK04S_DeskMat",
+     "triangles": 46,
+     "min": [
+      -2.43,
+      -1.855,
+      2.946
+     ],
+     "max": [
+      3.27,
+      -0.105,
+      2.98
+     ],
+     "centre": [
+      0.42,
+      -0.98,
+      2.963
+     ],
+     "role": "module",
+     "place": [
+      0.42,
+      -0.98,
+      2.946
+     ],
+     "roblox": {
+      "mesh": "97401349900950",
+      "texture": "102092787541736"
+     }
+    },
+    {
+     "name": "DESK04S_Headset",
+     "triangles": 360,
+     "min": [
+      4.54,
+      -1.035,
+      1.765
+     ],
+     "max": [
+      4.94,
+      -0.065,
+      2.495
+     ],
+     "centre": [
+      4.74,
+      -0.55,
+      2.13
+     ],
+     "role": "module",
+     "place": [
+      4.74,
+      -0.55,
+      1.765
+     ],
+     "roblox": {
+      "mesh": "74522975625031",
+      "texture": "102092787541736"
+     }
+    },
+    {
+     "name": "DESK04S_Keyboard",
+     "triangles": 112,
+     "min": [
+      -1.72,
+      -1.52,
+      2.97
+     ],
+     "max": [
+      1.12,
+      -0.44,
+      3.3078
+     ],
+     "centre": [
+      -0.3,
+      -0.98,
+      3.1389
+     ],
+     "role": "module",
+     "place": [
+      -0.3,
+      -0.98,
+      2.97
+     ],
+     "roblox": {
+      "mesh": "100569290324715",
+      "texture": "102092787541736"
+     }
+    },
+    {
+     "name": "DESK04S_Monitors",
+     "triangles": 710,
+     "min": [
+      -2.6,
+      0.7685,
+      2.59
+     ],
+     "max": [
+      3.19,
+      2.02,
+      6.72
+     ],
+     "centre": [
+      0.295,
+      1.3942,
+      4.655
+     ],
+     "role": "module",
+     "place": [
+      0.295,
+      1.3942,
+      2.59
+     ],
+     "roblox": {
+      "mesh": "102698606731567",
+      "texture": "102092787541736"
+     }
+    },
+    {
+     "name": "DESK04S_Mouse",
+     "triangles": 169,
+     "min": [
+      1.913,
+      -1.4069,
+      2.974
+     ],
+     "max": [
+      2.5069,
+      -0.4891,
+      3.309
+     ],
+     "centre": [
+      2.21,
+      -0.948,
+      3.1415
+     ],
+     "role": "module",
+     "place": [
+      2.21,
+      -0.948,
+      2.974
+     ],
+     "roblox": {
+      "mesh": "87732864501543",
+      "texture": "102092787541736"
+     }
+    },
+    {
+     "name": "DESK04S_SpeakerLeft",
+     "triangles": 549,
+     "min": [
+      -3.8648,
+      0.174,
+      0.6996
+     ],
+     "max": [
+      -2.304,
+      1.6541,
+      4.58
+     ],
+     "centre": [
+      -3.0844,
+      0.914,
+      2.6398
+     ],
+     "role": "module",
+     "place": [
+      -3.0844,
+      0.914,
+      0.6996
+     ],
+     "roblox": {
+      "mesh": "108492382796790",
+      "texture": "102092787541736"
+     }
+    },
+    {
+     "name": "DESK04S_SpeakerRight",
+     "triangles": 367,
+     "min": [
+      3.1922,
+      0.9578,
+      3.54
+     ],
+     "max": [
+      3.9284,
+      1.6487,
+      4.58
+     ],
+     "centre": [
+      3.5603,
+      1.3033,
+      4.06
+     ],
+     "role": "module",
+     "place": [
+      3.5603,
+      1.3033,
+      3.54
+     ],
+     "roblox": {
+      "mesh": "92088952897850",
+      "texture": "102092787541736"
+     }
+    },
+    {
+     "name": "DESK04S_Subwoofer",
+     "triangles": 152,
+     "min": [
+      -3.17,
+      0.148,
+      0.53
+     ],
+     "max": [
+      -1.93,
+      1.02,
+      1.55
+     ],
+     "centre": [
+      -2.55,
+      0.584,
+      1.04
+     ],
+     "role": "module",
+     "place": [
+      -2.55,
+      0.584,
+      0.53
+     ],
+     "roblox": {
+      "mesh": "79342684829864",
+      "texture": "102092787541736"
+     }
+    },
+    {
+     "name": "DESK04S_DeskNeonGlowA",
+     "triangles": 18,
+     "min": [
+      -4.08,
+      -1.85,
+      2.535
+     ],
+     "max": [
+      4.08,
+      0.735,
+      3.38
+     ],
+     "centre": [
+      0.0,
+      -0.5575,
+      2.9575
+     ],
+     "role": "neon",
+     "colour": [
+      150,
+      84,
+      255
+     ],
+     "of": "Main",
+     "roblox": {
+      "mesh": "98020322401306",
+      "texture": ""
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "desk-tier-05-v3-split",
+   "family": "desks",
+   "info": {
+    "tier": 5,
+    "name": "Desk tier 5 (furniture and items apart)",
+    "category": "desk",
+    "notes": "The approved desk-tier-05-v3, its equipment split into one module per item (C85). Geometry, UVs and paint are the approved export's, unchanged. DeskFixtures stays with the desk."
+   },
+   "size": [
+    10.93,
+    4.1,
+    8.075
+   ],
+   "triangles": 5738,
+   "meshes": [
+    {
+     "name": "DESK05S",
+     "triangles": 1207,
+     "min": [
+      -5.3,
+      -2.0,
+      0.0
+     ],
+     "max": [
+      5.3,
+      2.1,
+      6.32
+     ],
+     "centre": [
+      0.0,
+      0.05,
+      3.16
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "82209623771394",
+      "texture": "110101825540835"
+     }
+    },
+    {
+     "name": "DESK05S_DeskMat",
+     "triangles": 46,
+     "min": [
+      -2.9,
+      -1.55,
+      2.942
+     ],
+     "max": [
+      3.4,
+      0.07,
+      2.98
+     ],
+     "centre": [
+      0.25,
+      -0.74,
+      2.961
+     ],
+     "role": "module",
+     "place": [
+      0.25,
+      -0.74,
+      2.942
+     ],
+     "roblox": {
+      "mesh": "77914239088718",
+      "texture": "115090948570039"
+     }
+    },
+    {
+     "name": "DESK05S_Headset",
+     "triangles": 290,
+     "min": [
+      4.86,
+      -1.07,
+      1.66
+     ],
+     "max": [
+      5.63,
+      -0.03,
+      2.55
+     ],
+     "centre": [
+      5.245,
+      -0.55,
+      2.105
+     ],
+     "role": "module",
+     "place": [
+      5.245,
+      -0.55,
+      1.66
+     ],
+     "roblox": {
+      "mesh": "126203282122006",
+      "texture": "115090948570039"
+     }
+    },
+    {
+     "name": "DESK05S_KeyLight",
+     "triangles": 262,
+     "min": [
+      -4.3924,
+      0.5017,
+      6.0289
+     ],
+     "max": [
+      4.3924,
+      2.0442,
+      6.9144
+     ],
+     "centre": [
+      0.0,
+      1.273,
+      6.4717
+     ],
+     "role": "module",
+     "place": [
+      0.0,
+      1.273,
+      6.0289
+     ],
+     "roblox": {
+      "mesh": "118660385435855",
+      "texture": "115090948570039"
+     }
+    },
+    {
+     "name": "DESK05S_Keyboard",
+     "triangles": 112,
+     "min": [
+      -2.1,
+      -1.44,
+      2.972
+     ],
+     "max": [
+      1.2,
+      -0.28,
+      3.3097
+     ],
+     "centre": [
+      -0.45,
+      -0.86,
+      3.1408
+     ],
+     "role": "module",
+     "place": [
+      -0.45,
+      -0.86,
+      2.972
+     ],
+     "roblox": {
+      "mesh": "85556654408250",
+      "texture": "115090948570039"
+     }
+    },
+    {
+     "name": "DESK05S_LightRig",
+     "triangles": 1460,
+     "min": [
+      -5.2,
+      1.0351,
+      2.45
+     ],
+     "max": [
+      5.2,
+      2.06,
+      8.075
+     ],
+     "centre": [
+      0.0,
+      1.5475,
+      5.2625
+     ],
+     "role": "module",
+     "place": [
+      0.0,
+      1.5475,
+      2.45
+     ],
+     "roblox": {
+      "mesh": "80559259587677",
+      "texture": "115090948570039"
+     }
+    },
+    {
+     "name": "DESK05S_MicArm",
+     "triangles": 564,
+     "min": [
+      -4.86,
+      -1.1458,
+      2.94
+     ],
+     "max": [
+      -2.2439,
+      0.71,
+      5.395
+     ],
+     "centre": [
+      -3.552,
+      -0.2179,
+      4.1675
+     ],
+     "role": "module",
+     "place": [
+      -3.552,
+      -0.2179,
+      2.94
+     ],
+     "roblox": {
+      "mesh": "125394702065933",
+      "texture": "115090948570039"
+     }
+    },
+    {
+     "name": "DESK05S_Mixer",
+     "triangles": 302,
+     "min": [
+      -4.5938,
+      -1.6418,
+      2.94
+     ],
+     "max": [
+      -2.9062,
+      -0.3182,
+      3.3554
+     ],
+     "centre": [
+      -3.75,
+      -0.98,
+      3.1477
+     ],
+     "role": "module",
+     "place": [
+      -3.75,
+      -0.98,
+      2.94
+     ],
+     "roblox": {
+      "mesh": "102630373899279",
+      "texture": "115090948570039"
+     }
+    },
+    {
+     "name": "DESK05S_Monitor",
+     "triangles": 558,
+     "min": [
+      -2.38,
+      0.393,
+      2.94
+     ],
+     "max": [
+      4.26,
+      1.58,
+      6.26
+     ],
+     "centre": [
+      0.94,
+      0.9865,
+      4.6
+     ],
+     "role": "module",
+     "place": [
+      0.94,
+      0.9865,
+      2.94
+     ],
+     "roblox": {
+      "mesh": "138465543680944",
+      "texture": "115090948570039"
+     }
+    },
+    {
+     "name": "DESK05S_Mouse",
+     "triangles": 171,
+     "min": [
+      1.763,
+      -1.2969,
+      2.972
+     ],
+     "max": [
+      2.3568,
+      -0.3791,
+      3.307
+     ],
+     "centre": [
+      2.0599,
+      -0.838,
+      3.1395
+     ],
+     "role": "module",
+     "place": [
+      2.0599,
+      -0.838,
+      2.972
+     ],
+     "roblox": {
+      "mesh": "97783065507485",
+      "texture": "115090948570039"
+     }
+    },
+    {
+     "name": "DESK05S_Mug",
+     "triangles": 145,
+     "min": [
+      4.44,
+      -1.09,
+      1.78
+     ],
+     "max": [
+      5.51,
+      -0.01,
+      3.7958
+     ],
+     "centre": [
+      4.975,
+      -0.55,
+      2.7879
+     ],
+     "role": "module",
+     "place": [
+      4.975,
+      -0.55,
+      1.78
+     ],
+     "roblox": {
+      "mesh": "77483066051034",
+      "texture": "115090948570039"
+     }
+    },
+    {
+     "name": "DESK05S_StreamDeck",
+     "triangles": 48,
+     "min": [
+      2.9314,
+      -1.6703,
+      2.94
+     ],
+     "max": [
+      4.3086,
+      -0.5697,
+      3.3729
+     ],
+     "centre": [
+      3.62,
+      -1.12,
+      3.1564
+     ],
+     "role": "module",
+     "place": [
+      3.62,
+      -1.12,
+      2.94
+     ],
+     "roblox": {
+      "mesh": "102270205543425",
+      "texture": "115090948570039"
+     }
+    },
+    {
+     "name": "DESK05S_Webcam",
+     "triangles": 162,
+     "min": [
+      -0.46,
+      0.9,
+      6.24
+     ],
+     "max": [
+      0.1,
+      1.17,
+      6.46
+     ],
+     "centre": [
+      -0.18,
+      1.035,
+      6.35
+     ],
+     "role": "module",
+     "place": [
+      -0.18,
+      1.035,
+      6.24
+     ],
+     "roblox": {
+      "mesh": "127079265257183",
+      "texture": "115090948570039"
+     }
+    },
+    {
+     "name": "DESK05S_LightRigNeonGlowA",
+     "triangles": 155,
+     "min": [
+      -0.875,
+      1.0788,
+      6.3794
+     ],
+     "max": [
+      1.7831,
+      1.6,
+      7.9
+     ],
+     "centre": [
+      0.454,
+      1.3394,
+      7.1397
+     ],
+     "role": "neon",
+     "of": "LightRig",
+     "colour": [
+      255,
+      60,
+      170
+     ],
+     "roblox": {
+      "mesh": "87576701679228",
+      "texture": ""
+     }
+    },
+    {
+     "name": "DESK05S_DeskNeonGlowA",
+     "triangles": 88,
+     "min": [
+      -4.7,
+      -1.56,
+      2.55
+     ],
+     "max": [
+      4.7,
+      1.8,
+      5.8174
+     ],
+     "centre": [
+      0.0,
+      0.12,
+      4.1837
+     ],
+     "role": "neon",
+     "colour": [
+      255,
+      60,
+      170
+     ],
+     "of": "Main",
+     "roblox": {
+      "mesh": "81047156713538",
+      "texture": ""
+     }
+    },
+    {
+     "name": "DESK05S_LightRigNeonGlowB",
+     "triangles": 62,
+     "min": [
+      -4.995,
+      1.0787,
+      3.45
+     ],
+     "max": [
+      4.995,
+      1.61,
+      6.6729
+     ],
+     "centre": [
+      0.0,
+      1.3443,
+      5.0615
+     ],
+     "role": "neon",
+     "of": "LightRig",
+     "colour": [
+      50,
+      235,
+      220
+     ],
+     "roblox": {
+      "mesh": "76323516007919",
+      "texture": ""
+     }
+    },
+    {
+     "name": "DESK05S_DeskNeonGlowB",
+     "triangles": 106,
+     "min": [
+      -4.65,
+      1.325,
+      1.8
+     ],
+     "max": [
+      4.65,
+      1.8,
+      6.1244
+     ],
+     "centre": [
+      0.0,
+      1.5625,
+      3.9622
+     ],
+     "role": "neon",
+     "colour": [
+      50,
+      235,
+      220
+     ],
+     "of": "Main",
+     "roblox": {
+      "mesh": "128364704250304",
+      "texture": ""
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "desk-tier-06-v3-split",
+   "family": "desks",
+   "info": {
+    "tier": 6,
+    "name": "Desk tier 6 (furniture and items apart)",
+    "category": "desk",
+    "notes": "The approved desk-tier-06-v3, its equipment split into one module per item (C85). Geometry, UVs and paint are the approved export's, unchanged. DeskFixtures stays with the desk."
+   },
+   "size": [
+    11.52,
+    5.2179,
+    6.972
+   ],
+   "triangles": 8537,
+   "meshes": [
+    {
+     "name": "DESK06S",
+     "triangles": 2868,
+     "min": [
+      -5.76,
+      -2.92,
+      -0.0
+     ],
+     "max": [
+      5.76,
+      2.1,
+      4.06
+     ],
+     "centre": [
+      0.0,
+      -0.41,
+      2.03
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "106625849728500",
+      "texture": "113428022332637"
+     }
+    },
+    {
+     "name": "DESK06S_Coffee",
+     "triangles": 218,
+     "min": [
+      -2.21,
+      -0.1361,
+      2.942
+     ],
+     "max": [
+      -1.65,
+      0.3761,
+      3.31
+     ],
+     "centre": [
+      -1.93,
+      0.12,
+      3.126
+     ],
+     "role": "module",
+     "place": [
+      -1.93,
+      0.12,
+      2.942
+     ],
+     "roblox": {
+      "mesh": "93919285131421",
+      "texture": "79642968696046"
+     }
+    },
+    {
+     "name": "DESK06S_DJController",
+     "triangles": 208,
+     "min": [
+      2.8895,
+      -1.7722,
+      2.942
+     ],
+     "max": [
+      4.9505,
+      -0.1878,
+      3.2193
+     ],
+     "centre": [
+      3.92,
+      -0.98,
+      3.0807
+     ],
+     "role": "module",
+     "place": [
+      3.92,
+      -0.98,
+      2.942
+     ],
+     "roblox": {
+      "mesh": "124602264799999",
+      "texture": "79642968696046"
+     }
+    },
+    {
+     "name": "DESK06S_DeskMat",
+     "triangles": 46,
+     "min": [
+      -2.45,
+      -1.96,
+      2.944
+     ],
+     "max": [
+      2.85,
+      -0.24,
+      2.98
+     ],
+     "centre": [
+      0.2,
+      -1.1,
+      2.962
+     ],
+     "role": "module",
+     "place": [
+      0.2,
+      -1.1,
+      2.944
+     ],
+     "roblox": {
+      "mesh": "98303917328152",
+      "texture": "79642968696046"
+     }
+    },
+    {
+     "name": "DESK06S_Headphones",
+     "triangles": 399,
+     "min": [
+      -2.71,
+      0.9665,
+      2.942
+     ],
+     "max": [
+      -1.79,
+      1.4735,
+      3.697
+     ],
+     "centre": [
+      -2.25,
+      1.22,
+      3.3195
+     ],
+     "role": "module",
+     "place": [
+      -2.25,
+      1.22,
+      2.942
+     ],
+     "roblox": {
+      "mesh": "98326135295825",
+      "texture": "79642968696046"
+     }
+    },
+    {
+     "name": "DESK06S_Keyboard",
+     "triangles": 114,
+     "min": [
+      -1.875,
+      -1.66,
+      2.974
+     ],
+     "max": [
+      1.175,
+      -0.58,
+      3.2733
+     ],
+     "centre": [
+      -0.35,
+      -1.12,
+      3.1237
+     ],
+     "role": "module",
+     "place": [
+      -0.35,
+      -1.12,
+      2.974
+     ],
+     "roblox": {
+      "mesh": "111295339020345",
+      "texture": "79642968696046"
+     }
+    },
+    {
+     "name": "DESK06S_Microphone",
+     "triangles": 374,
+     "min": [
+      -5.19,
+      -0.1649,
+      2.942
+     ],
+     "max": [
+      -4.6587,
+      0.44,
+      4.2888
+     ],
+     "centre": [
+      -4.9244,
+      0.1376,
+      3.6154
+     ],
+     "role": "module",
+     "place": [
+      -4.9244,
+      0.1376,
+      2.942
+     ],
+     "roblox": {
+      "mesh": "139086882606473",
+      "texture": "79642968696046"
+     }
+    },
+    {
+     "name": "DESK06S_MidiKeyboard",
+     "triangles": 1182,
+     "min": [
+      -2.5,
+      -2.84,
+      2.32
+     ],
+     "max": [
+      4.7922,
+      -0.4587,
+      3.2694
+     ],
+     "centre": [
+      1.1461,
+      -1.6493,
+      2.7947
+     ],
+     "role": "module",
+     "place": [
+      1.1461,
+      -1.6493,
+      2.32
+     ],
+     "roblox": {
+      "mesh": "139092228128808",
+      "texture": "79642968696046"
+     }
+    },
+    {
+     "name": "DESK06S_Monitors",
+     "triangles": 846,
+     "min": [
+      -4.5252,
+      0.8575,
+      4.012
+     ],
+     "max": [
+      5.2433,
+      1.89,
+      6.972
+     ],
+     "centre": [
+      0.359,
+      1.3738,
+      5.492
+     ],
+     "role": "module",
+     "place": [
+      0.359,
+      1.3738,
+      4.012
+     ],
+     "roblox": {
+      "mesh": "102099531722732",
+      "texture": "79642968696046"
+     }
+    },
+    {
+     "name": "DESK06S_Mouse",
+     "triangles": 146,
+     "min": [
+      1.8632,
+      -1.6169,
+      2.974
+     ],
+     "max": [
+      2.4509,
+      -0.6991,
+      3.309
+     ],
+     "centre": [
+      2.157,
+      -1.158,
+      3.1415
+     ],
+     "role": "module",
+     "place": [
+      2.157,
+      -1.158,
+      2.974
+     ],
+     "roblox": {
+      "mesh": "121301390962588",
+      "texture": "79642968696046"
+     }
+    },
+    {
+     "name": "DESK06S_Plant",
+     "triangles": 292,
+     "min": [
+      -3.6502,
+      1.05,
+      4.01
+     ],
+     "max": [
+      -2.9957,
+      1.67,
+      5.6491
+     ],
+     "centre": [
+      -3.3229,
+      1.36,
+      4.8295
+     ],
+     "role": "module",
+     "place": [
+      -3.3229,
+      1.36,
+      4.01
+     ],
+     "roblox": {
+      "mesh": "74808675251966",
+      "texture": "79642968696046"
+     }
+    },
+    {
+     "name": "DESK06S_SpeakerLeft",
+     "triangles": 720,
+     "min": [
+      -5.541,
+      1.1584,
+      4.01
+     ],
+     "max": [
+      -4.4161,
+      2.2979,
+      5.53
+     ],
+     "centre": [
+      -4.9786,
+      1.7281,
+      4.77
+     ],
+     "role": "module",
+     "place": [
+      -4.9786,
+      1.7281,
+      4.01
+     ],
+     "roblox": {
+      "mesh": "109795620465774",
+      "texture": "79642968696046"
+     }
+    },
+    {
+     "name": "DESK06S_SpeakerRight",
+     "triangles": 721,
+     "min": [
+      4.4161,
+      1.1584,
+      4.01
+     ],
+     "max": [
+      5.541,
+      2.2979,
+      5.53
+     ],
+     "centre": [
+      4.9786,
+      1.7281,
+      4.77
+     ],
+     "role": "module",
+     "place": [
+      4.9786,
+      1.7281,
+      4.01
+     ],
+     "roblox": {
+      "mesh": "96557491546674",
+      "texture": "79642968696046"
+     }
+    },
+    {
+     "name": "DESK06S_Tablet",
+     "triangles": 119,
+     "min": [
+      -4.674,
+      -1.8442,
+      2.942
+     ],
+     "max": [
+      -2.426,
+      -0.1558,
+      3.1607
+     ],
+     "centre": [
+      -3.55,
+      -1.0,
+      3.0514
+     ],
+     "role": "module",
+     "place": [
+      -3.55,
+      -1.0,
+      2.942
+     ],
+     "roblox": {
+      "mesh": "90026624969770",
+      "texture": "79642968696046"
+     }
+    },
+    {
+     "name": "DESK06S_Webcam",
+     "triangles": 260,
+     "min": [
+      4.62,
+      -0.03,
+      2.9282
+     ],
+     "max": [
+      5.22,
+      0.624,
+      3.962
+     ],
+     "centre": [
+      4.92,
+      0.297,
+      3.4451
+     ],
+     "role": "module",
+     "place": [
+      4.92,
+      0.297,
+      2.9282
+     ],
+     "roblox": {
+      "mesh": "132376938629720",
+      "texture": "79642968696046"
+     }
+    },
+    {
+     "name": "DESK06S_DeskNeonGlowA",
+     "triangles": 24,
+     "min": [
+      -5.51,
+      1.725,
+      2.944
+     ],
+     "max": [
+      5.51,
+      1.805,
+      3.885
+     ],
+     "centre": [
+      0.0,
+      1.765,
+      3.4145
+     ],
+     "role": "neon",
+     "colour": [
+      255,
+      150,
+      50
+     ],
+     "of": "Main",
+     "roblox": {
+      "mesh": "121143460102158",
+      "texture": ""
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "desk-tier-07-v3-split",
+   "family": "desks",
+   "info": {
+    "tier": 7,
+    "name": "Desk tier 7 (furniture and items apart)",
+    "category": "desk",
+    "notes": "The approved desk-tier-07-v3, its equipment split into one module per item (C85). Geometry, UVs and paint are the approved export's, unchanged. DeskFixtures stays with the desk."
+   },
+   "size": [
+    12.036,
+    6.678,
+    7.044
+   ],
+   "triangles": 6259,
+   "meshes": [
+    {
+     "name": "DESK07S",
+     "triangles": 2916,
+     "min": [
+      -6.0,
+      -4.6,
+      0.0
+     ],
+     "max": [
+      6.0024,
+      2.06,
+      6.65
+     ],
+     "centre": [
+      0.0012,
+      -1.27,
+      3.325
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "126363987443926",
+      "texture": "104344132340779"
+     }
+    },
+    {
+     "name": "DESK07S_Controller",
+     "triangles": 243,
+     "min": [
+      3.6528,
+      -4.4139,
+      2.94
+     ],
+     "max": [
+      4.8217,
+      -3.1417,
+      3.6064
+     ],
+     "centre": [
+      4.2372,
+      -3.7778,
+      3.2732
+     ],
+     "role": "module",
+     "place": [
+      4.2372,
+      -3.7778,
+      2.94
+     ],
+     "roblox": {
+      "mesh": "135961105474977",
+      "texture": "115069902295816"
+     }
+    },
+    {
+     "name": "DESK07S_DeskMat",
+     "triangles": 92,
+     "min": [
+      -3.225,
+      -1.085,
+      2.938
+     ],
+     "max": [
+      2.425,
+      0.725,
+      2.98
+     ],
+     "centre": [
+      -0.4,
+      -0.18,
+      2.959
+     ],
+     "role": "module",
+     "place": [
+      -0.4,
+      -0.18,
+      2.938
+     ],
+     "roblox": {
+      "mesh": "116140429392070",
+      "texture": "115069902295816"
+     }
+    },
+    {
+     "name": "DESK07S_Drink",
+     "triangles": 136,
+     "min": [
+      2.73,
+      -0.8971,
+      2.94
+     ],
+     "max": [
+      3.37,
+      -0.3429,
+      3.735
+     ],
+     "centre": [
+      3.05,
+      -0.62,
+      3.3375
+     ],
+     "role": "module",
+     "place": [
+      3.05,
+      -0.62,
+      2.94
+     ],
+     "roblox": {
+      "mesh": "90648879446543",
+      "texture": "115069902295816"
+     }
+    },
+    {
+     "name": "DESK07S_HeadsetStand",
+     "triangles": 531,
+     "min": [
+      4.78,
+      -3.815,
+      2.94
+     ],
+     "max": [
+      5.62,
+      -2.285,
+      5.31
+     ],
+     "centre": [
+      5.2,
+      -3.05,
+      4.125
+     ],
+     "role": "module",
+     "place": [
+      5.2,
+      -3.05,
+      2.94
+     ],
+     "roblox": {
+      "mesh": "85933008803894",
+      "texture": "115069902295816"
+     }
+    },
+    {
+     "name": "DESK07S_Keyboard",
+     "triangles": 296,
+     "min": [
+      -2.9,
+      -1.02,
+      2.97
+     ],
+     "max": [
+      1.1,
+      0.5,
+      3.318
+     ],
+     "centre": [
+      -0.9,
+      -0.26,
+      3.144
+     ],
+     "role": "module",
+     "place": [
+      -0.9,
+      -0.26,
+      2.97
+     ],
+     "roblox": {
+      "mesh": "125716577986275",
+      "texture": "115069902295816"
+     }
+    },
+    {
+     "name": "DESK07S_LightBar",
+     "triangles": 30,
+     "min": [
+      -1.7,
+      0.588,
+      2.94
+     ],
+     "max": [
+      0.9,
+      0.88,
+      3.28
+     ],
+     "centre": [
+      -0.4,
+      0.734,
+      3.11
+     ],
+     "role": "module",
+     "place": [
+      -0.4,
+      0.734,
+      2.94
+     ],
+     "roblox": {
+      "mesh": "93888884332057",
+      "texture": "115069902295816"
+     }
+    },
+    {
+     "name": "DESK07S_MacroPad",
+     "triangles": 194,
+     "min": [
+      4.35,
+      -2.6,
+      2.94
+     ],
+     "max": [
+      5.45,
+      -0.9,
+      3.5794
+     ],
+     "centre": [
+      4.9,
+      -1.75,
+      3.2597
+     ],
+     "role": "module",
+     "place": [
+      4.9,
+      -1.75,
+      2.94
+     ],
+     "roblox": {
+      "mesh": "86404930745164",
+      "texture": "115069902295816"
+     }
+    },
+    {
+     "name": "DESK07S_MicArm",
+     "triangles": 210,
+     "min": [
+      -5.74,
+      -1.3483,
+      2.966
+     ],
+     "max": [
+      -3.555,
+      -0.7841,
+      4.27
+     ],
+     "centre": [
+      -4.6475,
+      -1.0662,
+      3.618
+     ],
+     "role": "module",
+     "place": [
+      -4.6475,
+      -1.0662,
+      2.966
+     ],
+     "roblox": {
+      "mesh": "86288848018976",
+      "texture": "115069902295816"
+     }
+    },
+    {
+     "name": "DESK07S_Monitors",
+     "triangles": 732,
+     "min": [
+      -5.3607,
+      -0.7492,
+      3.53
+     ],
+     "max": [
+      4.5607,
+      1.3978,
+      7.044
+     ],
+     "centre": [
+      -0.4,
+      0.3243,
+      5.287
+     ],
+     "role": "module",
+     "place": [
+      -0.4,
+      0.3243,
+      3.53
+     ],
+     "roblox": {
+      "mesh": "124347438177535",
+      "texture": "115069902295816"
+     }
+    },
+    {
+     "name": "DESK07S_Mouse",
+     "triangles": 146,
+     "min": [
+      1.5132,
+      -0.7069,
+      2.98
+     ],
+     "max": [
+      2.1009,
+      0.2109,
+      3.315
+     ],
+     "centre": [
+      1.8071,
+      -0.248,
+      3.1475
+     ],
+     "role": "module",
+     "place": [
+      1.8071,
+      -0.248,
+      2.98
+     ],
+     "roblox": {
+      "mesh": "127619607045965",
+      "texture": "115069902295816"
+     }
+    },
+    {
+     "name": "DESK07S_MicArmNeonGlowA",
+     "triangles": 60,
+     "min": [
+      -3.945,
+      -1.155,
+      3.8
+     ],
+     "max": [
+      -3.535,
+      -0.765,
+      3.862
+     ],
+     "centre": [
+      -3.74,
+      -0.96,
+      3.831
+     ],
+     "role": "neon",
+     "of": "MicArm",
+     "colour": [
+      40,
+      220,
+      255
+     ],
+     "roblox": {
+      "mesh": "92530507246829",
+      "texture": ""
+     }
+    },
+    {
+     "name": "DESK07S_MouseNeonGlowA",
+     "triangles": 23,
+     "min": [
+      1.513,
+      -0.6722,
+      2.995
+     ],
+     "max": [
+      2.1068,
+      -0.3139,
+      3.045
+     ],
+     "centre": [
+      1.8099,
+      -0.493,
+      3.02
+     ],
+     "role": "neon",
+     "of": "Mouse",
+     "colour": [
+      40,
+      220,
+      255
+     ],
+     "roblox": {
+      "mesh": "112947369296264",
+      "texture": ""
+     }
+    },
+    {
+     "name": "DESK07S_DeskNeonGlowA",
+     "triangles": 274,
+     "min": [
+      -6.018,
+      -1.518,
+      0.46
+     ],
+     "max": [
+      2.26,
+      1.252,
+      4.8444
+     ],
+     "centre": [
+      -1.879,
+      -0.133,
+      2.6522
+     ],
+     "role": "neon",
+     "colour": [
+      40,
+      220,
+      255
+     ],
+     "of": "Main",
+     "roblox": {
+      "mesh": "92776060282939",
+      "texture": ""
+     }
+    },
+    {
+     "name": "DESK07S_HeadsetStandNeonGlowB",
+     "triangles": 144,
+     "min": [
+      4.97,
+      -3.832,
+      4.28
+     ],
+     "max": [
+      5.43,
+      -2.268,
+      4.74
+     ],
+     "centre": [
+      5.2,
+      -3.05,
+      4.51
+     ],
+     "role": "neon",
+     "of": "HeadsetStand",
+     "colour": [
+      255,
+      50,
+      200
+     ],
+     "roblox": {
+      "mesh": "109014191874679",
+      "texture": ""
+     }
+    },
+    {
+     "name": "DESK07S_MacroPadNeonGlowB",
+     "triangles": 10,
+     "min": [
+      4.333,
+      -2.49,
+      3.0
+     ],
+     "max": [
+      4.363,
+      -1.01,
+      3.05
+     ],
+     "centre": [
+      4.348,
+      -1.75,
+      3.025
+     ],
+     "role": "neon",
+     "of": "MacroPad",
+     "colour": [
+      255,
+      50,
+      200
+     ],
+     "roblox": {
+      "mesh": "110090105552666",
+      "texture": ""
+     }
+    },
+    {
+     "name": "DESK07S_DeskNeonGlowB",
+     "triangles": 222,
+     "min": [
+      -0.7,
+      -4.618,
+      0.46
+     ],
+     "max": [
+      6.018,
+      1.4009,
+      6.6674
+     ],
+     "centre": [
+      2.659,
+      -1.6086,
+      3.5637
+     ],
+     "role": "neon",
+     "colour": [
+      255,
+      50,
+      200
+     ],
+     "of": "Main",
+     "roblox": {
+      "mesh": "75030285704612",
+      "texture": ""
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "desk-tier-08-v3-split",
+   "family": "desks",
+   "info": {
+    "tier": 8,
+    "name": "Desk tier 8 (furniture and items apart)",
+    "category": "desk",
+    "notes": "The approved desk-tier-08-v3, its equipment split into one module per item (C85). Geometry, UVs and paint are the approved export's, unchanged. DeskFixtures stays with the desk."
+   },
+   "size": [
+    12.46,
+    4.68,
+    6.295
+   ],
+   "triangles": 7814,
+   "meshes": [
+    {
+     "name": "DESK08S",
+     "triangles": 3307,
+     "min": [
+      -6.23,
+      -2.43,
+      0.0
+     ],
+     "max": [
+      6.23,
+      2.23,
+      2.95
+     ],
+     "centre": [
+      0.0,
+      -0.1,
+      1.475
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "133001284618245",
+      "texture": "126940951116467"
+     }
+    },
+    {
+     "name": "DESK08S_Blotter",
+     "triangles": 62,
+     "min": [
+      -4.255,
+      -1.925,
+      2.92
+     ],
+     "max": [
+      4.255,
+      0.685,
+      2.963
+     ],
+     "centre": [
+      0.0,
+      -0.62,
+      2.9415
+     ],
+     "role": "module",
+     "place": [
+      0.0,
+      -0.62,
+      2.92
+     ],
+     "roblox": {
+      "mesh": "104649536455020",
+      "texture": "104417078709647"
+     }
+    },
+    {
+     "name": "DESK08S_Clock",
+     "triangles": 332,
+     "min": [
+      -5.6334,
+      -0.106,
+      2.938
+     ],
+     "max": [
+      -4.8066,
+      0.546,
+      3.9411
+     ],
+     "centre": [
+      -5.22,
+      0.22,
+      3.4396
+     ],
+     "role": "module",
+     "place": [
+      -5.22,
+      0.22,
+      2.938
+     ],
+     "roblox": {
+      "mesh": "90600943754041",
+      "texture": "104417078709647"
+     }
+    },
+    {
+     "name": "DESK08S_Crystal",
+     "triangles": 272,
+     "min": [
+      4.3962,
+      -1.6318,
+      2.98
+     ],
+     "max": [
+      5.5518,
+      -0.9182,
+      4.168
+     ],
+     "centre": [
+      4.974,
+      -1.275,
+      3.574
+     ],
+     "role": "module",
+     "place": [
+      4.974,
+      -1.275,
+      2.98
+     ],
+     "roblox": {
+      "mesh": "93828163121084",
+      "texture": "104417078709647"
+     }
+    },
+    {
+     "name": "DESK08S_Globe",
+     "triangles": 932,
+     "min": [
+      4.525,
+      -0.6,
+      2.938
+     ],
+     "max": [
+      5.915,
+      0.56,
+      4.645
+     ],
+     "centre": [
+      5.22,
+      -0.02,
+      3.7915
+     ],
+     "role": "module",
+     "place": [
+      5.22,
+      -0.02,
+      2.938
+     ],
+     "roblox": {
+      "mesh": "76675362315715",
+      "texture": "104417078709647"
+     }
+    },
+    {
+     "name": "DESK08S_Keyboard",
+     "triangles": 182,
+     "min": [
+      -2.05,
+      -1.72,
+      2.93
+     ],
+     "max": [
+      1.35,
+      -0.52,
+      3.268
+     ],
+     "centre": [
+      -0.35,
+      -1.12,
+      3.099
+     ],
+     "role": "module",
+     "place": [
+      -0.35,
+      -1.12,
+      2.93
+     ],
+     "roblox": {
+      "mesh": "78621748489224",
+      "texture": "104417078709647"
+     }
+    },
+    {
+     "name": "DESK08S_Lamp",
+     "triangles": 756,
+     "min": [
+      -4.515,
+      -0.7196,
+      2.93
+     ],
+     "max": [
+      -2.685,
+      0.2751,
+      4.612
+     ],
+     "centre": [
+      -3.6,
+      -0.2223,
+      3.771
+     ],
+     "role": "module",
+     "place": [
+      -3.6,
+      -0.2223,
+      2.93
+     ],
+     "roblox": {
+      "mesh": "86330360533475",
+      "texture": "104417078709647"
+     }
+    },
+    {
+     "name": "DESK08S_Ledger",
+     "triangles": 58,
+     "min": [
+      -5.4432,
+      -1.9339,
+      2.938
+     ],
+     "max": [
+      -4.3968,
+      -0.6661,
+      3.098
+     ],
+     "centre": [
+      -4.92,
+      -1.3,
+      3.018
+     ],
+     "role": "module",
+     "place": [
+      -4.92,
+      -1.3,
+      2.938
+     ],
+     "roblox": {
+      "mesh": "112304453676913",
+      "texture": "104417078709647"
+     }
+    },
+    {
+     "name": "DESK08S_Monitors",
+     "triangles": 1232,
+     "min": [
+      -5.3533,
+      0.9656,
+      3.37
+     ],
+     "max": [
+      5.3533,
+      2.25,
+      6.295
+     ],
+     "centre": [
+      0.0,
+      1.6078,
+      4.8325
+     ],
+     "role": "module",
+     "place": [
+      0.0,
+      1.6078,
+      3.37
+     ],
+     "roblox": {
+      "mesh": "89885410536723",
+      "texture": "104417078709647"
+     }
+    },
+    {
+     "name": "DESK08S_Mouse",
+     "triangles": 167,
+     "min": [
+      2.163,
+      -1.5569,
+      2.93
+     ],
+     "max": [
+      2.7569,
+      -0.6391,
+      3.265
+     ],
+     "centre": [
+      2.46,
+      -1.098,
+      3.0975
+     ],
+     "role": "module",
+     "place": [
+      2.46,
+      -1.098,
+      2.93
+     ],
+     "roblox": {
+      "mesh": "140044313321272",
+      "texture": "104417078709647"
+     }
+    },
+    {
+     "name": "DESK08S_PenTray",
+     "triangles": 76,
+     "min": [
+      -5.2147,
+      -1.74,
+      2.938
+     ],
+     "max": [
+      5.75,
+      -0.82,
+      3.149
+     ],
+     "centre": [
+      0.2677,
+      -1.28,
+      3.0435
+     ],
+     "role": "module",
+     "place": [
+      0.2677,
+      -1.28,
+      2.938
+     ],
+     "roblox": {
+      "mesh": "73190330731541",
+      "texture": "104417078709647"
+     }
+    },
+    {
+     "name": "DESK08S_Riser",
+     "triangles": 438,
+     "min": [
+      -5.3,
+      0.685,
+      2.938
+     ],
+     "max": [
+      5.3,
+      2.055,
+      3.39
+     ],
+     "centre": [
+      0.0,
+      1.37,
+      3.164
+     ],
+     "role": "module",
+     "place": [
+      0.0,
+      1.37,
+      2.938
+     ],
+     "roblox": {
+      "mesh": "82129446732589",
+      "texture": "104417078709647"
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "desk-tier-09-v3-split",
+   "family": "desks",
+   "info": {
+    "tier": 9,
+    "name": "Desk tier 9 (furniture and items apart)",
+    "category": "desk",
+    "notes": "The approved desk-tier-09-v3, its equipment split into one module per item (C85). Geometry, UVs and paint are the approved export's, unchanged. DeskFixtures stays with the desk."
+   },
+   "size": [
+    13.67,
+    4.5996,
+    6.715
+   ],
+   "triangles": 7922,
+   "meshes": [
+    {
+     "name": "DESK09S_Drone",
+     "triangles": 92,
+     "min": [
+      -6.545,
+      -0.63,
+      4.47
+     ],
+     "max": [
+      -5.555,
+      0.31,
+      4.79
+     ],
+     "centre": [
+      -6.05,
+      -0.16,
+      4.63
+     ],
+     "role": "module",
+     "place": [
+      -6.05,
+      -0.16,
+      4.47
+     ],
+     "roblox": {
+      "mesh": "134636695809013",
+      "texture": "136435772086768"
+     }
+    },
+    {
+     "name": "DESK09S_HoloPuck",
+     "triangles": 120,
+     "min": [
+      -6.31,
+      -0.4752,
+      2.94
+     ],
+     "max": [
+      6.31,
+      1.1196,
+      3.07
+     ],
+     "centre": [
+      0.0,
+      0.3222,
+      3.005
+     ],
+     "role": "module",
+     "place": [
+      0.0,
+      0.3222,
+      2.94
+     ],
+     "roblox": {
+      "mesh": "71877440825987",
+      "texture": "136435772086768"
+     }
+    },
+    {
+     "name": "DESK09S_Projector",
+     "triangles": 168,
+     "min": [
+      -3.2061,
+      0.3225,
+      2.94
+     ],
+     "max": [
+      3.2061,
+      1.42,
+      3.08
+     ],
+     "centre": [
+      0.0,
+      0.8712,
+      3.01
+     ],
+     "role": "module",
+     "place": [
+      0.0,
+      0.8712,
+      2.94
+     ],
+     "roblox": {
+      "mesh": "99926646500300",
+      "texture": "136435772086768"
+     }
+    },
+    {
+     "name": "DESK09S",
+     "triangles": 2210,
+     "min": [
+      -6.835,
+      -2.4876,
+      1.638
+     ],
+     "max": [
+      6.835,
+      1.785,
+      3.6982
+     ],
+     "centre": [
+      0.0,
+      -0.3513,
+      2.6681
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "80690599589158",
+      "texture": "136435772086768"
+     }
+    },
+    {
+     "name": "DESK09S_DeskFixtures",
+     "triangles": 1502,
+     "min": [
+      -6.6,
+      -1.916,
+      0.0
+     ],
+     "max": [
+      6.6,
+      2.112,
+      2.36
+     ],
+     "centre": [
+      0.0,
+      0.098,
+      1.18
+     ],
+     "role": "module",
+     "place": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "roblox": {
+      "mesh": "115777104683309",
+      "texture": "88529148295126"
+     }
+    },
+    {
+     "name": "DESK09S_DeskMat",
+     "triangles": 22,
+     "min": [
+      -1.9,
+      -1.51,
+      2.94
+     ],
+     "max": [
+      3.0,
+      -0.05,
+      2.985
+     ],
+     "centre": [
+      0.55,
+      -0.78,
+      2.9625
+     ],
+     "role": "module",
+     "place": [
+      0.55,
+      -0.78,
+      2.94
+     ],
+     "roblox": {
+      "mesh": "136502311382642",
+      "texture": "88529148295126"
+     }
+    },
+    {
+     "name": "DESK09S_HoloScreens",
+     "triangles": 192,
+     "min": [
+      -4.618,
+      0.4718,
+      3.33
+     ],
+     "max": [
+      4.618,
+      1.265,
+      6.63
+     ],
+     "centre": [
+      0.0,
+      0.8684,
+      4.98
+     ],
+     "role": "module",
+     "place": [
+      0.0,
+      0.8684,
+      3.33
+     ],
+     "roblox": {
+      "mesh": "134302397496024",
+      "texture": "88529148295126"
+     }
+    },
+    {
+     "name": "DESK09S_Keyboard",
+     "triangles": 304,
+     "min": [
+      -5.14,
+      -1.37,
+      2.95
+     ],
+     "max": [
+      5.14,
+      0.01,
+      3.351
+     ],
+     "centre": [
+      0.0,
+      -0.68,
+      3.1505
+     ],
+     "role": "module",
+     "place": [
+      0.0,
+      -0.68,
+      2.95
+     ],
+     "roblox": {
+      "mesh": "98163288963249",
+      "texture": "88529148295126"
+     }
+    },
+    {
+     "name": "DESK09S_Mouse",
+     "triangles": 173,
+     "min": [
+      2.1318,
+      -1.3835,
+      2.975
+     ],
+     "max": [
+      2.7281,
+      -0.3573,
+      3.335
+     ],
+     "centre": [
+      2.4299,
+      -0.8704,
+      3.155
+     ],
+     "role": "module",
+     "place": [
+      2.4299,
+      -0.8704,
+      2.975
+     ],
+     "roblox": {
+      "mesh": "94754712594868",
+      "texture": "88529148295126"
+     }
+    },
+    {
+     "name": "DESK09S_HoloScreensGlass",
+     "triangles": 144,
+     "min": [
+      -5.1772,
+      0.1394,
+      3.37
+     ],
+     "max": [
+      5.1772,
+      1.2322,
+      6.69
+     ],
+     "centre": [
+      0.0,
+      0.6858,
+      5.03
+     ],
+     "role": "glass",
+     "of": "HoloScreens",
+     "transparency": 0.3,
+     "roblox": {
+      "mesh": "100518961694629",
+      "texture": "88529148295126"
+     }
+    },
+    {
+     "name": "DESK09S_DeskFixturesNeonGlowA",
+     "triangles": 512,
+     "min": [
+      5.63,
+      -0.67,
+      3.592
+     ],
+     "max": [
+      6.47,
+      0.17,
+      4.408
+     ],
+     "centre": [
+      6.05,
+      -0.25,
+      4.0
+     ],
+     "role": "neon",
+     "of": "DeskFixtures",
+     "colour": [
+      40,
+      225,
+      255
+     ],
+     "roblox": {
+      "mesh": "94894452210577",
+      "texture": ""
+     }
+    },
+    {
+     "name": "DESK09S_DeskMatNeonGlowA",
+     "triangles": 22,
+     "min": [
+      -1.94,
+      -1.55,
+      2.94
+     ],
+     "max": [
+      3.04,
+      -0.01,
+      2.966
+     ],
+     "centre": [
+      0.55,
+      -0.78,
+      2.953
+     ],
+     "role": "neon",
+     "of": "DeskMat",
+     "colour": [
+      40,
+      225,
+      255
+     ],
+     "roblox": {
+      "mesh": "73309274004603",
+      "texture": ""
+     }
+    },
+    {
+     "name": "DESK09S_DroneNeonGlowA",
+     "triangles": 48,
+     "min": [
+      -6.442,
+      -0.642,
+      4.605
+     ],
+     "max": [
+      -5.658,
+      0.142,
+      4.645
+     ],
+     "centre": [
+      -6.05,
+      -0.25,
+      4.625
+     ],
+     "role": "neon",
+     "of": "Drone",
+     "colour": [
+      40,
+      225,
+      255
+     ],
+     "roblox": {
+      "mesh": "122306377844887",
+      "texture": ""
+     }
+    },
+    {
+     "name": "DESK09S_HoloPuckNeonGlowA",
+     "triangles": 72,
+     "min": [
+      -4.85,
+      0.2536,
+      3.05
+     ],
+     "max": [
+      4.85,
+      0.9464,
+      3.088
+     ],
+     "centre": [
+      0.0,
+      0.6,
+      3.069
+     ],
+     "role": "neon",
+     "of": "HoloPuck",
+     "colour": [
+      40,
+      225,
+      255
+     ],
+     "roblox": {
+      "mesh": "79447673229952",
+      "texture": ""
+     }
+    },
+    {
+     "name": "DESK09S_MouseNeonGlowA",
+     "triangles": 45,
+     "min": [
+      2.135,
+      -1.3899,
+      2.99
+     ],
+     "max": [
+      2.7425,
+      -0.8786,
+      3.35
+     ],
+     "centre": [
+      2.4387,
+      -1.1342,
+      3.17
+     ],
+     "role": "neon",
+     "of": "Mouse",
+     "colour": [
+      40,
+      225,
+      255
+     ],
+     "roblox": {
+      "mesh": "73257792641986",
+      "texture": ""
+     }
+    },
+    {
+     "name": "DESK09S_ProjectorNeonGlowA",
+     "triangles": 64,
+     "min": [
+      -2.8966,
+      0.5754,
+      3.06
+     ],
+     "max": [
+      2.8966,
+      1.255,
+      3.098
+     ],
+     "centre": [
+      0.0,
+      0.9152,
+      3.079
+     ],
+     "role": "neon",
+     "of": "Projector",
+     "colour": [
+      40,
+      225,
+      255
+     ],
+     "roblox": {
+      "mesh": "121335522872424",
+      "texture": ""
+     }
+    },
+    {
+     "name": "DESK09S_DeskNeonGlowA",
+     "triangles": 1940,
+     "min": [
+      -6.705,
+      -2.3986,
+      0.2
+     ],
+     "max": [
+      6.705,
+      1.754,
+      6.715
+     ],
+     "centre": [
+      0.0,
+      -0.3223,
+      3.4575
+     ],
+     "role": "neon",
+     "colour": [
+      40,
+      225,
+      255
+     ],
+     "of": "Main",
+     "roblox": {
+      "mesh": "135485096096925",
+      "texture": ""
+     }
+    },
+    {
+     "name": "DESK09S_DeskFixturesNeonGlowB",
+     "triangles": 28,
+     "min": [
+      5.93,
+      -0.3539,
+      3.85
+     ],
+     "max": [
+      6.17,
+      -0.1461,
+      4.15
+     ],
+     "centre": [
+      6.05,
+      -0.25,
+      4.0
+     ],
+     "role": "neon",
+     "of": "DeskFixtures",
+     "colour": [
+      215,
+      248,
+      255
+     ],
+     "roblox": {
+      "mesh": "119457742097892",
+      "texture": ""
+     }
+    },
+    {
+     "name": "DESK09S_DeskNeonGlowB",
+     "triangles": 264,
+     "min": [
+      -6.0727,
+      -1.2,
+      0.74
+     ],
+     "max": [
+      6.078,
+      1.608,
+      6.025
+     ],
+     "centre": [
+      0.0027,
+      0.204,
+      3.3825
+     ],
+     "role": "neon",
+     "colour": [
+      215,
+      248,
+      255
+     ],
+     "of": "Main",
+     "roblox": {
+      "mesh": "115589126676021",
+      "texture": ""
+     }
+    }
+   ],
+   "attach": {}
+  },
+  {
+   "slug": "desk-tier-10-v3-split",
+   "family": "desks",
+   "info": {
+    "tier": 10,
+    "name": "Desk tier 10 (furniture and items apart)",
+    "category": "desk",
+    "notes": "The approved desk-tier-10-v3, its equipment split into one module per item (C85). Geometry, UVs and paint are the approved export's, unchanged. DeskFixtures stays with the desk."
+   },
+   "size": [
+    15.5415,
+    6.2871,
+    8.39
+   ],
+   "triangles": 7254,
+   "meshes": [
+    {
+     "name": "DESK10S",
+     "triangles": 4197,
+     "min": [
+      -7.8045,
+      -3.3291,
+      0.0
+     ],
+     "max": [
+      7.737,
+      2.958,
+      8.39
+     ],
+     "centre": [
+      -0.0337,
+      -0.1855,
+      4.195
+     ],
+     "role": "main",
+     "roblox": {
+      "mesh": "98344186098042",
+      "texture": "128745115580353"
+     }
+    },
+    {
+     "name": "DESK10S_CrystalCluster",
+     "triangles": 158,
+     "min": [
+      -3.976,
+      -0.9115,
+      2.882
+     ],
+     "max": [
+      -3.1078,
+      -0.0149,
+      4.18
+     ],
+     "centre": [
+      -3.5419,
+      -0.4632,
+      3.531
+     ],
+     "role": "module",
+     "place": [
+      -3.5419,
+      -0.4632,
+      2.882
+     ],
+     "roblox": {
+      "mesh": "139341365086237",
+      "texture": "124743130083530"
+     }
+    },
+    {
+     "name": "DESK10S_DeskMat",
+     "triangles": 22,
+     "min": [
+      -2.5,
+      -1.59,
+      2.935
+     ],
+     "max": [
+      3.1,
+      0.31,
+      2.99
+     ],
+     "centre": [
+      0.3,
+      -0.64,
+      2.9625
+     ],
+     "role": "module",
+     "place": [
+      0.3,
+      -0.64,
+      2.935
+     ],
+     "roblox": {
+      "mesh": "114064706055174",
+      "texture": "124743130083530"
+     }
+    },
+    {
+     "name": "DESK10S_Keyboard",
+     "triangles": 216,
+     "min": [
+      -2.65,
+      -1.32,
+      2.955
+     ],
+     "max": [
+      1.75,
+      0.12,
+      3.3383
+     ],
+     "centre": [
+      -0.45,
+      -0.6,
+      3.1467
+     ],
+     "role": "module",
+     "place": [
+      -0.45,
+      -0.6,
+      2.955
+     ],
+     "roblox": {
+      "mesh": "115099671008005",
+      "texture": "124743130083530"
+     }
+    },
+    {
+     "name": "DESK10S_Monitor",
+     "triangles": 479,
+     "min": [
+      -4.9359,
+      -1.0588,
+      2.89
+     ],
+     "max": [
+      4.9359,
+      1.4524,
+      7.93
+     ],
+     "centre": [
+      0.0,
+      0.1968,
+      5.41
+     ],
+     "role": "module",
+     "place": [
+      0.0,
+      0.1968,
+      2.89
+     ],
+     "roblox": {
+      "mesh": "101371825703560",
+      "texture": "124743130083530"
+     }
+    },
+    {
+     "name": "DESK10S_Mouse",
+     "triangles": 146,
+     "min": [
+      2.0718,
+      -1.1178,
+      2.975
+     ],
+     "max": [
+      2.6651,
+      -0.1973,
+      3.31
+     ],
+     "centre": [
+      2.3685,
+      -0.6575,
+      3.1425
+     ],
+     "role": "module",
+     "place": [
+      2.3685,
+      -0.6575,
+      2.975
+     ],
+     "roblox": {
+      "mesh": "104706412540651",
+      "texture": "124743130083530"
+     }
+    },
+    {
+     "name": "DESK10S_Orb",
+     "triangles": 213,
+     "min": [
+      3.4633,
+      -0.9154,
+      2.93
+     ],
+     "max": [
+      4.4442,
+      0.0464,
+      4.27
+     ],
+     "centre": [
+      3.9538,
+      -0.4345,
+      3.6
+     ],
+     "role": "module",
+     "place": [
+      3.9538,
+      -0.4345,
+      2.93
+     ],
+     "roblox": {
+      "mesh": "130589368296258",
+      "texture": "124743130083530"
+     }
+    },
+    {
+     "name": "DESK10S_DeskMatNeonGlowA",
+     "triangles": 32,
+     "min": [
+      -2.54,
+      -1.63,
+      2.919
+     ],
+     "max": [
+      3.14,
+      0.35,
+      2.97
+     ],
+     "centre": [
+      0.3,
+      -0.64,
+      2.9445
+     ],
+     "role": "neon",
+     "of": "DeskMat",
+     "colour": [
+      255,
+      106,
+      16
+     ],
+     "roblox": {
+      "mesh": "123633082273087",
+      "texture": ""
+     }
+    },
+    {
+     "name": "DESK10S_MouseNeonGlowA",
+     "triangles": 21,
+     "min": [
+      2.075,
+      -1.0852,
+      2.99
+     ],
+     "max": [
+      2.6711,
+      -0.7186,
+      3.04
+     ],
+     "centre": [
+      2.3731,
+      -0.9019,
+      3.015
+     ],
+     "role": "neon",
+     "of": "Mouse",
+     "colour": [
+      255,
+      106,
+      16
+     ],
+     "roblox": null
+    },
+    {
+     "name": "DESK10S_DeskNeonGlowA",
+     "triangles": 950,
+     "min": [
+      -7.669,
+      -3.2054,
+      0.032
+     ],
+     "max": [
+      7.6083,
+      2.5419,
+      4.2
+     ],
+     "centre": [
+      -0.0303,
+      -0.3317,
+      2.116
+     ],
+     "role": "neon",
+     "colour": [
+      255,
+      106,
+      16
+     ],
+     "of": "Main",
+     "roblox": {
+      "mesh": "122546856365800",
+      "texture": ""
+     }
+    },
+    {
+     "name": "DESK10S_DeskNeonGlowB",
+     "triangles": 820,
+     "min": [
+      -7.4724,
+      -3.0355,
+      0.048
+     ],
+     "max": [
+      7.5244,
+      2.186,
+      5.7948
+     ],
+     "centre": [
+      0.026,
+      -0.4247,
+      2.9214
+     ],
+     "role": "neon",
+     "colour": [
+      255,
+      214,
+      110
+     ],
+     "of": "Main",
+     "roblox": {
+      "mesh": "121709020664416",
+      "texture": ""
+     }
+    }
+   ],
+   "attach": {}
+  },
   {
    "slug": "chair-tier-01-v1",
    "family": "chairs",
@@ -65,6 +4148,57 @@
       0.0,
       0.05,
       2.12
+     ],
+     "yaw": 0.0,
+     "note": "the sitter's hips; looks to +Y"
+    }
+   }
+  },
+  {
+   "slug": "chair-tier-02-bench",
+   "family": "chairs",
+   "info": {
+    "tier": 2,
+    "name": "Student task chair",
+    "category": "chair",
+    "desk": "desk-tier-02-v3",
+    "notes": "Teal fabric swivel chair on a light grey frame; a term's stickers on the back shell."
+   },
+   "size": [
+    3.4852,
+    3.2993,
+    4.7949
+   ],
+   "triangles": 9306,
+   "meshes": [
+    {
+     "name": "CHAIR02B",
+     "triangles": 9306,
+     "min": [
+      -1.7843,
+      -1.8431,
+      0.005
+     ],
+     "max": [
+      1.7009,
+      1.4562,
+      4.7999
+     ],
+     "centre": [
+      -0.0417,
+      -0.1935,
+      2.4025
+     ],
+     "role": "main",
+     "roblox": null
+    }
+   ],
+   "attach": {
+    "Seat": {
+     "at": [
+      0.0,
+      0.08,
+      2.15
      ],
      "yaw": 0.0,
      "note": "the sitter's hips; looks to +Y"

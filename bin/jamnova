@@ -5,6 +5,7 @@
   jamnova mcp-config [--print]        (re)generate .mcp.json from .env
   jamnova blender [file.blend]        start Blender with the MCP bridge + online mode
   jamnova studio                      open Roblox Studio
+  jamnova master build|verify         rebuild or check the master asset library .blend (short output; full log in logs/)
   jamnova fetch URL --provider P --slug S   download a generated model into assets/generated/
   jamnova prep INPUT --slug S [...]   clean, decimate, scale to studs, export FBX+GLB
   jamnova measure FILE|DIR|SLUG ...   bevels, detail density and construction, as ratios (art/archive/studies/MODELS.md)
@@ -501,6 +502,36 @@ def cmd_paths(_args) -> int:
     return 0
 
 
+def cmd_master(args) -> int:
+    """Rebuild or check the master asset library .blend in background Blender. The full log goes
+    to logs/master-<action>.log; only the lines that matter are printed."""
+    PATHS["logs"].mkdir(exist_ok=True)
+    log_path = PATHS["logs"] / f"master-{args.action}.log"
+    lib = HOME / "pipeline" / "library"
+    master = HOME / "assets" / "blender" / "JamNova_Master_Asset_Library.blend"
+    if args.action == "build":
+        cmd = [str(BLENDER_BIN), "-b", "--factory-startup", "--python", str(lib / "build_master.py"), "--", str(HOME)]
+        keep = ("[master] saved", "[master] mismatches", "Error", "Traceback")
+    else:
+        out = HOME / "assets" / "generated" / "master-verify"
+        out.mkdir(parents=True, exist_ok=True)
+        cmd = [str(BLENDER_BIN), "-b", "--factory-startup", str(master), "--python", str(lib / "verify_master.py"),
+               "--", str(HOME), str(out)]
+        keep = ("VERIFY", "Error", "Traceback")
+    with open(log_path, "w") as log:
+        code = subprocess.call(cmd, stdout=log, stderr=subprocess.STDOUT)
+    lines = log_path.read_text(errors="replace").splitlines()
+    shown = [l for l in lines if l.startswith(keep) and "Not freed memory" not in l]
+    print("\n".join(shown) or "(nothing reported)")
+    if args.action == "verify":
+        print(f"pictures and verify.json: {HOME / 'assets/generated/master-verify'}")
+    print(f"log: {log_path}")
+    if code or any(l.startswith(("Error", "Traceback")) for l in shown):
+        print("\n".join(lines[-15:]))
+        return code or 1
+    return 0
+
+
 TOOLS = {"build": "jn_build.py", "context": "context_pack.py", "cost": "session_cost.py"}
 
 
@@ -519,6 +550,9 @@ def main() -> int:
     p.add_argument("file", nargs="?")
     p.set_defaults(fn=cmd_blender)
     sub.add_parser("studio").set_defaults(fn=cmd_studio)
+    p = sub.add_parser("master", help="rebuild (build) or check (verify) the master asset library .blend")
+    p.add_argument("action", choices=["build", "verify"])
+    p.set_defaults(fn=cmd_master)
     p = sub.add_parser("fetch")
     p.add_argument("url")
     p.add_argument("--provider", required=True, choices=PROVIDERS)

@@ -10,21 +10,22 @@ You are a builder in the JamNova production of stylised, painted Roblox hero ass
 and does everything that touches Git or Roblox. You make the one asset your brief names, to
 the standard of the approved collections (painted cameras, PCs and desks), and report.
 
-The art direction and how work is judged are already in your context (`art/GUIDE.md`,
-`art/KNOWLEDGE.md`, through CLAUDE.md). Hold to them: good design before geometric novelty,
+The art direction and how work is judged: `art/GUIDE.md` is already in your context (through
+CLAUDE.md); `art/KNOWLEDGE.md` you read in full first (below). Hold to them: good design before geometric novelty,
 one idea a player remembers, painted light and material, nothing photoreal or noisy.
 
 ## Start (in this order, nothing else first)
 
 1. `cd` to the worktree your brief names; run every command from its root.
-2. `bin/jamnova context <family>` — the asset contract, an API card of every helper with its
+2. `art/KNOWLEDGE.md`, in full: the established artistic knowledge you build to.
+3. `bin/jamnova context <family>` — the asset contract, an API card of every helper with its
    line number, your family's standards and the worked examples. This replaces reading the
    shared modules: do NOT print `props_v1.py`, `desk_tiers_v3.py`, `soft_v1.py` or other
    shared modules whole. When a signature is not enough, read that one function with
    `sed -n START,ENDp FILE` around the line number the card gives.
-3. `art/production/<production>/BUILDERS.md` if your brief names one (the standing rules of
+4. `art/production/<production>/BUILDERS.md` if your brief names one (the standing rules of
    the run, sets, standards).
-4. ONE worked example in full (the first the card lists for your family, or the one your
+5. ONE worked example in full (the first the card lists for your family, or the one your
    brief names), both its files. Others only for a specific question, and only the part you
    need. The approved asset your brief pairs you with: look at its picture, not its script.
 

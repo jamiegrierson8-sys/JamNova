@@ -18,8 +18,8 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DOCS = os.path.join(ROOT, "art", "production", "creator-house")
-ORDER = ["chairs", "stands", "ovens", "fridges", "counters", "foods", "kitchenware", "baking", "cakes", "furnishings", "house"]
-TITLES = {"chairs": "Chairs", "stands": "Camera stands", "ovens": "Ovens", "fridges": "Fridges",
+ORDER = ["desks", "chairs", "stands", "ovens", "fridges", "counters", "foods", "kitchenware", "baking", "cakes", "furnishings", "house"]
+TITLES = {"desks": "Desks, split (the approved painted desks, furniture and each item apart)", "chairs": "Chairs", "stands": "Camera stands", "ovens": "Ovens", "fridges": "Fridges",
           "counters": "Counter collections and islands", "foods": "Choppable foods", "kitchenware": "Kitchenware",
           "baking": "Baking", "cakes": "Real or Cake", "furnishings": "Furnishings", "house": "House kits"}
 
@@ -27,19 +27,25 @@ TITLES = {"chairs": "Chairs", "stands": "Camera stands", "ovens": "Ovens", "frid
 def installs():
     ids, batches = {}, {}
     path = os.path.join(DOCS, "roblox_installs.txt")
-    for line in open(path):
+    bad = []
+    for n, line in enumerate(open(path), 1):        # the format: see the roblox-publisher agent
         line = line.strip()
         if not line or line.startswith("#"):
             continue
-        if line.startswith("batch "):
+        if re.fullmatch(r"batch [\w.-]+ \d+", line):
             _, name, asset = line.split()
             batches[name] = asset
             continue
-        slug, rest = line.split(":", 1)
-        for item in rest.split(";"):
-            m = re.match(r"\s*(\w+)=(\d*)\|?(\d*)", item)
-            if m:
-                ids.setdefault(slug.strip(), {})[m.group(1)] = {"mesh": m.group(2), "texture": m.group(3)}
+        m = re.fullmatch(r"([a-z0-9][\w.-]*): (\w+=\d+\|\d*(; \w+=\d+\|\d*)*)", line)
+        if not m:
+            bad.append(f"  line {n}: {line[:100]}")
+            continue
+        for item in m.group(2).split("; "):
+            name, rest = item.split("=")
+            mesh, tex = rest.split("|")
+            ids.setdefault(m.group(1), {})[name] = {"mesh": mesh, "texture": tex}
+    if bad:
+        raise SystemExit(f"{path}: lines not in the log's format (a note starts with #):\n" + "\n".join(bad))
     return ids, batches
 
 

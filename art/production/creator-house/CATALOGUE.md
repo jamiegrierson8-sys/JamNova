@@ -6,7 +6,224 @@ origin; in its Roblox Model, (x, y, z) here is (-x, z, y) and the front faces th
 `mesh | texture` on the personal account; every asset is installed in the private test place under
 `Workspace.CreatorHouse.<Family>.<slug>`.
 
-Uploaded batches: creator-house-proto-1 = 134463038646503, creator-house-chairs-1 = 94379829643001, creator-house-stands-1 = 80252780350028, creator-house-kit-1 = 72799042379293, creator-house-kitchen-1 = 79389866543552, creator-house-rooms-1 = 103456785903193, creator-house-kitchen-2 = 105138970963652, creator-house-kitchenware-1 = 85772450197578, creator-house-foods-1 = 119921987582376, creator-house-rooms-2 = 100570151705829, creator-house-kitchen-3 = 88254769882859, creator-house-kitchen-4 = 86387488712690, creator-house-baking-1 = 128072842564110, creator-house-cakes-1 = 74962440620186, creator-house-rooms-3 = 98316882821099.
+Uploaded batches: creator-house-proto-1 = 134463038646503, creator-house-chairs-1 = 94379829643001, creator-house-stands-1 = 80252780350028, creator-house-kit-1 = 72799042379293, creator-house-kitchen-1 = 79389866543552, creator-house-rooms-1 = 103456785903193, creator-house-kitchen-2 = 105138970963652, creator-house-kitchenware-1 = 85772450197578, creator-house-foods-1 = 119921987582376, creator-house-rooms-2 = 100570151705829, creator-house-kitchen-3 = 88254769882859, creator-house-kitchen-4 = 86387488712690, creator-house-baking-1 = 128072842564110, creator-house-cakes-1 = 74962440620186, creator-house-rooms-3 = 98316882821099, arch-study-c82 = 117067058341086, arch-study-c82-b2 = 127540655541649, garage-room-c83 = 94312936623145, garage-room-c83-b2 = 98271519297216, garage-room-c84 = 130583794808442, desks-split-c85-a = 91303620426196, desks-split-c85-b = 101073458637286.
+
+## Desks, split (the approved painted desks, furniture and each item apart)
+
+### desk-tier-01-v3-split — Desk tier 1 (furniture and items apart)
+
+- tier 1; size 6.2 x 3.362 x 5.17; 1904 triangles; texture 1024; in Roblox
+- notes: The approved desk-tier-01-v3, its equipment split into one module per item (C85). Geometry, UVs and paint are the approved export's, unchanged. DeskFixtures stays with the desk.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| DESK01S_Lamp | module | 370 | module, placement point (1.997, 0.721, 2.938) | 118089924967297 \| 89810127799708 |
+| DESK01S_PencilMug | module | 198 | module, placement point (-2.385, 0.74, 2.938) | 109183362842727 \| 89810127799708 |
+| DESK01S | main | 494 |  | 72734200297673 \| 89810127799708 |
+| DESK01S_DeskMat | module | 46 | module, placement point (1.86, -0.7, 2.95) | 111287012295154 \| 87415663973930 |
+| DESK01S_Keyboard | module | 208 | module, placement point (-0.5, -0.82, 2.95) | 119759122425016 \| 87415663973930 |
+| DESK01S_Monitor | module | 280 | module, placement point (-0.581, 1.081, 2.95) | 105904990677974 \| 87415663973930 |
+| DESK01S_Mouse | module | 308 | module, placement point (1.286, 0.029, 2.961) | 113977287694772 \| 87415663973930 |
+
+### desk-tier-02-v3-split — Desk tier 2 (furniture and items apart)
+
+- tier 2; size 7.2 x 3.12 x 5.748; 3071 triangles; texture 1024; in Roblox
+- notes: The approved desk-tier-02-v3, its equipment split into one module per item (C85). Geometry, UVs and paint are the approved export's, unchanged. DeskFixtures stays with the desk.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| DESK02S_Lamp | module | 282 | module, placement point (-2.2, 0.8, 4.83) | 102612497196159 \| 95234534186063 |
+| DESK02S | main | 1016 |  | 122353599754095 \| 95234534186063 |
+| DESK02S_Books | module | 188 | module, placement point (-0.01, 0.315, 0.912) | 110072355233165 \| 80750681896996 |
+| DESK02S_Cactus | module | 302 | module, placement point (2.797, 0.98, 3.542) | 133423070727637 \| 80750681896996 |
+| DESK02S_DeskMat | module | 46 | module, placement point (2.64, -0.72, 2.95) | 73765584026077 \| 80750681896996 |
+| DESK02S_Keyboard | module | 114 | module, placement point (0.36, -0.8, 2.95) | 89430542246789 \| 80750681896996 |
+| DESK02S_Monitor | module | 272 | module, placement point (0.42, 1.05, 3.542) | 129044236971404 \| 80750681896996 |
+| DESK02S_Mouse | module | 149 | module, placement point (2.607, -0.738, 2.976) | 113662526564158 \| 80750681896996 |
+| DESK02S_Notebook | module | 80 | module, placement point (-2.36, -0.5, 2.942) | 71333143827030 \| 80750681896996 |
+| DESK02S_PencilCup | module | 166 | module, placement point (-2.277, 0.031, 2.942) | 74926176130897 \| 80750681896996 |
+| DESK02S_Phone | module | 386 | module, placement point (2.22, 1.02, 3.542) | 71979652935489 \| 80750681896996 |
+| DESK02S_StorageBox | module | 70 | module, placement point (-0.62, 0.92, 2.942) | 108487899561869 \| 80750681896996 |
+
+### desk-tier-03-v3-split — Desk tier 3 (furniture and items apart)
+
+- tier 3; size 9.61 x 3.504 x 5.63; 3574 triangles; texture 1024; in Roblox
+- notes: The approved desk-tier-03-v3, its equipment split into one module per item (C85). Geometry, UVs and paint are the approved export's, unchanged. DeskFixtures stays with the desk.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| DESK03S_CanHolder | module | 321 | module, placement point (4.54, -0.55, 2.43) | 128688245246780 \| 128876037758305 |
+| DESK03S | main | 1242 |  | 104459637415858 \| 128876037758305 |
+| DESK03S_Controller | module | 402 | module, placement point (3.587, 0.023, 2.94) | 104613517428009 \| 112752870395548 |
+| DESK03S_DeskMat | module | 93 | module, placement point (0, -0.62, 2.92) | 78055638036842 \| 112752870395548 |
+| DESK03S_Headset | module | 604 | module, placement point (-4.33, -0.35, 1.7) | 137857785859646 \| 112752870395548 |
+| DESK03S_Keyboard | module | 192 | module, placement point (-0.55, -0.6, 2.97) | 84293000834165 \| 112752870395548 |
+| DESK03S_Monitor | module | 269 | module, placement point (0, 0.88, 2.938) | 91240202267073 \| 112752870395548 |
+| DESK03S_Mouse | module | 167 | module, placement point (2.06, -0.618, 2.97) | 91026660075194 \| 112752870395548 |
+| DESK03S_SpeakerLeft | module | 100 | module, placement point (-3.426, 1.303, 2.94) | 97123878867689 \| 112752870395548 |
+| DESK03S_SpeakerRight | module | 98 | module, placement point (3.426, 1.303, 2.94) | 87437400802498 \| 112752870395548 |
+| DESK03S_MonitorNeonGlowA | neon | 36 | (part of Monitor) Neon, colour (255, 40, 40) | 78444351951525 \| none |
+| DESK03S_DeskNeonGlowA | neon | 50 | (part of Main) Neon, colour (255, 40, 40) | 72110998703550 \| none |
+
+### desk-tier-04-v3-split — Desk tier 4 (furniture and items apart)
+
+- tier 4; size 9.52 x 4.06 x 6.72; 4548 triangles; texture 1024; in Roblox
+- notes: The approved desk-tier-04-v3, its equipment split into one module per item (C85). Geometry, UVs and paint are the approved export's, unchanged. DeskFixtures stays with the desk.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| DESK04S | main | 1875 |  | 101101573133287 \| 98623838659742 |
+| DESK04S_Amp | module | 110 | module, placement point (-1.75, 1.077, 2.94) | 72389276109887 \| 102092787541736 |
+| DESK04S_ControlPad | module | 80 | module, placement point (-3.42, -0.96, 2.94) | 110251715457753 \| 102092787541736 |
+| DESK04S_DeskMat | module | 46 | module, placement point (0.42, -0.98, 2.946) | 97401349900950 \| 102092787541736 |
+| DESK04S_Headset | module | 360 | module, placement point (4.74, -0.55, 1.765) | 74522975625031 \| 102092787541736 |
+| DESK04S_Keyboard | module | 112 | module, placement point (-0.3, -0.98, 2.97) | 100569290324715 \| 102092787541736 |
+| DESK04S_Monitors | module | 710 | module, placement point (0.295, 1.394, 2.59) | 102698606731567 \| 102092787541736 |
+| DESK04S_Mouse | module | 169 | module, placement point (2.21, -0.948, 2.974) | 87732864501543 \| 102092787541736 |
+| DESK04S_SpeakerLeft | module | 549 | module, placement point (-3.084, 0.914, 0.7) | 108492382796790 \| 102092787541736 |
+| DESK04S_SpeakerRight | module | 367 | module, placement point (3.56, 1.303, 3.54) | 92088952897850 \| 102092787541736 |
+| DESK04S_Subwoofer | module | 152 | module, placement point (-2.55, 0.584, 0.53) | 79342684829864 \| 102092787541736 |
+| DESK04S_DeskNeonGlowA | neon | 18 | (part of Main) Neon, colour (150, 84, 255) | 98020322401306 \| none |
+
+### desk-tier-05-v3-split — Desk tier 5 (furniture and items apart)
+
+- tier 5; size 10.93 x 4.1 x 8.075; 5738 triangles; texture 1024; in Roblox
+- notes: The approved desk-tier-05-v3, its equipment split into one module per item (C85). Geometry, UVs and paint are the approved export's, unchanged. DeskFixtures stays with the desk.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| DESK05S | main | 1207 |  | 82209623771394 \| 110101825540835 |
+| DESK05S_DeskMat | module | 46 | module, placement point (0.25, -0.74, 2.942) | 77914239088718 \| 115090948570039 |
+| DESK05S_Headset | module | 290 | module, placement point (5.245, -0.55, 1.66) | 126203282122006 \| 115090948570039 |
+| DESK05S_KeyLight | module | 262 | module, placement point (0, 1.273, 6.029) | 118660385435855 \| 115090948570039 |
+| DESK05S_Keyboard | module | 112 | module, placement point (-0.45, -0.86, 2.972) | 85556654408250 \| 115090948570039 |
+| DESK05S_LightRig | module | 1460 | module, placement point (0, 1.548, 2.45) | 80559259587677 \| 115090948570039 |
+| DESK05S_MicArm | module | 564 | module, placement point (-3.552, -0.218, 2.94) | 125394702065933 \| 115090948570039 |
+| DESK05S_Mixer | module | 302 | module, placement point (-3.75, -0.98, 2.94) | 102630373899279 \| 115090948570039 |
+| DESK05S_Monitor | module | 558 | module, placement point (0.94, 0.987, 2.94) | 138465543680944 \| 115090948570039 |
+| DESK05S_Mouse | module | 171 | module, placement point (2.06, -0.838, 2.972) | 97783065507485 \| 115090948570039 |
+| DESK05S_Mug | module | 145 | module, placement point (4.975, -0.55, 1.78) | 77483066051034 \| 115090948570039 |
+| DESK05S_StreamDeck | module | 48 | module, placement point (3.62, -1.12, 2.94) | 102270205543425 \| 115090948570039 |
+| DESK05S_Webcam | module | 162 | module, placement point (-0.18, 1.035, 6.24) | 127079265257183 \| 115090948570039 |
+| DESK05S_LightRigNeonGlowA | neon | 155 | (part of LightRig) Neon, colour (255, 60, 170) | 87576701679228 \| none |
+| DESK05S_DeskNeonGlowA | neon | 88 | (part of Main) Neon, colour (255, 60, 170) | 81047156713538 \| none |
+| DESK05S_LightRigNeonGlowB | neon | 62 | (part of LightRig) Neon, colour (50, 235, 220) | 76323516007919 \| none |
+| DESK05S_DeskNeonGlowB | neon | 106 | (part of Main) Neon, colour (50, 235, 220) | 128364704250304 \| none |
+
+### desk-tier-06-v3-split — Desk tier 6 (furniture and items apart)
+
+- tier 6; size 11.52 x 5.218 x 6.972; 8537 triangles; texture 1024; in Roblox
+- notes: The approved desk-tier-06-v3, its equipment split into one module per item (C85). Geometry, UVs and paint are the approved export's, unchanged. DeskFixtures stays with the desk.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| DESK06S | main | 2868 |  | 106625849728500 \| 113428022332637 |
+| DESK06S_Coffee | module | 218 | module, placement point (-1.93, 0.12, 2.942) | 93919285131421 \| 79642968696046 |
+| DESK06S_DJController | module | 208 | module, placement point (3.92, -0.98, 2.942) | 124602264799999 \| 79642968696046 |
+| DESK06S_DeskMat | module | 46 | module, placement point (0.2, -1.1, 2.944) | 98303917328152 \| 79642968696046 |
+| DESK06S_Headphones | module | 399 | module, placement point (-2.25, 1.22, 2.942) | 98326135295825 \| 79642968696046 |
+| DESK06S_Keyboard | module | 114 | module, placement point (-0.35, -1.12, 2.974) | 111295339020345 \| 79642968696046 |
+| DESK06S_Microphone | module | 374 | module, placement point (-4.924, 0.138, 2.942) | 139086882606473 \| 79642968696046 |
+| DESK06S_MidiKeyboard | module | 1182 | module, placement point (1.146, -1.649, 2.32) | 139092228128808 \| 79642968696046 |
+| DESK06S_Monitors | module | 846 | module, placement point (0.359, 1.374, 4.012) | 102099531722732 \| 79642968696046 |
+| DESK06S_Mouse | module | 146 | module, placement point (2.157, -1.158, 2.974) | 121301390962588 \| 79642968696046 |
+| DESK06S_Plant | module | 292 | module, placement point (-3.323, 1.36, 4.01) | 74808675251966 \| 79642968696046 |
+| DESK06S_SpeakerLeft | module | 720 | module, placement point (-4.979, 1.728, 4.01) | 109795620465774 \| 79642968696046 |
+| DESK06S_SpeakerRight | module | 721 | module, placement point (4.979, 1.728, 4.01) | 96557491546674 \| 79642968696046 |
+| DESK06S_Tablet | module | 119 | module, placement point (-3.55, -1, 2.942) | 90026624969770 \| 79642968696046 |
+| DESK06S_Webcam | module | 260 | module, placement point (4.92, 0.297, 2.928) | 132376938629720 \| 79642968696046 |
+| DESK06S_DeskNeonGlowA | neon | 24 | (part of Main) Neon, colour (255, 150, 50) | 121143460102158 \| none |
+
+### desk-tier-07-v3-split — Desk tier 7 (furniture and items apart)
+
+- tier 7; size 12.036 x 6.678 x 7.044; 6259 triangles; texture 1024; in Roblox
+- notes: The approved desk-tier-07-v3, its equipment split into one module per item (C85). Geometry, UVs and paint are the approved export's, unchanged. DeskFixtures stays with the desk.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| DESK07S | main | 2916 |  | 126363987443926 \| 104344132340779 |
+| DESK07S_Controller | module | 243 | module, placement point (4.237, -3.778, 2.94) | 135961105474977 \| 115069902295816 |
+| DESK07S_DeskMat | module | 92 | module, placement point (-0.4, -0.18, 2.938) | 116140429392070 \| 115069902295816 |
+| DESK07S_Drink | module | 136 | module, placement point (3.05, -0.62, 2.94) | 90648879446543 \| 115069902295816 |
+| DESK07S_HeadsetStand | module | 531 | module, placement point (5.2, -3.05, 2.94) | 85933008803894 \| 115069902295816 |
+| DESK07S_Keyboard | module | 296 | module, placement point (-0.9, -0.26, 2.97) | 125716577986275 \| 115069902295816 |
+| DESK07S_LightBar | module | 30 | module, placement point (-0.4, 0.734, 2.94) | 93888884332057 \| 115069902295816 |
+| DESK07S_MacroPad | module | 194 | module, placement point (4.9, -1.75, 2.94) | 86404930745164 \| 115069902295816 |
+| DESK07S_MicArm | module | 210 | module, placement point (-4.647, -1.066, 2.966) | 86288848018976 \| 115069902295816 |
+| DESK07S_Monitors | module | 732 | module, placement point (-0.4, 0.324, 3.53) | 124347438177535 \| 115069902295816 |
+| DESK07S_Mouse | module | 146 | module, placement point (1.807, -0.248, 2.98) | 127619607045965 \| 115069902295816 |
+| DESK07S_MicArmNeonGlowA | neon | 60 | (part of MicArm) Neon, colour (40, 220, 255) | 92530507246829 \| none |
+| DESK07S_MouseNeonGlowA | neon | 23 | (part of Mouse) Neon, colour (40, 220, 255) | 112947369296264 \| none |
+| DESK07S_DeskNeonGlowA | neon | 274 | (part of Main) Neon, colour (40, 220, 255) | 92776060282939 \| none |
+| DESK07S_HeadsetStandNeonGlowB | neon | 144 | (part of HeadsetStand) Neon, colour (255, 50, 200) | 109014191874679 \| none |
+| DESK07S_MacroPadNeonGlowB | neon | 10 | (part of MacroPad) Neon, colour (255, 50, 200) | 110090105552666 \| none |
+| DESK07S_DeskNeonGlowB | neon | 222 | (part of Main) Neon, colour (255, 50, 200) | 75030285704612 \| none |
+
+### desk-tier-08-v3-split — Desk tier 8 (furniture and items apart)
+
+- tier 8; size 12.46 x 4.68 x 6.295; 7814 triangles; texture 1024; in Roblox
+- notes: The approved desk-tier-08-v3, its equipment split into one module per item (C85). Geometry, UVs and paint are the approved export's, unchanged. DeskFixtures stays with the desk.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| DESK08S | main | 3307 |  | 133001284618245 \| 126940951116467 |
+| DESK08S_Blotter | module | 62 | module, placement point (0, -0.62, 2.92) | 104649536455020 \| 104417078709647 |
+| DESK08S_Clock | module | 332 | module, placement point (-5.22, 0.22, 2.938) | 90600943754041 \| 104417078709647 |
+| DESK08S_Crystal | module | 272 | module, placement point (4.974, -1.275, 2.98) | 93828163121084 \| 104417078709647 |
+| DESK08S_Globe | module | 932 | module, placement point (5.22, -0.02, 2.938) | 76675362315715 \| 104417078709647 |
+| DESK08S_Keyboard | module | 182 | module, placement point (-0.35, -1.12, 2.93) | 78621748489224 \| 104417078709647 |
+| DESK08S_Lamp | module | 756 | module, placement point (-3.6, -0.222, 2.93) | 86330360533475 \| 104417078709647 |
+| DESK08S_Ledger | module | 58 | module, placement point (-4.92, -1.3, 2.938) | 112304453676913 \| 104417078709647 |
+| DESK08S_Monitors | module | 1232 | module, placement point (0, 1.608, 3.37) | 89885410536723 \| 104417078709647 |
+| DESK08S_Mouse | module | 167 | module, placement point (2.46, -1.098, 2.93) | 140044313321272 \| 104417078709647 |
+| DESK08S_PenTray | module | 76 | module, placement point (0.268, -1.28, 2.938) | 73190330731541 \| 104417078709647 |
+| DESK08S_Riser | module | 438 | module, placement point (0, 1.37, 2.938) | 82129446732589 \| 104417078709647 |
+
+### desk-tier-09-v3-split — Desk tier 9 (furniture and items apart)
+
+- tier 9; size 13.67 x 4.6 x 6.715; 7922 triangles; texture 1024; in Roblox
+- notes: The approved desk-tier-09-v3, its equipment split into one module per item (C85). Geometry, UVs and paint are the approved export's, unchanged. DeskFixtures stays with the desk.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| DESK09S_Drone | module | 92 | module, placement point (-6.05, -0.16, 4.47) | 134636695809013 \| 136435772086768 |
+| DESK09S_HoloPuck | module | 120 | module, placement point (0, 0.322, 2.94) | 71877440825987 \| 136435772086768 |
+| DESK09S_Projector | module | 168 | module, placement point (0, 0.871, 2.94) | 99926646500300 \| 136435772086768 |
+| DESK09S | main | 2210 |  | 80690599589158 \| 136435772086768 |
+| DESK09S_DeskFixtures | module | 1502 | module, placement point (0, 0, 0) | 115777104683309 \| 88529148295126 |
+| DESK09S_DeskMat | module | 22 | module, placement point (0.55, -0.78, 2.94) | 136502311382642 \| 88529148295126 |
+| DESK09S_HoloScreens | module | 192 | module, placement point (0, 0.868, 3.33) | 134302397496024 \| 88529148295126 |
+| DESK09S_Keyboard | module | 304 | module, placement point (0, -0.68, 2.95) | 98163288963249 \| 88529148295126 |
+| DESK09S_Mouse | module | 173 | module, placement point (2.43, -0.87, 2.975) | 94754712594868 \| 88529148295126 |
+| DESK09S_HoloScreensGlass | glass | 144 | (part of HoloScreens) transparency 0.3 | 100518961694629 \| 88529148295126 |
+| DESK09S_DeskFixturesNeonGlowA | neon | 512 | (part of DeskFixtures) Neon, colour (40, 225, 255) | 94894452210577 \| none |
+| DESK09S_DeskMatNeonGlowA | neon | 22 | (part of DeskMat) Neon, colour (40, 225, 255) | 73309274004603 \| none |
+| DESK09S_DroneNeonGlowA | neon | 48 | (part of Drone) Neon, colour (40, 225, 255) | 122306377844887 \| none |
+| DESK09S_HoloPuckNeonGlowA | neon | 72 | (part of HoloPuck) Neon, colour (40, 225, 255) | 79447673229952 \| none |
+| DESK09S_MouseNeonGlowA | neon | 45 | (part of Mouse) Neon, colour (40, 225, 255) | 73257792641986 \| none |
+| DESK09S_ProjectorNeonGlowA | neon | 64 | (part of Projector) Neon, colour (40, 225, 255) | 121335522872424 \| none |
+| DESK09S_DeskNeonGlowA | neon | 1940 | (part of Main) Neon, colour (40, 225, 255) | 135485096096925 \| none |
+| DESK09S_DeskFixturesNeonGlowB | neon | 28 | (part of DeskFixtures) Neon, colour (215, 248, 255) | 119457742097892 \| none |
+| DESK09S_DeskNeonGlowB | neon | 264 | (part of Main) Neon, colour (215, 248, 255) | 115589126676021 \| none |
+
+### desk-tier-10-v3-split — Desk tier 10 (furniture and items apart)
+
+- tier 10; size 15.541 x 6.287 x 8.39; 7254 triangles; texture 1024; in Roblox
+- notes: The approved desk-tier-10-v3, its equipment split into one module per item (C85). Geometry, UVs and paint are the approved export's, unchanged. DeskFixtures stays with the desk.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| DESK10S | main | 4197 |  | 98344186098042 \| 128745115580353 |
+| DESK10S_CrystalCluster | module | 158 | module, placement point (-3.542, -0.463, 2.882) | 139341365086237 \| 124743130083530 |
+| DESK10S_DeskMat | module | 22 | module, placement point (0.3, -0.64, 2.935) | 114064706055174 \| 124743130083530 |
+| DESK10S_Keyboard | module | 216 | module, placement point (-0.45, -0.6, 2.955) | 115099671008005 \| 124743130083530 |
+| DESK10S_Monitor | module | 479 | module, placement point (0, 0.197, 2.89) | 101371825703560 \| 124743130083530 |
+| DESK10S_Mouse | module | 146 | module, placement point (2.369, -0.657, 2.975) | 104706412540651 \| 124743130083530 |
+| DESK10S_Orb | module | 213 | module, placement point (3.954, -0.434, 2.93) | 130589368296258 \| 124743130083530 |
+| DESK10S_DeskMatNeonGlowA | neon | 32 | (part of DeskMat) Neon, colour (255, 106, 16) | 123633082273087 \| none |
+| DESK10S_MouseNeonGlowA | neon | 21 | (part of Mouse) Neon, colour (255, 106, 16) |  |
+| DESK10S_DeskNeonGlowA | neon | 950 | (part of Main) Neon, colour (255, 106, 16) | 122546856365800 \| none |
+| DESK10S_DeskNeonGlowB | neon | 820 | (part of Main) Neon, colour (255, 214, 110) | 121709020664416 \| none |
 
 ## Chairs
 
@@ -23,6 +240,20 @@ Uploaded batches: creator-house-proto-1 = 134463038646503, creator-house-chairs-
 | Placement point | At | Faces (yaw) | Note |
 |---|---|---|---|
 | Seat | (0, 0.05, 2.12) | 0 | the sitter's hips; looks to +Y |
+
+### chair-tier-02-bench — Student task chair
+
+- tier 2; size 3.485 x 3.299 x 4.795; 9306 triangles; texture 1024; **not yet in Roblox**
+- desk: desk-tier-02-v3
+- notes: Teal fabric swivel chair on a light grey frame; a term's stickers on the back shell.
+
+| Mesh | Role | Triangles | Moves / stands | Roblox mesh \| texture |
+|---|---|---|---|---|
+| CHAIR02B | main | 9306 |  |  |
+
+| Placement point | At | Faces (yaw) | Note |
+|---|---|---|---|
+| Seat | (0, 0.08, 2.15) | 0 | the sitter's hips; looks to +Y |
 
 ### chair-tier-02-v1 — Student task chair
 

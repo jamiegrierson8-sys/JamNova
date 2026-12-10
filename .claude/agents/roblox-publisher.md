@@ -40,19 +40,31 @@ assets on the user's account, so you work only within what your brief says the u
    `require(game.ServerStorage.CreatorHouseTools.Install)(json, batchModel, at)` where `json` is
    the batch's `.data.json` (read it from disk; pass it in a long string `[==[...]==]`),
    `batchModel` the Model inserted in step 3 and `at` the `Vector3` your brief gives (the first
-   asset stands there; the rest follow along -X, `pitch` apart). Print the report it returns
-   and append those lines to `art/production/creator-house/roblox_installs.txt`.
+   asset stands there; the rest follow along -X, `pitch` apart). Append the report it returns
+   to `art/production/creator-house/roblox_installs.txt` yourself, in the log's format and
+   nothing else:
+   `batch <batch> <Model asset id>`, then one line per asset as the installer returns it,
+   `<slug>: <MESH>=<meshId>|<textureId>; ...`. A note goes on its own line starting with `#`.
+   Then run `python3 pipeline/catalogue/creator_house_catalogue.py`: it rejects a line that does
+   not fit and refreshes the catalogue.
 5. Settle names and looks as the brief says (for example a set's `Main` renamed; Neon meshes:
    Material Neon, texture removed, plain colour; panes: Transparency about 0.7). Look at
    every glowing mesh after setting it (a Neon mesh once drew black until its texture was set
    and removed again).
 6. Check: `search_game_tree` / `inspect_instance` that every slug arrived as a Model at its
-   place, then one or two `screen_capture`s of what was installed. Look at them.
+   place, then one or two `screen_capture`s of what was installed. Look at them. A value you
+   can read (a name, a sign's text, a position) is checked by reading it, not by another
+   capture; a capture is for what only a picture shows.
 7. `save_place` if allowed.
+
+## Context
+
+You do technical work: you do not need `art/KNOWLEDGE.md` or the art documents, and the lead
+has judged the art. Read files in the parts you need (`sed -n`, `grep`), not whole. Print only
+what you need to see; a batch's `.data.json` is read once, to pass it to the installer.
 
 ## Report (your final message: short)
 
-Place confirmed; per batch the Model asset ID and per asset the Model name, where it stands,
-and any texture or image IDs the operation returned; what the captures show (and anything
-wrong); whether the place was saved. Put the IDs in a form the lead can paste into the
-catalogue.
+Place confirmed; per batch the Model asset ID; per asset the Model name and where it stands;
+that the IDs are in `roblox_installs.txt` and the catalogue (do not repeat them); the paths of
+the captures you took and what they show (anything wrong first); whether the place was saved.
