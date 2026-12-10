@@ -5,8 +5,11 @@ stylised environments in Roblox Studio. This file orients an agent working here;
 start at `README.md`.
 
 Running a production (a collection, a run of builders, Roblox): read `art/PRODUCTION.md`
-first. Builders are the `asset-builder` agent, started fresh, never forks.
-Opus is the primary production model (C80). The next artistic direction is under research and
+first. Asset production runs best in the lean terminal session, `bin/jamnova session` (about a
+third of the desktop app's starting context). Revisions and small assets are built by the lead
+itself, one after another; an `asset-builder` agent (started fresh, never a fork, one at a time)
+is for work where it pays (`art/PRODUCTION.md`, "Roles").
+Fable is the preferred model for artistic production (C86, replacing C80's Opus). The next artistic direction is under research and
 not yet a standard: `art/research/next-style-direction.md`.
 
 ## Art
@@ -21,13 +24,22 @@ The working art framework is four short documents. The guide is part of these in
   asset (the lead, and every `asset-builder`). Purely technical work (publishing, installing,
   verification, tooling, catalogues, backups) does not need it.
 - `art/REFERENCES.md` — what to look at and how much it weighs; the state of every asset; the
-  licence of every third-party pack. Read it when starting an asset.
+  licence of every third-party pack. When starting an asset, read its rows (`grep -n`), and the
+  whole only when choosing references for something new.
 - `art/TOOLKIT.md` — the modelling routes, modules, commands, checks and Roblox facts. Read the
-  part you need when building; `bin/jamnova context <family>` gives a builder the API in short.
+  section you need (`grep -n '^## ' art/TOOLKIT.md`, then `sed -n`); `bin/jamnova context
+  <family>` gives a builder the API in short.
 - `art/PRODUCTION.md` — how a production is run: roles, context, `bin/jamnova build`, resuming.
 - `art/archive/` — the user's words in full (`record/direction.md`), the earlier framework, the
   studies and reference analyses. Consult it when a question comes up. It is not required
   reading, and nothing in it is an instruction.
+
+**Knowledge is read in layers** (`art/PRODUCTION.md`, "What to read, by task", has the table):
+always the guide (above) and, for artistic work, all of `KNOWLEDGE.md`; then what the task
+names (the asset's own review, scripts and pictures, its rows in `REFERENCES.md`, its family's
+context pack, the section of the research it touches); everything else (TOOLKIT sections, the
+research in full, the direction record, the archive and studies) when a question needs it. All
+of it is kept in full; the layers decide when it is read, not what exists.
 
 When the user gives a note: record their words in `art/archive/record/direction.md`, then follow
 "How knowledge is kept" in the guide. Per-asset notes and captures go in

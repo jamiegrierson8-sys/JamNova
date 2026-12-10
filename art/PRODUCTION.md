@@ -14,28 +14,101 @@ of each run's cost. Cost per request is roughly *context × cache-read price + n
 cache-write price + output × output price*, so the size of the context every request carries
 is the first thing to control.
 
-## Models (C80)
+## Models (C86, replacing C80)
 
-Opus (Opus 5.5, `claude-opus-5-5`) is the permanent primary production model: the lead session
-and every `asset-builder` run on it (the agent file says `model: opus`). Commits carry
-`Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. The one routine exception is the
+Fable (Fable 5.2, `claude-fable-5-2`) is the preferred model for artistic production: the lead
+session runs on it, and every `asset-builder` takes the lead's model (the agent file says
+`model: inherit`, so the lead must itself be on Fable). Commits carry
+`Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`. Reasoning effort is being lowered
+by experiment to find the cheapest setting that keeps the quality; the agent file sets none,
+and whether a builder then takes the lead's effort is not confirmed, so a run that depends on
+it passes `effort` in the `Agent` call and says which was used. The one routine exception is the
 `roblox-publisher`, which only carries out the fixed Studio routine; it runs on Sonnet and makes
 no artistic decisions. Earlier productions (cameras, PCs, desks, the creator house) ran on
 Fable 5.2; their measured costs in `docs/EFFICIENCY.md` are Fable's.
+
+## What to read, by task
+
+Measured on 2026-12-10, a lead that read the whole framework before a four-asset revision had
+145,000 tokens in context before modelling; only about 11,000 of them were artistic knowledge.
+Read in three layers. Nothing is removed from any document: the layers decide when it is read.
+
+**1. Always.** `GUIDE.md` (in every agent through CLAUDE.md). For any artistic work (designing,
+modelling, painting, briefing, judging): `KNOWLEDGE.md` **in full**, once per session (about
+4,000 tokens; it is the accumulated knowledge and is not split).
+
+**2. What the task names.**
+
+| Task | Read |
+|---|---|
+| Revising an existing asset | its `review.md` (in `art/references/renders/<folder>/`), its two build scripts, its latest picture beside the approved one, its rows in `REFERENCES.md` (`grep -n <slug>`), `bin/jamnova context <family>` once per family |
+| A new asset in an established family | the above for the nearest approved asset, plus the one worked example the context card lists |
+| A new category, a set or a major experiment | the above, `BUILDERS.md` of the production (sets), "What to look at" in `REFERENCES.md`, and the TOOLKIT sections the construction needs |
+| Anything in the new style (C81 onwards) | `grep -n '^## ' art/research/next-style-direction.md`, then the sections the brief touches ("Findings" for what was learned, "What the user has asked") |
+| Publishing, installing, verification, tooling | the brief and the command's own docstring; no art documents |
+
+**3. When a question needs it** (find with `grep -n '^## '` or `grep -n <word>`, read with `sed -n`):
+TOOLKIT sections ("Painting an asset down" before painting a hero, "What a game shows that
+Blender does not" before an asset goes to Roblox, "Roblox facts", "Tests" after changing the
+toolkit); the research in full; `archive/record/direction.md` (only to record a note, or to
+look up a C-row); `archive/` studies and reference analyses; `REFERENCES.md` in full.
+
+Habits that keep this cheap: read a document once per session and do not reread it; read each
+document with its own command (a long joined output is saved to a file
+and must be read again); look at a picture once per stage and at the size the verdict needs;
+do routine administration (model changes, notes) in a session apart from production.
+
+## A lean session (the recommended environment for asset production)
+
+Individual asset production runs in the terminal, from the repository root:
+
+    bin/jamnova session                    Fable, Blender and Roblox, nothing else
+    bin/jamnova session --effort low       any further arguments go to `claude`
+
+`bin/jamnova session` starts Claude Code in the terminal with only what asset production uses:
+Blender and Roblox Studio (their tools loaded on demand), the file, shell and agent tools, Fable
+by default; no browser, artifacts, computer use, simulator or skills. Its arguments go to
+`claude` (`bin/jamnova session --effort low`). Measured at the first request (2026-12-10, Fable,
+a one-word prompt in this repository):
+
+| Configuration | Context at start |
+|---|---|
+| Desktop app (from the C87 session's records) | about 80,000, and about 90,000 once its connectors joined |
+| Terminal, default | 49,400 |
+| Terminal, only Blender and Roblox as servers | 47,500 |
+| `bin/jamnova session` | 25,400 |
+
+Every request carries the starting context, and a lapsed cache rewrites it, so the lean session
+saves about 55,000 to 65,000 tokens on every request over the desktop app. For environment work,
+which uses the `roblox-environment-artist` skill, run plain `claude`.
 
 ## Roles
 
 | Who | Does | Starts with |
 |---|---|---|
-| Lead (the main session) | designs the collection, writes each builder's brief, judges all work side by side at one scale, sends weak work back, commits, keeps the backlog | CLAUDE.md, this page, the production's `BACKLOG.md`; `art/KNOWLEDGE.md` before designing, briefing or judging |
-| `asset-builder` agent (`.claude/agents/asset-builder.md`) | one asset in its own two files; judges its own pictures; reports briefly | CLAUDE.md (GUIDE), `art/KNOWLEDGE.md` in full, its brief, `bin/jamnova context <family>`, one worked example |
+| Lead (the main session) | **builds revisions and small assignments itself, one asset after another**; designs the collection; briefs a builder only where it pays (below); judges all work side by side at one scale, sends weak work back, commits, keeps the backlog | CLAUDE.md, this page, the production's `BACKLOG.md`; `art/KNOWLEDGE.md` before designing, briefing or judging |
+| `asset-builder` agent (`.claude/agents/asset-builder.md`) | one asset in its own two files; judges its own pictures; reports briefly | CLAUDE.md (GUIDE), `art/KNOWLEDGE.md` in full, its brief, `bin/jamnova context <family>`, one worked example (for a revision, the asset's own scripts instead) |
 | `roblox-publisher` agent (`.claude/agents/roblox-publisher.md`, Sonnet; the lead gives it the account's userId in the brief, never in a file) | batch, upload, insert, install, capture, save, write the IDs to the install log, within what the user allowed | CLAUDE.md, its brief (no art documents: the art is judged before it reaches it) |
 
+- **Who builds** (C88). Sequential work is preferred to parallel work: time is cheap, repeated
+  start-up is not.
+  - **The lead builds it itself** when the assignment is a revision of an existing asset, or a
+    small or simple new asset in an established family. It works one asset at a time with the
+    "What to read" layers: no brief, no builder start-up, its knowledge and the context card
+    already loaded. Measured on C87: four builders spent about $5.40 between them, mostly
+    each reading the same 45,000 tokens of start-up; done by the lead, each revision adds about
+    15,000.
+  - **A builder** (one `asset-builder`) when it gives a real quality or cost advantage: a new
+    category or a complex original asset whose exploration would fill the lead's context with
+    scripts, logs and discarded pictures; work that needs a long stretch of steps the lead does
+    not need to see; or when the lead's context is past the threshold below and a fresh agent
+    is cheaper than a fresh session.
+  - **One builder at a time**, the next started after the last is judged. Parallel builders
+    (at most four, C78) only when the user asks for speed.
 - **Start builders fresh, never as forks.** `Agent(subagent_type="asset-builder", prompt=<brief>)`.
   The brief is self-contained: the worktree, the asset, its files, slug, prefix, family, the
   design in a paragraph, what it is paired with, what must be true at the end. (The briefs of
   the creator-house run already were; only the fork was wasted.)
-- **At most four builders at once** (C78; and four painted builds fill this Mac's cores).
 - **The lead does not read builders' logs or sources.** It reads their short reports and
   looks at their pictures, together, at one scale.
 - **Every upload and install goes through `roblox-publisher`; the lead does not run them.**
@@ -50,6 +123,23 @@ Fable 5.2; their measured costs in `docs/EFFICIENCY.md` are Fable's.
   `art/KNOWLEDGE.md` is read by those doing artistic work: the lead when designing, briefing or
   judging, and every builder. Publishers, verification and tooling agents do not load it;
   their briefs carry whatever artistic fact they need (a glow colour, a transparency).
+
+## When to start a fresh session (advisory)
+
+A fresh lean session costs about 40,000 tokens to set up: 25,000 of start (`bin/jamnova
+session`), `KNOWLEDGE.md` and the next task's reading, written once at $10 a million on Fable,
+**about $0.40**. Carrying context that the next task does not need costs $0.20 a million on
+every request, and a lapsed cache rewrites all of it at $10 a million. So:
+
+- **Check the context between assets, never in the middle of one.** Above about **120,000
+  tokens**, with another asset of 20 or more requests still to do, finish the current asset,
+  record it (backlog, review, commit) and say so: a fresh session is then cheaper (100,000
+  unneeded tokens over 20 requests is the $0.40 it costs to start again, and one cache lapse
+  alone would cost $1). Below it, or with little left to do, carry on.
+- **Hand over through the files, not the conversation:** the backlog says what is done and
+  next; the new session reads that, the layers its task names, and nothing else.
+- The threshold is advice, not a rule: a long judgement that needs the earlier pictures in
+  view is worth its context.
 
 ## Building
 
@@ -90,7 +180,7 @@ These are standing practice, for the lead and every agent.
   anything that failed; read the file only for what the summary flags.
 - **Incremental work.** Rebuild, re-split or re-upload only what changed: `build` skips what is
   up to date; one-off scripts take the items to redo as arguments (`desk_split.py -- <root> 02 04`).
-- **Selective reading.** `grep -n` to find, `sed -n START,ENDp` to read the part; a script's own
+- **Selective reading** (the layers above). `grep -n` to find, `sed -n START,ENDp` to read the part; a script's own
   docstring for how to call it. Never `cat` a whole module to find one function, and never
   print a data file to pass it on: give its path to the agent or command that uses it.
 - **One picture for a set.** Look at a collection on one sheet (`props_collection.py`, the
@@ -112,5 +202,5 @@ These are standing practice, for the lead and every agent.
 
 Looking at pictures (by the builders, and by the lead side by side, at full resolution where a
 verdict rests on them), the inspection and the Studio check before an asset is called finished,
-`art/KNOWLEDGE.md` for anyone doing artistic work, and Opus for design and judgement. These are where the quality comes from; the savings above come from not paying
+`art/KNOWLEDGE.md` for anyone doing artistic work, and Fable for design and judgement (C86). These are where the quality comes from; the savings above come from not paying
 again and again for context that no decision needed.

@@ -5,6 +5,7 @@
   jamnova mcp-config [--print]        (re)generate .mcp.json from .env
   jamnova blender [file.blend]        start Blender with the MCP bridge + online mode
   jamnova studio                      open Roblox Studio
+  jamnova session [claude args]       the lean production session: Claude Code with Blender and Roblox only (Fable by default)
   jamnova master build|verify         rebuild or check the master asset library .blend (short output; full log in logs/)
   jamnova fetch URL --provider P --slug S   download a generated model into assets/generated/
   jamnova prep INPUT --slug S [...]   clean, decimate, scale to studs, export FBX+GLB
@@ -532,10 +533,30 @@ def cmd_master(args) -> int:
     return 0
 
 
+# The production session: Claude Code in the terminal with only what asset production uses
+# (measured 2026-12-10: 25k tokens at start against about 90k in the desktop app). Blender and
+# Roblox Studio stay connected, their tools loaded on demand; no browser, artifacts, computer use,
+# simulator or skills. For environment work (the roblox-environment-artist skill) run plain `claude`.
+SESSION_TOOLS = "Bash,Read,Edit,Write,Glob,Grep,Agent,ToolSearch,TaskStop"
+
+
+def cmd_session(extra) -> int:
+    servers = {"blender": {"type": "stdio", "command": str(HOME / "mcp/launchers/blender.sh"), "args": []},
+               "Roblox_Studio": {"type": "stdio", "command": "/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP", "args": []}}
+    cmd = ["claude", "--strict-mcp-config", "--mcp-config", json.dumps({"mcpServers": servers}),
+           "--tools", SESSION_TOOLS, "--disable-slash-commands"]
+    if not any(a == "--model" or a.startswith("--model=") for a in extra):
+        cmd += ["--model", "claude-fable-5-2"]
+    os.chdir(HOME)
+    os.execvp("claude", cmd + list(extra))
+
+
 TOOLS = {"build": "jn_build.py", "context": "context_pack.py", "cost": "session_cost.py"}
 
 
 def main() -> int:
+    if len(sys.argv) > 1 and sys.argv[1] == "session":       # its arguments go to claude
+        return cmd_session(sys.argv[2:])
     if len(sys.argv) > 1 and sys.argv[1] in TOOLS:          # stand-alone tools: their own arguments, passed through
         tool = HOME / "pipeline" / "tools" / TOOLS[sys.argv[1]]
         return subprocess.call([sys.executable, str(tool)] + sys.argv[2:], env=env_with_path())

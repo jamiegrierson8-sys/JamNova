@@ -220,6 +220,6 @@ infrastructure. Two things are untested:
 ## How the research works in this framework
 
 - Experiments are new versions beside existing work, never edits to approved assets.
-- Builders are the `asset-builder` agent on Opus, started fresh with a brief.
+- Builders are the `asset-builder` agent on the lead's model (Fable, C86), started fresh with a brief.
 - Findings stay on this page until the user decides. Then they go to `KNOWLEDGE.md` and to
   production `STANDARDS.md`, by "How knowledge is kept" in `GUIDE.md`.
