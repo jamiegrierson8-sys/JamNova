@@ -41,6 +41,11 @@ Match the reference to the job. A hero asset is not judged against an environmen
 
 ## Approved assets
 
+The consolidated library (C85): every approved and milestone asset as one Model per object in
+the private place's `Workspace.JamNovaAssetLibrary`, and in
+`assets/blender/JamNova_Master_Asset_Library.blend`; see
+[the handover](production/asset-library/HANDOVER.md).
+
 Never edited. Exports (`assets/roblox-ready/<slug>/`) and scenes (`assets/blender/`) are
 git-ignored and exist on disk in the main checkout; the painted cameras' are in the
 experimental worktree, with `assets/blender/cameras.blend` holding all ten finished and
