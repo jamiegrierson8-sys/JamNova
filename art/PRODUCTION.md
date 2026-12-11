@@ -171,7 +171,9 @@ State lives on disk, not in a conversation:
 2. `assets/generated/build-state/<module>.json` — which builds finished, with what inputs.
    After an interruption, run the same `bin/jamnova build` command: finished modules are
    skipped, the rest run.
-3. Git checkpoints of scripts and records; `backups/` for what git ignores.
+3. Git checkpoints of scripts and records; `backups/` for what git ignores. When an export is
+   shown for approval, commit the scripts that made it first: counter tier 1's approved export
+   came from an edit never committed, and can no longer be rebuilt.
 
 A builder that was cut off leaves its files as drafts: say so in the backlog (the creator-house
 kitchen drafts for tiers 5 and 7 are kept as a patch in `art/production/creator-house/wip/`).

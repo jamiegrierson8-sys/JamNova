@@ -624,9 +624,9 @@ def bounce(p, mask, colour=(1.0, 0.60, 0.30), amount=0.25):
 # vertices cannot be keyed that way and is never cached. On a hit the mesh goes through the same
 # edit-mode round trip as on a miss and takes the stored selection, so everything after the
 # unwrap sees the same mesh either way (tests/test_uvcache.py).
-# Off unless asked for (2026-12-11): with it on, an approved desk came back with UVs other than its
-# approved export's, and correctness comes before speed. Kept for investigation (TOOLKIT, "Not yet
-# tested").
+# Off unless asked for (C100, C101): Blender's packing is not always repeatable (desk tier 5 packs
+# one of two ways for the same input, with or without the cache), and a cache would fix whichever
+# came first; its measured saving is small (TOOLKIT, "Not yet tested").
 #   unset or JAMNOVA_UV_CACHE=off   do not use it (the default)
 #   JAMNOVA_UV_CACHE=on             use assets/generated/uv-cache;   JAMNOVA_UV_CACHE=DIR   keep it in DIR
 UV_CACHE_FORMAT = 2

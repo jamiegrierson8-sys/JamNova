@@ -437,9 +437,8 @@ manifest byte for byte with another checkout's (builds are deterministic, so thi
 reproducibility check). State is per module in `assets/generated/build-state/`, written only on
 success, so an interrupted run resumes by running the same command.
 The unwrap cache (`jamnova_paint`, C80) keeps packed UVs by content, because packing by true
-outline is most of a painted build's time. **It is off by default** (2026-12-11): with it on, the
-approved desk tier 5 came back with other UVs, and correctness comes before speed. It is kept for
-investigation ("Not yet tested"); `JAMNOVA_UV_CACHE=on` (or `=DIR`) turns it on for an experiment,
+outline is most of a painted build's time. **It is off by default** (C100, C101): the packing
+it keeps is not always repeatable, and the measured saving is small ("Not yet tested"); `JAMNOVA_UV_CACHE=on` (or `=DIR`) turns it on for an experiment,
 never for an asset to be approved or a reproduction check. Deleting `assets/generated/uv-cache/`
 is always safe.
 `bin/jamnova context FAMILY|MODULE` prints what a builder needs (contract, API card read from
@@ -494,9 +493,10 @@ make that one, on purpose. To store a collection again after a deliberate change
 `JAMNOVA_APPROVED_ONLY="desk_v3_t10 chair_t*"` limits it. Its stores are git-ignored copies in
 `<main checkout>/backups/`: `2026-12-08-painted-desks`, `2026-12-08-painted-pcs` and
 `2026-12-10-approved-props-store` (frozen on 2026-12-10; its `MODULES.txt` lists what it covers).
-Two recorded differences are let through (`KNOWN` in the test): counter tier 1's approved export
-was made from a script state never committed, so the committed script cannot rebuild it; the
-apple's stored manifest predates a deliberate change to manifests. A newly approved asset is added
+Three recorded differences are let through (`KNOWN` in the test): counter tier 1's approved
+export was made from a script state never committed, so the committed script cannot rebuild it;
+the apple's stored manifest predates a deliberate change to manifests; desk tier 5's packing is
+not repeatable ("Not yet tested"). A newly approved asset is added
 by copying its export, manifest and textures into that store and its line into `MODULES.txt`.
 
 **Changing a shared module** (C99). Every module an approved asset imports (the kit, `jamnova_paint`,
@@ -617,10 +617,12 @@ into a private test place the next day (C66), which the user then inspected (C67
   `jamnova_material`'s painters size their marks by `M.density`.
 - **Not built:** roughness and metalness maps (`material` takes one value for each); baking
   with a cage; levels of detail; rigging.
-- **The unwrap cache on approved assets.** `uvcache` proves the cache changes nothing on its
-  test asset, but in the first full `approved` run with the cache on, desk tier 5's UVs differed
-  from its approved export (by up to 0.17), and with the cache off they matched. Whether a stored
-  entry, the key or the packing itself is at fault is not known. The cache is therefore off by
-  default everywhere (2026-12-11) and kept, unchanged otherwise, for a later investigation.
+- **Repeatable packing.** Blender's packing by true outline gives desk tier 5's main mesh one of
+  two layouts for the same input (UVs up to 0.17 apart): the approved one in three runs on
+  2026-12-11, the other in the six after, with the unwrap cache off, empty or never written. The
+  cache did not cause it; the operator has no time or seed setting, and the cause inside Blender
+  is not known. So `approved` lets desk tier 5's UVs and texture through (`KNOWN`), and a rebuilt
+  painted asset can differ in its UV layout from what was approved; its geometry, paint and look do
+  not change. The cache's saving was measured at 15% on desk 5 and 7% on the full `approved` run.
 - **Not exercised:** baking colour from a dense form that itself has textures; `requad` on forms with hard edges; textures of 4096;
   sculpts beyond a few tens of thousands of faces; any machine but this Mac, Blender 5.3.

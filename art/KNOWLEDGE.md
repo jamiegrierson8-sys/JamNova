@@ -32,7 +32,8 @@ each says when it holds, and the asset in hand decides.
   decision, at its own tier. Where other guidance is ambiguous, these two decide. (C90)
   The cyber and luxury desks are also exceptional, and these two are "not the only acceptable
   expressions of excellent artwork": each of the four succeeds in its own way, read one by
-  one in [the C93 study](research/reference-pack-study-c93.md), not as a formula (C93). The
+  one in [the C93 study](research/reference-pack-study-c93.md), not as a formula (C93); the four
+  and the best painted cameras are in one picture, `references/benchmark/benchmark-sheet.png`. The
   honey chest, the tub chair and the pearl throne "also demonstrate successful artistic
   diversity" (C94, C99): restrained wood, tailored softness and extreme colour on a shell are
   as valid as the volcano.

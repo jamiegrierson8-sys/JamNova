@@ -26,8 +26,9 @@ Direction comes from the user. Their words are kept in the
   with one clear idea in place of stacked details (C89). The same judgement asks for more where
   more serves: stronger colour, bolder geometry, richer texture, fuller commitment (C99).
 - **The benchmark set:** the lava desk and its Inferno Throne, deciding where guidance is
-  ambiguous (C90); the cyber and luxury desks; the painted cameras; the C93 heroes. Each
-  succeeds in its own way; none is a formula. Other references are chosen for the job
+  ambiguous (C90); the futuristic and luxury desks; the best of the painted cameras; in one
+  picture, `references/benchmark/benchmark-sheet.png`. Each succeeds in its own way; none is a
+  formula. The C93 heroes are successful work, not benchmarks (C101). Other references are chosen for the job
   (REFERENCES): the sci-fi pack for how a machined body is built, the C93 packs for soft forms
   and drawn material. (C55, C90, C93, C99)
 - **Treatment is chosen component by component.** One asset usually holds sharp, rounded, flat

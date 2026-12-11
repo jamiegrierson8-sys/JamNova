@@ -15,7 +15,10 @@ brief's concept images, `references/user/`, and the restricted folders named in 
 `references/restricted/camera-collection-c61/`; the PC and creator-house concepts likewise).
 They are other people's work, kept out of git.
 
-**2. The standard already reached: the benchmark set and the approved assets** (below).
+**2. The standard already reached: the benchmark set and the approved assets** (below). The
+benchmark set in one picture, from the player's view and at one presentation:
+`references/benchmark/benchmark-sheet.png` (made by `pipeline/blender/benchmark_sheet.py` from
+the stored exports). It shows a standard of quality, not a style or a theme.
 
 - The lava desk and its Inferno Throne (`desk-tier-10-v3`, `chair-tier-10-v1`): the absolute
   benchmark for how an individual asset is designed and judged, in every category and tier,
@@ -24,8 +27,8 @@ They are other people's work, kept out of git.
 - The cyber and luxury desks (`desk-tier-09-v3`, `desk-tier-08-v3`), exceptional each in its
   own way (C93; read one by one in the C93 study); the painted cameras (`camera-tier-NN-v10`,
   "our new artistic benchmark", C63; "absolutely fantastic", C91), the standard for geometry,
-  painting, material and fidelity to a picture; the C93 heroes (C94), for restrained wood,
-  tailored softness and extreme colour.
+  painting, material and fidelity to a picture. The C93 heroes (C94) are successful work and
+  show restrained wood, tailored softness and extreme colour, but are not benchmarks (C101).
 - The nearest approved asset of the same kind: the starting point for new work of its kind,
   not the ceiling.
 
