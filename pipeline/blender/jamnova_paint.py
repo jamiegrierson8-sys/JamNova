@@ -624,16 +624,22 @@ def bounce(p, mask, colour=(1.0, 0.60, 0.30), amount=0.25):
 # vertices cannot be keyed that way and is never cached. On a hit the mesh goes through the same
 # edit-mode round trip as on a miss and takes the stored selection, so everything after the
 # unwrap sees the same mesh either way (tests/test_uvcache.py).
-#   JAMNOVA_UV_CACHE=off      do not use it;   JAMNOVA_UV_CACHE=DIR   keep it in DIR
+# Off unless asked for (2026-12-11): with it on, an approved desk came back with UVs other than its
+# approved export's, and correctness comes before speed. Kept for investigation (TOOLKIT, "Not yet
+# tested").
+#   unset or JAMNOVA_UV_CACHE=off   do not use it (the default)
+#   JAMNOVA_UV_CACHE=on             use assets/generated/uv-cache;   JAMNOVA_UV_CACHE=DIR   keep it in DIR
 UV_CACHE_FORMAT = 2
 
 
 def _uv_cache_dir():
     where = os.environ.get("JAMNOVA_UV_CACHE", "")
-    if where.lower() in ("off", "0", "no"):
+    if where.lower() in ("", "off", "0", "no"):
         return None
-    return where or os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
-                                 "assets", "generated", "uv-cache")
+    if where.lower() in ("on", "1", "yes"):
+        return os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                            "assets", "generated", "uv-cache")
+    return where
 
 
 def _code_fingerprint():

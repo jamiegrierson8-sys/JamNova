@@ -436,13 +436,12 @@ asset are printed. `--status` says what would run and why; `--verify DIR` compar
 manifest byte for byte with another checkout's (builds are deterministic, so this is a
 reproducibility check). State is per module in `assets/generated/build-state/`, written only on
 success, so an interrupted run resumes by running the same command.
-Painted builds keep their packed UVs in `assets/generated/uv-cache/` (`jamnova_paint`, C80):
-packing by true outline is most of a painted build's time, and the same surface always packs the
-same way. The key is everything the UVs depend on (vertex positions after `weights`, every face
-as its cycle of vertices, hidden faces, seams, angle, margin, the Blender build and the source of
-the unwrapping code), so any change is a new key and a stale entry is never used; outputs are
-identical with the cache on or off (`tests/test_uvcache.py`, and the chairs byte for byte).
-`JAMNOVA_UV_CACHE=off` turns it off; `=DIR` keeps it elsewhere; deleting the folder is always safe.
+The unwrap cache (`jamnova_paint`, C80) keeps packed UVs by content, because packing by true
+outline is most of a painted build's time. **It is off by default** (2026-12-11): with it on, the
+approved desk tier 5 came back with other UVs, and correctness comes before speed. It is kept for
+investigation ("Not yet tested"); `JAMNOVA_UV_CACHE=on` (or `=DIR`) turns it on for an experiment,
+never for an asset to be approved or a reproduction check. Deleting `assets/generated/uv-cache/`
+is always safe.
 `bin/jamnova context FAMILY|MODULE` prints what a builder needs (contract, API card read from
 the code, standards, examples). `bin/jamnova cost SESSION.jsonl` measures what a session cost.
 How a production uses them: [PRODUCTION.md](PRODUCTION.md).
@@ -468,7 +467,7 @@ How a production uses them: [PRODUCTION.md](PRODUCTION.md).
 | `lean` | Economical topology (`jamnova_lean`, `jamnova_topo`): a sweep keeps two rings on a straight run, more on a taper and its domed ends, and stays within tolerance; loops are found whole; a straight bar sheds its rows and a smoothed cube keeps its rounded corners within tolerance; support loops that hold a gradient stay; `keep` protects loops; a gridded box with hard corners merges to six faces; a soft chamfer costs the machined chamfer's triangles with fewer GLB vertices, keeps its corners hard, and with `hold` leaves its flat exactly flat; the inspection's GLB counts are a cube's 24 and 12, and its report says it gives no verdicts. |
 | `reproduce` | The kit's self-test, then the approved assets coloured from the gradient atlas (the benchmark PC, PC v2 and its tiers, the third cameras, desk setup v4, the revised desks, the first desk set) are built and each compared, point for point, with the export stored when it was approved. The painted assets are in `cameras` and `approved`. |
 | `session` | Surfaces and clay opened again and written back in place. Steps: failure without trace, undo, checkpoints, alternatives, a file changed outside a step, an edited journal. That a journal replayed in a clean Blender reproduces geometry, materials, images and object state, and that `verify` says so when it does not. Pictures, and that the scene on screen is left alone. |
-| `uvcache` | The unwrap cache changes nothing: the same asset painted in fresh Blender processes with the cache off, empty and filled gives the same UV for every corner, the same UV report, faces removed, texture and GLB, and the filled run really is served from the cache; a moved vertex, another margin or angle, a hidden face, weights or a moved part each make a new key; an unreadable or mismatched entry is a miss, never used. The other tests run with the cache off, so they unwrap and pack for real. |
+| `uvcache` | The unwrap cache (off by default) changes nothing on its test asset: the same asset painted in fresh Blender processes with the cache off, empty and filled gives the same UV for every corner, the same UV report, faces removed, texture and GLB, and the filled run really is served from the cache; a moved vertex, another margin or angle, a hidden face, weights or a moved part each make a new key; an unreadable or mismatched entry is a miss, never used. The other tests run with the cache off, so they unwrap and pack for real. |
 | `tools` | The production tools outside Blender (`pipeline/tools/tests`): `session_cost` counts a streamed request once and prices main thread and sub-agents apart; `jn_build` follows imports through local modules (and `H.module("name")`), goes stale when anything in a module's closure or its art script changes and only then, and when an output is missing; `context_pack` resolves every helper `props_v1` re-exports, so the API card cannot drift from the code. |
 | `cameras` (slow; only when named) | The ten painted cameras, made again from their scripts, are the stored collection exactly: atlases, pictures, finished textures, geometry, normals, UVs, and one mesh each but for tier 9's pipe. Each is then inspected and must show no defect. |
 | `approved` (slow; only when named) | Every other painted asset that is approved or judged (C99): the ten desks with the lava desk, the ten PCs, every `props_v1` asset (the creator house with the Inferno Throne, the C93 heroes, the C87 candidates, the C82 to C84 room studies), each made again from its scripts alone in a temporary root: the export point for point, its textures pixel for pixel, the manifest. Shown to fail on a tampered store. |
@@ -491,9 +490,7 @@ make that one, on purpose. To store a collection again after a deliberate change
 `builds/camera_v10_collect.py`. It needs `uv`, to run the art scripts with Pillow.
 
 `approved` works the same way for the other 141 painted assets, a Blender for each, three at once
-(`JAMNOVA_JOBS`), about 45 minutes in all at four. Run it with the unwrap cache off (the default
-in `run.py`): with the cache on, desk tier 5 came back with UVs different from its approved
-export, and without it the desk is exact (2026-12-11; see "Not yet tested").
+(`JAMNOVA_JOBS`), about 45 minutes in all at four, with the unwrap cache off (the default).
 `JAMNOVA_APPROVED_ONLY="desk_v3_t10 chair_t*"` limits it. Its stores are git-ignored copies in
 `<main checkout>/backups/`: `2026-12-08-painted-desks`, `2026-12-08-painted-pcs` and
 `2026-12-10-approved-props-store` (frozen on 2026-12-10; its `MODULES.txt` lists what it covers).
@@ -623,7 +620,7 @@ into a private test place the next day (C66), which the user then inspected (C67
 - **The unwrap cache on approved assets.** `uvcache` proves the cache changes nothing on its
   test asset, but in the first full `approved` run with the cache on, desk tier 5's UVs differed
   from its approved export (by up to 0.17), and with the cache off they matched. Whether a stored
-  entry or the packing itself is at fault is not known. Until it is, reproduction checks run with
-  the cache off; production builds still use it.
+  entry, the key or the packing itself is at fault is not known. The cache is therefore off by
+  default everywhere (2026-12-11) and kept, unchanged otherwise, for a later investigation.
 - **Not exercised:** baking colour from a dense form that itself has textures; `requad` on forms with hard edges; textures of 4096;
   sculpts beyond a few tens of thousands of faces; any machine but this Mac, Blender 5.3.

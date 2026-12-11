@@ -20,8 +20,8 @@ What is covered, by name (`JAMNOVA_APPROVED_ONLY` takes these, with wildcards):
                                     C87 candidates and the C82-C84 room studies (judged), as
                                     listed in the store's MODULES.txt
 
-Run it with the unwrap cache off (run.py's default): with it on, desk tier 5 came back with
-other UVs on 2026-12-11. Each asset is made again from its scripts alone in a temporary root, so nothing stored is
+The unwrap cache is off (the default since 2026-12-11): with it on, desk tier 5 came back with
+other UVs. Each asset is made again from its scripts alone in a temporary root, so nothing stored is
 written to: its art script draws its atlas and pictures (with uv, for Pillow), then Blender
 builds its parts, paints them down and exports. Compared with the store: the finished textures
 embedded in the export, pixel for pixel (a difference of one level in 255 is rounding and
