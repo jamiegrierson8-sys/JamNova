@@ -15,6 +15,11 @@ by looking is better found in steps. Both end as the same thing, a script that b
     s.outside(code)                     bring in a reference to stand beside the work: not the
                                         session's, not in the journal, left alone by going back
     s.compare("before", "now")          the same views of two or more states, side by side
+    s.overlay(picture, view)            the work and a reference picture laid over each other
+    s.find_view(picture)                the view from which the work best matches a picture
+    s.section(point, normal)            the profile of a cut through the work
+    s.measure(a, b)                     distances between points and objects, or along a ray
+                                        (these four only look: optional aids, never required)
     s.rebuild()                         make the file what the journal says (after editing the
                                         journal by hand, or in a new Blender)
     s.verify()                          replay the journal in a clean background Blender and
@@ -48,6 +53,7 @@ Tests: pipeline/blender/tests/test_session.py.
 import hashlib
 import json
 import linecache
+import math
 import os
 import pickle
 import re
@@ -58,6 +64,7 @@ import tempfile
 import time
 import traceback
 
+import bmesh
 import bpy
 import numpy as np
 from mathutils import Matrix, Vector
@@ -435,12 +442,14 @@ def _read_image(path):
         bpy.data.images.remove(image)
 
 
-def _shots(objects, views, mode, size, centre, radius, scratch, light="STUDIO"):
+def _shots(objects, views, mode, size, centre, radius, scratch, light="STUDIO", lens_mm=None):
     """One picture per view of these objects alone, each (size, size, 3) with row 0 at the
     bottom, all from the same distance. They are rendered in a scene of their own, so nothing
     in the scene on screen is selected, hidden or re-rendered, and it works with no window.
     `light` "STUDIO" shades the form (and shows a painted texture about half as bright as it is);
-    "FLAT" shows colours exactly as painted, with no light of the viewer's."""
+    "FLAT" shows colours exactly as painted, with no light of the viewer's. `lens_mm` (mm, on a 36 mm
+    sensor) shoots in perspective from the distance that frames the work, for matching a photograph
+    or a painting in perspective; the default, None, is the orthographic view."""
     if mode not in ("solid", "material", "wire"):
         raise ValueError('mode is "solid" (form alone, one grey), "material" (colours and textures) or "wire" (edges over the form)')
     scene = bpy.data.scenes.new("_jn_look")
@@ -461,6 +470,10 @@ def _shots(objects, views, mode, size, centre, radius, scratch, light="STUDIO"):
         scene.collection.objects.link(camera)
         scene.camera = camera
         lens.type, lens.ortho_scale, lens.clip_start, lens.clip_end = "ORTHO", radius * 2.0, radius * 0.01, radius * 10.0
+        away = radius * 4.0
+        if lens_mm is not None:
+            away = radius * float(lens_mm) / lens.sensor_width * 2.0
+            lens.type, lens.lens, lens.sensor_fit, lens.clip_end = "PERSP", float(lens_mm), "HORIZONTAL", away + radius * 10.0
         render = scene.render
         render.engine = "BLENDER_WORKBENCH"
         render.resolution_x = render.resolution_y = size
@@ -478,7 +491,7 @@ def _shots(objects, views, mode, size, centre, radius, scratch, light="STUDIO"):
         out = []
         for view in views:
             eye = Vector(VIEWS[view] if isinstance(view, str) else view).normalized()
-            camera.matrix_world = Matrix.Translation(Vector(centre) + eye * radius * 4.0) @ eye.to_track_quat("Z", "Y").to_matrix().to_4x4()
+            camera.matrix_world = Matrix.Translation(Vector(centre) + eye * away) @ eye.to_track_quat("Z", "Y").to_matrix().to_4x4()
             bpy.ops.render.render(write_still=True, scene=scene.name)
             shot = _read_image(render.filepath)
             out.append(shot[..., :3] * shot[..., 3:] + np.array(BACKDROP, dtype=np.float32) * (1.0 - shot[..., 3:]))
@@ -527,6 +540,100 @@ def _sheet(rows, labels, path, gap=6):
 
 def _name(view):
     return view.replace("_", " ") if isinstance(view, str) else "from " + ", ".join(f"{v:g}" for v in view)
+
+
+# ---------------------------------------------------------------------- inspection aids (C102): overlay, section, measure
+# Optional, read-only aids for looking. None of them steps, stores or changes the work.
+def _silhouette(rgb, alpha=None, threshold=0.12):
+    """Where the subject of a picture is: its alpha if it has one, else what differs from the
+    colour of its border."""
+    if alpha is not None and alpha.min() < 0.99:
+        return alpha > 0.5
+    border = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]])
+    return np.abs(rgb - np.median(border, axis=0)).max(axis=2) > threshold
+
+
+def _box(mask):
+    ys, xs = np.nonzero(mask)
+    if not len(xs):
+        return None
+    return float(xs.min()), float(ys.min()), float(xs.max() + 1), float(ys.max() + 1)
+
+
+def _place(picture, size, scale, shift):
+    """`picture` resampled onto a size x size canvas: canvas pixel p shows picture pixel
+    (p - shift) / scale (bilinear). Outside the picture is NaN."""
+    h, w = picture.shape[:2]
+    ys, xs = np.mgrid[0:size, 0:size].astype(np.float64)
+    u, v = (xs + 0.5 - shift[0]) / scale - 0.5, (ys + 0.5 - shift[1]) / scale - 0.5
+    inside = (u >= -0.5) & (u <= w - 0.5) & (v >= -0.5) & (v <= h - 0.5)
+    u, v = np.clip(u, 0, w - 1), np.clip(v, 0, h - 1)
+    x0, y0 = np.floor(u).astype(int), np.floor(v).astype(int)
+    x1, y1 = np.minimum(x0 + 1, w - 1), np.minimum(y0 + 1, h - 1)
+    fx, fy = (u - x0)[..., None], (v - y0)[..., None]
+    out = (picture[y0, x0] * (1 - fx) * (1 - fy) + picture[y0, x1] * fx * (1 - fy)
+           + picture[y1, x0] * (1 - fx) * fy + picture[y1, x1] * fx * fy)
+    out[~inside] = np.nan
+    return out
+
+
+def _outline(mask):
+    inner = mask.copy()
+    inner[1:] &= mask[:-1]
+    inner[:-1] &= mask[1:]
+    inner[:, 1:] &= mask[:, :-1]
+    inner[:, :-1] &= mask[:, 1:]
+    return mask & ~inner
+
+
+def _fit(work_mask, picture, threshold):
+    """Lay the reference over the work: one uniform scale (its proportions are never stretched),
+    the boxes of the two silhouettes matched in area and centred on each other."""
+    size = work_mask.shape[0]
+    ref_mask = _silhouette(picture[..., :3], picture[..., 3] if picture.shape[2] > 3 else None, threshold)
+    a, b = _box(work_mask), _box(ref_mask)
+    if a is None or b is None:
+        raise ValueError("nothing was found to align: the work or the reference shows no subject "
+                         "(for a reference on a busy background, give it a plain or transparent one, or align=False)")
+    scale = math.sqrt(((a[2] - a[0]) * (a[3] - a[1])) / ((b[2] - b[0]) * (b[3] - b[1])))
+    shift = ((a[0] + a[2]) / 2 - (b[0] + b[2]) / 2 * scale, (a[1] + a[3]) / 2 - (b[1] + b[3]) / 2 * scale)
+    return scale, shift, ref_mask
+
+
+def _agreement(work_mask, ref_mask):
+    a, b = _box(work_mask), _box(ref_mask)
+    aspect = lambda box: (box[2] - box[0]) / max(box[3] - box[1], 1e-9)
+    union = (work_mask | ref_mask).sum()
+    return {"aspect_work": round(aspect(a), 3), "aspect_reference": round(aspect(b), 3),
+            "aspect_ratio": round(aspect(a) / aspect(b), 3),
+            "overlap": round(float((work_mask & ref_mask).sum() / max(union, 1)), 3)}
+
+
+def _nice(span):
+    step = 10 ** math.floor(math.log10(max(span, 1e-9) / 6))
+    return next(step * k for k in (1, 2, 5, 10) if span / (step * k) <= 10)
+
+
+def _world_mesh(ob, depsgraph):
+    """The object as the game will see it (modifiers applied), as a bmesh in world space."""
+    bm = bmesh.new()
+    evaluated = ob.evaluated_get(depsgraph)
+    mesh = evaluated.to_mesh()
+    try:
+        bm.from_mesh(mesh)
+    finally:
+        evaluated.to_mesh_clear()
+    bm.transform(ob.matrix_world)
+    return bm
+
+
+def _tree(ob, depsgraph):
+    from mathutils.bvhtree import BVHTree
+    bm = _world_mesh(ob, depsgraph)
+    try:
+        return BVHTree.FromBMesh(bm), [v.co.copy() for v in bm.verts]
+    finally:
+        bm.free()
 
 
 # ---------------------------------------------------------------------- the session
@@ -943,6 +1050,214 @@ class Session:
             captions.append([f"differs: {share:.1%}" for share in shares.values()])
         path = to or os.path.join(looks, f"{len(steps):03d}-{'-vs-'.join(n.replace(' ', '_') for n in names)}-{mode}.png")
         return _sheet(rows, captions, path), shares
+
+    # ------------------------------------------------------------------ inspection aids (C102)
+    # Optional tools for looking, to reach for when a question needs them. They read the work and
+    # never change it, the journal or the checkpoints.
+    def _cut_targets(self, objects, beside):
+        targets = [ob for ob in self._targets(objects, beside) if ob.type == "MESH"]
+        self._named(objects, {ob.name for ob in targets})
+        if not targets:
+            raise ValueError("there is nothing to look at yet")
+        return targets
+
+    def overlay(self, reference, view="front", lens=None, objects=None, beside=(), mode="solid", size=512,
+                opacity=0.5, align=True, threshold=0.12, to=None):
+        """The work and a reference picture laid over each other, from one view, for checking
+        fidelity when working from that picture: silhouette, proportion, where parts sit.
+
+        A comparison is only as good as its match of viewpoint. Use the picture's own view: `view`
+        is a name or a direction towards the eye (as in `look`), and `lens` (mm) shoots in
+        perspective for a photograph or a perspective painting; `find_view` searches for it.
+        Read the returned agreement before reading the picture: an `aspect_ratio` far from 1
+        or a low `overlap` most often means the angle or lens differs, not the design.
+
+        `align` lays the reference on with one uniform scale, the two silhouettes matched in
+        size and centred (its proportions are never stretched); False shows it as it is, fitted
+        to the frame. The reference's subject is found from its alpha, else by its difference
+        (`threshold`) from the colour of its border: a reference on a busy background aligns
+        badly. The sheet: reference, work, the two blended at `opacity`, and both outlines
+        (reference magenta, work cyan). Returns (file, agreement).
+
+        This measures likeness to one picture. Where the work interprets a reference rather
+        than follows it, a difference is not an error: judge it by looking (GUIDE, "Read the
+        picture, then interpret it")."""
+        picture = _read_image(os.path.abspath(reference))
+        targets = self._cut_targets(objects, beside)
+        centre, radius = self._frame(self._beside([ob.name for ob in targets]))
+        looks = os.path.join(self.folder, "looks")
+        work = _shots(targets, [view], mode, size, centre, radius, looks, lens_mm=lens)[0]
+        work_mask = np.abs(work - np.array(BACKDROP, dtype=np.float32)).max(axis=2) > 0.01
+        if align:
+            scale, shift, ref_mask = _fit(work_mask, picture, threshold)
+        else:
+            h, w = picture.shape[:2]
+            scale = size / max(h, w)
+            shift = ((size - w * scale) / 2, (size - h * scale) / 2)
+            ref_mask = _silhouette(picture[..., :3], picture[..., 3] if picture.shape[2] > 3 else None, threshold)
+        placed = _place(picture, size, scale, shift)
+        mask = np.nan_to_num(_place(ref_mask[..., None].astype(np.float64), size, scale, shift)[..., 0]) > 0.5
+        rgb, alpha = placed[..., :3], (placed[..., 3:] if picture.shape[2] > 3 else np.ones_like(placed[..., :1]))
+        backdrop = np.array(BACKDROP)
+        ref_tile = np.where(np.isnan(rgb), backdrop, np.nan_to_num(rgb) * np.nan_to_num(alpha) + backdrop * (1 - np.nan_to_num(alpha)))
+        blend = work * (1 - opacity) + ref_tile * opacity
+        lines = np.repeat(work.mean(axis=2, keepdims=True), 3, axis=2) * 0.5
+        lines[_outline(mask)] = (1.0, 0.25, 0.65)
+        lines[_outline(work_mask)] = (0.2, 0.85, 1.0)
+        agreement = _agreement(work_mask, mask) if mask.any() else {"overlap": 0.0}
+        agreement.update(view=_name(view), lens=lens, aligned=bool(align))
+        tiles = [ref_tile.astype(np.float32), work, blend.astype(np.float32), lines.astype(np.float32)]
+        captions = ["reference", f"work: {_name(view)}" + (f", {lens:g} mm" if lens else ""), f"blend {opacity:.0%}",
+                    f"outlines: overlap {agreement['overlap']:.0%}"]
+        _, _, steps = self._read()
+        path = to or os.path.join(looks, f"{len(steps):03d}-overlay-{os.path.splitext(os.path.basename(reference))[0]}.png")
+        return _sheet([tiles], [captions], path), agreement
+
+    def find_view(self, reference, near="front", spread=30.0, lens=None, objects=None, beside=(), threshold=0.12):
+        """The view from which the work's silhouette best matches a reference picture's: views
+        around `near` (degrees of `spread` either way, turning and tilting) are scored by
+        overlap. A start for `overlay`, not a verdict: a difference in the design also moves
+        the score, so look at the overlay it gives. Returns (direction, overlap, view name
+        nearest it)."""
+        picture = _read_image(os.path.abspath(reference))
+        targets = self._cut_targets(objects, beside)
+        centre, radius = self._frame(self._beside([ob.name for ob in targets]))
+        start = Vector(VIEWS[near] if isinstance(near, str) else near).normalized()
+        yaw0, pitch0 = math.atan2(start.y, start.x), math.asin(max(-1.0, min(1.0, start.z)))
+        best = (None, -1.0)
+        for coarse in (True, False):
+            step = spread / 2 if coarse else spread / 6
+            if not coarse:
+                yaw0, pitch0 = math.atan2(best[0][1], best[0][0]), math.asin(best[0][2])
+            dirs = []
+            for dy in (-2, -1, 0, 1, 2):
+                for dp in (-2, -1, 0, 1, 2):
+                    yaw, pitch = yaw0 + math.radians(dy * step), max(-1.55, min(1.55, pitch0 + math.radians(dp * step)))
+                    dirs.append((math.cos(pitch) * math.cos(yaw), math.cos(pitch) * math.sin(yaw), math.sin(pitch)))
+            shots = _shots(targets, dirs, "solid", 128, centre, radius, os.path.join(self.folder, "looks"), lens_mm=lens)
+            for d, shot in zip(dirs, shots):
+                work_mask = np.abs(shot - np.array(BACKDROP, dtype=np.float32)).max(axis=2) > 0.01
+                if not work_mask.any():
+                    continue
+                scale, shift, ref_mask = _fit(work_mask, picture, threshold)
+                placed = np.nan_to_num(_place(ref_mask[..., None].astype(np.float64), 128, scale, shift)[..., 0]) > 0.5
+                score = _agreement(work_mask, placed)["overlap"]
+                if score > best[1]:
+                    best = (tuple(round(c, 4) for c in d), score)
+        direction = Vector(best[0])
+        nearest = max(VIEWS, key=lambda k: Vector(VIEWS[k]).normalized().dot(direction))
+        return best[0], best[1], nearest
+
+    def section(self, point, normal, objects=None, beside=(), size=512, to=None):
+        """A cut through the work: the profile where a plane through `point`, facing `normal`,
+        crosses each object (modifiers applied), drawn flat on a grid of round studs, one
+        colour an object, seen from the side `normal` points to (as `look` from that direction
+        sees it). Shows what a picture of the outside cannot: a wall's thickness, a
+        loft's cross-section, how deep a recess goes, where parts meet inside.
+        Returns (file, {object: (across, up)}), the extent of each profile in studs; `up` is
+        along world Z as it lies in the plane (along Y when the plane is level)."""
+        n = Vector(normal).normalized()
+        o = Vector(point)
+        up = Vector((0, 0, 1)) - n * n.z
+        if up.length < 1e-6:
+            up = Vector((0, 1, 0)) - n * n.y
+        up.normalize()
+        across = up.cross(n)
+        depsgraph = bpy.context.evaluated_depsgraph_get()
+        cuts, extents = {}, {}
+        for ob in self._cut_targets(objects, beside):
+            bm = _world_mesh(ob, depsgraph)
+            try:
+                made = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-6, plane_co=o, plane_no=n)
+                cut = [e for e in made["geom_cut"] if isinstance(e, bmesh.types.BMEdge)]
+                flat = np.array([[((v.co - o).dot(across), (v.co - o).dot(up)) for v in e.verts] for e in cut]).reshape(-1, 2, 2)
+            finally:
+                bm.free()
+            if len(flat):
+                cuts[ob.name] = flat
+                span = flat.reshape(-1, 2).max(axis=0) - flat.reshape(-1, 2).min(axis=0)
+                extents[ob.name] = (round(float(span[0]), 4), round(float(span[1]), 4))
+        if not cuts:
+            raise ValueError(f"the plane through {tuple(o)} facing {tuple(n)} crosses nothing being looked at")
+        every = np.concatenate([c.reshape(-1, 2) for c in cuts.values()])
+        low, high = every.min(axis=0), every.max(axis=0)
+        span = float(max(high - low)) * 1.35 or 1.0
+        mid = (low + high) / 2 + np.array([0.0, float(max(high - low)) * 0.06])     # room for the caption above
+        scale = size / span
+        to_px = lambda q: (q - mid) * scale + size / 2
+        canvas = np.empty((size, size, 3), dtype=np.float32)
+        canvas[:] = BACKDROP
+        grid = _nice(span)
+        for axis in (0, 1):
+            for line in np.arange(math.ceil((mid[axis] - span / 2) / grid) * grid, mid[axis] + span / 2, grid):
+                p = int(round((line - mid[axis]) * scale + size / 2))
+                if 0 <= p < size:
+                    tint = 0.36 if abs(line) < grid * 1e-6 else 0.26
+                    if axis == 0:
+                        canvas[:, p] = tint
+                    else:
+                        canvas[p, :] = tint
+        colours = [(1.0, 0.78, 0.25), (0.35, 0.85, 1.0), (1.0, 0.4, 0.6), (0.55, 1.0, 0.45), (0.8, 0.6, 1.0), (1.0, 1.0, 1.0)]
+        for i, flat in enumerate(cuts.values()):
+            colour = colours[i % len(colours)]
+            for a, b in flat:
+                pa, pb = to_px(a), to_px(b)
+                count = int(np.ceil(np.abs(pb - pa).max() * 2)) + 2
+                t = np.linspace(0.0, 1.0, count)[:, None]
+                px = np.rint(pa + (pb - pa) * t).astype(int)
+                for dx, dy in ((0, 0), (1, 0), (0, 1), (1, 1)):
+                    x, y = px[:, 0] + dx, px[:, 1] + dy
+                    keep = (x >= 0) & (x < size) & (y >= 0) & (y < size)
+                    canvas[y[keep], x[keep]] = colour
+        _, _, steps = self._read()
+        path = to or os.path.join(self.folder, "looks", f"{len(steps):03d}-section.png")
+        caption = f"section: grid {grid:g} studs"
+        return _sheet([[canvas]], [[caption]], path), extents
+
+    def measure(self, a, b=None, objects=None, beside=()):
+        """Distances, in studs, from the work as the game will see it (modifiers applied).
+        - two points: the straight distance and its x, y, z parts;
+        - a point and an object, or two objects: the nearest distance between their surfaces
+          (from each one's vertices to the other's faces) and the two nearest points; for two
+          objects also whether they cross, and the gap between their boxes along x, y and z;
+        - `a` a point and `b` a direction ("dir", (x, y, z)): where a ray from the point first
+          meets the work, what it meets and how far, or None.
+        Points are (x, y, z); objects are names."""
+        depsgraph = bpy.context.evaluated_depsgraph_get()
+        if isinstance(b, tuple) and len(b) == 2 and b[0] == "dir":
+            best = None
+            for ob in self._cut_targets(objects, beside):
+                tree, _ = _tree(ob, depsgraph)
+                hit, _, _, distance = tree.ray_cast(Vector(a), Vector(b[1]).normalized())
+                if hit is not None and (best is None or distance < best["distance"]):
+                    best = {"object": ob.name, "point": tuple(round(c, 5) for c in hit), "distance": round(distance, 5)}
+            return best
+        point = lambda x: not isinstance(x, str)
+        if point(a) and point(b):
+            d = Vector(b) - Vector(a)
+            return {"distance": round(d.length, 5), "dx": round(d.x, 5), "dy": round(d.y, 5), "dz": round(d.z, 5)}
+        if point(a):
+            a, b = b, a
+        if a not in bpy.data.objects or (not point(b) and b not in bpy.data.objects):
+            raise ValueError(f"there is no object named {a if a not in bpy.data.objects else b!r}")
+        tree_a, verts_a = _tree(bpy.data.objects[a], depsgraph)
+        if point(b):
+            at, _, _, distance = tree_a.find_nearest(Vector(b))
+            return {"distance": round(distance, 5), "nearest": tuple(round(c, 5) for c in at)}
+        tree_b, verts_b = _tree(bpy.data.objects[b], depsgraph)
+        best = (math.inf, None, None)
+        for verts, tree, flip in ((verts_a, tree_b, False), (verts_b, tree_a, True)):
+            for v in verts:
+                at, _, _, distance = tree.find_nearest(v)
+                if at is not None and distance < best[0]:
+                    best = (distance, at, v) if flip else (distance, v, at)
+        crossing = bool(tree_a.overlap(tree_b))
+        lo_a, hi_a = np.min(verts_a, axis=0), np.max(verts_a, axis=0)
+        lo_b, hi_b = np.min(verts_b, axis=0), np.max(verts_b, axis=0)
+        gap = np.maximum(lo_b - hi_a, lo_a - hi_b)
+        return {"distance": 0.0 if crossing else round(best[0], 5), "crossing": crossing,
+                "nearest": (tuple(round(c, 5) for c in best[1]), tuple(round(c, 5) for c in best[2])),
+                "box_gap": {k: round(float(g), 5) for k, g in zip("xyz", gap)}}
 
     def __str__(self):
         _, setup, steps = self._read()

@@ -26,6 +26,7 @@ import time
 import bmesh
 import bpy
 import numpy as np
+from mathutils import Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -577,6 +578,76 @@ wide_view = picture(f.look(views=("top",), size=128, beside=["Cube"]))
 near_view = picture(f.look(views=("top",), size=128))
 T.check("something from before the session can stand beside the work in a picture",
         (np.abs(wide_view - backdrop).max(axis=2) > 0.05).mean() != (np.abs(near_view - backdrop).max(axis=2) > 0.05).mean())
+
+T.section("looking aids: overlay, finding the view, section, measure (they only look)")
+bpy.ops.wm.read_factory_settings()
+a = js.Session("aids", folder=os.path.join(SCRATCH, "aids"))
+a.step("an L of two boxes and a box apart", '''
+Surface.box((2, 1, 1), centre=(0, 0, 0.5)).object("Base")
+Surface.box((0.5, 1, 1.5), centre=(-0.75, 0, 1.75)).object("Post")
+Surface.box((1, 1, 1), centre=(2.0, 0, 0.5)).object("Apart")
+''')
+held, files = state_of(a), {ob.name for ob in bpy.data.objects}
+
+
+def reference(targets, view, path, lens=None, stretch=1.0):
+    """A picture of the work itself from a view, on a transparent ground: a stand-in for a reference."""
+    obs = [bpy.data.objects[n] for n in targets]
+    centre, radius = a._frame(a._beside(targets))
+    shot = js._shots(obs, [view], "solid", 256, centre, radius, SCRATCH, lens_mm=lens)[0]
+    alpha = (np.abs(shot - np.array(js.BACKDROP)).max(axis=2) > 0.01).astype(np.float32)
+    if stretch != 1.0:                                       # the same subject, drawn too wide
+        cols = np.clip((np.arange(256) - 128) / stretch + 128, 0, 255).astype(int)
+        shot, alpha = shot[:, cols], alpha[:, cols]
+    image = bpy.data.images.new("_ref", 256, 256, alpha=True)
+    image.pixels.foreach_set(np.dstack([shot, alpha]).astype(np.float32).ravel())
+    image.filepath_raw, image.file_format = path, "PNG"
+    image.save()
+    bpy.data.images.remove(image)
+    return path
+
+
+L = ["Base", "Post"]
+front = reference(L, "front", os.path.join(SCRATCH, "ref-front.png"))
+sheet, same = a.overlay(front, view="front", objects=L, size=256)
+T.check("the work over a picture of itself from its own view agrees", same["overlap"] > 0.95 and abs(same["aspect_ratio"] - 1) < 0.03, f"({same})")
+T.check("the overlay sheet is four pictures across", picture(sheet).shape[1] > 4 * 256)
+_, wrong = a.overlay(front, view="right", objects=L, size=256)
+T.check("from another view it says it disagrees", wrong["overlap"] < same["overlap"] - 0.15, f"({wrong})")
+wide = reference(L, "front", os.path.join(SCRATCH, "ref-wide.png"), stretch=1.4)
+_, stretched = a.overlay(wide, view="front", objects=L, size=256)
+T.check("a reference of other proportions is not stretched to fit: its aspect is reported apart", abs(stretched["aspect_ratio"] - 1 / 1.4) < 0.06, f"({stretched})")
+turned = (math.sin(math.radians(-20)), -math.cos(math.radians(-20)), 0.0)
+off = reference(L, turned, os.path.join(SCRATCH, "ref-turned.png"))
+direction, score, nearest = a.find_view(off, near="front", spread=30, objects=L)
+T.check("the view a picture was taken from is found again", Vector(direction).normalized().dot(Vector(turned)) > math.cos(math.radians(6)) and nearest == "front",
+        f"({direction}, {score})")
+persp = reference(L, "three_quarter", os.path.join(SCRATCH, "ref-persp.png"), lens=35)
+_, p_same = a.overlay(persp, view="three_quarter", lens=35, objects=L, size=256)
+_, p_ortho = a.overlay(persp, view="three_quarter", objects=L, size=256)
+T.check("a picture in perspective agrees best with the same lens", p_same["overlap"] > 0.95 and p_same["overlap"] > p_ortho["overlap"], f"({p_same['overlap']} against {p_ortho['overlap']})")
+
+sheet, cut = a.section((0, 0, 0.5), (1, 0, 0), objects=["Base"])
+T.check("a cut across a box is its end, 1 by 1", cut == {"Base": (1.0, 1.0)}, f"({cut})")
+_, cut = a.section((-0.75, 0, 1.0), (0, 1, 0))
+T.check("a cut along the L shows both boxes, each its own size", cut.get("Base") == (2.0, 1.0) and cut.get("Post") == (0.5, 1.5), f"({cut})")
+T.check("a section is a picture", picture(sheet).shape[0] > 256)
+T.check("a plane that crosses nothing is said", "crosses nothing" in (raises(ValueError, lambda: a.section((0, 0, 9), (0, 0, 1))) or ""))
+
+T.equal("two points: the distance and its parts", a.measure((0, 0, 0), (3, 4, 0)), {"distance": 5.0, "dx": 3.0, "dy": 4.0, "dz": 0.0})
+gap = a.measure("Base", "Apart")
+T.check("two objects apart: the gap between surfaces, and between boxes", abs(gap["distance"] - 0.5) < 1e-4 and not gap["crossing"] and abs(gap["box_gap"]["x"] - 0.5) < 1e-4, f"({gap})")
+touch = a.measure("Base", "Post")
+T.check("two objects that cross are said to", touch["crossing"] and touch["distance"] == 0.0, f"({touch})")
+T.check("a point to an object", abs(a.measure((0, 0, 3), "Base")["distance"] - 2.0) < 1e-4)
+hit = a.measure((-5, 0, 0.25), ("dir", (1, 0, 0)))
+T.check("a ray meets the first surface on its way", hit["object"] == "Base" and abs(hit["distance"] - 4.0) < 1e-4, f"({hit})")
+T.check("a ray that meets nothing gives None", a.measure((-5, 0, 9), ("dir", (1, 0, 0))) is None)
+T.check("an object that is not there is said", raises(ValueError, lambda: a.measure("Bsae", "Post")) is not None)
+T.check("looking changed nothing: the work, the file and what is in it",
+        state_of(a) == held and {ob.name for ob in bpy.data.objects} == files and len(bpy.data.scenes) == 1
+        and not any(b.name.startswith(("_jn_", "_ref")) for kind in js.KINDS + ("scenes",) for b in getattr(bpy.data, kind)))
+T.check("and the file is still as the journal says", "NOT" not in str(a))
 
 if OUT:
     for name, source in (("housing", folder), ("mixed", folder2)):
