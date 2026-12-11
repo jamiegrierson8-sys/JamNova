@@ -3,57 +3,52 @@
 What to look at, how much each reference weighs, where every asset stands, and what each
 third-party pack's licence allows. The reasoning behind the weights is in [GUIDE.md](GUIDE.md).
 
-## What to look at, in order of weight
+## What to look at
 
-1. **The user's pictures for the asset in hand** lead: a brief's concept images,
-   `references/user/`. For the camera ladder of C61: five pictures in
-   `references/restricted/camera-collection-c61/` (other people's work, kept out of git;
-   described in the C61 request file), and beside them the concept sheet for tiers 1 to 4
-   sent with C62 (its licence is not known, so it is kept there too; described in the C62
-   request file).
-2. **The lava desk and its chair** (`desk-tier-10-v3`, `chair-tier-10-v1`): the absolute
-   benchmark for how an individual asset is designed and judged, in every category and tier,
-   and the deciding reference where other guidance is ambiguous (C90). Take their judgement,
-   restraint, colour confidence and coherence; not their theme, glow or palette. The cyber
-   and luxury desks (`desk-tier-09-v3`, `desk-tier-08-v3`) are exceptional beside them, each
-   in its own way (C93; read one by one in the C93 study).
-3. **The painted cameras** (`camera-tier-NN-v10`, below): "our new artistic benchmark" (C63).
-   The standard for geometry, painting, material and fidelity to a reference.
-4. **The sci-fi pack.** The strongest reference for how well a thing is designed and made
-   (C55, read with C60), and the picture when the user has sent none. Study how its bodies
-   are built; leave its subject matter and its muted palette. Good places to start:
-   - terminal 014: one console surface holding a deck, a rolled lip, a leaning screen wall with
-     a recessed bay and sloping side cheeks; five changes of direction in profile, all between
-     flat faces;
-   - vending machine 001 and generator 002: openings, notches, a lip and a handle that belong
-     to the body;
-   - security camera 013: an eight-sided housing with a tapering tail, soft only in its shading;
-   - turret 008: an angular shroud round concentric rings, top-heavy and still standing.
+References are chosen for the job in hand, not from one ranking. For any asset, three things
+are put up together (GUIDE, "Start from a picture"): what it should resemble, the standard
+already reached, and how this kind of thing is built.
 
-   It is a local file, `assets/reference/packs/scifi-props/Sci-Fi_Props.blend`. Open it in a
-   scene of its own (`pipeline/blender/ref_view.py`), look at the mesh and its wireframe as
-   well as the picture, and close it again without saving.
-5. **Our other approved assets** (below): what the user has accepted. Successful examples,
-   not the ceiling.
-6. **The Pet Simulator picture** (`references/user/investigation-2026-12-07/`): how a top
-   simulator signals value through colour, painted pattern, glow and thick trim.
-7. **The C93 packs** (Sweet Land, Inferno World, Asgart's wooden furniture, Quaternius's
-   furniture; local, licences below). They show how a stylised world holds together, colour
-   by context, soft forms on a small budget, and drawn material. They are read in
-   [the C93 study](research/reference-pack-study-c93.md). 47 were studied in full, and the
-   remaining 284 were surveyed by contact sheet in C95. Studied, never copied; pictures of
-   them stay in `references/restricted/` (`pack-study-c93/`, `pack-survey-c95/`).
-   - `pipeline/blender/ref_study.py` measures any model the same way: ours or a pack's.
-     It opens pack files read-only, with `--disable-autoexec`. It reports triangles, shading,
-     edges, texels a stud, and colours by area and value range, and makes one sheet.
-   - Pass `--metres 0.28` for our exports, which are in studs.
-8. **KayKit and Quaternius packs**: designed bodies on a small budget, the gradient atlas,
-   trim sheets with normal maps. Background and gameplay-prop level.
-9. **Three Roblox games and the first KayKit study**
-   ([ROBLOX_GAMES.md](archive/studies/ROBLOX_GAMES.md), [MODELS.md](archive/studies/MODELS.md)):
-   for background and environment props only.
+**1. What it should resemble.** The user's pictures for the asset lead when there are any: a
+brief's concept images, `references/user/`, and the restricted folders named in its request
+(the camera ladder's five pictures and concept sheet, C61 and C62, in
+`references/restricted/camera-collection-c61/`; the PC and creator-house concepts likewise).
+They are other people's work, kept out of git.
 
-Match the reference to the job. A hero asset is not judged against an environment prop.
+**2. The standard already reached: the benchmark set and the approved assets** (below).
+
+- The lava desk and its Inferno Throne (`desk-tier-10-v3`, `chair-tier-10-v1`): the absolute
+  benchmark for how an individual asset is designed and judged, in every category and tier,
+  and the deciding reference where other guidance is ambiguous (C90). Take their judgement,
+  commitment, colour confidence and coherence; not their theme, glow or palette.
+- The cyber and luxury desks (`desk-tier-09-v3`, `desk-tier-08-v3`), exceptional each in its
+  own way (C93; read one by one in the C93 study); the painted cameras (`camera-tier-NN-v10`,
+  "our new artistic benchmark", C63; "absolutely fantastic", C91), the standard for geometry,
+  painting, material and fidelity to a picture; the C93 heroes (C94), for restrained wood,
+  tailored softness and extreme colour.
+- The nearest approved asset of the same kind: the starting point for new work of its kind,
+  not the ceiling.
+
+**3. How this kind of thing is built**, by job:
+
+| Job | Look at | What it teaches |
+|---|---|---|
+| A machined or assembled body: hardware, consoles, appliances | **The sci-fi pack** (`assets/reference/packs/scifi-props/Sci-Fi_Props.blend`): terminal 014 (one console surface holding a deck, a rolled lip, a leaning screen wall, sloping cheeks), vending machine 001 and generator 002 (openings, notches, a lip and a handle that belong to the body), security camera 013 (an eight-sided housing, soft only in its shading), turret 008 (a shroud round concentric rings, top-heavy and standing) | the strongest external reference for how well such a thing is designed and made: deliberate shells, considered transitions, features that belong to the form (C55, read with C60). Not its subject matter or its muted palette, and not a shape vocabulary to apply |
+| Soft furniture, upholstery, wood, drawn material, colour by context, a world that holds together | **The C93 packs**: Sweet Land, Inferno World, Asgart's wooden furniture, Quaternius's furniture; read in [the C93 study](research/reference-pack-study-c93.md) (47 studied, 284 surveyed in C95) | soft forms on a small budget, drawn grain and figure, saturated darks, a theme carried into the category |
+| How a top simulator signals value | **The Pet Simulator picture** (`references/user/investigation-2026-12-07/`) and the C81 screenshots (`references/restricted/style-research-c81/`) | colour, painted pattern, glow, thick trim; rooms and architecture |
+| Background and gameplay props on a budget | **KayKit and Quaternius packs**; the three Roblox games and the first KayKit study ([ROBLOX_GAMES.md](archive/studies/ROBLOX_GAMES.md), [MODELS.md](archive/studies/MODELS.md)) | designed bodies on a small budget, the gradient atlas, trim sheets; never the measure for a hero |
+
+Open the sci-fi pack in a scene of its own (`pipeline/blender/ref_view.py`), look at the mesh
+and its wireframe as well as the picture, and close it without saving: only when a body's
+construction needs it, not for every capture. `pipeline/blender/ref_study.py` measures any
+model the same way, ours or a pack's (triangles, shading, edges, texels a stud, colours by area
+and value range, one sheet); it opens pack files read-only with `--disable-autoexec`; pass
+`--metres 0.28` for our exports, which are in studs. Pictures of the packs stay in
+`references/restricted/` (`pack-study-c93/`, `pack-survey-c95/`); nothing is copied from them.
+
+A verdict given after a presentation changes the asset's row below in the same turn
+(LESSONS L-058). Approved and judged work is never edited, and every row below is covered by a
+reproduction test (TOOLKIT, "Tests").
 
 ## Approved assets
 
@@ -76,7 +71,8 @@ backed up in `2026-12-08-painted-pcs/`; the painted desks' likewise (`desks.blen
 | Ten painted cameras `camera-tier-NN-v10` | C63 "This is our new artistic benchmark"; C64 "extremely happy with the final camera collection" (tier 10 in its second version). C67, seen in Roblox: "The artistic direction, colours, silhouettes and overall designs are approved"; slits, flicker and the radioactive camera's texture were corrected in a quality pass. C68, after the corrected import: "now considered artistically and technically approved" | `camera_v10_tNN.py` and `_art.py`, on `camera_tiers_v10.py` and `jamnova_paint.py` | Each built after a picture, with its own construction; one mesh with one painted texture (the radioactive camera's pipe apart, for Neon); material told by painted light, edges and wear; displays and marks as pictures. Review in `references/renders/camera-tiers-v10/` |
 | Ten painted PCs `pc-tier-NN-v3` | C71 "I'm very happy with the PC collection", after seeing them presented and placed in the private Roblox test place | `pc_v3_tNN.py` and `_art.py`, on `pc_tiers_v3.py`, `pc_v3_parts.py`, `pc_v3_artlib.py` and `jamnova_paint.py`; all rebuilt by `pc_v3_collect.py` | Each built after its own concept picture (C70), with its own silhouette and construction, not ten variations of one case; one painted mesh each, with a glass pane and glowing parts apart only where Roblox must treat them differently; internals seen through the glass are painted detail on simple parts. Review, asset IDs and Studio settings in `references/renders/pc-tiers-v3/` |
 | Ten painted desks `desk-tier-NN-v3` | C73 "I am extremely happy with the entire desk collection. All ten are artistically approved", after seeing them presented with their weaknesses and placed in the private Roblox test place | `desk_v3_tNN.py` and `_art.py`, on `desk_tiers_v3.py`, `desk_v3_parts.py`, `desk_v3_artlib.py` and `jamnova_paint.py`; all rebuilt by `desk_v3_collect.py` | Each tier keeps its theme but is redesigned, not repainted: its own construction, materials and equipment, growing in size and spectacle up the ladder, the top tiers leaving realism; two painted meshes each (furniture, equipment) so a large setup stays sharp; faint edge highlights and natural material definition (C72). Review, asset IDs, Studio settings and accepted weaknesses in `references/renders/desk-tiers-v3/` |
-| Three experimental heroes (C93): `c93-hero-a-chest-v1` (honey chest), `c93-hero-b-tubchair-v1` (mustard tub chair), `c93-hero-c-scallop-v1` (pearl scallop throne) | C94 "I am pleased with all three experimental heroes. They demonstrate genuinely valuable artistic and technical progress." Not yet seen in Roblox | `c93_hero_a.py`, `c93_hero_b.py`, `c93_hero_c.py` and their `_art.py`, on `jamnova_soft.py`, `jamnova_material.py` and `jamnova_paint.py` | Each one idea, from study rather than a tracing: the chest's arched, exaggerated grain ("appropriate for our stylised aesthetic"); the tub chair's tailored upholstery, soft by silhouette and shading at 7,529 triangles; the scallop throne's "creative interpretation and geometry". One painted mesh and one 1024 texture each. Review and weaknesses in `references/renders/hero-study-c93/` |
+| The creator house (C77 to C79): ten chairs `chair-tier-NN-v1` (the Inferno Throne `chair-tier-10-v1` is half of the C90 benchmark), ten camera stands, ten ovens, ten fridges, ten counter sets, islands, ten choppable foods, the Real or Cake props, kitchenware, baking, room furnishings and the three-stage house | C79 "approved as a first-version production milestone": a milestone, not a final verdict on every asset. C90 for the throne | `props_v1` modules (`chair_tNN.py`, `stand_tNN.py`, `oven_tNN.py` … and their `_art.py`), on `props_v1.py`, `soft_v1.py`, `cut_v1.py`, `props_artlib.py`; the house by `pipeline/roblox/creator_house_*.lua` | One build module for every family, with moving parts, sets and attachments for the game; the throne: one idea (an inferno seat) carried by construction, material, light and colour. Weaknesses in `production/creator-house/NEXT_PHASE.md`; assets and Roblox IDs in `CATALOGUE.md`; the consolidated library (C85) in `production/asset-library/HANDOVER.md` |
+| Three experimental heroes (C93): `c93-hero-a-chest-v1` (honey chest), `c93-hero-b-tubchair-v1` (mustard tub chair), `c93-hero-c-scallop-v1` (pearl scallop throne) | C94 "I am pleased with all three experimental heroes. They demonstrate genuinely valuable artistic and technical progress"; C99 "successful artistic diversity". Not yet seen in Roblox | `c93_hero_a.py`, `c93_hero_b.py`, `c93_hero_c.py` and their `_art.py`, on `jamnova_soft.py`, `jamnova_material.py` and `jamnova_paint.py` | Each one idea, from study rather than a tracing: the chest's arched, exaggerated grain ("appropriate for our stylised aesthetic"); the tub chair's tailored upholstery, soft by silhouette and shading at 7,529 triangles; the scallop throne's "creative interpretation and geometry". One painted mesh and one 1024 texture each. Review and weaknesses in `references/renders/hero-study-c93/` |
 | Benchmark PC `gaming-pc-hs-v3` | C33 "perfect… officially approved" | `gaming_pc_hs_v3.py` | A frame with cut corners and large openings; a rich, well-seated middle layer (fans, card, handle, side screen); crisp chamfers; value steps between neighbours |
 | PC `gaming-pc-hs-v2` | C32, refined into the benchmark | `gaming_pc_hs_v2.py` | The balance of angular structure and round working parts |
 | Nine PC tiers `pc-tier-NN-v2` | C36 | `pc_tiers_v2.py` | One chassis grammar; each tier adds light, openings and one silhouette idea |
@@ -93,6 +89,8 @@ was liked (C25).
 
 | Work | State |
 |---|---|
+| Tier 2 desk and chair candidates `desk-tier-02-v4`, `chair-tier-02-v2` (C87) | Built beside the approved tier 2 by `desk_t02_v4.py`, `chair_t02_v2.py`; no verdict of their own (C89 spoke of tier 1). Not seen in Roblox. Review: `references/renders/desk-chair-revisions-c87/` |
+| The garage stripped back, v2 pieces `garage-*-v2` (C84) | Built beside v1, architecture kept; no verdict before C85 paused room work. Review: `references/renders/garage-room-c84/` |
 | Gaming chair `gaming-chair-v4` (C76, on the Opus branch `experiment/opus-production`) | The refinement pass on v3: the back's front is one moulding (no shoulder joins), padded quilted inserts with welts, cords and stitching, richer leather and fabric; same lights, glow and identity. Built by `chair_v4.py` and `chair_v4_art.py`; five meshes sharing one texture, 47,808 triangles. In the private test place beside v3 in front of desk tier 6 (saved, version 22). Not approved: review, numbers, asset IDs, the shoulder comparison and weaknesses in `references/renders/gaming-chair-v4/`; its new capabilities are documented there and not moved into the kit |
 | Gaming chair `gaming-chair-v3` (C74, on the Opus branch `experiment/opus-production`) | Built by `chair_v3.py` and `chair_v3_art.py` on the desk and paint kit; one painted mesh and a painted LED mesh that glows through a SurfaceAppearance emissive mask. In the private test place in front of desk tier 6 (saved, version 20, C75). Judged in C76 ("promising", short of hero quality, shoulder artefacts); kept unchanged beside v4 for comparison: `references/renders/gaming-chair-v3/` |
 
@@ -113,6 +111,9 @@ Kept exactly as judged, for comparison. Some are imported by approved scripts.
 | PCs, versions 1 to 3; the style studies of C20 to C22 | Superseded; set aside by C23 |
 | Reflex camera, three body shells (A Facet, B Shroud, C Deck) | C60: the approved camera preferred to all three; "generic low-poly props"; geometric novelty put before good design. Pictures and step files in `references/renders/reflex-shells/` |
 | Camera `camera-tier-04-v9`: the approved tier 4 camera with its grip, small hardware and seams remade (C60) | C61 "a geometric improvement, but not a stylistic one". Built by `camera_tier_04_v9.py`; review in `references/renders/camera-tier-04-v9/` |
+| Tier 1 desk and chair candidates `desk-tier-01-v4`, `chair-tier-01-v2` (C87) | C89: "a tendency to overdesign assets when attempting to communicate personality, damage or visual humour". Built by `desk_t01_v4.py`, `chair_t01_v2.py`; review in `references/renders/desk-chair-revisions-c87/` |
+| Three architectural corner scenes `arch-*-v1` (C82): Clubhouse, Pop Block Studio, Loft Garage | C83: the Loft Garage "my favourite of the three architectural experiments by a considerable margin". Built by `arch_a/b/c_shell.py` and `_fit.py`; review in `references/renders/arch-study-c82/` |
+| The starter garage room, v1 pieces `garage-*-v1` (C83) | C84: "Strip the existing room back substantially … This is an exercise in restraint". Built by `garage_*.py`; review in `references/renders/garage-room-c83/` |
 
 The full notes on each are in the [old index](archive/framework-until-2026-12-07/INDEX.md).
 

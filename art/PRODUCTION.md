@@ -4,6 +4,12 @@ How a collection is made here at a sensible cost. The art direction is in `GUIDE
 `KNOWLEDGE.md`, the tools in `TOOLKIT.md`; this page is the operating procedure. The measured
 reasons for every rule are in `docs/EFFICIENCY.md`.
 
+**A routine revision, in short:** read `KNOWLEDGE.md`, the asset's `review.md`, its two scripts
+and its latest picture, and `bin/jamnova context <family>` once; build it yourself with `bin/jamnova
+build <name> --source`, `--fast`, then `--inspect --with`; judge it beside the approved asset;
+record it (backlog, review) and leave the Roblox check to the next batch unless it uses
+something TOOLKIT lists as not yet tested there. The rest of this page is for larger work.
+
 ## Where the money goes
 
 In the runs measured (cameras, PCs, desks, the creator house; Fable 5.2), every model request
@@ -18,8 +24,8 @@ is the first thing to control.
 
 Fable (Fable 5.2, `claude-fable-5-2`) is the preferred model for artistic production: the lead
 session runs on it, and every `asset-builder` takes the lead's model (the agent file says
-`model: inherit`, so the lead must itself be on Fable). Commits carry
-`Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`. Reasoning effort is being lowered
+`model: inherit`, so the lead must itself be on Fable). Commits carry the attribution of the
+model that made them. Reasoning effort is being lowered
 by experiment to find the cheapest setting that keeps the quality; the agent file sets none,
 and whether a builder then takes the lead's effort is not confirmed, so a run that depends on
 it passes `effort` in the `Agent` call and says which was used. The one routine exception is the
@@ -35,7 +41,7 @@ Read in three layers. Nothing is removed from any document: the layers decide wh
 
 **1. Always.** `GUIDE.md` (in every agent through CLAUDE.md). For any artistic work (designing,
 modelling, painting, briefing, judging): `KNOWLEDGE.md` **in full**, once per session (about
-4,000 tokens; it is the accumulated knowledge and is not split).
+7,000 tokens; it is the accumulated knowledge and is not split).
 
 **2. What the task names.**
 
@@ -43,8 +49,8 @@ modelling, painting, briefing, judging): `KNOWLEDGE.md` **in full**, once per se
 |---|---|
 | Revising an existing asset | its `review.md` (in `art/references/renders/<folder>/`), its two build scripts, its latest picture beside the approved one, its rows in `REFERENCES.md` (`grep -n <slug>`), `bin/jamnova context <family>` once per family |
 | A new asset in an established family | the above for the nearest approved asset, plus the one worked example the context card lists |
-| A new category, a set or a major experiment | the above, `BUILDERS.md` of the production (sets), "What to look at" in `REFERENCES.md`, and the TOOLKIT sections the construction needs |
-| Anything in the new style (C81 onwards) | `grep -n '^## ' art/research/next-style-direction.md`, then the sections the brief touches ("Findings" for what was learned, "What the user has asked") |
+| A new category, a set or a major experiment | the above, `BUILDERS.md` of the production (sets), "What to look at" in `REFERENCES.md`, TOOLKIT's "Capability index" and the sections the construction needs |
+| Rooms and architecture (C81 to C84) | KNOWLEDGE's rooms entry; then `art/research/next-style-direction.md` by section for its pictures and experiments |
 | Publishing, installing, verification, tooling | the brief and the command's own docstring; no art documents |
 
 **3. When a question needs it** (find with `grep -n '^## '` or `grep -n <word>`, read with `sed -n`):
@@ -143,7 +149,7 @@ every request, and a lapsed cache rewrites all of it at $10 a million. So:
 
 ## Building
 
-    bin/jamnova context chairs                         what a builder needs, from the code (~6,000 tokens)
+    bin/jamnova context chairs                         what a builder needs: the capability index and the API, from the code (~10,000 tokens)
     bin/jamnova build chair_t04 --source               form only, seconds
     bin/jamnova build chair_t04 --fast                 painted at half size
     bin/jamnova build chair_t04 --inspect --with       the full run
@@ -201,6 +207,7 @@ These are standing practice, for the lead and every agent.
 ## What not to economise
 
 Looking at pictures (by the builders, and by the lead side by side, at full resolution where a
-verdict rests on them), the inspection and the Studio check before an asset is called finished,
+verdict rests on them), the inspection, the Roblox check (in batches, or alone for anything
+untested there; GUIDE, "In the game"), the reproduction tests after a toolkit change,
 `art/KNOWLEDGE.md` for anyone doing artistic work, and Fable for design and judgement (C86). These are where the quality comes from; the savings above come from not paying
 again and again for context that no decision needed.

@@ -11,12 +11,16 @@ about 520,000 tokens, over 36 builders; measured from the session records). This
 about 6,000 tokens:
 
 1. the asset contract (`props_v1`'s opening comment: what a module declares);
-2. an API card: every public function and class of the modules a builder calls (`props_v1`,
-   the desk helpers it re-exports, `soft_v1`, `cut_v1`, `props_artlib`, the Painter), each as its
+2. the capability index (`art/TOOLKIT.md`, "Capability index"): every modelling, painting and
+   checking technique, what it achieves, when to reach for it and when something else is
+   better, so the whole arsenal is in view at the moment of building (C99);
+3. an API card: every public function and class of the modules a builder calls (`props_v1`,
+   the desk helpers it re-exports, `soft_v1`, `jamnova_soft`, `jamnova_lean`, `jamnova_material`,
+   `Surface`, the Painter, `props_artlib`, the inspection; `cut_v1` for food), each as its
    signature and the first line of its docstring, read from the source with `ast` so it is
    never out of date;
-3. the standards that apply to the family, and the general ones (STANDARDS.md);
-4. the worked examples to open if needed, with their outline (functions and constants), so a
+4. the standards that apply to the family, and the general ones (STANDARDS.md);
+5. the worked examples to open if needed, with their outline (functions and constants), so a
    builder reads one example in full, not five.
 
 It is a map, not a replacement for judgement: when a signature is not enough, read that one
@@ -35,21 +39,39 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 LIB = os.path.join(ROOT, "pipeline", "blender")
 BUILDS = os.path.join(LIB, "builds")
 STANDARDS = os.path.join(ROOT, "art", "production", "creator-house", "STANDARDS.md")
+TOOLKIT_MD = os.path.join(ROOT, "art", "TOOLKIT.md")
 
 # What a builder calls, in the order it meets it. (module, label, only these names or None for all public)
 API = [
     ("builds/props_v1.py", "H (props_v1): the asset", None),
     ("REEXPORTS", "helpers re-exported by props_v1 (call as H.box, H.lathe, ...; frames UP FA FF FX FK)", None),
-    ("builds/soft_v1.py", "soft (soft_v1): upholstery", None),
+    ("builds/soft_v1.py", "soft (soft_v1): one-piece moulded upholstery, piping laid on a surface, painted hide and cloth, glow mask", None),
+    ("jamnova_soft.py", "F (jamnova_soft): tailored soft forms from low cages: pillows, welts, channels, shells, C93 (`import jamnova_soft as F`)", None),
     ("jamnova_lean.py", "L (jamnova_lean): economical topology, C97 (TOOLKIT, 'Economical topology')",
      ["sweep", "loft", "dissolve_loops", "merge_flats", "lean", "soft_chamfer", "soft_piece", "seen"]),
+    ("jamnova_surface.py", "Surface (jamnova_surface): designed shells; methods by name (`from jamnova_surface import Surface`)", ["Surface"]),
     ("builds/cut_v1.py", "cut (cut_v1): cuttables", None),
     ("jamnova_paint.py", "jp / p (jamnova_paint): painting; p is a Painter", None),
-    ("builds/props_artlib.py", "A (props_artlib): art scripts (Pillow)", None),
+    ("jamnova_material.py", "M (jamnova_material): density-aware painters and hue-shifting light, C93 (`import jamnova_material as M`)",
+     ["density", "legible", "drawable", "ramp", "carved", "cathedral", "fabric", "crease", "convexity", "sheen", "toward"]),
+    ("builds/props_artlib.py", "A (props_artlib): art scripts (Pillow); it also carries every drawing helper of desk_v3_artlib, pc_v3_artlib and camera_v10_artlib (TOOLKIT, 'Pictures and shared parts')", None),
+    ("jamnova_inspect.py", "ji (jamnova_inspect): what a game shows that Blender does not; reads, never changes",
+     ["inspect", "text", "picture", "owners"]),
 ]
+COMPACT = {"jamnova_surface.py"}           # classes whose methods are listed by name only: the docstrings are in the module
+ONLY_FOR = {"builds/cut_v1.py": {"food"}}  # cards a family needs and the others do not
 # Worked examples by family: (module, why), first is the one to read in full.
 EXAMPLES = {
-    "chairs": [("chair_t01", "furniture, a cushion, WITH"), ("chair_t05", "glow strips, upholstery in earnest")],
+    "chairs": [("chair_t10", "the Inferno Throne, half of the C90 benchmark: one idea carried by construction, material, light and colour; NEON"),
+               ("chair_t01", "the plainest complete chair: furniture, a cushion, WITH"),
+               ("c93_hero_b", "tailored upholstery on jamnova_soft and jamnova_material (C93, C94)"),
+               ("chair_t05", "moulded upholstery in earnest (soft_v1), glow strips")],
+    "desks": [("desk_t02_v4", "a desk on props_v1 (the C87 tier 2 candidate)"),
+              ("desk_v3_t10", "the lava desk, the C90 benchmark; built on desk_tiers_v3, so read it for design, not for the API"),
+              ("desk_v3_t08", "the luxury desk (C93: exceptional): walnut, burr and tooled leather")],
+    "c93-heroes": [("c93_hero_a", "the honey chest: drawn, exaggerated grain (M.carved, M.cathedral)"),
+                   ("c93_hero_b", "the tub chair: tailored upholstery, velvet, sheen, hue-shifted light"),
+                   ("c93_hero_c", "the pearl scallop throne: a parametric shell (F.shell) and extreme colour")],
     "stands": [("stand_t02", "a tripod: legs, collars"), ("stand_t08", "a rich pedestal")],
     "ovens": [("oven_t01", "an appliance with a hinged door"), ("oven_t06", "a rich range")],
     "fridges": [("fridge_t01", "doors, shelves, MOVING"), ("fridge_t06", "glass door")],
@@ -59,6 +81,7 @@ EXAMPLES = {
     "kitchenware": [("kitchenware_tools", "small props as a set"), ("kitchenware_table", "tableware")],
     "rooms": [("room_rec_floor", "a furnishing set"), ("room_vlog_wall", "a wall set")],
 }
+ALIASES = {"heroes": "c93-heroes"}
 FAMILY_HEADING = {"chairs": "Chairs", "stands": "Camera stands", "ovens": "Kitchen", "fridges": "Kitchen",
                   "counters": "Kitchen", "islands": "Kitchen", "food": "Food", "kitchenware": "Kitchenware",
                   "rooms": "Kitchenware", "house": "House"}
@@ -154,11 +177,24 @@ def card(rel: str, label: str, only=None) -> list[str]:
             out.append(f"- `{sig(n)}` L{n.lineno}" + (f": {first(n)}" if first(n) else ""))
         elif isinstance(n, ast.ClassDef) and not n.name.startswith("_") and (only is None or n.name in only):
             out.append(f"- class `{n.name}` L{n.lineno}" + (f": {first(n)}" if first(n) else ""))
+            if rel in COMPACT:
+                names = [m.name for m in n.body if isinstance(m, ast.FunctionDef) and not m.name.startswith("_")]
+                out.append("    - methods: " + ", ".join(f"`.{x}`" for x in names))
+                continue
             for m in n.body:
                 if isinstance(m, ast.FunctionDef) and (not m.name.startswith("_") or m.name == "__init__"):
                     out.append(f"    - `.{sig(m)}`" + (f": {first(m)}" if first(m) else ""))
             out += inherited(n, {m.name for m in n.body if isinstance(m, ast.FunctionDef)})
     return out
+
+
+def capabilities() -> list[str]:
+    """The capability index, read from TOOLKIT.md so that there is one copy of it."""
+    if not os.path.exists(TOOLKIT_MD):
+        return []
+    text = open(TOOLKIT_MD, encoding="utf-8").read()
+    m = re.search(r"(?ms)^## Capability index\n(.*?)^They join up", text)
+    return ["## Capability index (from art/TOOLKIT.md; the section named in a row says more)", "", m.group(1).strip()] if m else []
 
 
 def contract() -> list[str]:
@@ -206,7 +242,7 @@ def inherited(cls: ast.ClassDef, own: set) -> list[str]:
     return out
 
 
-CARDED = {"H", "soft", "cut", "jp", "A", "np", "math", "bpy", "sys", "os", "self"}
+CARDED = {"H", "soft", "cut", "jp", "A", "F", "L", "M", "ji", "np", "math", "bpy", "sys", "os", "self"}
 
 
 def used_by_examples(family: str) -> list[str]:
@@ -259,13 +295,16 @@ def family_of(name: str) -> str:
 
 def pack(target: str) -> str:
     module = target if os.path.exists(os.path.join(BUILDS, target + ".py")) else None
-    family = family_of(module) if module else target
+    family = family_of(module) if module else ALIASES.get(target, target)
     lines = [f"# Builder context: {target}", "",
              "Made by `bin/jamnova context` from the code and the standards; regenerate rather than edit.",
              "Line numbers (L…) are where to read a function with `sed -n` when its signature is not enough.", ""]
     lines += contract() + [""]
+    lines += capabilities() + [""]
     lines += ["## API card", ""]
     for rel, label, only in API:
+        if rel in ONLY_FOR and family not in ONLY_FOR[rel]:
+            continue
         lines += card(rel, label, only) + [""]
     lines += used_by_examples(family) + [""]
     lines += standards(family) + [""]
@@ -281,7 +320,7 @@ def pack(target: str) -> str:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="jamnova context", description=__doc__.split("\n")[0])
-    ap.add_argument("target", help="a family (chairs, stands, ovens, fridges, counters, islands, food, kitchenware, rooms, house) or a module")
+    ap.add_argument("target", help="a family (chairs, desks, heroes, stands, ovens, fridges, counters, islands, food, kitchenware, rooms, house) or a module")
     ap.add_argument("--out")
     a = ap.parse_args(argv)
     text = pack(a.target)

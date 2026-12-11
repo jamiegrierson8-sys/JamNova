@@ -4,25 +4,64 @@ What I can build with, how to check it, and what Roblox accepts. The tools are i
 `pipeline/blender/`. Each module's docstring is its reference; this page says which to reach
 for and what is proven. None of the routes is required, and none replaces another.
 
-## Routes
+## Capability index
 
-Choose per component, from what the component is. One asset usually mixes several.
+Everything below is in use and kept: an older route is not obsolete because a newer one exists.
+Choose per component, from what the component is; one asset usually mixes several. This table is
+also printed in every builder's context pack (`bin/jamnova context`). "Proven" says what has
+been approved with it; the sections and docstrings named say how.
 
-| Route | For | With |
+**Form**
+
+| Technique | Achieves | Reach for it when | How | Prefer something else when |
+|---|---|---|---|---|
+| Seated assembly | Hardware of parts that sit in and on each other, with seams, shadow gaps and fastenings. Proven: every approved PC, desk and camera, the Inferno Throne | the part is manufactured and could be named | `jamnova_kit` (through `props_v1` as `H.box`, `H.lathe` …): `seat`, `sunk`, `shadow_gap`, `chamfer`, `bevel`, `lathe`, `loft`, `rrect`, `collar`, `rotor`, `bar_handle`, `pipe`, `fillet`, `trim`, `cutrect`/`cut_ngon`/`slanted`/`spoke`, `sides(r, role)`; "The kit's vocabulary" below | the features belong to one surface: a designed shell |
+| Designed shell | One body whose recesses, lips, slopes, pads, grooves and tapers belong to its surface; edges treated one by one | consoles, housings, a sci-fi-pack kind of body | `jamnova_surface.Surface` (`recess`, `lip`, `groove`, `taper`, `bevel`, `sharp`/`soft`, `tag`) | the parts are really separate (seated assembly) |
+| Lofted shell | A smooth product through shared cross-sections, with a few hard lines along it. Proven: the approved mouse (C42, C43) | mice, handsets, moulded casings | `kit.loft`, `kit.scaled`; `L.loft` keeps only the rows the form bends | it needs crisp chosen edges on a subdivided body: `Surface.subdivide(hold=)`, `Surface.crease` |
+| Tailored soft forms | Cushions with crown, belly and a held seam that returns its piping line; welts, channels, flutes; thin parametric sheets (a shell, a fan). Proven: the tub chair and pearl throne (C94) | loose or boxed cushions, tailored upholstery, scallops | `jamnova_soft`: `pillow`, `sweep(shape=)`, `shell`, `plan_*` | a one-piece moulded seat or back |
+| Moulded upholstery | One-piece upholstery from rows of front profiles (bolsters, rims, channels), piping laid onto a built surface. Proven: the creator-house chairs (C79), praised on the gaming chair (C76: "surface-following geometry") | gaming and office seats, a back in one moulding | `soft_v1`: `cushion`, `moulded` (`bump`, `roll`, `smax`, `clustered`), `tree` + `lay` + `piping` | separate panels meeting at welts: `jamnova_soft` |
+| Economical sweeps and lofts | Rings only where the path, a taper or `shape` bends the surface | welts, piping, rails, cables, trims, lathe-like parts | `jamnova_lean`: `L.sweep`, `L.loft` ("Economical topology") | the section must carry even texture along a long straight run: `jamnova_soft.sweep` |
+| Spare rows taken out | Removes edge loops and merges flats, each removal kept only within half a pixel and 4° of shading | anything smoothed by subdivision: cushions, pads, mouldings | `L.lean`, `L.dissolve_loops(keep=)`, `L.merge_flats` | the part will be sculpted or deformed; it is kit hard surface (already lean) |
+| A rolled edge, cheaply | One chamfer facet shaded soft by weighted normals; corners over 60° stay hard | rounded props, rims, soft blocks, stones | `L.soft_chamfer` + `L.soft_piece` | a machined line of light (`kit.chamfer`); a true round seen close in silhouette (`kit.bevel`, more segments) |
+| Poured and draped layers, drawn outlines | Icing, glaze, drips, lava or slime poured over a form; a silhouette drawn as an outline; welds with a fillet; tunnels | food, liquids, organic trim on hardware | `jamnova_forms` (`pour`, `drape`, `drips`, `glaze_ring`, `polar`, `to_outline`, `weld`, `tunnel`, `seam`); the cameras 5 to 8 use it | a form that is a soft cushion (`jamnova_soft`) |
+| Sculpted form | Forms whose surface flows: grips, skulls, creatures. Dense, so a source, not an asset. Least proven | the form has to be grown, not assembled | `jamnova_organic.Clay`; build dense, look from front, side and above, then reduce | it can be lofted or swept |
+| Light mesh from a dense one | A sculpt or heavy mesh made light enough, with detail in a normal map (a sculpt carried by a map is unproven in Roblox) | after sculpting | `jamnova_bake`: `reduce`, `requad`, `wrap`, `bake` | the light mesh can be designed directly |
+| Working in steps | Finding a form in the open Blender: steps, undo, checkpoints, alternatives side by side, replay | the form must be found by looking ("Working in steps") | `jamnova_session`, `live.py` | it is clear in the head: write it whole |
+| Shading by edge | Which edges read as edges: hard, soft, weighted. Roblox draws the stored normals (C97) | every part | `Surface.sharp`/`soft`/`sharp_by_angle`; the kit's shading; `soft_chamfer` | — |
+
+**Paint and texture**
+
+| Technique | Achieves | Reach for it when | How | Prefer something else when |
+|---|---|---|---|---|
+| Painting an asset down | Parts joined, buried faces removed, one unwrapped texture in which every texel knows where it lies. Proven: every painted collection | every hero | `jamnova_paint.Painter`, through `H.finish`; "Painting an asset down" below | a background prop or whole family on a budget: the gradient atlas |
+| Light and shade by value | Occlusion, a key light, caught edges kept faint | neutrals, greys, black and white plastics, metal | `H.shade` (= `D.shade`), or `p.occlude`, `p.light`, `p.edges` | the colour is warm, saturated, wood or cloth: hue-shifting light |
+| Hue-shifting light | Shade moves hue as well as value (yellow to orange, cyan to blue) | wood, cloth, strong and warm colour | `M.ramp(warm=, cool=)` in place of `p.light` (the C93 heroes) | greys stay grey: value is enough |
+| Materials at camera scale | Wood, leather, brushed and turned metal, ribs, patina, seams, gloss, streaks, bounce | from about 100 texels a stud (cameras, small hardware) | `jp.wood`, `jp.leather`, `jp.brushed`, `jp.turned`, `jp.ribs`, `jp.patina`, `jp.seam`, `jp.gloss`, `jp.streaks`, `jp.bounce` | below about 60 texels a stud `brushed` and `leather` blotch: use the density-aware painters |
+| Density-aware materials | Marks sized for the texels the player sees: drawn grain with tapered breaks, cathedral figure, velvet and linen, creases, sheen along turns | furniture scale; any material the identity rests on | `M.density`, `M.legible`, `M.drawable`, `M.carved`, `M.cathedral`, `M.fabric`, `M.crease`, `M.sheen`, `M.convexity`; `D.wood` (calm furniture wood) | the material does not carry the identity: broad light and colour are enough |
+| Painted upholstery | Hide, weave, twill, stitches, cord | chairs and sofas built with `soft_v1` | `soft_v1`: `hide`, `weave`, `twill`, `stitches`, `cord`, `near_line` | velvet and linen read by density: `M.fabric` |
+| Pictures | Screens, lettering, lens glass, gauges, vents, fans, circuit boards, hazard stripes, marks | anything flat, small or a picture | Pillow art libraries, laid on with `p.decal`: "Pictures and shared parts" below | it changes the silhouette or casts a shadow: geometry |
+| Glow | Light as the game draws it | see "Glow" below: painted lit, a Neon mesh or a glow mask, by what the light is | `Lit*`/`Screen*` parts, `NEON = {...}`, `GLOW = True` | — |
+| Glass | A pane that shows what is behind it, painted and transparent | windows, cases, domes | `clear=` / `*Glass*` parts, `GLASS = 0.5` | — |
+| The shared gradient atlas | One swatch per part, no unwrapping | simple parts, background props, whole families | `kit.tone`, `kit.flat`, `kit.write_atlas` | a hero: painted |
+| Baked maps | Normal, occlusion, curvature, colour, glow, from a dense form or from itself | detail on a flat-faced, hard-edged shell (proven safe in Roblox) | `jamnova_bake.bake`, `Canvas` | carrying a sculpt on a much lighter smooth mesh (unproven) |
+
+**Looking and checking**
+
+| Tool | Tells you | When |
 |---|---|---|
-| Seated assembly | Manufactured hardware made of parts that sit in and on each other. Every approved asset. | `jamnova_kit` |
-| Designed shell | A body whose features belong to its surface: recesses, lips, slopes, raised pads, grooves, tapers, edges treated one by one. | `jamnova_surface` |
-| Subdivision with held edges | Smooth manufactured forms that keep chosen edges crisp. | `Surface.subdivide(hold=)`, `Surface.crease` |
-| Sculpted form | Forms whose surface flows: grips, padding, anything grown or worn. Dense, so it is a source, not an asset. | `jamnova_organic` |
-| Light mesh from a dense one | Turning a sculpt, or any heavy mesh, into something Roblox can carry, with the detail kept in a normal map (for a sculpt that is unproven in Roblox: see "Not yet tested"). | `jamnova_bake`: `reduce`, `requad`, `wrap`, `bake` |
-| Painting an asset down | Hero assets (C62, the benchmark of C63): the kit's parts become one mesh with one painted texture. See below. | `jamnova_paint`: `Painter`, materials |
-| A texture built by hand | Anything `Painter` does not fit: a mesh with a dense version, a normal map, a glow mask. | `jamnova_bake`: `unwrap`, `bake`, `Canvas`, `material` |
-| The shared gradient atlas | Simple parts and whole families. One swatch per part, no unwrapping. | `jamnova_kit` (`tone`, `flat`, `write_atlas`) |
+| `bin/jamnova build --source / --fast / --inspect --with` | the form in studio light; colour and material at half size; the full run beside its companions | every stage of every asset |
+| `kit.values(objects)` | the value of each part beside its neighbours | the first look at any coloured asset: missed on the first build five times (LESSONS rule 35) |
+| `jamnova_inspect` (`bin/jamnova inspect`) | faces in one plane, back faces, thin texture, loose pieces, a one-sided picture | before an asset is called finished ("What a game shows") |
+| `jamnova_topo` (`bin/jamnova topo`) | where a mesh's geometry goes; flats and loops that could go | a part looks heavy for what it does |
+| `jamnova_method.measure`, `thickness` | per component: pieces pushed into pieces, smooth into smooth, slight pieces; real wall thickness | a component looks thin or badly joined (not adopted as a procedure, C51) |
+| `ref_study.py`, `ref_view.py` | any model measured the same way, ours or a pack's; the sci-fi pack opened safely | choosing or reading a reference (REFERENCES) |
+| `bin/jamnova measure`, `qa`, `prep`, `scripts/check_glb.py` | sizes, turntables, the Roblox-ready export | `docs/WORKFLOW.md` |
 
 They join up. A `Surface` becomes a kit piece with `Surface.piece()`, so a designed shell can
 carry seated kit hardware. A `Clay` takes kit solids and Surfaces as its starting volumes.
 `merge` makes several static parts one mesh; a part stays apart only where
-Roblox must treat it differently: it moves, is seen through, is recoloured, or is Neon.
+Roblox must treat it differently: it moves, is seen through, is recoloured, or is Neon; and a
+setup too large for one texture is two painted meshes (the desks, C72).
 
 ## Painting an asset down
 
@@ -60,12 +99,20 @@ arithmetic on those facts. (C62; first used on `camera-tiers-v10`.)
   second asset wants it.
 - **Room in the texture.** `weights` gives a part more or less of it; pictures need about 2.5.
   Paint at 2048 and write 1024 (`out=`): Roblox carries 1024, and the reduction smooths it.
-- **Glow.** What is lit is painted lit and stays in the one mesh; the game's light will still
-  shade it. Geometry agreed for Neon leaves as its own mesh (`split`), in place, and carries
-  no picture: in Studio it is given Material Neon, a plain colour and no texture (see Roblox
-  facts). Of the ten cameras, only the radioactive camera's pipe (C64); on the PCs, the light
-  lines, fan rings and lit tubes. A glow mask (see Roblox facts) is the way to make painted
-  parts glow with their pictures; `Painter` writes none yet.
+- **Glow** has three forms, chosen by what the light is (KNOWLEDGE, "Colour, material and
+  light"):
+  - *Painted lit*: a surface that carries a picture or is lit by something (a screen, a lit
+    panel, the glow a lamp throws) stays in the one mesh, painted bright (`Lit*`, `Screen*`
+    parts in `props_v1`); the game's light still shades it.
+  - *A Neon mesh*: a part that is plain-coloured light itself (lava, a light strip, a lit pipe,
+    fan rings) leaves as its own mesh (`split`; `NEON = {"A": (r, g, b)}` in `props_v1`),
+    carries no picture and is given Material Neon and its colour in Studio. The lava desk and the
+    Inferno Throne have two each, the PCs their light lines, the cameras one pipe.
+  - *A glow mask*: a painted picture that must glow in its own colours (a rainbow strip, a
+    display). `props_v1` writes it with `GLOW = True` (`<slug>-glow.png` from the lit texels,
+    or `p.glow`), `soft_v1.glow_mask` makes one directly; in Studio it is a SurfaceAppearance
+    with the texture as ColorMap and the mask as EmissiveMaskContent. Seen once (gaming chair,
+    C74); it costs a second upload.
 - **Glass.** A part that will be see-through in the game is named in `clear=`: it hides
   nothing while buried faces are found and casts no painted shadow, so what stands behind it
   is whole and lit as if the pane were not there. It leaves by `split`, keeps its place in the
@@ -81,8 +128,12 @@ arithmetic on those facts. (C62; first used on `camera-tiers-v10`.)
   `lathe` profile that ends in front of the glass caps the lens. White marks go on after the
   shading, or the shadow's tint dims them.
 - **Another kind of asset** needs nothing new from the tools. `Painter`, the materials, the
-  order above and `finish` know nothing about cameras. What is camera-named is thin and is
-  the pattern to copy for a new collection: `builds/camera_tiers_v10.py` (build one asset's
+  order above and `finish` know nothing about cameras. **New work is built on `props_v1`**
+  (C77): one module `builds/<name>.py` with `make()` and `paint(p, c)` and one art script, any
+  family, with moving parts, sets, attachments, Neon, glass and a glow mask declared as
+  constants, built by `bin/jamnova build`; its contract is the module's opening docstring and
+  `bin/jamnova context <family>`. The collections before it are its ancestry and are kept as
+  they are. The cameras were the first: `builds/camera_tiers_v10.py` (build one asset's
   parts, `finish` it, `export`, `look` in studio or flat light, line a collection up at one
   scale), one `_tNN.py` per asset holding its geometry and its `paint(p)`, one `_tNN_art.py`
   writing its swatches and pictures, and `camera_v10_artlib.py` for drawing (screens, glass,
@@ -201,8 +252,13 @@ steps are taken, in the Blender that is open. (C58)
 
 ## Modules
 
-- **`jamnova_kit.py`** builds every approved asset and is not changed, only added beside. Its
-  defaults are the settings those assets were built with, not art direction.
+- **`jamnova_kit.py`** builds every approved asset. Like every shared module it takes only
+  backward-compatible additions that pass the reproduction tests ("Tests"); its defaults are the
+  settings those assets were built with, not art direction, and are never changed silently.
+  Its vocabulary: "The kit's vocabulary", below.
+- **`builds/props_v1.py`** (C77) is the build module for new work in any family; its contract
+  (`make`, `paint`, `NEON`, `GLASS`, `MOVING`, `ATTACH`, `GLOW` …) is printed by `bin/jamnova
+  context`. Soft, poured and checking modules beside it: the capability index above.
 - **`jamnova_surface.py`**: `Surface`. Make one (`box`, `loft`, `grid`, `from_data`) or open
   an object's (`of`), choose
   faces and edges by where they are or which way they face, then `extrude`, `inset`, `recess`,
@@ -302,6 +358,41 @@ part's flats and dissolvable loops; it is a list of places to look, never of fau
   normals included ("Roblox facts", C97), so what `lean` and the soft chamfer keep in Blender
   holds there.
 
+## The kit's vocabulary
+
+The hard-surface recipes behind the approved hardware, as starting points, never fixed values.
+Each helper's docstring is in `jamnova_kit.py`; the reasoning is technique T*n* in
+`archive/framework-until-2026-12-07/LESSONS_LEARNED.md`.
+
+- **Seated, with a seam** (T41, `kit.seat`, `kit.sunk`): a pocket about 0.02 larger a side, the
+  plate 0.01 to 0.015 proud, the pocket floor dark. **Shadow gap** (T43, `kit.shadow_gap`): a
+  dark band about 0.035 inside the outline. Raised panels start a little inside what they sit
+  on (T13).
+- **Real depth cheaply** (T3, T21, T40): a framed recess, a raised plate; vents and ports cut
+  through with a dark floor behind, all holes in one cut.
+- **Edges** (T15, T30, T17): one wide chamfer of about 12% of the piece with weighted normals
+  (`kit.chamfer`); a rolled rim of three segments; collars at joints (`kit.collar`).
+- **A fan that reads as a fan** (T44, T46): seven pitched blades, about half the disc;
+  housing near-black, blades a step lighter, hub darker under a bright cap (`kit.rotor`).
+- **Blender scripting** (LESSONS rules 19 to 52): `view_layer.update()` after adding or removing
+  objects; cutters in one boolean must not touch; print `traceback.format_exc()` (the Blender
+  MCP does not return `print_exc()`).
+
+## Pictures and shared parts
+
+Drawn with Pillow in an art script and laid on with `p.decal` through the planes that placed
+the geometry. `props_artlib` reaches all of them. Look before drawing something new.
+
+| Library | Draws |
+|---|---|
+| `camera_v10_artlib` | lens glass, glass panels, landscapes and screen gloss for viewfinders and displays, bands, our own marks (`mountain_mark`, `zigzag_mark`, `trefoil`), text in our fonts |
+| `pc_v3_artlib` | fans, circuit boards, hex mesh, perforation, slats, glow bars, lit fluid, gauges, hazard stripes, bolts, ports, rear and side panels, what is seen behind a mesh |
+| `desk_v3_artlib` | monitor contents (`desktop`, `game`, `code`, `dash`, `timeline`, `chat`, windows, plots, bars), keys, tiles |
+
+Shared geometry: `pc_v3_parts` (fans, a fan in a well, boards, memory, pumps, fittings, tubes,
+cable bundles, tanks with their paint) and `desk_v3_parts` (monitor, keyboard, mouse, mat, sized
+from the approved desk).
+
 ## Things that are easy to get wrong
 
 - **Surface.** Name faces before working on a shell: a name stays with its faces through every
@@ -363,6 +454,7 @@ How a production uses them: [PRODUCTION.md](PRODUCTION.md).
     python3 pipeline/blender/tests/run.py surface bake     only these
     python3 pipeline/blender/tests/run.py --out DIR        also save each test's pieces
     python3 pipeline/blender/tests/run.py cameras          the slow check of the painted cameras (below)
+    python3 pipeline/blender/tests/run.py approved         the slow check of every other painted asset (below)
 
 | Test | Proves |
 |---|---|
@@ -374,11 +466,12 @@ How a production uses them: [PRODUCTION.md](PRODUCTION.md).
 | `soft` | Each soft form, by measured fact: closed and facing out, where it lies, what it holds and costs, a seam held, a crown raised, a side pinched, a belly swelling at the middle and not at the seams, an end domed, a section kept upright or tapered. |
 | `material` | Density read from neighbouring texels (half at half the size); a mark too thin is widened or left out, never blotched. A light that moves shade away from yellow (yellow to orange, cyan to blue) and leaves grey grey. Each painter changes what it is given and nothing else: grain along its field, broader and fainter on a thinner texture; a cathedral's arches; a crease dark along its line, fading at its ends; convexity near 1/r on a ball and a roll and 0 on a flat face; sheen that lights turning forms and leaves flat ones. |
 | `lean` | Economical topology (`jamnova_lean`, `jamnova_topo`): a sweep keeps two rings on a straight run, more on a taper and its domed ends, and stays within tolerance; loops are found whole; a straight bar sheds its rows and a smoothed cube keeps its rounded corners within tolerance; support loops that hold a gradient stay; `keep` protects loops; a gridded box with hard corners merges to six faces; a soft chamfer costs the machined chamfer's triangles with fewer GLB vertices, keeps its corners hard, and with `hold` leaves its flat exactly flat; the inspection's GLB counts are a cube's 24 and 12, and its report says it gives no verdicts. |
-| `reproduce` | The kit's self-test, then every approved build script is run and each asset compared, point for point, with the export stored when it was approved. |
+| `reproduce` | The kit's self-test, then the approved assets coloured from the gradient atlas (the benchmark PC, PC v2 and its tiers, the third cameras, desk setup v4, the revised desks, the first desk set) are built and each compared, point for point, with the export stored when it was approved. The painted assets are in `cameras` and `approved`. |
 | `session` | Surfaces and clay opened again and written back in place. Steps: failure without trace, undo, checkpoints, alternatives, a file changed outside a step, an edited journal. That a journal replayed in a clean Blender reproduces geometry, materials, images and object state, and that `verify` says so when it does not. Pictures, and that the scene on screen is left alone. |
 | `uvcache` | The unwrap cache changes nothing: the same asset painted in fresh Blender processes with the cache off, empty and filled gives the same UV for every corner, the same UV report, faces removed, texture and GLB, and the filled run really is served from the cache; a moved vertex, another margin or angle, a hidden face, weights or a moved part each make a new key; an unreadable or mismatched entry is a miss, never used. The other tests run with the cache off, so they unwrap and pack for real. |
 | `tools` | The production tools outside Blender (`pipeline/tools/tests`): `session_cost` counts a streamed request once and prices main thread and sub-agents apart; `jn_build` follows imports through local modules (and `H.module("name")`), goes stale when anything in a module's closure or its art script changes and only then, and when an output is missing; `context_pack` resolves every helper `props_v1` re-exports, so the API card cannot drift from the code. |
 | `cameras` (slow; only when named) | The ten painted cameras, made again from their scripts, are the stored collection exactly: atlases, pictures, finished textures, geometry, normals, UVs, and one mesh each but for tier 9's pipe. Each is then inspected and must show no defect. |
+| `approved` (slow; only when named) | Every other painted asset that is approved or judged (C99): the ten desks with the lava desk, the ten PCs, every `props_v1` asset (the creator house with the Inferno Throne, the C93 heroes, the C87 candidates, the C82 to C84 room studies), each made again from its scripts alone in a temporary root: the export point for point, its textures pixel for pixel, the manifest. Shown to fail on a tampered store. |
 
 The painted cameras have a check of their own, `cameras`, kept out of the ordinary run because
 it takes about a minute a camera. It runs only when named, and is for after a change to
@@ -396,6 +489,26 @@ is this checkout's `assets/`, or the folder named by `JAMNOVA_CAMERAS` (the back
 `-c67` is the collection as accepted before it was seen in Roblox; the scripts no longer
 make that one, on purpose. To store a collection again after a deliberate change:
 `builds/camera_v10_collect.py`. It needs `uv`, to run the art scripts with Pillow.
+
+`approved` works the same way for the other 141 painted assets, a Blender for each, three at once
+(`JAMNOVA_JOBS`), about 45 minutes in all at four. Run it with the unwrap cache off (the default
+in `run.py`): with the cache on, desk tier 5 came back with UVs different from its approved
+export, and without it the desk is exact (2026-12-11; see "Not yet tested").
+`JAMNOVA_APPROVED_ONLY="desk_v3_t10 chair_t*"` limits it. Its stores are git-ignored copies in
+`<main checkout>/backups/`: `2026-12-08-painted-desks`, `2026-12-08-painted-pcs` and
+`2026-12-10-approved-props-store` (frozen on 2026-12-10; its `MODULES.txt` lists what it covers).
+Two recorded differences are let through (`KNOWN` in the test): counter tier 1's approved export
+was made from a script state never committed, so the committed script cannot rebuild it; the
+apple's stored manifest predates a deliberate change to manifests. A newly approved asset is added
+by copying its export, manifest and textures into that store and its line into `MODULES.txt`.
+
+**Changing a shared module** (C99). Every module an approved asset imports (the kit, `jamnova_paint`,
+`jamnova_bake`, `jamnova_soft`, `jamnova_material`, `props_v1`, the desk, PC and camera modules and
+their art libraries) takes backward-compatible additions only: a new function, or a new optional
+argument whose default is the old behaviour. Defaults are never changed silently. Before such a
+change is committed, `reproduce`, `cameras` and `approved` all pass; a change that would alter an
+approved asset's output keeps the old route beside the new one, or is versioned (a new name or
+an opt-in argument). Several implementations of one idea are not a reason to consolidate them.
 
 Run them after any change under `pipeline/blender/`. `reproduce` needs the stored exports,
 which are git-ignored and exist in the main checkout; it finds them from a worktree and writes
@@ -425,6 +538,15 @@ into a private test place the next day (C66), which the user then inspected (C67
   shading on SmoothPlastic or a painted texture. Captures:
   `art/references/renders/topology-c96/roblox/`.
 - A mesh may have up to 20,000 triangles. `prep` reduces to 10,000 unless told otherwise.
+- Documented by Roblox, not measured by us: separate meshes cost more than triangles, and the
+  same mesh with the same SurfaceAppearance batches into one draw call (upload once, duplicate);
+  the emissive mask reads red only and black cannot glow. Sources:
+  `archive/studies/investigation-2026-12-07/data/web-research.md`.
+- Seen in the test place: its lighting (`pipeline/roblox/jamnova_game_lighting.luau`, C85) shifts
+  colour (kit `STEEL` reads lilac, black leather plum): judge colour under it, not under neutral
+  light (`production/creator-house/HOUSE.md`). A matte MaterialVariant (`CreatorHouseMatte`)
+  removes plastic glare on large plain Parts. A package that will not insert ("Request Failed")
+  loads with `game:GetObjects` (`references/renders/desk-tiers-v3/review.md`).
 - One material and one UV set per mesh. A part that needs its own colour, transparency or
   light is its own mesh.
 - A SurfaceAppearance carries colour, normal, roughness, metalness, and an emissive mask. There
@@ -481,30 +603,27 @@ into a private test place the next day (C66), which the user then inspected (C67
   improve a hero asset is still not shown. A session's state does not include curves,
   text, armatures, lights or the world; a file a step writes to disk is not taken back;
   Blender's own undo is outside it.
-- **Art.** Painting down has made ten cameras (`camera-tiers-v10`), the user's benchmark
-  (C63, accepted C64), and ten PCs (`pc-tiers-v3`, approved C71).
-  Desks and other equipment are untried with it. The other
-  routes' test pieces are technical, and no hero asset has been made by them. Sculpting by
-  numbers is the least proven: it made a believable grip, and nothing more demanding.
-- **Upholstery and soft furniture** (a priority, C92; first built C93).
-  - What exists: low-cage cushions, channels, welts and piping (`jamnova_soft`), velvet,
-    creases and sheen (`jamnova_material`).
-  - Where it is used: one unjudged chair, `c93-hero-b-tubchair-v1`, at 7,529 triangles
-    against the earlier chair's 47,808.
-  - Still missing: buttoning, carpet and foam.
-  - Unseen in Roblox.
-- **Materials at different texture scales** (C92; built C93).
-  - The proven materials were tuned at camera scale: `brushed` and `leather` turn to blotches
-    below about 60 texels a stud, and the desks needed a calmer wood (`D.wood`).
-  - `jamnova_material` sizes its marks by the density it is told (`M.density`,
-    `M.legible`).
-  - The old painters still need correcting by hand.
-  - The hue-shifting `ramp` and the drawn grain are unseen in Roblox.
-- **Glow on a painted asset** (deferred, C92). Lit parts are paint and are shaded by the game's light;
-  `Painter` writes no glow mask yet.
-- **Not built:** the Roblox form of glow (a one-channel mask, with the glow colour painted into
-  the colour texture); roughness and metalness maps (`material` takes one value for each);
-  baking with a cage; levels of detail; rigging.
-- **Not exercised:** baking colour from a dense form that itself has textures; painting across
-  several objects that share one texture; `requad` on forms with hard edges; textures of 4096;
+- **Art.** Painting down has made the ten cameras (C63, C64), the ten PCs (C71), the ten desks
+  (C73), the creator house (C79 milestone) and the three C93 heroes (C94). Sculpting by numbers is
+  the least proven route: it made a believable grip, and nothing more demanding.
+- **In Roblox, these have not been seen yet**, so an asset that uses one is checked in the game
+  on its own (GUIDE, "In the game"):
+  - `jamnova_soft` upholstery (the tub chair) and `jamnova_material`'s hue-shifted `ramp`, drawn
+    grain, figure, velvet and sheen (the C93 heroes);
+  - the SurfaceAppearance glow mask beyond the one gaming chair (C74).
+- **Upholstery and soft furniture** (a priority, C92). What exists: tailored cushions, channels,
+  welts and piping (`jamnova_soft`); one-piece moulded upholstery and piping laid on a surface
+  (`soft_v1`); velvet, creases and sheen (`jamnova_material`); hide, weave, twill and stitches
+  (`soft_v1`). Still missing: buttoning, carpet and foam.
+- **Materials at different texture scales.** The camera-scale painters (`jp.brushed`,
+  `jp.leather`) turn to blotches below about 60 texels a stud and are not corrected for it;
+  `jamnova_material`'s painters size their marks by `M.density`.
+- **Not built:** roughness and metalness maps (`material` takes one value for each); baking
+  with a cage; levels of detail; rigging.
+- **The unwrap cache on approved assets.** `uvcache` proves the cache changes nothing on its
+  test asset, but in the first full `approved` run with the cache on, desk tier 5's UVs differed
+  from its approved export (by up to 0.17), and with the cache off they matched. Whether a stored
+  entry or the packing itself is at fault is not known. Until it is, reproduction checks run with
+  the cache off; production builds still use it.
+- **Not exercised:** baking colour from a dense form that itself has textures; `requad` on forms with hard edges; textures of 4096;
   sculpts beyond a few tens of thousands of faces; any machine but this Mac, Blender 5.3.

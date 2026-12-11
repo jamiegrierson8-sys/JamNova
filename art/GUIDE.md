@@ -23,11 +23,13 @@ Direction comes from the user. Their words are kept in the
   of quality: a simple rectangular body can be the more sophisticated one. Geometry is added
   where it serves the design, and never to be distinctive or to show what I can model. (C60)
   The same holds for character: restraint, coherent construction and intentional simplicity,
-  with one clear idea in place of stacked details. (C89)
-- **The sci-fi pack is the strongest external reference for how well a thing is designed and made (the lava desk and chair lead it, C90):**
-  deliberate shells, considered transitions, substance, features that belong to the form. It
-  outweighs the other references on that. It is not a shape vocabulary to apply, and we do not
-  take its subject matter. (C55, read with C60)
+  with one clear idea in place of stacked details (C89). The same judgement asks for more where
+  more serves: stronger colour, bolder geometry, richer texture, fuller commitment (C99).
+- **The benchmark set:** the lava desk and its Inferno Throne, deciding where guidance is
+  ambiguous (C90); the cyber and luxury desks; the painted cameras; the C93 heroes. Each
+  succeeds in its own way; none is a formula. Other references are chosen for the job
+  (REFERENCES): the sci-fi pack for how a machined body is built, the C93 packs for soft forms
+  and drawn material. (C55, C90, C93, C99)
 - **Treatment is chosen component by component.** One asset usually holds sharp, rounded, flat
   and smooth parts together. What a component is, and how it would be made, decides. (C50)
 - **Approved assets are successful examples and stay exactly as they are.** They show what the
@@ -37,29 +39,29 @@ Direction comes from the user. Their words are kept in the
   its role in the game; a dark body is one option among many. The shared gradient atlas is
   still there for what it does well: simple parts, whole families, background props. Neither
   a low nor a high mesh count is an aim. (C55)
-- **Cameras** are a ladder of ten, worst to best: disposable, compact, bridge, reflex,
-  camcorder, instant, security, steampunk, radioactive, futuristic. No stands yet. The
-  pictures the user supplies lead: their richness, character, proportions and colour order
-  are the target, and each camera has its own construction. (C61, C62) The painted ten are
-  "our new artistic benchmark" and are accepted as the final collection; their colours and
-  painting stand as they are until they have been seen in Roblox. (C63, C64)
+- **The user's pictures lead** when there are some: their richness, character, proportions
+  and colour order are the target, and each asset has its own construction (C61, C62, C70).
+  The painted cameras, built that way, are approved as they stand, colours included, after
+  being seen in Roblox (C63, C64, C67, C68).
 - **Hero assets are painted.** Light, shadow, occlusion, caught edges, glass, marks and
   controlled wear go into a texture of the asset's own; the clean gradient atlas is the
   starting colour, not the finish. Stylised, never photoreal, never noisy. A display's
-  contents are a picture in the texture, never modelled. A finished asset is one mesh with
-  one texture. A part leaves it only where Roblox must treat it differently (it moves, is
-  seen through, is recoloured, or must glow as Neon), and that is an exception to agree, not
-  a habit: of the ten cameras only the radioactive camera's pipe is separate. (C62, C64; how:
-  TOOLKIT, "Painting an asset down") This is the workflow for equipment from here on, and
-  earlier collections are expected to be revisited with it when the user asks. (C63)
+  contents are a picture in the texture, never modelled. A finished asset is as few meshes as
+  the game needs: one painted mesh, a second painted mesh only when a large setup outgrows one
+  texture (the desks), and a mesh apart for each part Roblox must treat differently: it moves,
+  is seen through, is recoloured, or is light itself and glows as Neon (the lava desk's lava,
+  the PCs' light strips, the radioactive camera's pipe). How much glows is a design decision;
+  it is never sprinkled on. (C62, C64, C72, C90; how: TOOLKIT, "Painting an asset down",
+  "Glow") This is the workflow for equipment from here on, and earlier collections are
+  revisited with it when the user asks. (C63)
 
 ## Working
 
 None of this is a procedure to complete. It is what has separated our good work from our bad.
 
 - **Start from a picture.** Put up what this asset should resemble: the user's picture if there
-  is one, the nearest sci-fi pack asset for how it should be built, the nearest approved asset
-  for the standard already reached. Say in a few lines what is in them: the masses, the
+  is one, the nearest of the benchmark set or approved assets for the standard already reached,
+  and a reference chosen for how this kind of thing is built (REFERENCES, "What to look at"). Say in a few lines what is in them: the masses, the
   signature feature, what is sharp and what is soft, where the colour goes, what makes it look
   valuable. A brief in words of degree ("more expressive") with no picture is a reason to find
   one, or to draw rough alternatives before building.
@@ -89,25 +91,27 @@ None of this is a procedure to complete. It is what has separated our good work 
 
 ## Judging
 
-- **Judge the look first, beside the references:** the target, the nearest sci-fi pack asset,
-  the nearest approved asset and the new work in one capture, close up and at gameplay size.
+- **Judge the look first, beside the references:** the target, the nearest of the benchmark set
+  or approved assets, any construction reference the work leans on, and the new work in one
+  capture, close up, at gameplay size and from the third-person view players have.
   Then ask plainly. Is it recognised at thumbnail size? What is its signature? Are the
   proportions convincing, and does it look like a product someone designed, with one thing
   leading and the rest in order? Does every slope, chamfer and recess earn its place? Where
   does the eye go, and is it rewarded there? Does it hold its place beside the references? Is it plainly worth more than
   the tier below? Would a player want it? Answer from the picture and these questions, never
   from liking it. Shown our judged work blind, with no standard to hand, I preferred the
-  rounded, glowing, brightly coloured versions the user had rejected, and was sure of it; with
-  this standard I made the user's calls nine times in ten.
+  bubbly, toy-like PCs and toy-coloured cameras the user had rejected, my ratings followed the
+  triangle count, and I was sure of them; with this standard I made the user's calls nine times
+  in ten. The lesson is not to trust unaided liking, not a rule against colour or glow: the lava
+  desk is vivid and glows.
   ([Blind study](archive/studies/blind-judgement-2026-12-07/README.md), 2026-12-07) I then
   ranked three faceted camera shells above the approved third-version camera because they
   were more elaborate; the user preferred that camera to all three. (C60)
-- **Ask what could go.** Before showing an asset, look at its secondary details and ask, as a
-  judgement, whether each adds to the design and whether the asset would be stronger without
-  it; then act on the answer. I tend to add: the blind study, C60 and the tier 1 candidates
-  (C89) all erred that way. This is not a procedure of removing parts one by one and
-  rendering each; an alternative version is made only where the choice is genuinely
-  uncertain. (C92)
+- **Ask what could go, and what is missing.** Before showing an asset, ask whether each secondary
+  detail adds to the design, and whether the whole is committed enough: the idea exaggerated, the
+  colour confident, the theme carried through, where the design calls for it. I have erred both
+  ways (C60, C89; C38, C44, C46). Judgement, not a procedure; an alternative version only where
+  the choice is genuinely uncertain. (C92, C99)
 - **Find the weakest component and fix it.** A serious weakness that can reasonably be
   corrected is corrected before the asset is shown. If it cannot be, because it needs the
   user's decision or is beyond what I can yet do, the asset is presented as unresolved, with
@@ -119,11 +123,13 @@ None of this is a procedure to complete. It is what has separated our good work 
   conventional cameras) I evaluate independently and present the finished asset. For an
   unfamiliar category or a major experiment I show an early design stage first. (C55; which
   categories count as established is my reading.)
-- **In the game.** An asset going to Roblox is seen there before it is called finished: a
-  test copy in an isolated place, near and far and moving round it, after `inspect` and its
-  one-sided picture have been read (TOOLKIT, "What a game shows that Blender does not"). The
-  accepted cameras went in with slits, flicker and one soft texture that no picture in
-  Blender had shown. (C66, C67) Existing games are never modified or published. (C55)
+- **In the game.** An asset is *finished in Blender* once judged, with `inspect` and its
+  one-sided picture read (TOOLKIT, "What a game shows"); *validated in Roblox* once a test copy
+  has been seen in an isolated place, near, far and in motion. Work made with techniques already
+  seen in Roblox is validated in batches; anything TOOLKIT lists under "Not yet tested", or with
+  a new export, shading, texture or functional risk, is seen there on its own first. The cameras
+  went in with slits and flicker no Blender picture showed. (C66, C67, C99) Existing games are
+  never modified or published. (C55)
 
 ## How knowledge is kept
 
@@ -147,8 +153,10 @@ The framework should get better as we learn, not longer. (C55)
 
 ## What does not change
 
-- Approved and judged assets, their build scripts and their exports are never edited. A new
-  version is built beside the old one.
+- Approved and judged assets, their build scripts, pictures and exports are never edited. A
+  new version is built beside the old one. Shared modules take backward-compatible additions
+  that leave every approved asset's output unchanged, proven by the reproduction tests
+  (TOOLKIT, "Tests"). (C99)
 - Third-party packs and restricted reference pictures stay out of the repository, which is
   public; REFERENCES has the licence register. Nothing is copied from a pack into an asset.
 - Triangle counts are read from Blender, never estimated.

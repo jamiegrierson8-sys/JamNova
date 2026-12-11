@@ -9,11 +9,16 @@ where it comes from:
 - **Open**: not settled, and not to be acted on as a rule.
 
 C-numbers are rows of the [direction record](archive/record/direction.md). "Investigation" is
-[the study of 2026-12-07](archive/studies/investigation-2026-12-07/investigation.md). Corrections
-to single assets are not here; they live in each asset's `review.md`. How entries are added and
-changed is in [GUIDE.md](GUIDE.md), "How knowledge is kept".
+[the study of 2026-12-07](archive/studies/investigation-2026-12-07/investigation.md). "LESSONS"
+and "ART_STYLE" are the framework before 2026-12-07
+(`archive/framework-until-2026-12-07/`): its rules (numbered), lessons (L-) and techniques (T)
+are read there by number when an entry here needs its reasoning. Corrections to single assets
+are not here; they live in each asset's `review.md`. How entries are added and changed is in
+[GUIDE.md](GUIDE.md), "How knowledge is kept".
 
-Nothing here is a number to hit or a treatment to apply everywhere.
+Nothing here is a number to hit or a treatment to apply everywhere. Entries pull in different
+directions on purpose (restraint and ambition, muted and vivid, hard and soft, lean and dense):
+each says when it holds, and the asset in hand decides.
 
 ## Any hero asset
 
@@ -27,7 +32,10 @@ Nothing here is a number to hit or a treatment to apply everywhere.
   decision, at its own tier. Where other guidance is ambiguous, these two decide. (C90)
   The cyber and luxury desks are also exceptional, and these two are "not the only acceptable
   expressions of excellent artwork": each of the four succeeds in its own way, read one by
-  one in [the C93 study](research/reference-pack-study-c93.md), not as a formula. (C93)
+  one in [the C93 study](research/reference-pack-study-c93.md), not as a formula (C93). The
+  honey chest, the tub chair and the pearl throne "also demonstrate successful artistic
+  diversity" (C94, C99): restrained wood, tailored softness and extreme colour on a shell are
+  as valid as the volcano.
   The decisions behind it, as questions for any asset: *What is the one idea, and does it
   read in silhouette at thumbnail size?* (the desk leaves the furniture outline and reads as a
   volcano). *Does that idea carry construction, material, light and colour together?* (basalt
@@ -60,10 +68,30 @@ Nothing here is a number to hit or a treatment to apply everywhere.
   judgement for each asset, never a count or a limit on detail. The first tier 1 candidates
   overdid it: a desk on crates, a sawhorse and books with tape on its monitor; a chair with
   missing legs, tape and an elaborate cushion. (C89, refining C81 and C87; read with C84)
-- **Principle.** Exaggerate what identifies the object and keep it recognisable. Too little
-  exaggeration and distortion are both failures. (C38, C53, C54)
+- **Principle: judge in both directions.** "Sometimes an asset needs less detail. Sometimes it
+  needs more. Sometimes it needs stronger colours, more exaggerated geometry, richer textures or
+  greater thematic commitment." (C99) I have erred both ways: too much on the tier 1 candidates
+  (C89) and the faceted shells (C60), too little in the designs faulted as conservative (below).
+- **Principle.** Exaggerate what identifies the object and keep it recognisable: enlarge and
+  thicken it, keep its shape. Too little exaggeration and distortion are both failures; the
+  eighth cameras' flared lenses were no larger than approved ones and still read as megaphones.
+  (C38, C53, C54; investigation, section 3.2)
+- **Principle.** Two recipes both work. The packs put the design into the large forms (the lava
+  desk is one volcano); our approved hardware keeps the large forms plain and puts its richness
+  into a well-seated middle layer of fans, cards, handles and screens (the benchmark PC). Choose
+  by the object; neither is the house style. (Investigation, section 3; C33)
+- **Principle.** Design for the camera that sees it: players look down from above and behind
+  their avatar, so what identifies the asset must read from there, often on top (a PC with its
+  identity on the front was "a dark box" from that view). (C82; LESSONS rule 5, L-002)
+- **Convention.** Every side is composed, the back included: features on a centre line or a
+  grid, not scattered (C17). Props handled close up (keyboard, mouse) get real geometry: keys,
+  buttons (C19).
 - **Principle.** Thin, fragile parts read as weak. Thickness is judged part by part (structure,
-  handles, supports, casing, decoration) and never by one multiplier. (C47, C50; C44 for desks)
+  handles, supports, casing, decoration) and never by one multiplier; thin real-world parts have
+  wanted about half as much again as felt right. (C47, C50; C44 for desks; LESSONS L-061)
+- **Principle.** Detail has to survive the distance it is seen from: fine repeated detail (below
+  about 3% of the asset's size, in our experience) shimmers or vanishes, one continuous strip
+  beats a row of dashes, and small lettering does not read. (LESSONS rules 6, 23)
 - **Principle.** A tier must look worth more than the one below through the object itself: its
   shape, added physical components, material and light. Colour alone does not do it, and
   neither do accessories. (C37, C44; the approved PC and desk ladders)
@@ -95,10 +123,12 @@ Nothing here is a number to hit or a treatment to apply everywhere.
   decisions": silhouette, construction and technological detail, one feature that leads. Not
   elaboration, and not light added everywhere. Said of the futuristic camera, whose first
   version was a plain shell with glowing seams and a sign on a post. (C63)
-- **Open.** How value is signalled in the top simulators. In the one Pet Simulator picture we
-  have, it is mostly saturated colour, painted pattern, gradients, glow and thick trim on
-  simple, crisp forms. The painted cameras use all of these; whether they want more of it
-  is open question 1. (Investigation, section 2.3; C63)
+- **Principle.** Value has at least six levers: material and colour; the amount of glow; a
+  signature ornament; the size or class of the object; pattern and animated texture; effects
+  round the object. Geometry is one lever and, in the Pet Simulator look, not the main one: there
+  value is mostly saturated colour, painted pattern, gradients, glow and thick trim on simple,
+  crisp forms. A tier can pull a different lever from the one below. (Investigation, sections
+  2.3 and 3.11)
 
 ## Machined and assembled hardware
 
@@ -114,8 +144,13 @@ PC cases, rigs, camera bodies and fittings, desk frames.
   stance, the contrast between a moving part, its hub and its housing, the layout of ports and
   vents, tonal separation between neighbours. Worth a look before presenting. (C32)
 - **Preference.** "Angular structural components and rounded functional components": said of
-  the benchmark PC and asked to be carried to other assets. It holds for assembled hardware. It
-  does not make every enclosure angular; a mouse's shell is smooth. (C32, read with C50)
+  the benchmark PC and asked to be carried to other assets: round parts look functional because
+  the body round them is not. It holds for assembled hardware. It does not make every enclosure
+  angular; a mouse's shell is smooth. (C32, read with C50)
+- **Principle.** Depth carries hardware: a dark cavity, smoked glass and lit parts behind it
+  read together where none does alone. Look in through every opening after the first build (a
+  hollow case showed its exhaust fan through the front). (Investigation, section 5.2; LESSONS
+  T8, L-059) Recipes for seats, gaps, handles and fans: TOOLKIT, "The kit's vocabulary".
 - **Preference.** A box body is not a fault. The third-version tier 4 camera's rectangular body,
   hump and grip have "more convincing proportions, stronger product identity, better component
   hierarchy" than sloped and faceted alternatives. New hardware starts from the approved asset
@@ -162,6 +197,10 @@ A skull, icing, rock, creatures.
 - **Principle.** Features are part of one coherent form, built from the reference's real
   construction, proportion and silhouette: "a properly stylised skull, not a sphere with eye
   sockets and a jaw attached"; icing as one flowing substance. (C48, C49, C50)
+- **Principle.** One thing, one surface; separate things, separate pieces. The test: in the real
+  object, could you pick this part up on its own? A tooth, a lens, a bolt: separate. A brow
+  ridge, a drip, a knuckle: made out of the surface it belongs to. (C50;
+  `archive/studies/modelling-method/findings.md`, finding 4)
 - **Principle.** Better topology never excuses a worse-looking asset. (C49)
 - **Convention.** Build dense first, look at every pass beside a reference seen from the front,
   the side and above, then reduce. In the one trial each improvement came from looking, and
@@ -203,15 +242,19 @@ A skull, icing, rock, creatures.
 - **Principle.** Shade changes hue as well as value: away from yellow in shadow (yellow to
   orange, cyan to blue, red to crimson), and towards it in light. A value-only shade turns
   yellow olive and orange muddy. The hue a colour family moves towards is chosen for that
-  family: the warm light that kept mustard rich turned turquoise mint. (C93 study and heroes;
-  how: TOOLKIT, `M.ramp`)
+  family: the warm light that kept mustard rich turned turquoise mint. Greys, blacks and cool
+  neutrals lose nothing to a value-only shade, which is what the default `H.shade` paints; warm,
+  saturated, wooden and cloth surfaces want the hue to move. (C93 study and heroes; how: TOOLKIT,
+  `M.ramp` in place of `p.light`)
 - **Convention.** On the third-version cameras: one dominant base, a supporting secondary and a
   restrained accent; clear contrast between kinds of component (shell, grip, barrel, rings,
   controls, screen, mount); no colour placed without a reason. (C39, approved by C40)
 - **Preference.** On those cameras, bright toy colours read as "Fisher-Price". That is about
   the cameras of that round. It is not a rule that bodies are dark. (C39, read with C55)
 - **Convention.** Neighbouring parts differ by a step in value, and a moving part, its centre
-  and its housing differ from each other. (C32; the benchmark PC)
+  and its housing differ from each other. Check values first on a coloured asset (missed on the
+  first build five times); dark on dark needs a wider step than it looks in hex. (C32; the
+  benchmark PC; LESSONS rule 35, L-053)
 - **Convention.** Screen content is painted on the display surface, not modelled. (C42)
 - **Principle.** A material is told by how it takes light and how it ages, more than by its
   colour. Each gets its own shadow colour, its own edge, its own shine and its own marks:
@@ -221,10 +264,19 @@ A skull, icing, rock, creatures.
   has depth, a crescent and a glint. White and black have no tone of their own to show form,
   so their light and coloured shadow are painted more strongly. Wear goes where the design is
   worn, not everywhere. (The painted cameras, C62, C63; how: TOOLKIT, "Painting an asset down")
-- **Principle.** What is lit is painted lit, and its light is painted onto what is near it.
-  Geometry leaves the mesh to glow on its own only as an agreed exception: of the ten
-  cameras, the radioactive camera's pipe alone. (C62; C63: no "unnecessary neon elements";
-  C64)
+- **Principle.** Light is told in one of three ways, chosen by what the light is. A surface that
+  is lit or carries a picture is painted lit, and its light is painted onto what is near it. A
+  part that is plain-coloured light itself (lava, a light strip, a lit pipe, fan rings) is a Neon
+  mesh of its own: the lava desk and the Inferno Throne each have two, the PCs their light lines,
+  the cameras one pipe. A picture that must glow in its own colours takes a glow mask (the gaming
+  chair, C74). How much light is a design decision like any other: C63 faulted a futuristic
+  camera for "unnecessary neon elements", and the benchmark is built on its glow. (C62 to C64,
+  C70, C74, C90; how: TOOLKIT, "Painting an asset down", "Glow")
+- **Principle, the user's most repeated correction** (C67, C70, C72, C74, C83, C84): clean,
+  confident surfaces "rather than an illustrated outline around everything" (C83). Caught edges
+  are faint and only where an edge really catches light; a material is told by its own light and
+  marks. The cameras' `p.edges(0.04, 0.4)` is too strong for anything larger; `H.shade` keeps
+  edges faint.
 - **Preference.** Top tiers may leave what could really exist: said of desks (C44), and now
   asked of cameras: the upper six of the ladder are themed (C61, C62).
 
@@ -240,8 +292,9 @@ A skull, icing, rock, creatures.
 - **Convention.** Seen in Roblox on pieces built in memory, not yet on an import: a normal
   map adds detail cleanly to a mesh whose own shading is already right (bevels and surface
   detail on flat-faced, hard-edged shells), and glow is the colour texture, painted in its
-  glow colour, under a mask. Nothing of ours writes that mask yet. (An unsaved Roblox place,
-  2026-12-07; TOOLKIT, "Roblox facts" and "Not yet tested")
+  glow colour, under a mask. `props_v1` writes that mask (`GLOW = True`), and on the gaming
+  chair it glowed in its own colours (C74). (An unsaved Roblox place, 2026-12-07; TOOLKIT,
+  "Roblox facts", "Glow")
 - **Open.** Whether a normal map can carry a sculpted form on a much lighter smooth mesh in
   Roblox. Built in memory it came out blotchy; an import has not been tried. Until it has, a
   sculpted part is a moderately light mesh with no normal map. Phones and low settings are
@@ -256,12 +309,16 @@ A skull, icing, rock, creatures.
   chair's first velvet did. Never noisy does not mean never textured. (C93) Exaggerated,
   drawn grain is "appropriate for our stylised aesthetic" (C94, the honey chest).
 
-## Background and environment props
+## Background props, gameplay props and rooms
 
-- **Convention.** The three Roblox games and the KayKit packs studied earlier describe calm
-  background props: few features, plain surfaces, restraint. That restraint is right for
-  background props and the wrong measure for a hero. (C54;
-  [the study](archive/studies/ROBLOX_GAMES.md))
+- **Principle.** A scene holds three levels of finish, each right for its job. Background: give
+  space and scale, stay out of the way; large flat blocks, low contrast, no reward for a close
+  look. Ordinary gameplay prop: be recognised and used; one clear shape, a few features, two
+  tones and a few bright points. Hero: be wanted; an archetype with a signature, thick secondary
+  forms, depth, painted pattern and light, and a lot to reward a close look. Holding a hero to
+  background restraint was one root of the early "underdeveloped" results: the three Roblox
+  games and KayKit packs studied first describe the left and middle columns. (Investigation,
+  section 4.3; C54; [the study](archive/studies/ROBLOX_GAMES.md))
 - **Convention.** Packs and benchmark tell a background prop from a featured one by value
   range and a focal accent, and then by silhouette. Background props sit in a narrow band of
   value. Featured ones stretch it with a small bright accent, usually the lightest thing on
@@ -271,6 +328,13 @@ A skull, icing, rock, creatures.
   top is the lightest, warmest face, the sides fall darker toward the ground, and the colour is
   kept for the floor's one material and a few focal pieces. Not yet tried in our rooms. (C95
   survey)
+- **Preference, rooms (C81 to C84).** Designed for the third-person play camera with the avatar
+  in frame; "considerably more stylised" than a real house (thick frames, oversized doors, beams,
+  expressive roofs); subdued background surfaces with confidently coloured structure and
+  foreground; never pastel fairy-tale (C81, C82). The starter room is "charming rubbish": cheap
+  through construction, condition, materials and humour rather than desaturation, with a few
+  meaningful possessions and room to breathe (C83, C84). The Loft Garage was the favoured
+  architecture (C83). Pictures and experiments: `research/next-style-direction.md`.
 
 ## Collections, scale and presentation
 
@@ -287,7 +351,9 @@ A skull, icing, rock, creatures.
 - **Convention.** Mice are sized from the approved desk's hand-corrected mouse, and the size is
   checked by measurement. (C44)
 - **Convention.** Each asset stays a separate, reusable model. A collection is shown together
-  at true relative scale, with close views and views at gameplay distance. (C38, C41, C43)
+  at true relative scale, with close views and views at gameplay distance. Look at each asset
+  alone (its faults show) and the family together (it shows which neighbours look alike). (C38,
+  C41, C43; LESSONS L-061)
 - **Convention.** I look by quick working pictures: a viewport capture, or a session's `look`
   and `compare` (plain views from fixed angles, made in a moment, leaving nothing in the
   scene; C58). Presentation renders, lighting set-ups and presentation sheets are made only
@@ -295,20 +361,19 @@ A skull, icing, rock, creatures.
 
 ## Open questions
 
-1. Do the painted cameras want more vibrant colour? The user considered it and will decide
-   after seeing them in Roblox; nothing is changed before that. (C63) How exaggerated the
-   cameras should be is settled for these ten: C63 accepts their reference fidelity.
-2. Can I tell when a shell has the sci-fi pack's quality? In the blind study my ratings
-   followed the amount of geometry and put the pack's props below our approved work, and the
-   futuristic camera, made after the pack, needed a second version (C63, accepted by C64).
-   It is the user's call until I have shown I can see it.
-3. Which Roblox games, besides Pet Simulator, show the look wanted?
-4. Do the ten stands shown with the approved cameras count as approved? C40 named the cameras.
-5. The earlier equipment collections are being revisited with the painted workflow: the PCs
-   are done (`pc-tier-NN-v3`, approved C71) and so are the desks (`desk-tier-NN-v3`, approved
-   C73). The earlier approved versions are never edited: a painted version is built beside.
-6. The three C93 heroes and their methods (tailored upholstery, sheen, hue-shifted light,
-   drawn grain and figure) were judged well (C94) but are unseen in Roblox and on phones.
+1. Can I tell when a shell has the quality of the benchmark set? In the blind study my ratings
+   followed the amount of geometry and put the sci-fi pack's props below our approved work, and
+   the futuristic camera needed a second version (C63, accepted by C64). It is the user's call
+   until I have shown I can see it.
+2. Which Roblox games, besides Pet Simulator, show the look wanted?
+3. Do the ten stands shown with the approved cameras count as approved? C40 named the cameras.
+4. The C93 heroes' methods (tailored upholstery, sheen, hue-shifted light, drawn grain and
+   figure) were judged well (C94) but are unseen in Roblox and on phones; so are phones and low
+   graphics settings for everything.
+
+Settled since they were asked: the painted cameras' colours stand, approved after the user saw
+them in Roblox (C67: "The artistic direction, colours, silhouettes and overall designs are
+approved"; C68).
 
 ## No longer in force
 

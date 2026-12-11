@@ -148,9 +148,14 @@ class Context(unittest.TestCase):
             self.skipTest("props_v1 not in this checkout")
         text = context_pack.pack("chairs")
         for want in ("## The asset contract", "`box(", "class `Painter`", "### Chairs", "chair_t01",
-                     ".add(", "from Thing", "`kit.loft(", "`v1.rod("):     # inherited methods, helpers the examples call
+                     ".add(", "from Thing", "`kit.loft(", "`v1.rod(",      # inherited methods, helpers the examples call
+                     "## Capability index", "`pillow(", "`ramp(", "`carved(", "`moulded(", "`soft_chamfer(",
+                     "`inspect(", "`.recess`", "chair_t10"):           # the whole arsenal is in view (C99)
             self.assertIn(want, text)
-        self.assertLess(len(text), 40_000)                       # a map, not the modules again
+        self.assertNotIn("cut (cut_v1)", text)                  # food only
+        self.assertIn("cut (cut_v1)", context_pack.pack("food"))
+        self.assertIn("c93_hero_a", context_pack.pack("heroes"))
+        self.assertLess(len(text), 45_000)                       # a map, not the modules again (about 10,000 tokens)
 
 
 if __name__ == "__main__":

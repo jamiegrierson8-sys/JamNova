@@ -1,10 +1,10 @@
 # The next artistic direction: under investigation (C80, C81)
 
-**Status: not a standard.** Nothing here changes how work is judged today. `GUIDE.md`,
-`KNOWLEDGE.md` and each production's `STANDARDS.md` remain in force, and no existing asset is
-restyled on the strength of this page. It becomes standards only through experiments the user
-has seen and decided on. The user's words: `archive/record/requests/2026-12-09-c80-…` and
-`…-c81-artistic-direction-research.md` (the full brief).
+**Status (2026-12-10): history and open experiments.** The experiments of C82 to C84 were judged
+by the user, and what they settled (the play camera, stylised architecture, cheapness through
+construction and humour, restraint in rooms, the outline correction) is now in `KNOWLEDGE.md`.
+Room work paused at C85. What below is not in KNOWLEDGE is not a standard. The user's words:
+`archive/record/requests/2026-12-09-c80-…` and `…-c81-artistic-direction-research.md`.
 
 Pictures: the user's ten screenshots, `references/restricted/style-research-c81/` (kept out of
 git); our house as it stands in the private test place, `references/renders/style-research-c81/`.
