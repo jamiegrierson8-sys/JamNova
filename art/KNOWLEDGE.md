@@ -120,6 +120,19 @@ each says when it holds, and the asset in hand decides.
   picture its edge, a recess gets its painted shadow, a ribbed ring is modelled and a ribbed
   rubber pad is painted. (The painted cameras; C62, C63: "the geometry, texture painting,
   material definition, individuality and reference fidelity are excellent")
+- **Principle.** Excellent artwork built economically: geometry is worth what it changes in
+  the picture where players see it, and economy starts with the first geometry, not with a
+  reduction afterwards. Each round form's sides and each profile ring are chosen for that
+  component (its size, whether its outline shows, how far away it is played, how it is shaded,
+  how much it matters to the design), never one constant for an asset. Accuracy finer than a
+  pixel at play distance is waste; the standard is as strong, not the same, so a small
+  difference away from the signature is worth a large saving. Shown by the user on the rocket
+  microphone: every turned part halved (40 sides to 20, the 1-stud pad 48 to 24, a small bezel
+  28 to 14), a ring dropped from a straight taper and two from a small curve, one added where
+  the body turns sharply: 30% fewer triangles, nothing lost at play size, and "conservative":
+  it could have gone much further. No count is a rule and no total a budget. (C107, C108;
+  [findings](research/concept-experiment-c104/geometry-c107.md); how: TOOLKIT, "Economical
+  topology")
 - **Preference.** A top tier is made "more advanced and premium through considered artistic
   decisions": silhouette, construction and technological detail, one feature that leads. Not
   elaboration, and not light added everywhere. Said of the futuristic camera, whose first
@@ -181,7 +194,9 @@ A mouse, a housing, a cushion, upholstery.
   support loop beside a roll keeps the face beside it from darkening. So spare rows are found
   by trying a removal and comparing with the original, as `jamnova_lean.lean` does, never by
   their look on the wire; reduce after smoothing rather than coarsening a cage, which changes
-  the form. Chair 5's seat pad: 3,008 to 1,516 triangles, no visible change. Hard surfaces
+  the form. Chair 5's seat pad: 3,008 to 1,516 triangles, no visible change. `lean`'s
+  tolerance (half a pixel at 3 studs, 4°) is near-identity; production asks only that the
+  artwork stay as strong (C107), and `lean` never revisits how many sides a part was given. Hard surfaces
   cost vertices more than triangles (hard edges and seams split them), which is the price of
   a crisp edge. None of this is a budget. Roblox draws the normals stored in the file, so a
   part's shading, soft or hard, arrives as built. (C96, C97; [research](research/topology-c97.md))
@@ -215,7 +230,11 @@ A skull, icing, rock, creatures.
 - **Preference.** The lens carries a camera's value: generous, built of distinct rings, with
   glass that has depth. (C37, C38, C39)
 - **Preference.** Curved surfaces are shaded smooth and not left faceted; intended hard edges
-  stay. (C47, said of the fourth cameras)
+  stay. (C47, said of the fourth cameras) Smooth shading and paint carry the roundness, so a
+  turned part needs only the sides its outline needs: a polygon shows only at the outline, and
+  most where the radius is largest; small parts and parts seen face-on need few. Painted edges
+  follow the shading, not the facets (`EDGES = "shading"`), so a 12-sided part is not outlined.
+  (C107, C108)
 - **Open.** Tapered, flared and cone lenses were asked for as things to experiment with, and
   not on every camera. I put a flare on all three of the eighth cameras. The device is
   available, and the painted cameras use it where their pictures show it. It is not a

@@ -134,20 +134,37 @@ def ngon(cx, cy, r, sides=SIDES):
             for k in range(sides)]
 
 
-def sides(radius, role="part"):
-    """A starting number of sides for a round form of this radius (built size, studs).
+SEEN = 40.0     # pixels per stud at which desk equipment is usually seen from the player's camera
 
-    Chosen from size and purpose, not fixed: "hero" is a ring or opening that is lit, carries
-    the identity or is seen close; "part" is anything else that turns, flows or is pressed
-    (hubs, pumps, tubes, buttons); "fastener" is a bolt or screw head, which really is a hexagon.
-    Enough sides that the form reads as a circle at its size: a circle that shows its polygon
-    is worse than either a square or a true round. Adjust for viewing distance.
+
+def sides(radius, role="part", seen=SEEN, error=None):
+    """A starting number of sides for a round form of this radius (built size, studs), from how far
+    its outline may miss a true circle where players see it (C107, C108). Then look, and change it.
+
+    A polygon of n sides misses its circle by r(1 - cos(pi / n)) at the outline; smooth shading
+    and the paint hide the facets everywhere else. `seen` is how many pixels a stud covers at the
+    distance the part is usually seen (40: desk equipment from the third-person camera; more for
+    what is seen close, fewer for a room's furniture across the floor). `error` is the miss allowed,
+    in pixels: 0.6 for a "part", 0.35 for a "hero" form (a lit ring or opening, the signature, a
+    large outline seen edge-on). Floors: 12 for a hero, 8 for a part, 6 below 0.03 studs; a
+    "fastener" is a hexagon. The count is rounded up to an even number.
+
+    It is a judgement, not a rule: give more where the outline leads the design or the part is
+    seen close, fewer where it is half hidden or seen face-on. Parts that meet share a count, so
+    their edges line up (a ring follows the grille it sits on). The demonstration (C107): the
+    rocket microphone's 40-sided parts were within a twentieth of a pixel of a circle at play
+    size; at 20 sides, a quarter of a pixel, and no one could tell them apart.
+    Returned before C108 (no build used it): 24 or 16 for a hero, 16, 12 or 8 for a part.
     """
     if role == "fastener":
         return 6
-    if role == "hero":
-        return 24 if radius >= 0.15 else 16
-    return 16 if radius >= 0.08 else 12 if radius >= 0.03 else 8
+    hero = role == "hero"
+    allowed = (error if error is not None else 0.35 if hero else 0.6) / max(float(seen), 1e-6)
+    floor = 12 if hero else 8 if radius >= 0.03 else 6
+    if radius <= allowed:
+        return floor
+    n = math.ceil(math.pi / math.acos(1.0 - allowed / radius))
+    return max(floor, n + n % 2)
 
 
 def cutrect(cx, cy, w, h, c):
@@ -1217,7 +1234,9 @@ def _selftest():
     check("bar handle", bar_handle(Frame((0, 0, 0), (0, -1, 0)), 0.0, 1.5, 0.0, 0.21, 0.07, 0.13, -0.06, 0.06))
     check("rotor", rotor())
     check("spoke", prism(UP, spoke(12, 0, 0.6, 0.05, 0.3, 0.05), 0, 0.03))
-    assert (sides(0.21, "hero"), sides(0.065), sides(0.04), sides(0.02), sides(0.03, "fastener")) == (24, 12, 12, 8, 6)
+    # C108: from the outline's miss at play distance (before: 24, 12, 12, 8, 6; no build called it)
+    assert (sides(0.21, "hero"), sides(0.065), sides(0.04), sides(0.02), sides(0.03, "fastener")) == (12, 8, 8, 6, 6)
+    assert sides(0.53, "hero") == 18 and sides(0.53, "hero", seen=120) > 18
     scaled_n = Vector((0, 0, 1.5))                # what a piece placed at 2/3 scale hands over
     assert tone((0, 3), 0, 3)(Vector((0, 0, 3)), scaled_n, None) == tone((0, 3), 0, 3)(Vector((0, 0, 3)), Vector((0, 0, 1)), None)
     assert abs(tone((2, 1), 0.0, 2.0, 0.3, 0.5, top=0.0)(Vector((0, 0, 1)), Vector((1, 0, 0)), None)[1] - cell_uv((2, 1), 0.4)[1]) < 1e-9

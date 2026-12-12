@@ -178,4 +178,17 @@ r = TP.measure_full([gob], "gridbox")
 T.equal("a gridded flat box, as built, could be 12 triangles", r["flat_as_built"], 12)
 T.check("the reading names places to consider, not defects", "not verdicts" in TP.text(r))
 
+T.section("choosing resolution as it is built (C108): kit.sides")
+miss = lambda r, n: r * (1 - math.cos(math.pi / n)) * kit.SEEN
+grille = kit.sides(0.53, "hero")
+T.check("a 0.53-stud hero form gets no more than the 20 sides the user kept, and misses by under half a pixel",
+        grille <= 20 and miss(0.53, grille) < 0.5, f"({grille}, {miss(0.53, grille):.2f} px)")
+T.check("a part misses by at most 0.6 px, a hero by at most 0.35 px",
+        all(miss(r, kit.sides(r)) <= 0.6 and miss(r, kit.sides(r, "hero")) <= 0.35 for r in (0.05, 0.1, 0.3, 0.6, 1.0, 2.0)))
+T.check("floors: 12 for a hero, 8 for a part, 6 under 0.03 studs; a fastener is a hexagon",
+        (kit.sides(0.05, "hero"), kit.sides(0.05), kit.sides(0.02), kit.sides(1.0, "fastener")) == (12, 8, 6, 6))
+T.check("larger, or seen closer, gets more sides; seen from further, fewer",
+        kit.sides(1.0) > kit.sides(0.3) and kit.sides(0.3, seen=120) > kit.sides(0.3) >= kit.sides(0.3, seen=10))
+T.check("counts are even", all(kit.sides(r, role) % 2 == 0 for r in (0.04, 0.2, 0.7, 1.5) for role in ("part", "hero")))
+
 T.done()

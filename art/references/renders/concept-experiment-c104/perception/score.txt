@@ -1,0 +1,28 @@
+t01 T truth=egg height -15% larger=R | said none larger=None | WRONG
+t02 P truth=base height +15% larger=L | said egg width larger=L | WRONG
+t03 D truth=base radius -15% larger=L | said base radius larger=L | OK
+t04 T truth=none +0% larger=None | said none larger=None | OK
+t05 T truth=ring thickness -8% larger=R | said none larger=None | WRONG
+t06 S truth=neck length -8% larger=L | said egg width larger=L | WRONG
+t07 S truth=egg height +8% larger=R | said egg height larger=L | part right
+t08 D truth=ring thickness +15% larger=R | said ring size larger=R | WRONG
+t09 S truth=egg height +4% larger=L | said none larger=None | WRONG
+t10 D truth=ring size +15% larger=R | said ring size larger=R | OK
+t11 P truth=egg height +15% larger=L | said egg height larger=L | OK
+t12 P truth=base radius -4% larger=R | said base radius larger=R | OK
+t13 D truth=none +0% larger=None | said none larger=None | OK
+t14 T truth=egg height -8% larger=R | said none larger=None | WRONG
+t15 D truth=ring size -15% larger=L | said ring size larger=L | OK
+t16 S truth=ring thickness +15% larger=R | said none larger=None | WRONG
+t17 P truth=ring thickness +15% larger=L | said ring thickness larger=L | OK
+t18 P truth=egg height -15% larger=L | said egg height larger=L | OK
+t19 S truth=none +0% larger=None | said none larger=None | OK
+t20 P truth=none +0% larger=None | said none larger=None | OK
+t21 S truth=base height +15% larger=R | said base height larger=R | OK
+t22 D truth=base radius +15% larger=L | said base radius larger=L | OK
+t23 T truth=ring thickness -4% larger=L | said none larger=None | WRONG
+t24 T truth=base radius +4% larger=R | said none larger=None | WRONG
+S what changed: 3/6  and which way: 2/6
+P what changed: 5/6  and which way: 5/6
+D what changed: 5/6  and which way: 5/6
+T what changed: 1/6  and which way: 1/6

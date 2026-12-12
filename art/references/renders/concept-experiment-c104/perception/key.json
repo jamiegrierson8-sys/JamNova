@@ -1,0 +1,170 @@
+[
+ {
+  "format": "T",
+  "param": "egg height",
+  "change": -0.15,
+  "variant_side": "L",
+  "id": "t01"
+ },
+ {
+  "format": "P",
+  "param": "base height",
+  "change": 0.15,
+  "variant_side": "L",
+  "id": "t02"
+ },
+ {
+  "format": "D",
+  "param": "base radius",
+  "change": -0.15,
+  "variant_side": "R",
+  "id": "t03"
+ },
+ {
+  "format": "T",
+  "param": null,
+  "change": 0.0,
+  "variant_side": "R",
+  "id": "t04"
+ },
+ {
+  "format": "T",
+  "param": "ring thickness",
+  "change": -0.08,
+  "variant_side": "L",
+  "id": "t05"
+ },
+ {
+  "format": "S",
+  "param": "neck length",
+  "change": -0.08,
+  "variant_side": "R",
+  "id": "t06"
+ },
+ {
+  "format": "S",
+  "param": "egg height",
+  "change": 0.08,
+  "variant_side": "R",
+  "id": "t07"
+ },
+ {
+  "format": "D",
+  "param": "ring thickness",
+  "change": 0.15,
+  "variant_side": "R",
+  "id": "t08"
+ },
+ {
+  "format": "S",
+  "param": "egg height",
+  "change": 0.04,
+  "variant_side": "L",
+  "id": "t09"
+ },
+ {
+  "format": "D",
+  "param": "ring size",
+  "change": 0.15,
+  "variant_side": "R",
+  "id": "t10"
+ },
+ {
+  "format": "P",
+  "param": "egg height",
+  "change": 0.15,
+  "variant_side": "L",
+  "id": "t11"
+ },
+ {
+  "format": "P",
+  "param": "base radius",
+  "change": -0.04,
+  "variant_side": "L",
+  "id": "t12"
+ },
+ {
+  "format": "D",
+  "param": null,
+  "change": 0.0,
+  "variant_side": "R",
+  "id": "t13"
+ },
+ {
+  "format": "T",
+  "param": "egg height",
+  "change": -0.08,
+  "variant_side": "L",
+  "id": "t14"
+ },
+ {
+  "format": "D",
+  "param": "ring size",
+  "change": -0.15,
+  "variant_side": "R",
+  "id": "t15"
+ },
+ {
+  "format": "S",
+  "param": "ring thickness",
+  "change": 0.15,
+  "variant_side": "R",
+  "id": "t16"
+ },
+ {
+  "format": "P",
+  "param": "ring thickness",
+  "change": 0.15,
+  "variant_side": "L",
+  "id": "t17"
+ },
+ {
+  "format": "P",
+  "param": "egg height",
+  "change": -0.15,
+  "variant_side": "R",
+  "id": "t18"
+ },
+ {
+  "format": "S",
+  "param": null,
+  "change": 0.0,
+  "variant_side": "L",
+  "id": "t19"
+ },
+ {
+  "format": "P",
+  "param": null,
+  "change": 0.0,
+  "variant_side": "R",
+  "id": "t20"
+ },
+ {
+  "format": "S",
+  "param": "base height",
+  "change": 0.15,
+  "variant_side": "R",
+  "id": "t21"
+ },
+ {
+  "format": "D",
+  "param": "base radius",
+  "change": 0.15,
+  "variant_side": "L",
+  "id": "t22"
+ },
+ {
+  "format": "T",
+  "param": "ring thickness",
+  "change": -0.04,
+  "variant_side": "R",
+  "id": "t23"
+ },
+ {
+  "format": "T",
+  "param": "base radius",
+  "change": 0.04,
+  "variant_side": "R",
+  "id": "t24"
+ }
+]

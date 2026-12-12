@@ -114,14 +114,57 @@ def _shows(tree, face, lift):
     return False
 
 
+SMOOTH_EDGE = 65.0      # with edges="shading": a smooth edge sharper than this still reads as an edge
+
+
+def _hard_edges(mesh, bm, tolerance=2.0):
+    """Indices (as in `bm`, made from `mesh`) of the edges across which the shading breaks: at
+    either end, the two faces' corner normals differ by more than `tolerance` degrees. Hard
+    edges, flat-shaded faces and split custom normals all count; a smoothly shaded facet does not."""
+    n = len(mesh.loops)
+    normal = np.empty(n * 3, dtype=np.float32)
+    mesh.corner_normals.foreach_get("vector", normal)
+    normal = normal.reshape(-1, 3)
+    vert = np.empty(n, dtype=np.int32)
+    mesh.loops.foreach_get("vertex_index", vert)
+    start = np.empty(len(mesh.polygons), dtype=np.int32)
+    total = np.empty(len(mesh.polygons), dtype=np.int32)
+    mesh.polygons.foreach_get("loop_start", start)
+    mesh.polygons.foreach_get("loop_total", total)
+    poly = np.repeat(np.arange(len(mesh.polygons)), total)
+    corner = {(int(f), int(v)): i for i, (f, v) in enumerate(zip(poly, vert))}
+    cos = math.cos(math.radians(tolerance))
+    hard = set()
+    for e in bm.edges:
+        if len(e.link_faces) != 2:
+            continue
+        f, g = e.link_faces[0].index, e.link_faces[1].index
+        for v in e.verts:
+            a, b = corner.get((f, v.index)), corner.get((g, v.index))
+            if a is None or b is None or float(normal[a] @ normal[b]) < cos:
+                hard.add(e.index)
+                break
+    return hard
+
+
 class Painter:
     def __init__(self, parts, name, swatches, size=1024, scale=1.0, weights=None, angle=66.0, margin=0.004, samples=32,
-                 cull=True, edge_angle=28.0, clear=()):
+                 cull=True, edge_angle=28.0, clear=(), edges="angle"):
         """`parts` are the kit's objects; `swatches` the image their UVs point into. `weights`
         gives parts more (or less) room in the texture: {"Screen*": 2.5, "Rivets": 0.6}.
         `clear` names parts that will be see-through in the game (a pane of glass, given its
         own mesh by `finish(split=...)`): they hide nothing and cast no painted shadow, so what
-        lies behind them is kept and is lit as if they were not there."""
+        lies behind them is kept and is lit as if they were not there.
+
+        `edges` decides which edges `edges()`, `chip()` and the like treat as standing out.
+        "angle" (the default, every approved asset's): any convex edge whose faces meet more than
+        `edge_angle` degrees apart. "shading" (C108): the same, but only where the shading breaks
+        across the edge (a hard edge, split normals); a smooth edge counts only past
+        `SMOOTH_EDGE` degrees. So the facets of an economical round form (12 sides are 30 degrees
+        apart) are not outlined, and every deliberate hard edge still is."""
+        if edges not in ("angle", "shading"):
+            raise ValueError(f"edges is 'angle' or 'shading', not {edges!r}")
+        self.edge_mode = edges
         self.name, self.size, self.scale = name, size, scale
         self.names = [ob.name.split("_", 1)[1] if "_" in ob.name else ob.name for ob in parts]
         self._clear = [i for i, n in enumerate(self.names) if any(fnmatch.fnmatch(n, c) for c in clear)]
@@ -158,7 +201,7 @@ class Painter:
         src = (uv.reshape(-1, 2)[r.loops[tri]] * r.bary[..., None]).sum(axis=2)
         self.base = sample(bake.pixels(swatches).astype(np.float64)[..., :3], src[..., 0], src[..., 1])
         self.colour = self.base.copy()
-        self.edge = self._edges(math.radians(edge_angle))
+        self.edge = self._edges(math.radians(edge_angle), shading=edges == "shading")
 
     # ------------------------------------------------------------------ making the mesh
     def _source(self):
@@ -273,14 +316,21 @@ class Painter:
         bm.free()
         return int(dark.sum())
 
-    def _edges(self, threshold):
+    def _edges(self, threshold, shading=False):
         """For every texel, how far it lies from the nearest edge of its own face that sticks
-        out (in the build's units; infinite where its face has none)."""
+        out (in the build's units; infinite where its face has none). With `shading`, an edge
+        sticks out only where the shading breaks across it, or past `SMOOTH_EDGE` degrees."""
         bm = bmesh.new()
         bm.from_mesh(self.ob.data)
+        if shading:
+            bm.verts.index_update(); bm.edges.index_update(); bm.faces.index_update()
+        hard = _hard_edges(self.ob.data, bm) if shading else None
+        smooth_limit = math.radians(SMOOTH_EDGE)
         segments = {}
         for e in bm.edges:
             if len(e.link_faces) == 2 and e.is_convex and e.calc_face_angle(0.0) > threshold:
+                if shading and e.index not in hard and e.calc_face_angle(0.0) <= smooth_limit:
+                    continue
                 a, b = (np.array(v.co) / self.scale for v in e.verts)
                 for f in e.link_faces:
                     segments.setdefault(f.index, []).append((a, b))

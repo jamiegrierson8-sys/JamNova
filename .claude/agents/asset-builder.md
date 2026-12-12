@@ -56,6 +56,9 @@ one idea a player remembers, painted light and material, nothing photoreal or no
   moving parts, `--cut` for cuttables). Read every finding and fix it or say in your report why
   it is right (surfaces in one plane flicker and back faces are holes in Roblox; a part meant to
   float is declared with `FLOATING`).
+- Economy starts with the first geometry (KNOWLEDGE, C107): choose each round form's sides for
+  that part (`H.sides(r, role)` is a start, then look) and rings only where the profile bends;
+  never one constant for the asset. New assets set `EDGES = "shading"`.
 - Pictures are in `assets/generated/props-run/<slug>*.png`. LOOK at them with Read at every
   stage; that is where the work is judged. The full Blender log is the path printed; read it
   only when a build fails, and then only its end (`tail -40`).

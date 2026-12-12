@@ -15,11 +15,12 @@ been approved with it; the sections and docstrings named say how.
 
 | Technique | Achieves | Reach for it when | How | Prefer something else when |
 |---|---|---|---|---|
-| Seated assembly | Hardware of parts that sit in and on each other, with seams, shadow gaps and fastenings. Proven: every approved PC, desk and camera, the Inferno Throne | the part is manufactured and could be named | `jamnova_kit` (through `props_v1` as `H.box`, `H.lathe` …): `seat`, `sunk`, `shadow_gap`, `chamfer`, `bevel`, `lathe`, `loft`, `rrect`, `collar`, `rotor`, `bar_handle`, `pipe`, `fillet`, `trim`, `cutrect`/`cut_ngon`/`slanted`/`spoke`, `sides(r, role)`; "The kit's vocabulary" below | the features belong to one surface: a designed shell |
+| Seated assembly | Hardware of parts that sit in and on each other, with seams, shadow gaps and fastenings. Proven: every approved PC, desk and camera, the Inferno Throne | the part is manufactured and could be named | `jamnova_kit` (through `props_v1` as `H.box`, `H.lathe` …): `seat`, `sunk`, `shadow_gap`, `chamfer`, `bevel`, `lathe`, `loft`, `rrect`, `collar`, `rotor`, `bar_handle`, `pipe`, `fillet`, `trim`, `cutrect`/`cut_ngon`/`slanted`/`spoke`, `H.sides(r, role, seen)`; "The kit's vocabulary" below | the features belong to one surface: a designed shell |
 | Designed shell | One body whose recesses, lips, slopes, pads, grooves and tapers belong to its surface; edges treated one by one | consoles, housings, a sci-fi-pack kind of body | `jamnova_surface.Surface` (`recess`, `lip`, `groove`, `taper`, `bevel`, `sharp`/`soft`, `tag`) | the parts are really separate (seated assembly) |
 | Lofted shell | A smooth product through shared cross-sections, with a few hard lines along it. Proven: the approved mouse (C42, C43) | mice, handsets, moulded casings | `kit.loft`, `kit.scaled`; `L.loft` keeps only the rows the form bends | it needs crisp chosen edges on a subdivided body: `Surface.subdivide(hold=)`, `Surface.crease` |
 | Tailored soft forms | Cushions with crown, belly and a held seam that returns its piping line; welts, channels, flutes; thin parametric sheets (a shell, a fan). Proven: the tub chair and pearl throne (C94) | loose or boxed cushions, tailored upholstery, scallops | `jamnova_soft`: `pillow`, `sweep(shape=)`, `shell`, `plan_*` | a one-piece moulded seat or back |
 | Moulded upholstery | One-piece upholstery from rows of front profiles (bolsters, rims, channels), piping laid onto a built surface. Proven: the creator-house chairs (C79), praised on the gaming chair (C76: "surface-following geometry") | gaming and office seats, a back in one moulding | `soft_v1`: `cushion`, `moulded` (`bump`, `roll`, `smax`, `clustered`), `tree` + `lay` + `piping` | separate panels meeting at welts: `jamnova_soft` |
+| Resolution chosen as it is built | Each round form's sides and each profile ring from what they change on screen: the outline's miss in pixels at play distance; smooth shading and paint carry the rest. The rocket microphone, by hand: −30%, nothing lost at play size (C107) | every turned, swept or lofted part, when it is made | `H.sides(r, role, seen)` for a start, then look; rings only where the profile bends; parts that meet share a count; `EDGES = "shading"` so few sides are not outlined ("Economical topology") | the outline leads the design and is seen close, or the radius is large and seen edge-on: give it more |
 | Economical sweeps and lofts | Rings only where the path, a taper or `shape` bends the surface | welts, piping, rails, cables, trims, lathe-like parts | `jamnova_lean`: `L.sweep`, `L.loft` ("Economical topology") | the section must carry even texture along a long straight run: `jamnova_soft.sweep` |
 | Spare rows taken out | Removes edge loops and merges flats, each removal kept only within half a pixel and 4° of shading | anything smoothed by subdivision: cushions, pads, mouldings | `L.lean`, `L.dissolve_loops(keep=)`, `L.merge_flats` | the part will be sculpted or deformed; it is kit hard surface (already lean) |
 | A rolled edge, cheaply | One chamfer facet shaded soft by weighted normals; corners over 60° stay hard | rounded props, rims, soft blocks, stones | `L.soft_chamfer` + `L.soft_piece` | a machined line of light (`kit.chamfer`); a true round seen close in silhouette (`kit.bevel`, more segments) |
@@ -126,7 +127,11 @@ arithmetic on those facts. (C62; first used on `camera-tiers-v10`.)
 - **Easy to get wrong.** A kit paint is handed normals at the build's scale, not unit length:
   normalise before testing `n.z`. A boolean pocket merges coplanar faces, so a colour band
   chosen by height needs a small step in the geometry or a picture. `edges` treats facets more
-  than 28 degrees apart as edges: turned parts need 14 sides or more, or `edge_angle=`. A
+  than 28 degrees apart as edges, so by default a turned part of fewer than 14 sides gets a
+  painted line at every facet. New assets set `EDGES = "shading"` (`Painter(edges="shading")`):
+  an edge then counts only where the shading breaks across it (a hard edge, split normals) or
+  past 65 degrees, so economical round forms are clean and deliberate hard edges keep their
+  line (C108). Approved assets keep "angle", the default. A
   `lathe` profile that ends in front of the glass caps the lens. White marks go on after the
   shading, or the shadow's tint dims them.
 - **Another kind of asset** needs nothing new from the tools. `Painter`, the materials, the
@@ -323,6 +328,30 @@ deformation, or a technical need (a cut that lets the painter drop a buried face
 taper needs). Anything else is spare, and spare rows are best never made. None of this is a
 budget: a form that needs density gets it. (C96, C97; the evidence, with pictures:
 `art/research/topology-c96.md`)
+
+**Choosing resolution as it is built (C107, C108).** Economy starts with the first geometry;
+reduction afterwards (`lean`) removes spare rings but never revisits how many sides a part was
+given. For each round form ask what its sides change on screen: a polygon of n sides misses its
+circle by r(1 − cos(π/n)), and only at the outline, most where the radius is largest; smooth
+shading and the paint carry the roundness everywhere else. At 40 pixels a stud (desk equipment
+from the player's camera) a 0.5-stud grille misses by 0.06 px at 40 sides, 0.25 px at 20 and
+0.7 px at 12; the user's hand edit of the rocket microphone (40 → 20 sides throughout, the pad
+48 → 24, a 0.11-stud bezel 28 → 14) lost nothing at play size and was "conservative".
+
+- `H.sides(r, role="part", seen=40, error=None)` gives a start from that miss: 0.6 px for a part,
+  0.35 px for a hero form (a lit ring, the signature, a large outline seen edge-on), with floors
+  of 8 and 12 (6 under 0.03 studs). On the microphone it gives 10 to 20 where the hand edit kept
+  14 to 24. Raise `seen` for what is seen close and lower it for a room's furniture. Then look.
+- Rings along a profile go where it bends: a ring on a straight run adds nothing, and one on a
+  gentle curve of a small part almost nothing; a sharp turn may want one more.
+- Parts that meet share a count (or a multiple), so their edges line up: a ring on a grille, a
+  port in its bezel.
+- The standard is as strong, not the same: a difference seen only close up, away from the
+  signature, is a fair price for a large saving. Judge it in the desk and at play size, then close.
+- Set `EDGES = "shading"` so few sides are not painted as outlines ("Painting an asset down").
+
+None of these numbers is a rule: a form whose outline leads the design, or that players see
+close, gets more. Evidence: `art/research/concept-experiment-c104/geometry-c107.md`.
 
 **Seeing it.** On the wire, look for rows that cross a surface in a direction it does not curve
 (a seat curved front to back, gridded side to side), rings along a straight run of a tube or a

@@ -32,6 +32,8 @@ An asset is one module `builds/<name>.py` and its art script `builds/<name>_art.
     TEXTURE, PAINT = 1024, 2048         # the written and the painted size
     GLOW = True                         # also write <slug>-glow.png from the lit texels (or from p.glow)
     FLOATING = 0                        # pieces meant to touch nothing
+    EDGES = "shading"                   # painted edges only where the shading breaks (C108): new work should
+                                        # set it, so economical round forms are not outlined; absent = "angle"
     VIEWS, CENTRE, RADIUS               # for the working pictures
     INFO = dict(tier=1, name="...", category="...", notes="...")      # for the catalogue
 
@@ -211,6 +213,17 @@ def final(mod):
     return list(bpy.data.collections[f"JamNova_{module(mod).SLUG}-final"].objects)
 
 
+def sides(radius, role="part", seen=None, error=None):
+    """Sides for a round form, from how far its outline may miss a circle where it is seen (C108): a start; then look.
+
+    `kit.sides`: role "part" (0.6 px), "hero" (0.35 px: a lit ring, the signature, a large
+    outline seen edge-on) or "fastener"; `seen` pixels per stud at play distance (40, desk
+    equipment from the player's camera); `error` overrides the pixels. Parts that meet share a
+    count. Not a rule: give more where the outline leads, fewer where it is hidden or face-on.
+    """
+    return kit.sides(radius, role, seen=kit.SEEN if seen is None else seen, error=error)
+
+
 def triangles(obs):
     return sum(len(p.vertices) - 2 for o in obs for p in o.data.polygons)
 
@@ -249,7 +262,8 @@ def finish(mod, size=None, out=None, samples=32):
     clear = ["*Glass*"] + [q for entry in _moving(mod).values() if entry.get("glass") for q in entry["parts"]]
     weights = {**getattr(mod, "WEIGHTS", {}), "*Glass*": 0.5, "Neon*": 0.3}
     try:
-        p = jp.Painter(obs, mod.PREFIX, atlas(mod), size=size, scale=1.0, weights=weights, samples=samples, margin=getattr(mod, "MARGIN", MARGIN), clear=clear)
+        p = jp.Painter(obs, mod.PREFIX, atlas(mod), size=size, scale=1.0, weights=weights, samples=samples, margin=getattr(mod, "MARGIN", MARGIN), clear=clear,
+                       edges=getattr(mod, "EDGES", "angle"))
     finally:
         for i, m in posed.items():
             obs[i].matrix_world = m.inverted() @ obs[i].matrix_world

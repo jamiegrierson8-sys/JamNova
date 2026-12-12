@@ -227,6 +227,53 @@ T.equal("split off, the case is whole and where it stood", (shell.name, len(shel
 for o in glass_parts + [inner, shell]:
     bpy.data.objects.remove(o)
 
+T.section("edges by shading (C108): an economical round form is not outlined, a hard edge still is")
+
+
+def turned(name, n, at, column):
+    """A 12-sided cylinder shaded smooth round its side, its caps' rims hard."""
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=n, radius1=0.5, radius2=0.5, depth=1.0, matrix=Matrix.Translation(at))
+    uv = bm.loops.layers.uv.new("swatch")
+    for face in bm.faces:
+        face.smooth = True
+        for loop in face.loops:
+            loop[uv].uv = (column * 0.25 + 0.125, 0.5)
+    for e in bm.edges:
+        e.smooth = abs(e.verts[0].co.z - e.verts[1].co.z) > 1e-6        # the side's edges run up; the rims are flat
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    ob = bpy.data.objects.new(name, mesh)
+    bpy.data.collections[COL].objects.link(ob)
+    return ob
+
+
+edge_parts = [turned("PE_Drum", 12, (0.0, 0.0, 0.5), 0), part("PE_Block", (0.8, 0.8, 0.8), (1.5, 0.0, 0.4), 1)]
+bpy.context.view_layer.update()
+by_angle = paint.Painter(edge_parts, "PE_angle", image, size=256, scale=1.0)
+by_shade = paint.Painter(edge_parts, "PE_shading", image, size=256, scale=1.0, edges="shading")
+for q in (by_angle, by_shade):
+    drum, block = q.part("Drum"), q.part("Block")
+    side = drum & (np.abs(q.N[..., 2]) < 0.2) & (np.abs(q.P[..., 2] - 0.5) < 0.2)
+    q.side_near = (side & (q.edge < 0.03)).sum() / max(side.sum(), 1)
+    q.rim_near = (drum & (q.P[..., 2] > 0.97) & (q.edge < 0.03)).sum()
+    q.block_edge = q.edge[block & np.isfinite(q.edge)]
+T.check("by angle (the default), the drum's 30-degree facets are taken for edges", by_angle.side_near > 0.05, f"({by_angle.side_near:.3f})")
+T.check("by shading they are not", by_shade.side_near == 0.0, f"({by_shade.side_near:.3f})")
+T.check("by shading the drum's hard rims still are", by_shade.rim_near > 20, f"({by_shade.rim_near})")
+T.check("and the block's hard edges are found exactly as before",
+        np.array_equal(by_angle.block_edge, by_shade.block_edge) and len(by_angle.block_edge) > 0)
+for q in (by_angle, by_shade):
+    bpy.data.objects.remove(q.ob)
+for o in edge_parts:
+    bpy.data.objects.remove(o)
+try:
+    paint.Painter(parts, "PT_bad", image, size=64, edges="sharp")
+    T.check("an unknown edge mode is refused", False)
+except ValueError:
+    T.check("an unknown edge mode is refused", True)
+
 T.section("the finished article")
 main, neon = p.finish(folder, "paint-test", out=256, split={"Neon": ["Lamp"]}, collection=COL)
 T.equal("one mesh, and the part split off as another", (main.name, neon.name), ("PT_whole", "PT_whole_Neon"))
